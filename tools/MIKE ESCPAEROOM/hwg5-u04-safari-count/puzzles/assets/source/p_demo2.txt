@@ -1,0 +1,8 @@
+﻿Use your built-in image generation tool to create ONE square image (1024x1024): a sticker sheet of 4 separate cute, colourful cartoon icons for children, arranged in a neat grid of 2 columns x 2 rows, each icon centred in its quarter and well separated by wide pure white space, on a pure flat white (#FFFFFF) background, no text, no numbers, no letters, no labels, no writing of any kind.
+The 4 icons in this order (left-to-right, top-to-bottom):
+1. a small red-and-white sailing boat on a little blue wave
+2. one clear drinking glass half full of water, simple
+3. a small green open safari jeep seen from the side, no people
+4. a cute cartoon black-and-white giant panda sitting and holding bamboo
+Style: bright, thick clean outlines, flat colours with soft highlights, sticker style, friendly for 11-year-old students.
+Save the PNG as demo2.png in the current directory. Reply with the saved file path only.

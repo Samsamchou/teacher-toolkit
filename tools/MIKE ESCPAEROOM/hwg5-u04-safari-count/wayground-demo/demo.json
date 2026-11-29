@@ -1,0 +1,33 @@
+{
+ "note": "Safari Count Wayground demo lesson (teacher 11/29, rdq/RDQ-spec-wayground-demo-6-stations-20261129.md). Answer = animal word. Places, pupils and vehicles as on the site. 'after' = the scene English after the drag question (pupil voice).",
+ "stations": [
+  {"id": "taiwan", "country": "Taiwan", "pupil": "Mei", "voice": "girl", "place": "Taipei Zoo", "vehicle": "zoo train",
+   "welcome": "Welcome to Taipei Zoo! Let's get on the zoo train.",
+   "items": [{"key": "elephants", "answer": "ELEPHANTS", "word": "elephant", "plural": "elephants", "count": 5, "num": "five", "puzzle": "clues",
+              "after": "Great job! There are five elephants. They are eating grass.", "action": "eating grass"}]},
+  {"id": "japan", "country": "Japan", "pupil": "Haruto", "voice": "boy", "place": "Fuji Safari Park", "vehicle": "jungle bus",
+   "welcome": "Welcome to Fuji Safari Park! Let's get on the jungle bus.",
+   "items": [{"key": "monkeys", "answer": "MONKEYS", "word": "monkey", "plural": "monkeys", "count": 8, "num": "eight", "puzzle": "mirror",
+              "after": "Great job! There are eight monkeys. They are playing in the water.", "action": "playing in a warm pond"}]},
+  {"id": "kenya", "country": "Kenya", "pupil": "Amani", "voice": "girl", "place": "Nairobi National Park", "vehicle": "jeep",
+   "welcome": "Welcome to Nairobi National Park! Let's get in the jeep.",
+   "items": [{"key": "zebras", "answer": "ZEBRAS", "word": "zebra", "plural": "zebras", "count": 6, "num": "six", "puzzle": "morse",
+              "after": "Great job! There are six zebras. They are drinking water.", "action": "drinking at a waterhole"},
+             {"key": "rhinos", "answer": "RHINOS", "word": "rhino", "plural": "rhinos", "count": 4, "num": "four", "puzzle": "shift",
+              "after": "Great job! There are four rhinos. They are walking.", "action": "walking in a line"}]},
+  {"id": "india", "country": "India", "pupil": "Arjun", "voice": "boy", "place": "Ranthambore", "vehicle": "jeep",
+   "welcome": "Welcome to Ranthambore! Let's get in the jeep.",
+   "items": [{"key": "tigers", "answer": "TIGERS", "word": "tiger", "plural": "tigers", "count": 3, "num": "three", "puzzle": "grid",
+              "after": "Great job! There are three tigers. They are swimming.", "action": "swimming in a lake"}]},
+  {"id": "singapore", "country": "Singapore", "pupil": "Ling", "voice": "girl", "place": "Mandai", "vehicle": "tram",
+   "welcome": "Welcome to Mandai! Let's get on the tram.",
+   "items": [{"key": "pandas", "answer": "PANDAS", "word": "panda", "plural": "pandas", "count": 7, "num": "seven", "puzzle": "algebra",
+              "after": "Great job! There are seven pandas. They are eating bamboo.", "action": "eating bamboo"}]},
+  {"id": "australia", "country": "Australia", "pupil": "Jack", "voice": "boy", "place": "Werribee Open Range Zoo", "vehicle": "safari bus",
+   "welcome": "Welcome to Werribee Open Range Zoo! Let's get on the safari bus.",
+   "items": [{"key": "koalas", "answer": "KOALAS", "word": "koala", "plural": "koalas", "count": 2, "num": "two", "puzzle": "addsub",
+              "after": "Great job! There are two koalas. They are sleeping in the tree.", "action": "sleeping in a eucalyptus tree"},
+             {"key": "horse", "answer": "HORSE", "word": "horse", "plural": "horses", "count": 1, "num": "one", "puzzle": "prints",
+              "after": "Great job! There is one horse. It is running.", "action": "running"}]}
+ ]
+}

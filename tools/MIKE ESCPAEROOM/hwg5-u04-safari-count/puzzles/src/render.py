@@ -9,9 +9,10 @@ ALL = ['PANDA', 'BEARS', 'LIONS', 'HORSES', 'ZEBRAS', 'RHINO', 'TIGERS', 'MONKEY
 ALL2 = ['KOALA', 'ELEPHANTS', 'RHINOS', 'TIGER', 'LIONS', 'MONKEYS', 'TURTLES', 'BEAR', 'PANDAS', 'TIGERS', 'ZEBRAS', 'HORSES']
 root = Path(__file__).resolve().parent.parent
 html = (root / 'src' / 'cards.html').as_uri()
-v2 = '--v2' in sys.argv
-args = [a for a in sys.argv[1:] if a != '--v2'] or (ALL2 if v2 else ALL)
-outdir, q = (root / 'out2', '&v=2') if v2 else (root / 'out', '')
+ALLD = ['ELEPHANTS', 'MONKEYS', 'ZEBRAS', 'RHINOS', 'TIGERS', 'PANDAS', 'KOALAS', 'HORSE']   # --demo: Wayground lesson (teacher 11/29) -> out_demo/
+v2, demo = '--v2' in sys.argv, '--demo' in sys.argv
+args = [a for a in sys.argv[1:] if a not in ('--v2', '--demo')] or (ALLD if demo else ALL2 if v2 else ALL)
+outdir, q = (root / 'out_demo', '&v=demo') if demo else (root / 'out2', '&v=2') if v2 else (root / 'out', '')
 errors = []
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1600, 'height': 900})

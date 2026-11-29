@@ -111,7 +111,7 @@ const P = new URLSearchParams(location.search);
 const ANS = (P.get('ans')||'PANDA').toUpperCase(), STAGE = P.get('stage') || 'puzzle';
 const ICON = n => `../assets/icons/${n}.png`;
 const img = (n, cls='') => `<img class="${cls}" src="${ICON(n)}">`;
-const MORSE = {A:'.-',E:'.',L:'.-..',N:'-.',O:'---',R:'.-.',S:'...',T:'-',U:'..-',H:'....',P:'.--.',I:'..',D:'-..',G:'--.',K:'-.-'};
+const MORSE = {A:'.-',E:'.',L:'.-..',N:'-.',O:'---',R:'.-.',S:'...',T:'-',U:'..-',H:'....',P:'.--.',I:'..',D:'-..',G:'--.',K:'-.-',Z:'--..',B:'-...'};
 // ?v=2 = Safari Count version 2 (teacher 11/27): same animals in new stations; every answer uses a different puzzle type than in version 1.
 const V2 = P.get('v') === '2';
 const PUZ = {
@@ -208,6 +208,40 @@ const PUZ2 = {
           h1:'第一組是四個短光「・・・・」，對照表是 H。', h1en:'The first flash is four short lights: H.',
           h2:'第一個字母是 H。', h2en:'It starts with H.'},
 };
+// ?v=demo = Wayground lesson before the site (teacher 11/29, wayground-demo/分配表_示範版): 8 answers, each of the 8 puzzle types once,
+// type and count different from v1 and v2 for the same animal. Taiwan elephants, Japan monkeys, Kenya zebras/rhinos, India tigers,
+// Singapore pandas, Australia koalas/horse.
+const PUZD = {
+  ELEPHANTS:{type:'clues', n:1, items:[['peanuts','peanuts','花生'],['trunk','long trunk','長鼻子'],['bigears','big ears','大耳朵']],
+          h1:'看看每張圖的英文：peanuts、long trunk、big ears。', h1en:'Peanuts, a long trunk, big ears. Which animal is it?',
+          h2:'愛吃花生、鼻子很長、耳朵很大，9 個字母。第一個字母是 E。', h2en:'It eats peanuts. It has a long trunk and big ears. It starts with E.'},
+  MONKEYS:{type:'mirror', n:2,
+          h1:'這是車窗上的倒影：從右往左讀，每個字母翻回來。', h1en:'It is a reflection. Read from right to left and flip each letter.',
+          h2:'第一個字母是 M（把它翻回來就是 M）。', h2en:'Flip it back: the first letter is M.'},
+  ZEBRAS:{type:'morse', n:3, keys:['A','B','E','N','O','R','S','T','Z'],
+          inst:['吉普車司機用手電筒打暗號：長光＝—，短光＝・，用對照表換成字母。','The jeep driver flashes a code. Long light = dash, short light = dot.'],
+          h1:'第一組是兩個長光、兩個短光「— — ・ ・」，對照表是 Z。', h1en:'The first flash is long, long, short, short: Z.',
+          h2:'第一個字母是 Z。', h2en:'It starts with Z.'},
+  RHINOS:{type:'shift', n:4, pic:'rhino',
+          h1:'牠的鼻子上有一根大角，6 個字母。每個字母在字母條上往左一格。', h1en:'It has a big horn on its nose. 6 letters. Move each letter one step left.',
+          h2:'第一個字母是 R（S 的前一個）。', h2en:'S - 1 = R. It starts with R.'},
+  TIGERS:{type:'grid', n:5, mode:'arrows', grid:['GIT','ERS','NOA'], path:[[0,2],[0,1],[0,0],[1,0],[1,1],[1,2]],
+          h1:'前兩步已經畫好：從 ★ 的 T 往左走到 I。', h1en:'The first two steps are done: T → I.',
+          h2:'第一個字母是 T。', h2en:'It starts with T.'},
+  PANDAS:{type:'algebra', n:6,
+          eqs:[['leaf','+','leaf','=','28'],['moon','=','leaf','+','2'],['nut','=','moon','−','12'],['star','=','nut','−','3'],['sun','=','leaf','+','5']],
+          order:['moon','star','leaf','nut','star','sun'], val:{leaf:14,moon:16,nut:4,star:1,sun:19}, s1:['leaf','moon'], s2:['nut'],
+          h1:'葉子＝14（14＋14＝28），月亮＝14＋2＝16。', h1en:'Leaf = 14 and moon = 16.',
+          h2:'堅果＝16−12＝4。第 16 個字母是 P，所以第一個字母是 P。', h2en:'Nut = 4. Letter 16 is P. It starts with P.'},
+  KOALAS:{type:'addsub', n:7, terms:[{img:'kite',word:'KITE'},{op:'−'},{tile:'ITE',minus:1},{op:'+'},{img:'boat',word:'BOAT'},{op:'−'},{tile:'B',minus:1},{op:'−'},{tile:'T',minus:1},{op:'+'},{img:'glass',word:'GLASS'},{op:'−'},{tile:'G',minus:1},{op:'−'},{tile:'S',minus:1}], partial:'K?????', small:0.5, split:9,
+          h1:'三張圖是 KITE、BOAT、GLASS。', h1en:'The pictures are KITE, BOAT and GLASS.',
+          h2:'KITE − ITE ＝ K，第一個字母是 K。', h2en:'KITE - ITE = K. It starts with K.'},
+  HORSE: {type:'prints', n:8, key:[['fp_goat','H'],['fp_bird','O'],['fp_frog','R'],['fp_human','S'],['fp_duck','E'],['fp_paw','A'],
+                                   ['fp_cat','N'],['fp_chicken','T'],['fp_deer','L'],['fp_gecko','I'],['fp_horse','K'],['fp_elephant','M']],
+          inst:['泥土上有 5 個腳印，用對照表把腳印換成字母。','Five footprints in the mud. Use the key to change them into letters.'],
+          h1:'前兩個腳印已經翻成字母了。', h1en:'The first two footprints are done for you.',
+          h2:'第一個字母是 H。', h2en:'It starts with H.'},
+};
 const TYPES = {
   clues:  {title:'Three Clues', zh:'三個線索', inst:'三個線索都指向同一種動物，牠是誰？', en:'Three clues, one animal. What is it?'},
   addsub: {title:'Picture Math', zh:'圖像加減', inst:'說出圖片的英文，照算式拿掉、加上字母。', en:'Say the picture in English. Take away and add letters.'},
@@ -221,7 +255,8 @@ const TYPES = {
 const GRID_INST = {
   arrows:['從 ★ 出發，照箭頭一格一格走，把字母連起來。','Start at the star. Follow the arrows one square at a time.'],
 };
-const C = (V2 ? PUZ2 : PUZ)[ANS], T = TYPES[C.type];
+const DEMO = P.get('v') === 'demo';
+const C = (DEMO ? PUZD : V2 ? PUZ2 : PUZ)[ANS], T = TYPES[C.type];
 const H = STAGE==='hint1' ? 1 : STAGE==='hint2' ? 2 : 0, DONE = STAGE==='answer';
 const LV = DONE ? 3 : H;      // reveal level: 0 puzzle, 1 hint1, 2 hint2, 3 answer
 document.getElementById('ribbon').innerHTML = `Puzzle ${C.n} · ${T.title}<small>${T.zh}</small>`;
@@ -260,12 +295,15 @@ if (C.type==='addsub'){
   };
   const res = DONE ? `<span class="tile gold" style="font-size:${96*sz}px">${ANS}</span>` : `<span class="qbox" style="font-size:${110*sz}px">${H===2?C.partial:'?'}</span>`;
   html = C.terms.map(term).join('') + `<span class="plus" style="font-size:${110*sz}px;margin:0 ${14*sz}px">=</span>` + res;
+  // split: a long sum on two lines (demo KOALAS: three pictures), the second line starts at term index C.split
+  if (C.split){ const row = a => `<div style="display:flex;align-items:center;justify-content:center">${a}</div>`;
+    html = `<div style="display:flex;flex-direction:column;align-items:center;gap:${18*sz}px">${row(C.terms.slice(0, C.split).map(term).join(''))}${row(C.terms.slice(C.split).map(term).join('') + `<span class="plus" style="font-size:${110*sz}px;margin:0 ${14*sz}px">=</span>` + res)}</div>`; }
 }
 if (C.type==='mirror'){
   const right = DONE ? `<span class="plus">=</span><span class="tile gold">${ANS}</span>`
     : `<div class="item" style="margin-left:40px">${img('mirror').replace('<img','<img style="width:210px;height:210px"')}${H===2?`<div class="demo"><span class="flipL">${ANS[0]}</span><span style="font-size:56px;color:#6b4f9a">→</span><span style="color:#e2483d">${ANS[0]}</span></div>`:''}</div>`;
   const bus = C.night ? ' style="background:#2c3466;box-shadow:0 8px 0 #1b2045"' : '', win = C.night ? ' style="border-color:#1b2045;background:linear-gradient(165deg,#3d4a8a 0%,#26305f 60%,#1b2045 100%)"' : '';
-  const mir = ` style="${C.night ? 'color:rgba(255,246,210,.85);' : ''}${ANS.length > 5 ? 'font-size:128px;letter-spacing:6px' : ''}"`;
+  const mir = ` style="${C.night ? 'color:rgba(255,246,210,.85);' : ''}${ANS.length > 6 ? 'font-size:108px;letter-spacing:4px' : ANS.length > 5 ? 'font-size:128px;letter-spacing:6px' : ''}"`;
   html = `<div style="display:flex;flex-direction:column;align-items:center"><div class="bus"${bus}><div class="win"${win}><span class="mir"${mir}>${ANS}</span></div></div>${LV===1||LV===2?`<div class="readarrow">⟵ 從右往左讀 Read from right to left</div>`:''}</div>${right}`;
 }
 if (C.type==='grid'){
