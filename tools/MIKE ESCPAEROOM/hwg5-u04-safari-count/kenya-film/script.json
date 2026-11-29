@@ -1,0 +1,24 @@
+{
+ "note": "Kenya There is / There are film (rdq/RDQ-spec-kenya-there-is-are-film-20261129.md, confirmed 11/29). Voices = site voices (edge-tts). Fixed lines from the teacher are marked fixed.",
+ "voices": {
+  "girl": {"voice": "en-US-JennyNeural", "pitch": "+0Hz", "rate": "-12%"},
+  "boy": {"voice": "en-US-ChristopherNeural", "pitch": "+50Hz", "rate": "-12%"},
+  "amani": {"voice": "en-US-AnaNeural", "pitch": "+0Hz", "rate": "-12%"}
+ },
+ "scenes": [
+  {"id": "S0", "title": "Opening", "picture": "The jeep drives in on the red road, Nairobi skyline far away; Amani waves.",
+   "lines": [["amani", "Hello! Welcome to Nairobi National Park!"], ["girl", "Wow! It's so big!"], ["boy", "Let's get in the jeep!"], ["amani", "Let's look for animals. Look and count!"]]},
+  {"id": "S1", "title": "Zebras", "picture": "Six zebras run across the grass; the girl points.",
+   "lines": [["girl", "Look! There are six zebras.", "fixed"], ["girl", "They're running.", "fixed"]]},
+  {"id": "S2", "title": "Rhinos", "picture": "Four rhinos drink at a waterhole; the boy points far away.",
+   "lines": [["boy", "There are four rhinos over there.", "fixed"], ["boy", "They're drinking some water.", "fixed"]]},
+  {"id": "S3", "title": "Lion", "picture": "One lioness sleeps under an acacia tree; Amani puts a finger to her lips.",
+   "lines": [["amani", "Shh! There is one lion.", "fixed"], ["amani", "It is sleeping.", "fixed"]]},
+  {"id": "S4", "title": "Monkey", "picture": "One monkey sits in a tree eating a banana; Amani points up.",
+   "lines": [["amani", "Look up! There's one monkey.", "fixed"], ["amani", "It's eating a banana.", "fixed"]]},
+  {"id": "S5", "title": "Your turn", "picture": "The four pictures again; after each sentence: Your turn! and a 3-second countdown.",
+   "repeat": ["S1", "S2", "S3", "S4"]},
+  {"id": "S6", "title": "Ending", "picture": "Sunset; the jeep drives away and the three children wave.",
+   "lines": [["girl", "What a fun day!"], ["boy", "Bye, zebras! Bye, rhinos!"], ["amani", "See you next time in Kenya!"]]}
+ ]
+}
