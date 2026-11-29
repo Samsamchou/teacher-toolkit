@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>第3節教學影片 player</title>
+<style>
+@font-face { font-family: 'Comic Relief'; src: url('media/ComicRelief-Bold.ttf'); font-weight: 900; }
+html,body{margin:0;background:#000}canvas{display:block;width:1920px;height:1080px}
+</style>
+<canvas id="cv" width="1920" height="1080"></canvas>
+<script src="timeline.js"></script>
+<script src="film.js"></script>
+<script>
+// window.renderFrame(T)：T＝全片秒；?nosub=1 為無字幕版
+window.NOSUB = new URLSearchParams(location.search).get('nosub') === '1';
+Promise.all([loadImages(), document.fonts.load('900 40px "Comic Relief"'), document.fonts.load('900 40px "Microsoft JhengHei"')]).then(() => {
+  buildShots();
+  const c = document.getElementById('cv').getContext('2d');
+  window.renderFrame = T => { c.setTransform(1,0,0,1,0,0); c.globalAlpha = 1; c.filter = 'none'; c.clearRect(0,0,W,H); draw(c, T); };
+  window.DUR = TL.dur; window.READY = true;
+});
+</script>

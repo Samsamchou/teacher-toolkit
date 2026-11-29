@@ -1,0 +1,112 @@
+{
+ "project": "坐火車趣集集 第3節教學影片",
+ "status": "accepted",
+ "accepted_by": "teacher",
+ "accepted_at": "2026-11-29",
+ "teacher_words": "定為正式版",
+ "version": "v1（含 11/29 三次修改：例題改 10:15、加每組拿到的教材、加段落四兩人示範一輪）",
+ "duration_s": 277.164,
+ "units": 59,
+ "sections": [
+  {
+   "key": "s1",
+   "label": "回想與今天的任務",
+   "t0": 0.0,
+   "t1": 45.046
+  },
+  {
+   "key": "s2",
+   "label": "手指走讀時刻表",
+   "t0": 45.046,
+   "t1": 132.319
+  },
+  {
+   "key": "s3",
+   "label": "雙人三輪任務",
+   "t0": 132.319,
+   "t1": 197.432
+  },
+  {
+   "key": "s4",
+   "label": "兩人示範一輪",
+   "t0": 197.432,
+   "t1": 277.164
+  }
+ ],
+ "voices": {
+  "F": "zh-TW-HsiaoChenNeural",
+  "M": "zh-CN-YunxiNeural",
+  "EF": "en-US-AnaNeural",
+  "EM": "en-US-AndrewNeural"
+ },
+ "script_google_doc": "https://docs.google.com/document/d/14jJK15PId_aBLk0w78OKBb9b2naYyerIaXsvJFUDgEI/edit",
+ "drive_720p_full": "https://drive.google.com/file/d/1lAUAbskCh2PeNQQb9JIygE0yriVbY0UK/view",
+ "qa": "_work/video/qa/units-contact-坐火車趣集集_第3節影片_完整版_1080p.jpg（59 句逐句抽格，皆有對應畫面）",
+ "not_done": [
+  "YouTube 未上傳（需另外同意）",
+  "小哲暫用 zh-CN-YunxiNeural（YunJhe 恢復後可改回重跑）",
+  "未 commit"
+ ],
+ "files": [
+  {
+   "file": "02_影片/坐火車趣集集_第3節影片_分段1_回想與任務_1080p.mp4",
+   "sha256": "1a5d062ec1e63a65ca0bd82a5eaea5f09808cf253c075ccc5ea1dc28125b9e42",
+   "bytes": 5913846,
+   "duration_s": 45.067
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第3節影片_分段1_回想與任務_720p.mp4",
+   "sha256": "07488505a7c9e7fd6cea3f067c345b1c9133b31bad4afdf65fbc2218908f71d9",
+   "bytes": 3382927,
+   "duration_s": 45.067
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第3節影片_分段2_時刻表與車票_1080p.mp4",
+   "sha256": "fabac09ca0057cea48c34b3c7b38af9ef1bdfc268034837aa0ca0a4ad2436c7b",
+   "bytes": 6170337,
+   "duration_s": 87.3
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第3節影片_分段2_時刻表與車票_720p.mp4",
+   "sha256": "ddd3f0274a22f9b620b9fc075c3506f8b345d7d5f7cf4799bc1bfe58ce97d809",
+   "bytes": 4378846,
+   "duration_s": 87.3
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第3節影片_分段3_任務說明_1080p.mp4",
+   "sha256": "bbdbcfc5b9adbf249f18f78db6d7ba38deda8344be6fa3da79b5683886ad0d70",
+   "bytes": 5607236,
+   "duration_s": 65.133
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第3節影片_分段3_任務說明_720p.mp4",
+   "sha256": "6cabbdb2305346e737a7b926a2810b6bf645f4d5c6f190fc16147bec09c49fa4",
+   "bytes": 3699755,
+   "duration_s": 65.133
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第3節影片_分段4_兩人示範一輪_1080p.mp4",
+   "sha256": "fb77d5ed049d80e91c6065bbb23aef447f51c40c772dc25b92e66161676733e4",
+   "bytes": 8731109,
+   "duration_s": 79.733
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第3節影片_分段4_兩人示範一輪_720p.mp4",
+   "sha256": "4c277dd2c3fb3a62ce76979ffda84dd129e45c01e593fb43389047a4cdab33f4",
+   "bytes": 5646426,
+   "duration_s": 79.733
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第3節影片_完整版_1080p.mp4",
+   "sha256": "c0cd5594f86ba0c99bb20fb1e4d8628cee27b1d7d881d64a6cf2edcc82e40163",
+   "bytes": 30482893,
+   "duration_s": 277.166
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第3節影片_完整版_720p.mp4",
+   "sha256": "e590a803bac43ccae80c7e50679cd403757f481a8cea24069549428a6919fd1a",
+   "bytes": 17006173,
+   "duration_s": 277.167
+  }
+ ]
+}
