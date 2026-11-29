@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#e6e8ec}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../how-do-you-go/physical-v14/vendor/package/build/three.module.js","three/addons/":"../../how-do-you-go/physical-v14/vendor/package/examples/jsm/"}}</script>
+<canvas id="c"></canvas>
+<script type="module">
+// rigtest.html — 骨架模型蒙皮測試：用程式把骨頭轉到幾個姿勢，看衣服、肩膀、外套下襬會不會變形。
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#e6e8ec');
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new THREE.DirectionalLight('#fff', 1.6); sun.position.set(2, 4, 5); scene.add(sun);
+const cam = new THREE.PerspectiveCamera(28, W / H, .1, 100);
+const names = (new URLSearchParams(location.search).get('m') || 'KT,LT,MT').split(',');
+const B = (o, n) => o.getObjectByName('mixamorig:' + n) || o.getObjectByName('mixamorig' + n);
+// 把 bone 轉到「bone→child 的方向」等於世界方向 dir
+function aim(bone, child, dir) {
+  bone.updateWorldMatrix(true, true);
+  const a = bone.getWorldPosition(new THREE.Vector3()), b = child.getWorldPosition(new THREE.Vector3());
+  const cur = b.sub(a).normalize(), q = new THREE.Quaternion().setFromUnitVectors(cur, dir.clone().normalize());
+  const pw = bone.parent.getWorldQuaternion(new THREE.Quaternion()), bw = bone.getWorldQuaternion(new THREE.Quaternion());
+  bone.quaternion.copy(pw.invert().multiply(q.multiply(bw)));
+  bone.updateWorldMatrix(false, true);
+}
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const POSES = {
+  rest(o) { },
+  armsDown(o) { aim(B(o, 'LeftArm'), B(o, 'LeftForeArm'), V(.22, -1, .05)); aim(B(o, 'RightArm'), B(o, 'RightForeArm'), V(-.22, -1, .05)); },
+  wave(o) { POSES.armsDown(o); aim(B(o, 'RightArm'), B(o, 'RightForeArm'), V(-1, .25, .15)); aim(B(o, 'RightForeArm'), B(o, 'RightHand'), V(-.25, 1, .1)); },
+  highfive(o) { POSES.armsDown(o); aim(B(o, 'RightArm'), B(o, 'RightForeArm'), V(-.35, 1, .45)); aim(B(o, 'RightForeArm'), B(o, 'RightHand'), V(-.1, 1, .35)); },
+  walk(o) {
+    POSES.armsDown(o);
+    aim(B(o, 'LeftUpLeg'), B(o, 'LeftLeg'), V(0, -1, .45)); aim(B(o, 'LeftLeg'), B(o, 'LeftFoot'), V(0, -1, .1));
+    aim(B(o, 'RightUpLeg'), B(o, 'RightLeg'), V(0, -1, -.3)); aim(B(o, 'RightLeg'), B(o, 'RightFoot'), V(0, -1, -.75));
+    aim(B(o, 'LeftArm'), B(o, 'LeftForeArm'), V(.2, -1, -.4)); aim(B(o, 'RightArm'), B(o, 'RightForeArm'), V(-.2, -1, .45));
+  },
+  sit(o) {
+    POSES.armsDown(o);
+    for (const s of ['Left', 'Right']) { aim(B(o, s + 'UpLeg'), B(o, s + 'Leg'), V(s == 'Left' ? .08 : -.08, -.05, 1)); aim(B(o, s + 'Leg'), B(o, s + 'Foot'), V(0, -1, .05)); }
+  },
+};
+const order = ['rest', 'armsDown', 'wave', 'highfive', 'walk', 'sit'];
+const yaw = +(new URLSearchParams(location.search).get('yaw') || 0);
+let row = 0;
+for (const n of names) {
+  let col = 0;
+  for (const p of order) {
+    const g = (await new GLTFLoader().loadAsync(`../models/${n}.glb`)).scene;
+    const box = new THREE.Box3().setFromObject(g), s = 1.45 / (box.max.y - box.min.y);
+    g.scale.setScalar(s); g.position.set(col * 1.75, -row * 1.9 - box.min.y * s, 0); g.rotation.y = yaw;
+    scene.add(g); g.updateWorldMatrix(true, true); POSES[p](g);
+    g.traverse(m => { if (m.isSkinnedMesh) m.frustumCulled = false; });
+    col++;
+  }
+  row++;
+}
+const cx = (order.length - 1) * 1.75 / 2, cy = -(names.length - 1) * 1.9 / 2 + .72, span = Math.max(order.length * 1.75 / (W / H), names.length * 1.9);
+cam.position.set(cx, cy, span / 2 / Math.tan(14 * Math.PI / 180) + 1); cam.lookAt(cx, cy, 0);
+r.render(scene, cam); window.READY = true;
+</script>

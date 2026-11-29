@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#e6e8ec}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../how-do-you-go/physical-v14/vendor/package/build/three.module.js","three/addons/":"../../how-do-you-go/physical-v14/vendor/package/examples/jsm/"}}</script>
+<canvas id="c"></canvas>
+<script type="module">
+// facetest.html?m=KT — 臉部貼片檢查：欄＝表情（原本／眨眼／大笑／難過／唱 ah／唱 oo），列＝正面、轉 35 度、揮手動作中。
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { loadAnim, loadRigged } from '../3d/engine/rig.js';
+const P = new URLSearchParams(location.search), name = P.get('m') || 'KT';
+const COLS = [['base', 'base'], ['blink', 'base'], ['happy', 'happy'], ['sad', 'sad'], ['base', 'singA'], ['base', 'singO']], ROWS = [[0, 'idle', .5], [.6, 'idle', 1.5], [-.35, 'wave', .6]];
+const W = innerWidth, H = innerHeight, cw = W / COLS.length, rh = H / ROWS.length;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.toneMapping = THREE.ACESFilmicToneMapping; r.autoClear = false; r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new THREE.DirectionalLight('#fff', 1.4); sun.position.set(2, 3, 5); scene.add(sun);
+const cam = new THREE.PerspectiveCamera(20, cw / rh, .1, 100);
+const ch = await loadRigged(`../models/${name}.glb`, 1.45); scene.add(ch.obj);
+for (const a of ['idle', 'wave']) ch.bake(a, await loadAnim(`../models/anim/${a}.fbx`), { extra: a === 'wave' ? { RightArm: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -50 * Math.PI / 180, 0)) } : {} });
+const face = await ch.loadFace('../characters/faces', name);
+r.setClearColor('#e6e8ec'); r.clear(); r.setScissorTest(true);
+const hp = new THREE.Vector3();
+ROWS.forEach(([yaw, anim, t], j) => COLS.forEach(([eyes, mouth], i) => {
+  ch.obj.rotation.y = yaw; ch.play(anim, t); face.set(eyes, mouth);
+  ch.bones.Head.getWorldPosition(hp); cam.position.set(hp.x, hp.y + .1, 1.9); cam.lookAt(hp.x, hp.y + .08, 0);
+  r.setViewport(i * cw, H - (j + 1) * rh, cw, rh); r.setScissor(i * cw, H - (j + 1) * rh, cw, rh); r.render(scene, cam);
+}));
+window.READY = true;
+</script>

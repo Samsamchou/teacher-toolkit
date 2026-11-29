@@ -1,0 +1,22 @@
+# 含原曲音訊與歌詞的檔案不入庫（版權）
+sources/
+data/
+frames/
+planning/01-逐句分析表.md
+characters/*.png
+characters/poses/
+characters/*.jpg
+models/
+3d/engine/song-data.js
+3d/renders/
+planning/02-詞義畫面表.md
+3d/cards/
+3d/engine/cards-data.js
+kie/K41/
+kie/frames/
+characters/faces/
+planning/01-逐句分析表.html
+# 11/29 入庫範圍（老師：只入程式和說明）：逐句中文句意表的產生器、場景備份、字型檔不入庫
+src/build_table.py
+3d/scenes/*.bak
+3d/fonts/
