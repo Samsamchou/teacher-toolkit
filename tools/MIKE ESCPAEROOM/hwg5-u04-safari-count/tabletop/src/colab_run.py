@@ -58,7 +58,11 @@ def detached(remote_py, tag, limit=3000):
     """Start /content/<remote_py> detached, then poll with a short exec about every 40 s until /content/<tag>.done appears."""
     start = ("import subprocess, os\np = '/content/%s.done'\nif os.path.exists(p): os.remove(p)\n"
              "subprocess.Popen('python3 /content/%s > /content/%s.log 2>&1; touch /content/%s.done', shell=True, start_new_session=True)\nprint('STARTED')\n" % (tag, remote_py, tag, tag))
-    print(short("_start.py", start).strip().splitlines()[-1], flush=True)
+    for attempt in range(3):                       # 11/30: a start that did not really run left the OLD .done + out.zip, so an old batch was downloaded again
+        out = short("_start.py", start)
+        if "STARTED" in out: break
+        print("start failed, retrying: " + out[-200:], flush=True); time.sleep(10)
+    else: raise SystemExit("could not start the Colab job")
     poll = "import os\nprint('POLL', os.path.exists('/content/%s.done'))\nprint(open('/content/%s.log').read()[-1500:])\n" % (tag, tag)
     t0 = time.time(); last = ""
     while time.time() - t0 < limit:
@@ -115,10 +119,17 @@ def main():
     files = [(p, f"/content/props/{p.name}") for p in sorted((ROOT / "models").glob("*.glb"))]
     files += [(THANKS / "engine.py", "/content/src/engine.py"), (ROOT / "src" / f"{scene}.py", f"/content/src/{scene}.py"),
               (ROOT / "src" / "animal_path.py", "/content/src/animal_path.py"), (ROOT / "src" / "animals.py", "/content/src/animals.py")]
+    if scene.startswith("kf_"):              # Kenya There is/are film (11/30): travellers, Amani, mouth pictures, hands, gallop
+        WR = ROOT.parents[1] / "hwg7-u04-world-routines" / "tabletop"; KF = ROOT.parent / "kenya-film"
+        files += [(WR / "models" / f"{n}.glb", f"/content/props/{n}.glb") for n in ("traveler_girl", "traveler_boy")]
+        files += [(p, f"/content/props/{p.name}") for p in sorted((KF / "models").glob("*.glb")) + sorted((KF / "mouths").glob("*.jpg"))]
+        files += [(WR / "src" / "hands.py", "/content/src/hands.py"), (ROOT / "src" / "gallop.py", "/content/src/gallop.py"), (KF / "audio" / "cues.json", "/content/props/cues.json")]
+        files += [(Path.home() / "AppData/Local/Microsoft/Windows/Fonts/ComicRelief-Regular.ttf", "/content/fonts/ComicRelief-Regular.ttf")]
+        files = [f for f in files if not f[0].name.startswith(("india_", "singapore_", "taiwan_", "australia_", "japan_"))]
     sync(state, files); STATE.write_text(json.dumps(state, indent=1))
     lines = ["import subprocess, os",
              f"B = '/content/blender/blender -b --factory-startup --python /content/src/{scene}.py -- /content/props /content/fonts'",
-             "os.system('rm -rf /content/tout && mkdir -p /content/tout')"]
+             "os.system('rm -rf /content/tout /content/out.zip && mkdir -p /content/tout')"]
     for shot, fr in jobs:
         mode = f"range /content/tout/{shot} 0 end 2" if fr == "all" else f"sheet /content/tout/{shot} {fr}"
         lines += [f"r = subprocess.run(B + ' {shot} {mode} CYCLES {samples} {scale}', shell=True, capture_output=True, text=True)",
@@ -134,6 +145,8 @@ def main():
     colab("download", "-s", SESSION, "/content/out.zip", str(dst / "out.zip"), timeout=1800)
     with zipfile.ZipFile(dst / "out.zip") as z: z.extractall(dst)
     (dst / "out.zip").unlink()
+    miss = [j[0] for j in jobs if not list((dst / "tout" / j[0]).glob("f*.png"))]
+    if miss: print("MISSING SHOTS (old result or render error): " + " ".join(miss), flush=True)
     b1 = balance(); used = (b0 - b1) if (b0 is not None and b1 is not None) else 0.0
     with open(LOG, "a", encoding="utf-8") as fh:
         fh.write(f"{today} {used:.2f} {q} {scene} {' / '.join(' '.join(j) for j in jobs)} ({time.time() - t0:.0f}s)\n")

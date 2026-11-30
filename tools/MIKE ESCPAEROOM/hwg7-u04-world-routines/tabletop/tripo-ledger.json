@@ -633,5 +633,45 @@
    "balance_before": 1595,
    "balance_after": 1575
   }
+ ],
+ "2026-11-28 Safari Count v2 Kenya baboons in trees + India turtle (RDQ v2-baboons-trees-turtle-fix, teacher approved ~185)": [
+  {
+   "item": "baboon sitting (Codex edit of baboon_ref): H3.1 -> models/kenya_baboon_sit.glb (static)",
+   "points": 55,
+   "balance_before": 1575,
+   "balance_after": 1520
+  },
+  {
+   "item": "baboon hanging by one arm (Codex edit): H3.1 -> models/kenya_baboon_hang.glb (static)",
+   "points": 55,
+   "balance_before": 1520,
+   "balance_after": 1465
+  },
+  {
+   "item": "pond turtle, legs under the shell (Codex side view): H3.1",
+   "points": 55,
+   "balance_before": 1465,
+   "balance_after": 1410
+  },
+  {
+   "item": "turtle Auto Rig Other + Walk -> models/india_turtle_walk.glb",
+   "points": 20,
+   "balance_before": 1410,
+   "balance_after": 1390
+  }
+ ],
+ "2026-11-30 Kenya There is/are film: Amani only (teacher chose 'Amani only', cap 80)": [
+  {
+   "item": "amani_school T-pose (green sweater, grey skirt): H3.1",
+   "points": 55,
+   "balance_before": 15630,
+   "balance_after": 15575
+  },
+  {
+   "item": "amani_school Auto Rig Humanoid Mixamo -> hwg5-u04-safari-count/kenya-film/models/amani_school.glb",
+   "points": 20,
+   "balance_before": 15575,
+   "balance_after": 15555
+  }
  ]
 }

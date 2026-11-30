@@ -1,0 +1,122 @@
+[
+ {
+  "scene": "S0",
+  "n": 0,
+  "who": "amani",
+  "text": "Hello! Welcome to Nairobi National Park!",
+  "file": "S0_0_amani.mp3",
+  "sec": 5.45
+ },
+ {
+  "scene": "S0",
+  "n": 1,
+  "who": "girl",
+  "text": "Wow! It's so big!",
+  "file": "S0_1_girl.mp3",
+  "sec": 3.6
+ },
+ {
+  "scene": "S0",
+  "n": 2,
+  "who": "boy",
+  "text": "Let's get in the jeep!",
+  "file": "S0_2_boy.mp3",
+  "sec": 2.33
+ },
+ {
+  "scene": "S0",
+  "n": 3,
+  "who": "amani",
+  "text": "Let's look for animals. Look and count!",
+  "file": "S0_3_amani.mp3",
+  "sec": 4.97
+ },
+ {
+  "scene": "S1",
+  "n": 0,
+  "who": "girl",
+  "text": "Look! There are six zebras.",
+  "file": "S1_0_girl.mp3",
+  "sec": 4.13
+ },
+ {
+  "scene": "S1",
+  "n": 1,
+  "who": "girl",
+  "text": "They're running.",
+  "file": "S1_1_girl.mp3",
+  "sec": 1.94
+ },
+ {
+  "scene": "S2",
+  "n": 0,
+  "who": "boy",
+  "text": "There are four rhinos over there.",
+  "file": "S2_0_boy.mp3",
+  "sec": 3.14
+ },
+ {
+  "scene": "S2",
+  "n": 1,
+  "who": "boy",
+  "text": "They're drinking some water.",
+  "file": "S2_1_boy.mp3",
+  "sec": 2.52
+ },
+ {
+  "scene": "S3",
+  "n": 0,
+  "who": "amani",
+  "text": "There is one lion.",
+  "file": "S3_0_amani.mp3",
+  "sec": 2.62
+ },
+ {
+  "scene": "S3",
+  "n": 1,
+  "who": "amani",
+  "text": "It is sleeping.",
+  "file": "S3_1_amani.mp3",
+  "sec": 2.28
+ },
+ {
+  "scene": "S4",
+  "n": 0,
+  "who": "amani",
+  "text": "There's one monkey.",
+  "file": "S4_0_amani.mp3",
+  "sec": 2.47
+ },
+ {
+  "scene": "S4",
+  "n": 1,
+  "who": "amani",
+  "text": "It's eating a banana.",
+  "file": "S4_1_amani.mp3",
+  "sec": 2.59
+ },
+ {
+  "scene": "S6",
+  "n": 0,
+  "who": "girl",
+  "text": "What a fun day!",
+  "file": "S6_0_girl.mp3",
+  "sec": 2.16
+ },
+ {
+  "scene": "S6",
+  "n": 1,
+  "who": "boy",
+  "text": "Bye, zebras! Bye, rhinos!",
+  "file": "S6_1_boy.mp3",
+  "sec": 5.26
+ },
+ {
+  "scene": "S6",
+  "n": 2,
+  "who": "amani",
+  "text": "See you next time in Kenya!",
+  "file": "S6_2_amani.mp3",
+  "sec": 3.22
+ }
+]
