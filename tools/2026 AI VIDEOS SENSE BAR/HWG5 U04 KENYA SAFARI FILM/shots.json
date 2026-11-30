@@ -1,0 +1,435 @@
+{
+ "title": "HWG5 U04 — A Safari in Kenya",
+ "style": "Japanese anime cel-shaded style matching the attached character sheets: clean confident line art, flat cel shading with soft gradients, cinematic TV-anime key-visual finish, warm bright African savanna light. 16:9 landscape film frame. Characters keep their mouths gently closed. The image contains no writing of any kind: no letters, no numbers, no words, no logos, no watermark, no speech bubbles.",
+ "chars": {
+  "teddy": "Teddy (a 10-year-old boy with black bowl-cut hair and straight bangs, big brown eyes, round face, khaki safari shirt with short sleeves, dark brown shorts, brown boots)",
+  "amber": "Amber (a 10-year-old girl with long light-brown hair, round red-framed glasses, soft beige cotton bush hat, light-blue short-sleeved shirt, khaki vest, blue jeans, navy boots)",
+  "abu": "Abu (a small white robot child: round glossy white head with a small bear-like snout and black nose, black oval eyes, light-blue headphone-like ear modules, glowing light-blue heart on the chest, light-blue joint rings, khaki safari scarf)",
+  "amani": "Amani (a 10-year-old Kenyan girl with dark brown skin, very short black curly hair with a yellow fabric headband, tiny round gold stud earrings, big brown eyes, dark green V-neck sweater with white trim over a white collared shirt, grey pleated skirt, white socks, black shoes)"
+ },
+ "masters": {
+  "gate": "Entrance of a Kenyan national park on a sunny morning: simple wooden gate posts with no sign, red dirt road, acacia trees, golden grassland beyond, distant city towers on the horizon. No people, no vehicles.",
+  "jeep": "An open-top olive green safari jeep parked on a red dirt road in golden savanna with acacia trees behind, seen from the side-front at eye level of the passengers, camera close to the back part: one wide empty passenger bench facing the camera, an empty second bench row behind it and a little higher, black roll bars, low side doors. Both benches fully empty. No people, no animals.",
+  "plain": "Wide golden savanna grassland under a blue sky, a few acacia trees far away, low distant hills, clear open ground in the middle. No animals, no people.",
+  "waterhole": "A calm waterhole in golden savanna with a low muddy bank, short grass, acacia trees behind, late morning light. No animals, no people.",
+  "liontree": "A large flat-topped acacia tree on golden grassland with soft shade under it, only low rounded green-brown hills on the horizon, no snowy mountain. No animals, no people.",
+  "forest": "Riverside woodland in a Kenyan park: big trees with thick spreading branches, green leaves, dappled light. No animals, no people.",
+  "sunset": "Golden savanna at orange sunset, flat-topped acacia silhouettes, a red dirt road leading away. No animals, no people, no vehicles."
+ },
+ "rules": {
+  "count": "The exact number of animals is fixed in the first frame, every whole animal is separated from the others and stays fully inside the frame for the whole clip; no extra animals appear. Numbers are overlaid in post only when Abu says them, never during the countdown.",
+  "countdown": "cd = a 3-second countdown added in post after the question.",
+  "vo": "off-screen voice, added in post; nobody on screen speaks"
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "engine": "seedance",
+   "scene": "plain",
+   "refs": [
+    "teddy",
+    "amber",
+    "abu"
+   ],
+   "dur": 6,
+   "vo": [
+    [
+     "narrator",
+     "Teddy, Amber and Abu are in Kenya."
+    ]
+   ],
+   "action": "An open olive safari jeep with an adult driver drives nose-first along a red dirt road; the three friends in the back look around in wonder."
+  },
+  {
+   "id": "S02",
+   "engine": "h3",
+   "scene": "gate",
+   "refs": [
+    "amani"
+   ],
+   "dur": 7,
+   "line": [
+    "amani",
+    "Hello! I'm Amani. Welcome to Nairobi National Park!"
+   ],
+   "action": "Amani stands at the gate, smiles and waves."
+  },
+  {
+   "id": "S03",
+   "engine": "h3",
+   "scene": "jeep",
+   "refs": [
+    "amani"
+   ],
+   "dur": 4,
+   "line": [
+    "amani",
+    "Let's go on a safari!"
+   ],
+   "action": "Amani sits in the jeep and stretches one arm toward the grassland."
+  },
+  {
+   "id": "S04",
+   "engine": "h3",
+   "scene": "jeep",
+   "refs": [
+    "abu"
+   ],
+   "dur": 5,
+   "line": [
+    "abu",
+    "Let's find animals. Let's count!"
+   ],
+   "action": "Abu raises one hand and leans forward."
+  },
+  {
+   "id": "S05",
+   "engine": "h3",
+   "scene": "jeep",
+   "refs": [
+    "amani",
+    "teddy",
+    "amber",
+    "abu"
+   ],
+   "dur": 4,
+   "line": [
+    "amani",
+    "How many zebras are there?"
+   ],
+   "action": "Amani points far away, then turns her head to the others.",
+   "frame": "Medium shot of the jeep. On the front passenger bench Teddy sits on the viewer's left and Amber sits on the viewer's right. Amani stands up in the middle between them, one hand resting on the bench back, and stretches her other arm out to the viewer's LEFT, clearly above Teddy's head, pointing with the index finger at something far away outside the left edge of the frame. The arm does not touch or cover any face. Her face is turned in three-quarter view toward the viewer's left but fully visible, curious smile. Teddy and Amber look in the same direction to the left. Abu sits on the second row behind, his white head visible between Amani and Amber, also looking left. All mouths closed. There are exactly four characters."
+  },
+  {
+   "id": "S06",
+   "engine": "seedance",
+   "scene": "plain",
+   "count": [
+    "zebra",
+    6
+   ],
+   "dur": 12,
+   "cd": true,
+   "vo": [
+    [
+     "abu",
+     "Let's count."
+    ],
+    [
+     "abu",
+     "One, two, three, four, five, six!"
+    ],
+    [
+     "abu",
+     "There are six zebras."
+    ]
+   ],
+   "action": "Exactly six zebras trot and run gently in a spread line, heads facing the way they move, camera tracks beside them.",
+   "refs": [],
+   "frame": "Wide side view on the golden plain, camera closer so the animals are LARGE: EXACTLY SIX adult zebras running gently from left to right, all heads facing right, in two staggered rows: three zebras in the front row nearer the camera and three zebras in the back row a little higher in the picture, placed in the gaps so that no zebra overlaps another. Each zebra is about one fifth of the picture width, complete from ears to tail and hooves, with exactly four legs; each has a slightly different leg pose and natural stripe pattern; small puffs of dust at the hooves. Generous empty margin at the left and right edges and at the bottom. No other animals anywhere, no people, no vehicles. Count them: one, two, three in front; four, five, six behind."
+  },
+  {
+   "id": "S07",
+   "engine": "seedance",
+   "scene": "plain",
+   "dur": 4,
+   "vo": [
+    [
+     "amber",
+     "They're running."
+    ]
+   ],
+   "action": "Low tracking shot of the same six zebras running, hooves kicking up dust.",
+   "refs": [],
+   "frame": "Low camera close to the ground in front of the herd at a three-quarter angle: the same EXACTLY SIX zebras running toward the lower right in a loose diagonal line, the nearest one large, the others getting smaller behind it, every head visible and not hidden, all facing the running direction, each with exactly four legs, lots of dust at their hooves, strong feeling of speed. No seventh zebra, no other animals, no people, no vehicles."
+  },
+  {
+   "id": "S08",
+   "engine": "h3",
+   "scene": "jeep",
+   "refs": [
+    "amani",
+    "teddy",
+    "amber",
+    "abu"
+   ],
+   "dur": 4,
+   "line": [
+    "amani",
+    "Does he like zebras?"
+   ],
+   "action": "Amani looks at Teddy beside her and gestures to him with an open palm; Teddy does not speak.",
+   "frame": "Tight medium shot of the front passenger bench: Teddy on the viewer's left, Amani in the middle right beside him with shoulders almost touching, Amber close on the viewer's right, partly cut by the right edge of the frame, looking out at the plain. No empty seat. Abu sits on the second row behind, his white round head with light-blue ear modules visible between Amani and Amber. Amani turns her head to Teddy and gestures to him with an open palm facing up, elbow bent, hand at chest height, covering nobody. Teddy looks out to the viewer's left at the plain with bright excited eyes. Teddy's and Amani's faces are clearly visible in three-quarter view, all mouths closed. Exactly four characters."
+  },
+  {
+   "id": "S09",
+   "engine": "seedance",
+   "scene": "jeep",
+   "refs": [
+    "teddy",
+    "amani",
+    "amber",
+    "abu"
+   ],
+   "dur": 8,
+   "cd": true,
+   "vo": [
+    [
+     "abu",
+     "Yes, he does."
+    ]
+   ],
+   "overlay": "green tick, heart",
+   "action": "Teddy laughs with joy, nods clearly and gives two thumbs up; he does not speak.",
+   "frame": "Edit the composition-to-keep image: Teddy with two thumbs up, Amani, Amber, the jeep and the framing stay exactly the same. Change ONLY Abu: he is far too small. Redraw him the same size as in the last image: a child-sized robot whose round white head is almost as big as Amani's head, sitting higher on the raised second row, head between Amani's and Amber's heads and above the straight top edge of the front bench back, partly hidden behind Amani and Amber's hat. The front bench back is one continuous straight cushion with no step in it; only Abu's head, neckerchief and shoulders show above it. Exactly four characters.",
+   "extra_refs": [
+    "frames/_history/S09_smallabu.png",
+    "frames/S08.png"
+   ],
+   "extra_notes": [
+    "the composition to keep",
+    "correct size and place of Abu on the raised second row, same jeep"
+   ]
+  },
+  {
+   "id": "S10",
+   "engine": "h3",
+   "scene": "jeep",
+   "refs": [
+    "amani"
+   ],
+   "dur": 6,
+   "line": [
+    "amani",
+    "How many rhinos are there? Can you count?"
+   ],
+   "action": "Amani points to the waterhole, then turns to the others."
+  },
+  {
+   "id": "S11",
+   "engine": "seedance",
+   "scene": "waterhole",
+   "count": [
+    "rhino",
+    4
+   ],
+   "dur": 11,
+   "cd": true,
+   "vo": [
+    [
+     "teddy",
+     "They're drinking water."
+    ],
+    [
+     "abu",
+     "One, two, three, four!"
+    ],
+    [
+     "abu",
+     "There are four rhinos."
+    ]
+   ],
+   "action": "Exactly four rhinos stand side by side with lips in the water, drinking; ripples spread, ears and tails flick."
+  },
+  {
+   "id": "S12",
+   "engine": "h3",
+   "scene": "jeep",
+   "refs": [
+    "amani",
+    "amber"
+   ],
+   "dur": 4,
+   "line": [
+    "amani",
+    "Does she like rhinos?"
+   ],
+   "action": "Amani looks at Amber beside her and gestures to her with an open palm; Amber does not speak."
+  },
+  {
+   "id": "S13",
+   "engine": "seedance",
+   "scene": "jeep",
+   "refs": [
+    "amber"
+   ],
+   "dur": 8,
+   "cd": true,
+   "vo": [
+    [
+     "teddy",
+     "No, she doesn't."
+    ]
+   ],
+   "overlay": "red cross",
+   "action": "Amber frowns, shakes her head, crosses both forearms in an X in front of her chest and leans back; she does not speak."
+  },
+  {
+   "id": "S14",
+   "engine": "h3",
+   "scene": "jeep",
+   "refs": [
+    "teddy"
+   ],
+   "dur": 5,
+   "line": [
+    "teddy",
+    "Look! How many lions are there?"
+   ],
+   "action": "Teddy points toward a tree with wide eyes."
+  },
+  {
+   "id": "S15",
+   "engine": "seedance",
+   "scene": "liontree",
+   "count": [
+    "lion",
+    1
+   ],
+   "dur": 10,
+   "cd": true,
+   "vo": [
+    [
+     "amber",
+     "It's sleeping."
+    ],
+    [
+     "abu",
+     "There is one lion."
+    ]
+   ],
+   "action": "One male lion sleeps under the acacia: belly rises and falls, tail swishes, one ear twitches; eyes stay closed."
+  },
+  {
+   "id": "S16",
+   "engine": "h3",
+   "scene": "jeep",
+   "refs": [
+    "teddy",
+    "amani"
+   ],
+   "dur": 4,
+   "line": [
+    "teddy",
+    "Does she like lions?"
+   ],
+   "action": "Teddy looks at Amani beside him and gestures to her with an open palm; Amani does not speak."
+  },
+  {
+   "id": "S17",
+   "engine": "seedance",
+   "scene": "jeep",
+   "refs": [
+    "amani"
+   ],
+   "dur": 8,
+   "cd": true,
+   "vo": [
+    [
+     "abu",
+     "No, she doesn't."
+    ]
+   ],
+   "overlay": "red cross",
+   "action": "Amani shakes her head, crosses both forearms in an X in front of her chest and leans back; she does not speak."
+  },
+  {
+   "id": "S18",
+   "engine": "seedance",
+   "scene": "forest",
+   "refs": [
+    "amani"
+   ],
+   "count": [
+    "vervet monkey",
+    3
+   ],
+   "dur": 5,
+   "vo": [
+    [
+     "abu",
+     "She likes monkeys."
+    ]
+   ],
+   "overlay": "green tick, heart",
+   "action": "Three vervet monkeys swing and jump in the branches; Amani below laughs happily and looks up; she does not speak."
+  },
+  {
+   "id": "S19",
+   "engine": "h3",
+   "scene": "jeep",
+   "refs": [
+    "amber"
+   ],
+   "dur": 5,
+   "line": [
+    "amber",
+    "Bye, lion. Take care."
+   ],
+   "action": "Amber waves gently from the jeep; the lion keeps sleeping far behind her, breathing and flicking its tail."
+  },
+  {
+   "id": "S20",
+   "engine": "h3",
+   "scene": "sunset",
+   "refs": [
+    "amani"
+   ],
+   "dur": 6,
+   "line": [
+    "amani",
+    "Six zebras, four rhinos and one lion!"
+   ],
+   "overlay": "three animal pictures with 6, 4, 1",
+   "action": "Amani counts on her fingers."
+  },
+  {
+   "id": "S21",
+   "engine": "h3",
+   "scene": "sunset",
+   "refs": [
+    "teddy"
+   ],
+   "dur": 6,
+   "line": [
+    "teddy",
+    "What a great safari! Thank you, Amani!"
+   ],
+   "action": "Teddy smiles, places a hand on his chest and thanks her."
+  },
+  {
+   "id": "S22",
+   "engine": "h3",
+   "scene": "sunset",
+   "refs": [
+    "amani"
+   ],
+   "dur": 4,
+   "line": [
+    "amani",
+    "See you next time in Kenya!"
+   ],
+   "action": "Amani stands on the road and waves."
+  },
+  {
+   "id": "S23",
+   "engine": "seedance",
+   "scene": "sunset",
+   "refs": [
+    "teddy",
+    "amber",
+    "abu"
+   ],
+   "dur": 6,
+   "vo": [
+    [
+     "narrator",
+     "Goodbye, Kenya!"
+    ]
+   ],
+   "action": "The jeep with its adult driver drives away nose-first into the sunset; the three friends look back and wave; a few zebras walk far away."
+  }
+ ],
+ "master_style": "Japanese anime background painting for a TV-anime film: clean line art, cel shading with soft gradients, warm bright African savanna light, 16:9 landscape. The image contains no writing of any kind, no signs, no logos, no watermark.",
+ "seating": "Front passenger bench, from the viewer's left to right: Teddy, Amani, Amber. Abu sits on the second row behind, between Amani and Amber."
+}
