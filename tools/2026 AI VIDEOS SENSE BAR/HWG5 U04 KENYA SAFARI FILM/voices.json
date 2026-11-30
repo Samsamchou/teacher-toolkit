@@ -1,0 +1,334 @@
+{
+ "version": 1,
+ "design_text": "Hello! It's a beautiful sunny day. Let's go and see the animals together.",
+ "takes": 5,
+ "tempo": 0.8,
+ "pace": "speaking slowly and very clearly for young English learners",
+ "voices": {
+  "narrator": "A warm, gentle adult woman storyteller with a soft, low, calm voice, clear American English, like reading a picture book to young children",
+  "teddy": "A bright, cheerful ten-year-old American boy, natural and friendly, very clear pronunciation",
+  "amber": "A confident ten-year-old American girl with a clear, warm, medium-pitched voice, steady and articulate, slightly mature for her age",
+  "abu": "A cute little robot with a bright, high, bouncy child-like voice, a light playful robotic lilt, crisp and clear American English",
+  "amani": "A friendly, confident eleven-year-old girl with a warm, sunny, natural voice, medium-high pitch, not squeaky, very clear English"
+ },
+ "reuse_ref": [
+  "narrator",
+  "teddy",
+  "amber",
+  "abu"
+ ],
+ "amani_seeds": [
+  1000,
+  1001,
+  1002,
+  1003
+ ],
+ "post": {
+  "abu": [
+   "robot"
+  ],
+  "amber": [
+   "pitch:-4"
+  ]
+ },
+ "line_control": {
+  "amber": false
+ },
+ "lines": [
+  {
+   "id": "S01",
+   "who": "narrator",
+   "text": "Teddy, Amber and Abu are in Kenya.",
+   "parts": [
+    "Teddy, Amber and Abu are in Kenya."
+   ],
+   "gap": 0.3,
+   "tone": "calm, warm storytelling"
+  },
+  {
+   "id": "S02",
+   "who": "amani",
+   "text": "Hello! I'm Amani. Welcome to Nairobi National Park!",
+   "parts": [
+    "Hello!",
+    "I'm Amani.",
+    "Welcome to Nairobi National Park!"
+   ],
+   "gap": 0.3,
+   "tone": "warm, friendly and lively, like a young safari guide"
+  },
+  {
+   "id": "S03",
+   "who": "amani",
+   "text": "Let's go on a safari!",
+   "parts": [
+    "Let's go on a safari!"
+   ],
+   "gap": 0.3,
+   "tone": "warm, friendly and lively, like a young safari guide"
+  },
+  {
+   "id": "S04",
+   "who": "abu",
+   "text": "Let's find animals. Let's count!",
+   "parts": [
+    "Let's find animals.",
+    "Let's count!"
+   ],
+   "gap": 0.3,
+   "tone": "bright and clear"
+  },
+  {
+   "id": "S05",
+   "who": "amani",
+   "text": "How many zebras are there?",
+   "parts": [
+    "How many zebras are there?"
+   ],
+   "gap": 0.3,
+   "tone": "curious, asking a question"
+  },
+  {
+   "id": "S06_1",
+   "who": "abu",
+   "text": "Let's count.",
+   "parts": [
+    "Let's count."
+   ],
+   "gap": 0.3,
+   "tone": "bright and clear"
+  },
+  {
+   "id": "S06_2",
+   "who": "abu",
+   "text": "One, two, three, four, five, six!",
+   "parts": [
+    "One.",
+    "Two.",
+    "Three.",
+    "Four.",
+    "Five.",
+    "Six."
+   ],
+   "gap": 0.35,
+   "tone": "bright and clear"
+  },
+  {
+   "id": "S06_3",
+   "who": "abu",
+   "text": "There are six zebras.",
+   "parts": [
+    "There are six zebras."
+   ],
+   "gap": 0.3,
+   "tone": "bright and clear"
+  },
+  {
+   "id": "S07",
+   "who": "amber",
+   "text": "They're running.",
+   "parts": [
+    "They're running."
+   ],
+   "gap": 0.3,
+   "tone": "calm, natural and friendly"
+  },
+  {
+   "id": "S08",
+   "who": "amani",
+   "text": "Does he like zebras?",
+   "parts": [
+    "Does he like zebras?"
+   ],
+   "gap": 0.3,
+   "tone": "curious, asking a question"
+  },
+  {
+   "id": "S09",
+   "who": "abu",
+   "text": "Yes, he does.",
+   "parts": [
+    "Yes, he does."
+   ],
+   "gap": 0.3,
+   "tone": "bright and clear"
+  },
+  {
+   "id": "S10",
+   "who": "amani",
+   "text": "How many rhinos are there? Can you count?",
+   "parts": [
+    "How many rhinos are there?",
+    "Can you count?"
+   ],
+   "gap": 0.3,
+   "tone": "curious, asking a question"
+  },
+  {
+   "id": "S11_1",
+   "who": "teddy",
+   "text": "They're drinking water.",
+   "parts": [
+    "They're drinking water."
+   ],
+   "gap": 0.3,
+   "tone": "excited and natural"
+  },
+  {
+   "id": "S11_2",
+   "who": "abu",
+   "text": "One, two, three, four!",
+   "parts": [
+    "One.",
+    "Two.",
+    "Three.",
+    "Four."
+   ],
+   "gap": 0.35,
+   "tone": "bright and clear"
+  },
+  {
+   "id": "S11_3",
+   "who": "abu",
+   "text": "There are four rhinos.",
+   "parts": [
+    "There are four rhinos."
+   ],
+   "gap": 0.3,
+   "tone": "bright and clear"
+  },
+  {
+   "id": "S12",
+   "who": "amani",
+   "text": "Does she like rhinos?",
+   "parts": [
+    "Does she like rhinos?"
+   ],
+   "gap": 0.3,
+   "tone": "curious, asking a question"
+  },
+  {
+   "id": "S13",
+   "who": "teddy",
+   "text": "No, she doesn't.",
+   "parts": [
+    "No, she doesn't."
+   ],
+   "gap": 0.3,
+   "tone": "excited and natural"
+  },
+  {
+   "id": "S14",
+   "who": "teddy",
+   "text": "Look! How many lions are there?",
+   "parts": [
+    "Look!",
+    "How many lions are there?"
+   ],
+   "gap": 0.3,
+   "tone": "surprised, then asking a question"
+  },
+  {
+   "id": "S15_1",
+   "who": "amber",
+   "text": "It's sleeping.",
+   "parts": [
+    "It's sleeping."
+   ],
+   "gap": 0.3,
+   "tone": "calm, natural and friendly"
+  },
+  {
+   "id": "S15_2",
+   "who": "abu",
+   "text": "There is one lion.",
+   "parts": [
+    "There is one lion."
+   ],
+   "gap": 0.3,
+   "tone": "bright and clear"
+  },
+  {
+   "id": "S16",
+   "who": "teddy",
+   "text": "Does she like lions?",
+   "parts": [
+    "Does she like lions?"
+   ],
+   "gap": 0.3,
+   "tone": "curious, asking a question"
+  },
+  {
+   "id": "S17",
+   "who": "abu",
+   "text": "No, she doesn't.",
+   "parts": [
+    "No, she doesn't."
+   ],
+   "gap": 0.3,
+   "tone": "bright and clear"
+  },
+  {
+   "id": "S18",
+   "who": "abu",
+   "text": "She likes monkeys.",
+   "parts": [
+    "She likes monkeys."
+   ],
+   "gap": 0.3,
+   "tone": "bright and clear"
+  },
+  {
+   "id": "S19",
+   "who": "amber",
+   "text": "Bye, lion. Take care.",
+   "parts": [
+    "Bye, lion.",
+    "Take care."
+   ],
+   "gap": 0.3,
+   "tone": "quiet, gentle and kind"
+  },
+  {
+   "id": "S20",
+   "who": "amani",
+   "text": "Six zebras, four rhinos and one lion!",
+   "parts": [
+    "Six zebras, four rhinos and one lion!"
+   ],
+   "gap": 0.3,
+   "tone": "warm, friendly and lively, like a young safari guide"
+  },
+  {
+   "id": "S21",
+   "who": "teddy",
+   "text": "What a great safari! Thank you, Amani!",
+   "parts": [
+    "What a great safari!",
+    "Thank you, Amani!"
+   ],
+   "gap": 0.3,
+   "tone": "happy and grateful"
+  },
+  {
+   "id": "S22",
+   "who": "amani",
+   "text": "See you next time in Kenya!",
+   "parts": [
+    "See you next time in Kenya!"
+   ],
+   "gap": 0.3,
+   "tone": "warm, friendly and lively, like a young safari guide"
+  },
+  {
+   "id": "S23",
+   "who": "narrator",
+   "text": "Goodbye, Kenya!",
+   "parts": [
+    "Goodbye, Kenya!"
+   ],
+   "gap": 0.3,
+   "tone": "calm, warm storytelling"
+  }
+ ]
+}

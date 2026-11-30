@@ -38,11 +38,19 @@
      "Teddy, Amber and Abu are in Kenya."
     ]
    ],
-   "action": "An open olive safari jeep with an adult driver drives nose-first along a red dirt road; the three friends in the back look around in wonder."
+   "action": "An open olive safari jeep with an adult driver drives nose-first along a red dirt road; the three friends in the back look around in wonder.",
+   "frame": "Wide three-quarter front view of the open olive green safari jeep driving along the red dirt road toward the viewer's right. The jeep is completely open on top: only bare black roll bars, blue sky directly visible between and above them, no roof, no canvas. The front of the jeep (headlights, hood) points to the viewer's right, the way it drives. A friendly adult Kenyan woman driver in a khaki shirt sits at the steering wheel with both hands on it. Behind her, on the raised passenger bench, Teddy, Amber and Abu sit side by side from the viewer's left to right, seated properly, hands on their laps, looking around the savanna with wonder. Amber's long hair is tied back low. Exactly three friends and one driver. All four wheels on the ground, a little red dust behind the rear wheels. No animals.",
+   "extra_refs": [
+    "masters/jeep.png"
+   ],
+   "extra_notes": [
+    "this is the same jeep seen from the side-front: olive green, OPEN TOP with bare black roll bars and no roof or canvas at all, tan seats"
+   ],
+   "sd_prompt": "One continuous tracking shot. The open jeep drives forward to the viewer's right along the red dirt road, front first, all four wheels rolling on the ground, a little red dust behind the rear wheels; the camera glides to the right at the same speed, so the jeep stays almost the same size and place in the picture while grass and trees slide past to the left. The adult woman driver keeps both hands on the wheel and looks ahead. Teddy, Amber and Abu stay seated, gently bounced by the road, and look around with wonder, turning their heads slowly, lips closed, blinking. The jeep stays completely open on top with bare roll bars."
   },
   {
    "id": "S02",
-   "engine": "h3",
+   "engine": "seedance",
    "scene": "gate",
    "refs": [
     "amani"
@@ -52,35 +60,60 @@
     "amani",
     "Hello! I'm Amani. Welcome to Nairobi National Park!"
    ],
-   "action": "Amani stands at the gate, smiles and waves."
+   "action": "Amani stands at the gate, smiles and waves.",
+   "frame": "Medium shot, from the knees up: Amani stands alone in the middle of the red dirt road in front of the wooden gate posts, facing the viewer, a warm smile, her right arm raised beside her head with an open waving palm facing the viewer and five clear fingers, hand not covering her face; the other arm hangs relaxed. Head about one quarter of the picture height, top of the hair well inside the frame. Exactly one character.",
+   "extra_refs": [],
+   "extra_notes": [],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan. Amani stands on the red dirt road in front of the wooden gate with her right hand raised beside her head. She waves the open hand from side to side three times, smiles warmly and introduces herself to the viewer, touching her chest lightly with her left hand on her name, then opening both hands a little on the word Welcome. Grass and leaves sway in the breeze. After the line her lips close, she keeps smiling at the viewer and lowers her hands to her sides. Amani says in clear English: \"Hello! I'm Amani. Welcome to Nairobi National Park!\" and the lip movements follow the reference audio exactly, starting half a second into the clip."
   },
   {
    "id": "S03",
-   "engine": "h3",
+   "engine": "seedance",
    "scene": "jeep",
    "refs": [
-    "amani"
+    "amani",
+    "teddy",
+    "amber",
+    "abu"
    ],
    "dur": 4,
    "line": [
     "amani",
     "Let's go on a safari!"
    ],
-   "action": "Amani sits in the jeep and stretches one arm toward the grassland."
+   "action": "Amani sits in the jeep and stretches one arm toward the grassland.",
+   "frame": "Seats: on the front passenger bench, from the viewer's left to right, Teddy, Amani, Amber, shoulder to shoulder with no empty seat; Abu sits on the raised second row behind, small, his white round head visible between Amani and Amber. Exactly four characters. Amber's long hair is tied back low as in the approved image. Medium shot. Amani looks toward the viewer with an excited smile and stretches one arm forward and up to the viewer's left, open palm, inviting everyone to go, the arm above Teddy's head covering no face. Teddy and Amber look at her, happy. All mouths closed.",
+   "extra_refs": [
+    "frames/S08.png"
+   ],
+   "extra_notes": [
+    "the approved look of this jeep, its seats and where everyone sits (use a new pose and framing, do not copy the pose)"
+   ],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. Amani sits in the middle of the jeep bench with one arm stretched up to the left and an open palm. She smiles with excitement, speaks to everyone in a lively way and lifts the open hand a little higher on the word safari. Teddy, Amber and Abu listen with happy closed lips and blink. The arm stays above Teddy's head. After the line her lips close, she lowers her hand to her lap and keeps smiling. Amani says in clear English: \"Let's go on a safari!\" and the lip movements follow the reference audio exactly, starting half a second into the clip."
   },
   {
    "id": "S04",
-   "engine": "h3",
+   "engine": "seedance",
    "scene": "jeep",
    "refs": [
-    "abu"
+    "abu",
+    "teddy",
+    "amber"
    ],
    "dur": 5,
    "line": [
     "abu",
     "Let's find animals. Let's count!"
    ],
-   "action": "Abu raises one hand and leans forward."
+   "action": "Abu raises one hand and leans forward.",
+   "frame": "Medium close shot on the second row: Abu is the largest figure, in the centre, standing on the raised second bench floor behind the front bench, seen from the waist up, leaning forward a little, one round white hand raised with one finger up, small closed smile, glowing light-blue heart on his chest visible. In front of him, on the front bench and lower in the picture, only the heads and shoulders of Teddy (viewer's left edge) and Amber (viewer's right edge), both turned back to look up at him, faces in three-quarter view. Between them nobody covers Abu. Exactly three characters.",
+   "extra_refs": [
+    "frames/S08.png"
+   ],
+   "extra_notes": [
+    "the approved look of this jeep and its seats"
+   ],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. Abu, the small white robot, stands behind the front bench with one finger raised. He leans forward a little, his glowing heart pulses softly, and he speaks brightly with his small mouth opening and closing, shaking the raised finger gently on the word count. Teddy and Amber look up at him with closed lips and blink. After the line his small mouth closes, he lowers his hand and nods once. Abu says in clear English: \"Let's find animals. Let's count!\" and the lip movements follow the reference audio exactly, starting half a second into the clip."
   },
   {
    "id": "S05",
@@ -98,7 +131,8 @@
     "How many zebras are there?"
    ],
    "action": "Amani points far away, then turns her head to the others.",
-   "frame": "Medium shot of the jeep. On the front passenger bench Teddy sits on the viewer's left and Amber sits on the viewer's right. Amani stands up in the middle between them, one hand resting on the bench back, and stretches her other arm out to the viewer's LEFT, clearly above Teddy's head, pointing with the index finger at something far away outside the left edge of the frame. The arm does not touch or cover any face. Her face is turned in three-quarter view toward the viewer's left but fully visible, curious smile. Teddy and Amber look in the same direction to the left. Abu sits on the second row behind, his white head visible between Amani and Amber, also looking left. All mouths closed. There are exactly four characters."
+   "frame": "Medium shot of the jeep. On the front passenger bench Teddy sits on the viewer's left and Amber sits on the viewer's right. Amani stands up in the middle between them, one hand resting on the bench back, and stretches her other arm out to the viewer's LEFT, clearly above Teddy's head, pointing with the index finger at something far away outside the left edge of the frame. The arm does not touch or cover any face. Her face is turned in three-quarter view toward the viewer's left but fully visible, curious smile. Teddy and Amber look in the same direction to the left. Abu sits on the second row behind, his white head visible between Amani and Amber, also looking left. All mouths closed. There are exactly four characters.",
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. Amani stands between Teddy and Amber with her arm stretched out, pointing to something far away outside the left edge of the picture. In clear English she says: \"How many zebras are there?\" and her lips follow the reference audio exactly; while asking she turns her face a little toward the others with raised eyebrows and a curious smile, then closes her lips and keeps pointing. Her arm stays above Teddy's head and covers no face; the pointing hand keeps one index finger out and the other fingers curled. Teddy, Amber and Abu keep their lips closed, look where she points and blink. Her feet stay on the floor. Grass sways gently."
   },
   {
    "id": "S06",
@@ -126,7 +160,8 @@
    ],
    "action": "Exactly six zebras trot and run gently in a spread line, heads facing the way they move, camera tracks beside them.",
    "refs": [],
-   "frame": "Wide side view on the golden plain, camera closer so the animals are LARGE: EXACTLY SIX adult zebras running gently from left to right, all heads facing right, in two staggered rows: three zebras in the front row nearer the camera and three zebras in the back row a little higher in the picture, placed in the gaps so that no zebra overlaps another. Each zebra is about one fifth of the picture width, complete from ears to tail and hooves, with exactly four legs; each has a slightly different leg pose and natural stripe pattern; small puffs of dust at the hooves. Generous empty margin at the left and right edges and at the bottom. No other animals anywhere, no people, no vehicles. Count them: one, two, three in front; four, five, six behind."
+   "frame": "Wide side view on the golden plain, camera closer so the animals are LARGE: EXACTLY SIX adult zebras running gently from left to right, all heads facing right, in two staggered rows: three zebras in the front row nearer the camera and three zebras in the back row a little higher in the picture, placed in the gaps so that no zebra overlaps another. Each zebra is about one fifth of the picture width, complete from ears to tail and hooves, with exactly four legs; each has a slightly different leg pose and natural stripe pattern; small puffs of dust at the hooves. Generous empty margin at the left and right edges and at the bottom. No other animals anywhere, no people, no vehicles. Count them: one, two, three in front; four, five, six behind.",
+   "sd_prompt": "One continuous side-view tracking shot. Exactly six zebras, three in the front row and three in the back row, gallop steadily from left to right with a natural four-beat gallop: front legs reach forward, hind legs push off, bodies rise and sink gently, manes and tails flow backward, small puffs of dust at the hooves. All heads face right, the way they run. The camera glides to the right at exactly the same speed as the herd, at a constant distance and height, so each of the six zebras stays at almost the same place in the picture as in the first frame, at the same size, fully inside the frame from ears to tail and hooves, and separated from the others, for the whole clip. The grass, rocks, trees and hills slide smoothly past toward the left with parallax, the far hills moving slowest, the near grass fastest. The zebras never overlap, never change rows, never turn, never slow down, never leave the frame. The number of zebras stays exactly six from the first frame to the last frame. Each zebra has four legs."
   },
   {
    "id": "S07",
@@ -141,7 +176,8 @@
    ],
    "action": "Low tracking shot of the same six zebras running, hooves kicking up dust.",
    "refs": [],
-   "frame": "Low camera close to the ground in front of the herd at a three-quarter angle: the same EXACTLY SIX zebras running toward the lower right in a loose diagonal line, the nearest one large, the others getting smaller behind it, every head visible and not hidden, all facing the running direction, each with exactly four legs, lots of dust at their hooves, strong feeling of speed. No seventh zebra, no other animals, no people, no vehicles."
+   "frame": "Low camera close to the ground in front of the herd at a three-quarter angle: the same EXACTLY SIX zebras running toward the lower right in a loose diagonal line, the nearest one large, the others getting smaller behind it, every head visible and not hidden, all facing the running direction, each with exactly four legs, lots of dust at their hooves, strong feeling of speed. No seventh zebra, no other animals, no people, no vehicles.",
+   "sd_prompt": "One continuous low tracking shot. Exactly six zebras gallop fast in a loose diagonal line toward the lower right, with a natural four-beat gallop, hooves kicking up dust, manes and tails flowing backward. The camera moves backward at exactly the same speed as the herd, so every zebra keeps almost the same place and size in the picture as in the first frame: the nearest one stays large on the right with its whole head inside the frame, the other five stay behind it, every head visible. Grass, rocks and trees slide past. No zebra overtakes, leaves the frame or turns. The number of zebras stays exactly six for the whole clip. Each zebra has four legs."
   },
   {
    "id": "S08",
@@ -159,7 +195,8 @@
     "Does he like zebras?"
    ],
    "action": "Amani looks at Teddy beside her and gestures to him with an open palm; Teddy does not speak.",
-   "frame": "Tight medium shot of the front passenger bench: Teddy on the viewer's left, Amani in the middle right beside him with shoulders almost touching, Amber close on the viewer's right, partly cut by the right edge of the frame, looking out at the plain. No empty seat. Abu sits on the second row behind, his white round head with light-blue ear modules visible between Amani and Amber. Amani turns her head to Teddy and gestures to him with an open palm facing up, elbow bent, hand at chest height, covering nobody. Teddy looks out to the viewer's left at the plain with bright excited eyes. Teddy's and Amani's faces are clearly visible in three-quarter view, all mouths closed. Exactly four characters."
+   "frame": "Tight medium shot of the front passenger bench: Teddy on the viewer's left, Amani in the middle right beside him with shoulders almost touching, Amber close on the viewer's right, partly cut by the right edge of the frame, looking out at the plain. No empty seat. Abu sits on the second row behind, his white round head with light-blue ear modules visible between Amani and Amber. Amani turns her head to Teddy and gestures to him with an open palm facing up, elbow bent, hand at chest height, covering nobody. Teddy looks out to the viewer's left at the plain with bright excited eyes. Teddy's and Amani's faces are clearly visible in three-quarter view, all mouths closed. Exactly four characters.",
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. Amani, in the middle, looks at the viewer for the question and says in clear English: \"Does he like zebras?\" Her lips follow the reference audio exactly. While asking she keeps her open palm, facing up, gesturing toward Teddy beside her at chest height, with a small friendly movement of the hand; then she closes her lips and smiles. Teddy keeps looking out to the left with bright excited eyes, lips closed. Amber and Abu keep their lips closed and blink. Nobody leaves the seat. Grass sways gently."
   },
   {
    "id": "S09",
@@ -189,21 +226,33 @@
    "extra_notes": [
     "the composition to keep",
     "correct size and place of Abu on the raised second row, same jeep"
-   ]
+   ],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. Teddy, on the left, has a smooth black bowl cut with straight bangs. He nods his head up and down clearly three times, slowly, with a wide overjoyed smile, closes his eyes happily for a moment and opens them again; his lips stay together in a big smile. Both thumbs-up hands stay at chest height the whole time and bounce a little with each nod, one thumb and four curled fingers on each hand, hands below his chin. Amani looks at him and smiles with closed lips. Abu, the white robot on the second row with a black oval nose, tilts its head a little. Amber looks at Teddy and smiles with closed lips, hands resting on her lap. Everyone blinks naturally and stays seated. Grass and leaves behind sway gently in a light breeze."
   },
   {
    "id": "S10",
-   "engine": "h3",
+   "engine": "seedance",
    "scene": "jeep",
    "refs": [
-    "amani"
+    "amani",
+    "teddy",
+    "amber",
+    "abu"
    ],
-   "dur": 6,
+   "dur": 5,
    "line": [
     "amani",
     "How many rhinos are there? Can you count?"
    ],
-   "action": "Amani points to the waterhole, then turns to the others."
+   "action": "Amani points to the waterhole, then turns to the others.",
+   "frame": "Seats: on the front passenger bench, from the viewer's left to right, Teddy, Amani, Amber, shoulder to shoulder with no empty seat; Abu sits on the raised second row behind, small, his white round head visible between Amani and Amber. Exactly four characters. Amber's long hair is tied back low as in the approved image. Medium shot. Amani sits and points with her index finger to the viewer's RIGHT, past and above Amber's head, toward something far outside the right edge; her face is turned in three-quarter view to the right, curious smile; the arm covers no face. Teddy, Amber and Abu look to the right too. All mouths closed.",
+   "extra_refs": [
+    "frames/S08.png"
+   ],
+   "extra_notes": [
+    "the approved look of this jeep, its seats and where everyone sits (use a new pose and framing, do not copy the pose)"
+   ],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. Amani sits in the middle of the jeep bench and points to the right with her stretched arm. She keeps pointing while she asks her first question, then turns her face toward the viewer with raised eyebrows and asks the second question with a friendly smile. Teddy, Amber and Abu look to the right with closed lips and blink. The arm stays clear of every face. After the line her lips close and she keeps her curious smile. Amani says in clear English: \"How many rhinos are there? Can you count?\" and the lip movements follow the reference audio exactly, starting half a second into the clip."
   },
   {
    "id": "S11",
@@ -217,41 +266,64 @@
    "cd": true,
    "vo": [
     [
-     "teddy",
-     "They're drinking water."
-    ],
-    [
      "abu",
      "One, two, three, four!"
     ],
     [
      "abu",
      "There are four rhinos."
+    ],
+    [
+     "teddy",
+     "They're drinking water."
     ]
    ],
-   "action": "Exactly four rhinos stand side by side with lips in the water, drinking; ripples spread, ears and tails flick."
+   "action": "Exactly four rhinos stand side by side with lips in the water, drinking; ripples spread, ears and tails flick.",
+   "refs": [],
+   "frame": "Wide view of the waterhole. EXACTLY FOUR adult rhinos (two-horned grey black rhinos) stand side by side on the far muddy bank, facing the viewer in three-quarter view, heads lowered, lips touching the water surface, small ripples at each mouth. The four rhinos are evenly spaced with clear gaps of background between them, none overlaps another, each one complete from ears to feet, each with four legs and two horns, each about one sixth of the picture width. Wide calm water in front, the lower quarter of the picture is only water and near bank. No other animals anywhere, no people. Count them from left to right: one, two, three, four.",
+   "extra_refs": [],
+   "extra_notes": [],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan. Exactly four rhinos keep drinking at the far bank with their lips in the water: small ripples spread from each mouth, jaws move gently, ears flick, tails swish, one rhino shifts its weight, one lifts its head a little with water dripping from its lips and lowers it to drink again. Each rhino stays in its own place, fully inside the picture, with clear gaps between them. Their reflections ripple in the water. The number of rhinos stays exactly four from the first frame to the last. Each rhino has four legs and two horns. Grass and leaves sway gently.",
+   "vo_ids": [
+    "S11_2",
+    "S11_3",
+    "S11_1"
+   ]
   },
   {
    "id": "S12",
-   "engine": "h3",
+   "engine": "seedance",
    "scene": "jeep",
    "refs": [
     "amani",
-    "amber"
+    "teddy",
+    "amber",
+    "abu"
    ],
    "dur": 4,
    "line": [
     "amani",
     "Does she like rhinos?"
    ],
-   "action": "Amani looks at Amber beside her and gestures to her with an open palm; Amber does not speak."
+   "action": "Amani looks at Amber beside her and gestures to her with an open palm; Amber does not speak.",
+   "frame": "Seats: on the front passenger bench, from the viewer's left to right, Teddy, Amani, Amber, shoulder to shoulder with no empty seat; Abu sits on the raised second row behind, small, his white round head visible between Amani and Amber. Exactly four characters. Amber's long hair is tied back low as in the approved image. Tight medium shot centred on Amani and Amber. Amani turns to Amber on the viewer's right and gestures to her with an open palm facing up, elbow bent, hand at chest height, covering nobody. Amber looks out to the right at something outside the frame with a worried face, eyebrows raised. Teddy on the left edge looks at them. All mouths closed.",
+   "extra_refs": [
+    "frames/S08.png"
+   ],
+   "extra_notes": [
+    "the approved look of this jeep, its seats and where everyone sits (use a new pose and framing, do not copy the pose)"
+   ],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. Amani sits beside Amber and gestures to her with an open palm. She turns her face a little more toward the viewer, asks her short question with raised eyebrows and moves the open palm slightly toward Amber. Amber keeps looking to the right with a worried face and closed lips; Teddy and Abu listen with closed lips and blink. After the line Amani's lips close and she looks at Amber kindly. Amani says in clear English: \"Does she like rhinos?\" and the lip movements follow the reference audio exactly, starting half a second into the clip."
   },
   {
    "id": "S13",
    "engine": "seedance",
    "scene": "jeep",
    "refs": [
-    "amber"
+    "amber",
+    "amani",
+    "teddy",
+    "abu"
    ],
    "dur": 8,
    "cd": true,
@@ -262,21 +334,40 @@
     ]
    ],
    "overlay": "red cross",
-   "action": "Amber frowns, shakes her head, crosses both forearms in an X in front of her chest and leans back; she does not speak."
+   "action": "Amber frowns, shakes her head, crosses both forearms in an X in front of her chest and leans back; she does not speak.",
+   "frame": "Medium shot of the front passenger bench with no empty seat: from the viewer's left to right Teddy, Amani, Amber, shoulder to shoulder. Amber, from the waist up, is the largest figure, right of the centre, facing the viewer. She frowns, eyebrows down, unhappy closed mouth, and crosses both forearms in a clear big X in front of her chest, fists loosely closed, wrists crossing below the chin, arms not covering her face; she leans back against the seat. Amani and Teddy look at her with closed lips, hands on their laps. Abu on the raised second row behind, small, between Amani and Amber, looks at Amber. Amber's long hair is tied back low. Exactly four characters.",
+   "extra_refs": [
+    "frames/S17.png"
+   ],
+   "extra_notes": [
+    "the approved look of the jeep, hair, seats and the size and place of Abu (here it is Amber, not Amani, who crosses her arms)"
+   ],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. Amber, on the right, frowns, shakes her head clearly from side to side three times, slowly, and keeps both forearms crossed in a big X in front of her chest the whole time, leaning back a little against the seat; her lips stay closed and unhappy; hands stay below her chin. Teddy and Amani look at her with closed lips and blink, hands on their laps. Abu on the second row, with a black oval nose, tilts its head a little. Everyone stays seated. Grass and leaves behind sway gently."
   },
   {
    "id": "S14",
-   "engine": "h3",
+   "engine": "seedance",
    "scene": "jeep",
    "refs": [
-    "teddy"
+    "amani",
+    "teddy",
+    "amber",
+    "abu"
    ],
-   "dur": 5,
+   "dur": 4,
    "line": [
     "teddy",
     "Look! How many lions are there?"
    ],
-   "action": "Teddy points toward a tree with wide eyes."
+   "action": "Teddy points toward a tree with wide eyes.",
+   "frame": "Seats: on the front passenger bench, from the viewer's left to right, Teddy, Amani, Amber, shoulder to shoulder with no empty seat; Abu sits on the raised second row behind, small, his white round head visible between Amani and Amber. Exactly four characters. Amber's long hair is tied back low as in the approved image. Medium shot. Teddy leans forward with wide surprised eyes and raised eyebrows and points with his index finger to the viewer's LEFT at something far outside the left edge, arm at shoulder height, covering no face. Amani, Amber and Abu turn to look left. All mouths closed.",
+   "extra_refs": [
+    "frames/S08.png"
+   ],
+   "extra_notes": [
+    "the approved look of this jeep, its seats and where everyone sits (use a new pose and framing, do not copy the pose)"
+   ],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. Teddy sits on the left of the jeep bench and points to the left with his stretched arm. His eyes open wide, he leans forward a little, calls out the first word with surprise, then asks his question with raised eyebrows. Amani, Amber and Abu look to the left with closed lips and blink. The arm stays clear of every face. After the line his lips close and he keeps pointing with wide curious eyes. Teddy says in clear English: \"Look! How many lions are there?\" and the lip movements follow the reference audio exactly, starting half a second into the clip."
   },
   {
    "id": "S15",
@@ -290,37 +381,59 @@
    "cd": true,
    "vo": [
     [
-     "amber",
-     "It's sleeping."
-    ],
-    [
      "abu",
      "There is one lion."
+    ],
+    [
+     "amber",
+     "It's sleeping."
     ]
    ],
-   "action": "One male lion sleeps under the acacia: belly rises and falls, tail swishes, one ear twitches; eyes stay closed."
+   "action": "One male lion sleeps under the acacia: belly rises and falls, tail swishes, one ear twitches; eyes stay closed.",
+   "refs": [],
+   "frame": "Wide view of the acacia tree. EXACTLY ONE adult male lion with a thick brown mane lies asleep on its side on the grass in the soft shade under the tree, large, about one third of the picture width, in the centre, complete from head to tail, eyes closed, mouth closed, head resting on the front paws, the tail with a dark tuft stretched out on the grass. Peaceful. No other animals anywhere, no people, no vehicles.",
+   "extra_refs": [],
+   "extra_notes": [],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan. Exactly one male lion sleeps under the acacia tree: eyes stay closed the whole time, its belly and chest rise and fall slowly and clearly with deep breaths, the tail lifts and swishes on the grass, one ear twitches, the mane moves in the light breeze. It stays lying down in the same place, head on its front paws, mouth closed. Leaf shadows and grass sway gently. The number of lions stays exactly one.",
+   "vo_ids": [
+    "S15_2",
+    "S15_1"
+   ]
   },
   {
    "id": "S16",
-   "engine": "h3",
+   "engine": "seedance",
    "scene": "jeep",
    "refs": [
+    "amani",
     "teddy",
-    "amani"
+    "amber",
+    "abu"
    ],
    "dur": 4,
    "line": [
     "teddy",
     "Does she like lions?"
    ],
-   "action": "Teddy looks at Amani beside him and gestures to her with an open palm; Amani does not speak."
+   "action": "Teddy looks at Amani beside him and gestures to her with an open palm; Amani does not speak.",
+   "frame": "Seats: on the front passenger bench, from the viewer's left to right, Teddy, Amani, Amber, shoulder to shoulder with no empty seat; Abu sits on the raised second row behind, small, his white round head visible between Amani and Amber. Exactly four characters. Amber's long hair is tied back low as in the approved image. Tight medium shot centred on Teddy and Amani. Teddy turns to Amani beside him and gestures to her with an open palm facing up, elbow bent, hand at chest height, covering nobody; his face is in three-quarter view, curious. Amani looks out to the viewer's left with a worried face. Amber on the right edge and Abu behind look at them. All mouths closed.",
+   "extra_refs": [
+    "frames/S08.png"
+   ],
+   "extra_notes": [
+    "the approved look of this jeep, its seats and where everyone sits (use a new pose and framing, do not copy the pose)"
+   ],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. Teddy sits beside Amani and gestures to her with an open palm at chest height. He turns his face a little toward the viewer, asks his short question with raised eyebrows and moves the open palm slightly toward Amani. Amani keeps looking to the left with a worried face and closed lips; Amber and Abu listen with closed lips and blink. After the line Teddy's lips close and he looks at Amani kindly. Teddy says in clear English: \"Does she like lions?\" and the lip movements follow the reference audio exactly, starting half a second into the clip."
   },
   {
    "id": "S17",
    "engine": "seedance",
    "scene": "jeep",
    "refs": [
-    "amani"
+    "amani",
+    "teddy",
+    "amber",
+    "abu"
    ],
    "dur": 8,
    "cd": true,
@@ -331,7 +444,15 @@
     ]
    ],
    "overlay": "red cross",
-   "action": "Amani shakes her head, crosses both forearms in an X in front of her chest and leans back; she does not speak."
+   "action": "Amani shakes her head, crosses both forearms in an X in front of her chest and leans back; she does not speak.",
+   "frame": "Medium shot: Amani, from the waist up, is the largest figure in the centre, sitting in the middle of the front passenger bench, facing the viewer. She frowns, unhappy closed mouth, and crosses both forearms in a clear big X in front of her chest, fists loosely closed, wrists crossing below the chin, arms not covering her face; she leans back against the seat. Teddy close on her viewer's left and Amber close on her viewer's right look at her with closed lips, hands on their laps. Abu on the raised second row behind, small, between Amani and Amber. Exactly four characters. Amber's long hair is tied back low.",
+   "extra_refs": [
+    "frames/S09.png"
+   ],
+   "extra_notes": [
+    "the approved look of the jeep, hair, and the place of Abu (do not copy the pose)"
+   ],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. This is a silent acting shot: Amani's lips stay pressed together in one small unhappy line for the whole clip, her mouth shape does not change at all. Amani, in the middle, closes her eyes, frowns gently and shakes her head clearly from side to side three times, slowly, and keeps both forearms crossed in a big X in front of her chest the whole time, leaning back a little against the seat; hands stay below her chin. Teddy and Amber look at her with closed lips and blink, hands on their laps. Abu on the second row, with a black oval nose, tilts its head a little. Everyone stays seated. Grass and leaves behind sway gently."
   },
   {
    "id": "S18",
@@ -352,25 +473,39 @@
     ]
    ],
    "overlay": "green tick, heart",
-   "action": "Three vervet monkeys swing and jump in the branches; Amani below laughs happily and looks up; she does not speak."
+   "action": "Three vervet monkeys swing and jump in the branches; Amani below laughs happily and looks up; she does not speak.",
+   "frame": "Medium wide shot in the riverside woodland. EXACTLY THREE vervet monkeys (grey fur, black faces, long tails) on the thick branches in the upper half: one hanging from a branch by its hands, one sitting on a branch, one walking on a branch, with clear gaps between them, each complete with two arms, two legs and one tail. Amani stands on the path at the lower right, from the waist up, looking up at them with a big happy closed-mouth smile, hands clasped in front of her chest. No other animals, no other people.",
+   "extra_refs": [],
+   "extra_notes": [],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan. Exactly three vervet monkeys in the branches: the hanging monkey swings gently from side to side holding the branch with both hands, the sitting monkey scratches its head and looks around, the walking monkey walks slowly along its branch and back, all staying in the picture with clear gaps between them. Amani, on the path at the lower right, keeps her big brown eyes WIDE OPEN and looks up at the monkeys the whole time, following the swinging monkey with her eyes; she gives a big delighted smile with her lips together, lifts her shoulders happily, then opens her clasped hands and claps softly two times in front of her chest and keeps looking up, blinking only briefly. The river flows gently, leaves sway. The number of monkeys stays exactly three."
   },
   {
    "id": "S19",
-   "engine": "h3",
+   "engine": "seedance",
    "scene": "jeep",
    "refs": [
     "amber"
    ],
-   "dur": 5,
+   "dur": 4,
    "line": [
     "amber",
     "Bye, lion. Take care."
    ],
-   "action": "Amber waves gently from the jeep; the lion keeps sleeping far behind her, breathing and flicking its tail."
+   "action": "Amber waves gently from the jeep; the lion keeps sleeping far behind her, breathing and flicking its tail.",
+   "frame": "Medium shot: Amber sits at the right end of the jeep's passenger bench, on the viewer's left half of the picture, from the waist up, turned in three-quarter view toward the viewer's right, gentle closed-mouth smile, one hand raised in a small soft wave with an open palm, the hand beside her shoulder, not covering her face. Behind her, beyond the low green jeep door, on the right half of the picture far away, one male lion sleeps on its side in the shade under the big flat-topped acacia tree, eyes closed. Amber's long hair is tied back low. Exactly one girl and one lion.",
+   "extra_refs": [
+    "frames/S15.png",
+    "frames/S08.png"
+   ],
+   "extra_notes": [
+    "the sleeping lion and the tree to show far away",
+    "the approved look of the jeep and of Amber's hair"
+   ],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan; the jeep is parked. Amber sits in the jeep, looks toward the sleeping lion far away on the right and waves her raised open hand softly from side to side. She speaks quietly and gently with a small smile, then nods once on the last words. Far away the lion keeps sleeping under the tree with its eyes closed, its body rising and falling slowly and its tail flicking once. After the line her lips close and she lowers her hand to her lap. Amber says in clear English: \"Bye, lion. Take care.\" and the lip movements follow the reference audio exactly, starting half a second into the clip."
   },
   {
    "id": "S20",
-   "engine": "h3",
+   "engine": "seedance",
    "scene": "sunset",
    "refs": [
     "amani"
@@ -381,25 +516,36 @@
     "Six zebras, four rhinos and one lion!"
    ],
    "overlay": "three animal pictures with 6, 4, 1",
-   "action": "Amani counts on her fingers."
+   "action": "Amani counts on her fingers.",
+   "frame": "Medium shot, from the waist up, at orange sunset beside the red dirt road: Amani alone, a little left of the centre, facing the viewer, a happy closed-mouth smile, warm rim light on her hair, holding one hand up at chest height with three fingers raised (thumb holding the little finger), the other arm relaxed. The right third of the picture is open sky. Her skin, green sweater and yellow headband stay clearly visible in the evening light. Exactly one character.",
+   "extra_refs": [],
+   "extra_notes": [],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan. Amani stands beside the road at sunset with three fingers raised. She looks at the viewer, speaks clearly and happily, nodding once on each animal, the raised hand moving a little with every nod and keeping three fingers up. Warm light glows on her hair and the grass sways behind her. After the line her lips close, she lowers the hand and smiles proudly. Amani says in clear English: \"Six zebras, four rhinos and one lion!\" and the lip movements follow the reference audio exactly, starting half a second into the clip."
   },
   {
    "id": "S21",
-   "engine": "h3",
+   "engine": "seedance",
    "scene": "sunset",
    "refs": [
-    "teddy"
+    "teddy",
+    "amani",
+    "amber",
+    "abu"
    ],
-   "dur": 6,
+   "dur": 5,
    "line": [
     "teddy",
     "What a great safari! Thank you, Amani!"
    ],
-   "action": "Teddy smiles, places a hand on his chest and thanks her."
+   "action": "Teddy smiles, places a hand on his chest and thanks her.",
+   "frame": "Medium shot at orange sunset on the red dirt road: Teddy stands on the viewer's left, from the waist up, the largest, facing Amani on the viewer's right in three-quarter view, one hand flat on his chest, grateful closed-mouth smile. Amani stands on the right, seen in three-quarter view, smiling at him. Amber and Abu stand a little behind between them, smaller, smiling at Amani; Abu is a small robot that reaches up to Amber's waist. All mouths closed. Exactly four characters.",
+   "extra_refs": [],
+   "extra_notes": [],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan. Teddy stands on the left with one hand flat on his chest and looks at Amani on the right. He speaks with a big grateful smile, his eyebrows rising on the word great, then gives a small polite bow of his head while he thanks her. Amani smiles and nods once with closed lips; Amber and Abu behind smile with closed lips and blink. After the line Teddy's lips close and he keeps smiling at Amani. Teddy says in clear English: \"What a great safari! Thank you, Amani!\" and the lip movements follow the reference audio exactly, starting half a second into the clip."
   },
   {
    "id": "S22",
-   "engine": "h3",
+   "engine": "seedance",
    "scene": "sunset",
    "refs": [
     "amani"
@@ -409,7 +555,11 @@
     "amani",
     "See you next time in Kenya!"
    ],
-   "action": "Amani stands on the road and waves."
+   "action": "Amani stands on the road and waves.",
+   "frame": "Medium shot, from the knees up, at orange sunset: Amani stands alone on the red dirt road facing the viewer, big warm closed-mouth smile, right arm raised beside her head waving with an open palm and five clear fingers, not covering her face. The setting sun and acacia trees behind her. Her face is clearly lit. Exactly one character.",
+   "extra_refs": [],
+   "extra_notes": [],
+   "sd_prompt": "LOCKED-OFF camera, no zoom, no pan. Amani stands on the red dirt road at sunset with her right hand raised beside her head. She waves the open hand from side to side, smiles warmly and says goodbye to the viewer. The sun glows behind her and the grass sways. After the line her lips close, she keeps waving gently twice more and keeps her warm smile. Amani says in clear English: \"See you next time in Kenya!\" and the lip movements follow the reference audio exactly, starting half a second into the clip."
   },
   {
    "id": "S23",
@@ -427,7 +577,15 @@
      "Goodbye, Kenya!"
     ]
    ],
-   "action": "The jeep with its adult driver drives away nose-first into the sunset; the three friends look back and wave; a few zebras walk far away."
+   "action": "The jeep with its adult driver drives away nose-first into the sunset; the three friends look back and wave; a few zebras walk far away.",
+   "frame": "Wide shot from behind at orange sunset: the open olive green safari jeep drives away from the viewer along the red dirt road toward the sun, rear of the jeep with the spare wheel toward the viewer, all four wheels on the ground. The jeep is completely open on top: only bare black roll bars, sky visible above, no roof, no canvas. An adult woman driver in a khaki hat seen from behind at the steering wheel, front right. On a rear-facing passenger bench Teddy, Amber and Abu SIT properly side by side (from the viewer's left to right), facing the viewer, seen from the chest up above the tailgate, feet hidden, happy closed-mouth smiles, each waving one open hand beside the shoulder. Amber's long hair is tied back low. Far away on the right grassland exactly two zebras walk. Exactly three friends and one driver.",
+   "extra_refs": [
+    "masters/jeep.png"
+   ],
+   "extra_notes": [
+    "this is the same jeep seen from the side-front: olive green, OPEN TOP with bare black roll bars and no roof or canvas at all, tan seats"
+   ],
+   "sd_prompt": "One continuous shot from a camera that stays on the ground at the same place. The open jeep drives away from the viewer along the red dirt road toward the sun, rear toward the viewer, slowly getting smaller, wheels rolling on the ground, soft dust behind. Teddy, Amber and Abu sit on the rear-facing bench looking at the viewer with closed-mouth smiles and wave their open hands gently from side to side, staying seated. The adult driver stays at the wheel. Far away on the right exactly two zebras walk slowly. The setting sun glows, grass sways. The jeep stays completely open on top with bare roll bars."
   }
  ],
  "master_style": "Japanese anime background painting for a TV-anime film: clean line art, cel shading with soft gradients, warm bright African savanna light, 16:9 landscape. The image contains no writing of any kind, no signs, no logos, no watermark.",

@@ -1,0 +1,6 @@
+First frame of a film shot. Image 1 is the scene background: keep its place, light and drawing style. Image 2 is the character sheet of Amani (a 10-year-old Kenyan girl with dark brown skin, very short black curly hair with a yellow fabric headband, tiny round gold stud earrings, big brown eyes, dark green V-neck sweater with white trim over a white collared shirt, grey pleated skirt, white socks, black shoes). Match each character sheet exactly (face, hair, clothes, proportions).
+
+Shot: Medium shot, from the knees up, at orange sunset: Amani stands alone on the red dirt road facing the viewer, big warm closed-mouth smile, right arm raised beside her head waving with an open palm and five clear fingers, not covering her face. The setting sun and acacia trees behind her. Her face is clearly lit. Exactly one character.
+
+Style: Japanese anime cel-shaded style matching the attached character sheets: clean confident line art, flat cel shading with soft gradients, cinematic TV-anime key-visual finish, warm bright African savanna light. 16:9 landscape film frame. Characters keep their mouths gently closed. The image contains no writing of any kind: no letters, no numbers, no words, no logos, no watermark, no speech bubbles.
+refs: sunset.png, amani.png

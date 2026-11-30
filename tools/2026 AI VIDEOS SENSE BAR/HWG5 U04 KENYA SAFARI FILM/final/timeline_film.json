@@ -1,0 +1,140 @@
+[
+ {
+  "id": "S01",
+  "start": 0.0,
+  "dur": 5.208333333333333,
+  "src": "seedance/S01/ref_1.mp4"
+ },
+ {
+  "id": "S02",
+  "start": 5.208,
+  "dur": 7.0,
+  "src": "seedance/S02/ref_1.mp4"
+ },
+ {
+  "id": "S03",
+  "start": 12.208,
+  "dur": 3.5833333333333335,
+  "src": "seedance/S03/ref_1.mp4"
+ },
+ {
+  "id": "S04",
+  "start": 15.792,
+  "dur": 4.708333333333333,
+  "src": "seedance/S04/ref_1.mp4"
+ },
+ {
+  "id": "S05",
+  "start": 20.5,
+  "dur": 3.5,
+  "src": "seedance/S05/ref_1.mp4"
+ },
+ {
+  "id": "S06",
+  "start": 24.0,
+  "dur": 11.75,
+  "src": "seedance/S06/first_1.mp4"
+ },
+ {
+  "id": "S07",
+  "start": 35.75,
+  "dur": 3.75,
+  "src": "seedance/S07/first_1.mp4"
+ },
+ {
+  "id": "S08",
+  "start": 39.5,
+  "dur": 3.5833333333333335,
+  "src": "seedance/S08/ref_1.mp4"
+ },
+ {
+  "id": "S09",
+  "start": 43.083,
+  "dur": 8.0,
+  "src": "seedance/S09/ref_2.mp4"
+ },
+ {
+  "id": "S10",
+  "start": 51.083,
+  "dur": 5.0,
+  "src": "seedance/S10/ref_1.mp4"
+ },
+ {
+  "id": "S11",
+  "start": 56.083,
+  "dur": 10.75,
+  "src": "seedance/S11/first_1.mp4"
+ },
+ {
+  "id": "S12",
+  "start": 66.833,
+  "dur": 3.4583333333333335,
+  "src": "seedance/S12/ref_1.mp4"
+ },
+ {
+  "id": "S13",
+  "start": 70.292,
+  "dur": 6.583333333333333,
+  "src": "seedance/S13/ref_1.mp4"
+ },
+ {
+  "id": "S14",
+  "start": 76.875,
+  "dur": 4.041666666666667,
+  "src": "seedance/S14/ref_1.mp4"
+ },
+ {
+  "id": "S15",
+  "start": 80.917,
+  "dur": 8.166666666666666,
+  "src": "seedance/S15/first_1.mp4"
+ },
+ {
+  "id": "S16",
+  "start": 89.083,
+  "dur": 3.4583333333333335,
+  "src": "seedance/S16/ref_1.mp4"
+ },
+ {
+  "id": "S17",
+  "start": 92.542,
+  "dur": 6.583333333333333,
+  "src": "seedance/S17/ref_2.mp4"
+ },
+ {
+  "id": "S18",
+  "start": 99.125,
+  "dur": 5.041666666666667,
+  "src": "seedance/S18/ref_2.mp4"
+ },
+ {
+  "id": "S19",
+  "start": 104.167,
+  "dur": 4.041666666666667,
+  "src": "seedance/S19/ref_1.mp4"
+ },
+ {
+  "id": "S20",
+  "start": 108.208,
+  "dur": 6.041666666666667,
+  "src": "seedance/S20/ref_1.mp4"
+ },
+ {
+  "id": "S21",
+  "start": 114.25,
+  "dur": 4.5,
+  "src": "seedance/S21/ref_1.mp4"
+ },
+ {
+  "id": "S22",
+  "start": 118.75,
+  "dur": 4.791666666666667,
+  "src": "seedance/S22/ref_1.mp4"
+ },
+ {
+  "id": "S23",
+  "start": 123.542,
+  "dur": 6.041666666666667,
+  "src": "seedance/S23/ref_1.mp4"
+ }
+]

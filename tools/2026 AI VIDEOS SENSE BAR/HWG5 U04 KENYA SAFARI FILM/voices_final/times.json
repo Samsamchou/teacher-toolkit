@@ -1,0 +1,370 @@
+{
+ "S01": {
+  "who": "narrator",
+  "text": "Teddy, Amber and Abu are in Kenya.",
+  "secs": 2.85,
+  "parts": [
+   [
+    "Teddy, Amber and Abu are in Kenya.",
+    0.0
+   ]
+  ]
+ },
+ "S02": {
+  "who": "amani",
+  "text": "Hello! I'm Amani. Welcome to Nairobi National Park!",
+  "secs": 5.5,
+  "parts": [
+   [
+    "Hello!",
+    0.0
+   ],
+   [
+    "I'm Amani.",
+    1.37
+   ],
+   [
+    "Welcome to Nairobi National Park!",
+    3.22
+   ]
+  ]
+ },
+ "S03": {
+  "who": "amani",
+  "text": "Let's go on a safari!",
+  "secs": 1.87,
+  "parts": [
+   [
+    "Let's go on a safari!",
+    0.0
+   ]
+  ]
+ },
+ "S04": {
+  "who": "abu",
+  "text": "Let's find animals. Let's count!",
+  "secs": 3.36,
+  "parts": [
+   [
+    "Let's find animals.",
+    0.0
+   ],
+   [
+    "Let's count!",
+    2.29
+   ]
+  ]
+ },
+ "S05": {
+  "who": "amani",
+  "text": "How many zebras are there?",
+  "secs": 2.02,
+  "parts": [
+   [
+    "How many zebras are there?",
+    0.0
+   ]
+  ]
+ },
+ "S06_1": {
+  "who": "abu",
+  "text": "Let's count.",
+  "secs": 0.92,
+  "parts": [
+   [
+    "Let's count.",
+    0.0
+   ]
+  ]
+ },
+ "S06_2": {
+  "who": "abu",
+  "text": "One, two, three, four, five, six!",
+  "secs": 4.76,
+  "parts": [
+   [
+    "One.",
+    0.0
+   ],
+   [
+    "Two.",
+    0.66
+   ],
+   [
+    "Three.",
+    1.42
+   ],
+   [
+    "Four.",
+    2.32
+   ],
+   [
+    "Five.",
+    3.11
+   ],
+   [
+    "Six.",
+    4.0
+   ]
+  ]
+ },
+ "S06_3": {
+  "who": "abu",
+  "text": "There are six zebras.",
+  "secs": 2.07,
+  "parts": [
+   [
+    "There are six zebras.",
+    0.0
+   ]
+  ]
+ },
+ "S07": {
+  "who": "amber",
+  "text": "They're running.",
+  "secs": 0.9,
+  "parts": [
+   [
+    "They're running.",
+    0.0
+   ]
+  ]
+ },
+ "S08": {
+  "who": "amani",
+  "text": "Does he like zebras?",
+  "secs": 1.74,
+  "parts": [
+   [
+    "Does he like zebras?",
+    0.0
+   ]
+  ]
+ },
+ "S09": {
+  "who": "abu",
+  "text": "Yes, he does.",
+  "secs": 1.29,
+  "parts": [
+   [
+    "Yes, he does.",
+    0.0
+   ]
+  ]
+ },
+ "S10": {
+  "who": "amani",
+  "text": "How many rhinos are there? Can you count?",
+  "secs": 3.56,
+  "parts": [
+   [
+    "How many rhinos are there?",
+    0.0
+   ],
+   [
+    "Can you count?",
+    2.49
+   ]
+  ]
+ },
+ "S11_1": {
+  "who": "teddy",
+  "text": "They're drinking water.",
+  "secs": 1.52,
+  "parts": [
+   [
+    "They're drinking water.",
+    0.0
+   ]
+  ]
+ },
+ "S11_2": {
+  "who": "abu",
+  "text": "One, two, three, four!",
+  "secs": 2.96,
+  "parts": [
+   [
+    "One.",
+    0.0
+   ],
+   [
+    "Two.",
+    0.66
+   ],
+   [
+    "Three.",
+    1.42
+   ],
+   [
+    "Four.",
+    2.32
+   ]
+  ]
+ },
+ "S11_3": {
+  "who": "abu",
+  "text": "There are four rhinos.",
+  "secs": 2.04,
+  "parts": [
+   [
+    "There are four rhinos.",
+    0.0
+   ]
+  ]
+ },
+ "S12": {
+  "who": "amani",
+  "text": "Does she like rhinos?",
+  "secs": 1.93,
+  "parts": [
+   [
+    "Does she like rhinos?",
+    0.0
+   ]
+  ]
+ },
+ "S13": {
+  "who": "teddy",
+  "text": "No, she doesn't.",
+  "secs": 1.25,
+  "parts": [
+   [
+    "No, she doesn't.",
+    0.0
+   ]
+  ]
+ },
+ "S14": {
+  "who": "teddy",
+  "text": "Look! How many lions are there?",
+  "secs": 2.8,
+  "parts": [
+   [
+    "Look!",
+    0.0
+   ],
+   [
+    "How many lions are there?",
+    0.91
+   ]
+  ]
+ },
+ "S15_1": {
+  "who": "amber",
+  "text": "It's sleeping.",
+  "secs": 1.2,
+  "parts": [
+   [
+    "It's sleeping.",
+    0.0
+   ]
+  ]
+ },
+ "S15_2": {
+  "who": "abu",
+  "text": "There is one lion.",
+  "secs": 1.9,
+  "parts": [
+   [
+    "There is one lion.",
+    0.0
+   ]
+  ]
+ },
+ "S16": {
+  "who": "teddy",
+  "text": "Does she like lions?",
+  "secs": 1.9,
+  "parts": [
+   [
+    "Does she like lions?",
+    0.0
+   ]
+  ]
+ },
+ "S17": {
+  "who": "abu",
+  "text": "No, she doesn't.",
+  "secs": 1.81,
+  "parts": [
+   [
+    "No, she doesn't.",
+    0.0
+   ]
+  ]
+ },
+ "S18": {
+  "who": "abu",
+  "text": "She likes monkeys.",
+  "secs": 1.55,
+  "parts": [
+   [
+    "She likes monkeys.",
+    0.0
+   ]
+  ]
+ },
+ "S19": {
+  "who": "amber",
+  "text": "Bye, lion. Take care.",
+  "secs": 2.48,
+  "parts": [
+   [
+    "Bye, lion.",
+    0.0
+   ],
+   [
+    "Take care.",
+    1.57
+   ]
+  ]
+ },
+ "S20": {
+  "who": "amani",
+  "text": "Six zebras, four rhinos and one lion!",
+  "secs": 4.77,
+  "parts": [
+   [
+    "Six zebras, four rhinos and one lion!",
+    0.0
+   ]
+  ]
+ },
+ "S21": {
+  "who": "teddy",
+  "text": "What a great safari! Thank you, Amani!",
+  "secs": 3.23,
+  "parts": [
+   [
+    "What a great safari!",
+    0.0
+   ],
+   [
+    "Thank you, Amani!",
+    1.98
+   ]
+  ]
+ },
+ "S22": {
+  "who": "amani",
+  "text": "See you next time in Kenya!",
+  "secs": 2.74,
+  "parts": [
+   [
+    "See you next time in Kenya!",
+    0.0
+   ]
+  ]
+ },
+ "S23": {
+  "who": "narrator",
+  "text": "Goodbye, Kenya!",
+  "secs": 1.19,
+  "parts": [
+   [
+    "Goodbye, Kenya!",
+    0.0
+   ]
+  ]
+ }
+}

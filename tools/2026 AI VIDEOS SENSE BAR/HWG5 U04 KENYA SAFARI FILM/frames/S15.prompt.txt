@@ -1,0 +1,6 @@
+First frame of a film shot. Image 1 is the scene background: keep its place, light and drawing style. . Match each character sheet exactly (face, hair, clothes, proportions).
+
+Shot: Wide view of the acacia tree. EXACTLY ONE adult male lion with a thick brown mane lies asleep on its side on the grass in the soft shade under the tree, large, about one third of the picture width, in the centre, complete from head to tail, eyes closed, mouth closed, head resting on the front paws, the tail with a dark tuft stretched out on the grass. Peaceful. No other animals anywhere, no people, no vehicles.
+
+Style: Japanese anime cel-shaded style matching the attached character sheets: clean confident line art, flat cel shading with soft gradients, cinematic TV-anime key-visual finish, warm bright African savanna light. 16:9 landscape film frame. Characters keep their mouths gently closed. The image contains no writing of any kind: no letters, no numbers, no words, no logos, no watermark, no speech bubbles.
+refs: liontree.png
