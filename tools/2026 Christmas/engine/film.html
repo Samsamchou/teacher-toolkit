@@ -24,7 +24,7 @@ const clips = [];
 for (const c of tl.clips || []) {
   const ok = await fetch('../' + c.file, { method: 'HEAD' }).then(r => r.ok).catch(() => false);
   if (!ok) continue;
-  const v = document.createElement('video'); v.src = '../' + c.file; v.muted = true; v.preload = 'auto';
+  const v = document.createElement('video'); v.src = URL.createObjectURL(await (await fetch('../' + c.file)).blob());   /* 本機伺服器不支援 Range，直接給網址會停在第 1 格 / the local server has no Range support, so a plain URL freezes on frame 0 */ v.muted = true; v.preload = 'auto';
   await new Promise(r => { v.onloadeddata = r; v.onerror = r; });
   clips.push({ ...c, v });
 }
@@ -51,7 +51,8 @@ for (const cw of cards) {
 async function drawClip(t) {
   for (const c of clips) {
     if (t < c.t || t >= c.t + c.dur) continue;
-    await seek(c.v, Math.min(c.v.duration - 0.02, (c.from || 0) + (t - c.t)));
+    const want = Math.min(c.v.duration - 0.02, (c.from || 0) + (t - c.t));
+    await seek(c.v, want); if (Math.abs(c.v.currentTime - want) > 0.1) throw new Error(`clip did not seek: ${c.file} want ${want} got ${c.v.currentTime}`);
     const vw = c.v.videoWidth, vh = c.v.videoHeight, k = Math.max(W / vw, H / vh);
     ov.drawImage(c.v, (W - vw * k) / 2, (H - vh * k) / 2, vw * k, vh * k); return true;
   }
@@ -70,7 +71,7 @@ function overlay(t, keep) {
     const a = clamp((t - cw.t0) / 0.3) * clamp((cw.t1 - t) / 0.4);
     wordCard(ov, cw.word, sc.cards[cw.word], a, { x: cw.slot.x, y: cw.slot.y });
   }
-  for (const c of cues) { const tl0 = t - c.start; if (!nosub && tl0 >= -0.25 && tl0 < c.m.dur + 0.6) karaokeAt(ov, c.m.text, c.m.words, tl0, { target: c.m.target }); }
+  for (const [ci, c] of cues.entries()) { const tl0 = t - c.start, nxt = cues[ci + 1]; if (!nosub && tl0 >= -0.25 && tl0 < c.m.dur + 0.6 && !(nxt && t >= nxt.start - 0.25)) karaokeAt(ov, c.m.text, c.m.words, tl0, { target: c.m.target }); }
 }
 window.DUR = sc.dur; window.SC = sc; window.STAGE = S;   /* 檢查程式用 / for the checker */
 // &clean=1：不畫任何疊字（做 Seedance 首幀用）；&cam=x,y,z,lx,ly,lz：指定鏡頭 / clean=1 draws no overlays; cam= overrides the camera

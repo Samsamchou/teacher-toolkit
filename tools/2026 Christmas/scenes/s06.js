@@ -157,7 +157,7 @@ export async function setup({ S, tl, man }) {
     }
     // 吃的時候馴鹿往前，嘴一直貼著剩下的糖尾端 / while eating the reindeer moves forward so its muzzle stays on the cane end
     if (!walking && ta >= BITE) {
-      if (ta >= EAT1) eatShift = SHIFT_END.clone();
+      if (ta >= EAT1 || eaten >= 11) eatShift = SHIFT_END.clone();
       else {
         /* 用低頭姿勢量嘴的位置，算出要往前多少 / measure the muzzle in the low pose to get the step forward */
         const maxY = Math.max(...caneCells.filter(c => c.visible).map(c => c.position.y)) + 1 * PX;

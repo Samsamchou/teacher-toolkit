@@ -10,3 +10,7 @@ h3/*
 *.wav
 *.png
 *.jpg
+
+*.glb
+*.fbx
+.grab_mark

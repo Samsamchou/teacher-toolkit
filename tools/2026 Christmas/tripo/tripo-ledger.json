@@ -1,0 +1,148 @@
+{
+ "note": "Tripo 帳本：每筆都記。設定 HD Model、Private、H3.5 Preview，60 點／個。",
+ "balance_before": 15755,
+ "items": [
+  {
+   "date": "2026-12-01",
+   "name": "letter",
+   "ref": "tripo/ref/letter.png",
+   "task": "9b1e2d68-eb65-4941-898d-ca3e67e4b89a",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "icedoor",
+   "ref": "tripo/ref/icedoor.png",
+   "task": "fb81beb8-a719-4b38-85d0-b6fab3e77ff9",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "ken",
+   "ref": "tripo/ref/ken_tpose.png",
+   "task": "1d5aef85-f2af-4fd3-bcb6-2eb982024240",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "ken Auto Rig (Humanoid+Mixamo)",
+   "task": "1d5aef85-f2af-4fd3-bcb6-2eb982024240",
+   "credits": 20
+  },
+  {
+   "date": "2026-12-01",
+   "name": "reindeer",
+   "ref": "tripo/ref/reindeer.png",
+   "task": "ec91060b-1ab8-415a-862a-7cbd230f67ed",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "snowman",
+   "ref": "tripo/ref/snowman.png",
+   "task": "5382dc51-2262-4ca6-802d-65b139a1e136",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "backpack",
+   "ref": "tripo/ref/backpack.png",
+   "task": "93c4956f-2d5f-45a5-90ea-ba39931031d8",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "candycane",
+   "ref": "tripo/ref/candycane.png",
+   "task": "85b0668e-20d3-4d33-952c-211d0b0e95d4",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "gift",
+   "ref": "tripo/ref/gift.png",
+   "task": "b3716a73-7f19-4e23-ae8e-2d28d8c6e020",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "star",
+   "ref": "tripo/ref/star.png",
+   "task": "9a781d09-9440-4c95-818c-95e0dd8e08f5",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "pinetree",
+   "ref": "tripo/ref/pinetree.png",
+   "task": "f2e939d8-8abb-4c35-929e-0474994175a4",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "cabin",
+   "ref": "tripo/ref/cabin.png",
+   "task": "1188f1c7-c200-4e82-81e3-f6ea29810008",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "map",
+   "ref": "tripo/ref/map.png",
+   "task": "dfd2b309-a9fb-4a92-a197-78170e591bad",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "coat",
+   "ref": "tripo/ref/coat.png",
+   "task": "5868ac02-92ae-4aa8-a61e-6f7b4baa51eb",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "shuiling",
+   "ref": "tripo/ref/shuiling_tpose.png",
+   "task": "75f0f07d-d868-49fa-980a-c3f44d077dac",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "shuiling Auto Rig (Humanoid+Mixamo)",
+   "task": "75f0f07d-d868-49fa-980a-c3f44d077dac",
+   "credits": 20
+  },
+  {
+   "date": "2026-12-01",
+   "name": "santa",
+   "ref": "tripo/ref/santa_tpose.png",
+   "task": "214b1141-e85f-476c-80f7-9d633783e02f",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-01",
+   "name": "santa Auto Rig (Humanoid+Mixamo)",
+   "task": "214b1141-e85f-476c-80f7-9d633783e02f",
+   "credits": 20
+  }
+ ],
+ "balance_after": 14795,
+ "spent_total": 960,
+ "glb": {
+  "ken_rig": "tripo/glb/ken_rig.glb (26892 tris, skins 1)",
+  "letter": "tripo/glb/letter.glb (29132 tris)",
+  "icedoor": "tripo/glb/icedoor.glb (28418 tris)",
+  "reindeer": "tripo/glb/reindeer.glb (28530 tris)",
+  "snowman": "tripo/glb/snowman.glb (26918 tris)",
+  "backpack": "tripo/glb/backpack.glb (27278 tris)",
+  "candycane": "tripo/glb/candycane.glb (27432 tris)",
+  "gift": "tripo/glb/gift.glb (28252 tris)",
+  "star": "tripo/glb/star.glb (27530 tris)",
+  "pinetree": "tripo/glb/pinetree.glb (28024 tris)",
+  "cabin": "tripo/glb/cabin.glb (28392 tris)",
+  "map": "tripo/glb/map.glb (27956 tris)",
+  "coat": "tripo/glb/coat.glb (28502 tris)",
+  "shuiling_rig": "tripo/glb/shuiling_rig.glb (27196 tris, skins 1)",
+  "santa_rig": "tripo/glb/santa_rig.glb (26070 tris, skins 1)"
+ }
+}

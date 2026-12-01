@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { PX, part, pixTex, noisy, px, rng, blockType, instanced, PAINT } from '../engine/voxel.js';
 import { makeKen, makeShuiling, pose, walk } from '../engine/chars.js';
 import { backpack } from '../engine/props.js';
+import { loadProp, splitByCentroid } from '../engine/models.js';
 import { nightSky, iconOf, ease, clamp01, arrow2d, windLines, W, H } from '../engine/kit.js';
 import { buildCampus } from './s01.js';
 
@@ -20,7 +21,7 @@ function starShape(color = '#ffd84a', emissive = '#ffc23a', ei = 0) {
   return m;
 }
 
-function buildIceDoor(scene) {
+async function buildIceDoor(scene) {
   const g = new THREE.Group(); g.position.set(0, 0, DZ); scene.add(g);
   const ice = blockType({ all: PAINT.ice }, { key: 'ice', transparent: true, opacity: 0.85, rough: 0.25, emissive: new THREE.Color('#2a5a8a'), ei: 0.35 });
   const cells = [];
@@ -29,18 +30,27 @@ function buildIceDoor(scene) {
   for (let x = -2; x <= 1; x++) cells.push([x, 5, 0]);
   cells.push([-1, 6, 0], [0, 6, 0]);
   const arch = instanced(ice, cells.filter(([x, y]) => !(y === 3 && (x === -1 || x === 0))));
-  arch.position.x = 0; g.add(arch);
+  /* 12/01：門改用 Tripo 模型（tripo/glb/icedoor.glb）；高度讓模型上的星星凹槽剛好在 SLOT_Y。舊的方塊拱門不再加進場景。
+     The door is now the Tripo model, scaled so its star slot sits at SLOT_Y; the old block arch is no longer added. */
+  const DOOR_H = SLOT_Y / 0.865, door = await loadProp('../tripo/glb/icedoor.glb', DOOR_H); door.position.set(0, 0, 1.08); door.name = 'icedoor'; g.add(door);
+  let doorMesh = null; door.traverse(o => { if (o.isMesh) doorMesh = o; });
+  doorMesh.material.emissive = new THREE.Color('#ffffff'); doorMesh.material.emissiveMap = doorMesh.material.map; doorMesh.material.emissiveIntensity = 0.22;
+  /* 模型座標（高度 1）裡兩片門板的範圍 / the two leaves in model space (height 1) */
+  const parts = splitByCentroid(doorMesh, (x, y, z) => (x > -0.232 && x < 0.22 && y > 0.08 && y < 0.665 && z > -0.08 && z < 0.068) ? (x < -0.006 ? 'L' : 'R') : 'frame');
+  doorMesh.geometry = parts.frame; door.updateMatrixWorld(true);
+  const toDoor = new THREE.Matrix4().copy(door.matrixWorld).invert().multiply(doorMesh.matrixWorld);   /* 模型座標 → door 群組座標 */
+  const leafMat = doorMesh.material.clone(); leafMat.side = THREE.DoubleSide;
   // 星星凹槽（暗色星形）/ the dark star-shaped slot
-  const slot = starShape('#1d3a5e'); slot.scale.setScalar(1.25); slot.position.set(0, SLOT_Y, 1.03); g.add(slot);
+  const slot = starShape('#1d3a5e'); slot.scale.setScalar(1.25); slot.position.set(0, SLOT_Y, 1.3); slot.visible = false; g.add(slot);   /* 只當星星要貼上去的定位點 / anchor only */
   // 兩片冰門板（鉸鏈在外側）/ two frosted door leaves hinged on the outside
   const leafTex = pixTex(32, 48, (gg) => { noisy(gg, 32, 48, '#a9dcff', 0.07, 601); for (let i = 0; i < 40; i++) px(gg, (i * 7) % 32, (i * 13) % 48, '#e6f7ff'); gg.fillStyle = '#7fc4f0'; gg.fillRect(0, 0, 32, 2); }, 'iceleaf');
   const crackTex = pixTex(32, 48, (gg) => { const r = rng(7); let x = 31, y = 24; for (let i = 0; i < 60; i++) { px(gg, x, y, '#ffffff'); x -= 1; y += Math.round((r() - 0.5) * 2); if (x < 0) { x = 31; y = 6 + ((r() * 36) | 0); } } }, 'icecrack');
   const leaves = [-1, 1].map(s => {
-    const hinge = new THREE.Group(); hinge.position.set(s * 1, 0, 0.95); g.add(hinge);
+    const hx = (s < 0 ? -0.232 : 0.22) * DOOR_H, hinge = new THREE.Group(); hinge.position.set(hx, 0, 0); door.add(hinge);
     const mat = new THREE.MeshStandardMaterial({ map: leafTex, transparent: true, opacity: 0.88, roughness: 0.2, emissive: new THREE.Color('#3a7ab0'), emissiveIntensity: 0.4 });
     const crack = new THREE.MeshBasicMaterial({ map: crackTex, transparent: true, opacity: 0 });
-    const leaf = new THREE.Mesh(new THREE.BoxGeometry(1, 3, 0.18), mat); leaf.position.set(-s * 0.5, 1.5, 0); hinge.add(leaf);
-    const cr = new THREE.Mesh(new THREE.PlaneGeometry(1, 3), crack); cr.position.set(-s * 0.5, 1.5, 0.1); cr.scale.x = s; hinge.add(cr);
+    const leaf = new THREE.Mesh(parts[s < 0 ? 'L' : 'R'], leafMat); leaf.castShadow = true; leaf.matrixAutoUpdate = false; leaf.matrix.makeTranslation(-hx, 0, 0).multiply(toDoor); hinge.add(leaf);
+    const cr = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 2.3), crack); cr.position.set(-s * 0.46, 0.38 * DOOR_H, 0.12); cr.scale.x = s; hinge.add(cr);
     return { hinge, crack, s };
   });
   // 門後的光（金白中心＋紫色光束），不是旋渦 / light behind the door: gold-white core and purple rays, never a swirl sheet
@@ -77,7 +87,7 @@ export async function setup({ S, tl, man }) {
   buildCampus(scene);
   // 校舍後方補草地（原本地面只到 z=-24）/ extra lawn behind the school
   { const grass = blockType({ top: (g) => noisy(g, 16, 16, '#6fa54a', 0.1, 205), side: (g) => noisy(g, 16, 16, '#7a5436', 0.1, 206), bottom: PAINT.dirt }, { key: 'grass' }); const c = []; for (let x = -40; x < 40; x++) for (let z = -64; z < -24; z++) c.push([x, -1, z]); scene.add(instanced(grass, c)); }
-  const D = buildIceDoor(scene);
+  const D = await buildIceDoor(scene);
   const ken = makeKen(), sl = makeShuiling(); scene.add(ken.root, sl.root);
   const kb = backpack('#e8792a', '#24305e'), sb = backpack('#5aa65a', '#2f5d3a');
   [[kb, ken], [sb, sl]].forEach(([b, r]) => { b.group.scale.setScalar(0.7); r.torso.add(b.group); b.group.position.set(0, 1 * PX, -9 * PX); b.group.rotation.y = Math.PI; });

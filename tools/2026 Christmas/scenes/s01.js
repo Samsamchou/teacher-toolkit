@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { PX, part, pixTex, noisy, px, rng, blockType, instanced, PAINT } from '../engine/voxel.js';
 import { makeKen, makeShuiling, makeSanta, pose, walk } from '../engine/chars.js';
 import { terrain, pine, stocking, gift, desk } from '../engine/props.js';
+import { loadProp } from '../engine/models.js';
 import { nightSky, iconOf, ease, clamp01, squareSprite, snow, arrow2d, windLines, W, H } from '../engine/kit.js';
 
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -21,10 +22,13 @@ const T = {
   path: () => blockType({ top: (g) => { noisy(g, 16, 16, '#bdb7aa', 0.05, 208); px(g, 0, 7, '#9e998e', 16, 1); px(g, 7, 0, '#9e998e', 1, 7); px(g, 3, 8, '#9e998e', 1, 8); }, side: '#9e998e', bottom: '#9e998e' }, { key: 'path' }),
   track: () => blockType({ top: (g) => { noisy(g, 16, 16, '#b5523b', 0.05, 209); px(g, 0, 0, '#f2ede4', 16, 1); }, side: '#8f3f2d', bottom: '#8f3f2d' }, { key: 'track' }),
   leaf: () => blockType({ all: (g) => { noisy(g, 16, 16, '#3f8a3a', 0.16, 210); const r = rng(11); for (let i = 0; i < 16; i++) px(g, (r() * 16) | 0, (r() * 16) | 0, '#2c6a2c'); for (let i = 0; i < 8; i++) px(g, (r() * 16) | 0, (r() * 16) | 0, '#68b04f'); } }, { key: 'leafG' }),
+  /* 12/01 冬天版：草地和遠山頂面積雪（第 1 句 a cold winter morning）/ winter: snow on the lawn and hilltops */
+  snowlawn: () => blockType({ top: PAINT.snowTop, side: PAINT.snowSide, bottom: PAINT.dirt }, { key: 'snowlawn' }),
+  snowhill: () => blockType({ top: PAINT.snowTop, side: (g) => { noisy(g, 16, 16, '#5d7f6a', 0.12, 213); noisy(g, 16, 5, '#eef4ff', 0.05, 214); }, bottom: '#3f7140' }, { key: 'snowhill' }),
   hill: () => blockType({ top: (g) => noisy(g, 16, 16, '#4f8a4a', 0.12, 211), side: (g) => noisy(g, 16, 16, '#3f7140', 0.12, 212), bottom: '#3f7140' }, { key: 'hill' }),
 };
 
-export function buildCampus(scene) {
+export function buildCampus(scene, { winter = true } = {}) {
   const t = Object.fromEntries(Object.entries(T).map(([k, f]) => [k, f()]));
   const grass = [], path = [], track = [], wall = [], win = [], roof = [], brick = [], logs = [], leaf = [], hill = [];
   // 地面 / ground
@@ -64,8 +68,16 @@ export function buildCampus(scene) {
     for (let y = 0; y <= hh; y += 1) hill.push([x, y * 4, z, 4]);
   }
   const add = (type, cells) => cells.length && scene.add(instanced(type, cells));
-  add(t.grass, grass); add(t.path, path); add(t.track, track); add(t.wall, wall); add(t.win, win); add(t.roof, roof); add(t.brick, brick);
-  add(blockType({ side: PAINT.log, top: PAINT.logTop, bottom: PAINT.logTop }, { key: 'log' }), logs); add(t.leaf, leaf); add(t.hill, hill);
+  add(winter ? t.snowlawn : t.grass, grass); add(t.path, path); add(t.track, track); add(t.wall, wall); add(t.win, win); add(t.roof, roof); add(t.brick, brick);
+  add(blockType({ side: PAINT.log, top: PAINT.logTop, bottom: PAINT.logTop }, { key: 'log' }), logs); add(t.leaf, leaf); add(winter ? t.snowhill : t.hill, hill);
+  if (winter) {   /* 屋頂和樹頂的薄雪（只蓋最上面那一層）/ a thin snow cap on the top layer of roofs and trees */
+    const has = (arr) => { const set = new Set(arr.map(c => c.join(','))); return (x, y, z) => set.has([x, y, z].join(',')); };
+    const capsOf = (arr, h) => { const hit = has(arr); return arr.filter(([x, y, z]) => Number.isInteger(z) && !hit(x, y + 1, z)).map(c => [...c, h]); };
+    const cells = [...capsOf(roof, 0.28), ...capsOf(leaf, 0.3), ...capsOf(brick.filter(c => c[2] === -8), 0.2)];
+    const cap = new THREE.InstancedMesh(new THREE.BoxGeometry(1.04, 1, 1.04), new THREE.MeshStandardMaterial({ map: pixTex(16, 16, PAINT.snowTop, 'snowcapmap'), roughness: 1 }), cells.length), o = new THREE.Object3D();
+    cells.forEach(([x, y, z, h], i) => { o.position.set(x + 0.5, y + 1 + h / 2, z + 0.5); o.scale.set(1, h, 1); o.updateMatrix(); cap.setMatrixAt(i, o.matrix); });
+    cap.name = 'snowcap'; cap.castShadow = true; cap.receiveShadow = true; cap.frustumCulled = false; scene.add(cap);
+  }
   // 校名牌＋時鐘 / school sign and clock on the tower
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.9), new THREE.MeshStandardMaterial({ map: pixTex(368, 72, (g) => {
     g.imageSmoothingEnabled = false; noisy(g, 368, 72, '#2f5d3a', 0.05, 220); g.strokeStyle = '#e8c35a'; g.lineWidth = 6; g.strokeRect(3, 3, 362, 66);
@@ -118,7 +130,7 @@ export async function setup({ S, tl, man }) {
   const signMesh = buildCampus(scene);
 
   const ken = makeKen(), sl = makeShuiling(); scene.add(ken.root, sl.root);
-  const env = makeEnvelope(); scene.add(env);
+  const env = await loadProp('../tripo/glb/letter.glb', 0.5, { center: true }); env.name = 'letter'; scene.add(env);   /* 12/01：Tripo 模型（有蠟封的信）/ Tripo letter with the wax seal */
   const letter = makeOpenLetter(); letter.visible = false; scene.add(letter);
 
   // 呼氣白煙池 / breath puff pool

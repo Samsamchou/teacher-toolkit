@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 ap = argparse.ArgumentParser()
 ap.add_argument('scene'); ap.add_argument('times', nargs='+', type=float)
 ap.add_argument('--out', required=True); ap.add_argument('--clean', action='store_true'); ap.add_argument('--w', type=int, default=640)
-ap.add_argument('--cols', type=int, default=4); ap.add_argument('--full', help='同時存原尺寸 PNG 的資料夾 / also save full-size PNGs here')
+ap.add_argument('--cam', help='指定鏡頭 x,y,z,lx,ly,lz（特寫檢查用）/ fixed camera for close-up checks'); ap.add_argument('--cols', type=int, default=4); ap.add_argument('--full', help='同時存原尺寸 PNG 的資料夾 / also save full-size PNGs here')
 a = ap.parse_args()
 here = pathlib.Path(__file__).resolve().parent; root = here.parent
 
@@ -17,7 +17,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *x): pass
 srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(root))); port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-url = f'http://127.0.0.1:{port}/engine/film.html?scene={a.scene}' + ('&clean=1' if a.clean else '')
+url = f'http://127.0.0.1:{port}/engine/film.html?scene={a.scene}' + ('&clean=1' if a.clean else '') + (f'&cam={a.cam}' if a.cam else '')
 ims = []
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-angle=d3d11', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])

@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><title>rig test</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}#wrap{position:relative;width:1920px;height:1080px}#gl{position:absolute;left:0;top:0;width:1920px;height:1080px}</style>
+<div id="wrap"><canvas id="gl" width="1920" height="1080"></canvas></div>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>
+<script type="module">
+// rigtest.html — 骨架 Ken（Tripo＋Mixamo 動作）和舊方塊 Ken 並排，加信封、冰門，在第 1 幕的燈光下看。
+// Rigged Tripo Ken next to the old box Ken, plus the letter and the ice door, under the scene-1 lights.
+//   renderFrame(anim, t, [camx,camy,camz,lookx,looky,lookz])
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeStage } from './kit.js';
+import { makeKen, idle } from './chars.js';
+import { loadActor } from './cast.js';
+import { loadProp } from './models.js';
+import { addFace, FACES } from './face.js';
+const S = makeStage(document.getElementById('gl')), scene = S.scene;
+scene.background = new THREE.Color('#9fc4ea');
+scene.add(new THREE.HemisphereLight('#d6e6ff', '#8a7a60', 1.05));
+const sun = new THREE.DirectionalLight('#ffd6a0', 2.5); sun.position.set(8, 10, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); scene.add(sun);
+const fill = new THREE.DirectionalLight('#bcd4ff', 0.5); fill.position.set(-10, 6, 14); scene.add(fill);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: '#eef3fa', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const old = makeKen(); old.root.position.set(-2.4, 0, 0); scene.add(old.root);
+const ANIMS = ['idle', 'walk', 'run', 'wave', 'jump', 'cheer', 'sit', 'sad'];
+const who = new URLSearchParams(location.search).get('who') || 'ken';
+const CAST = { ken: ['Ken', '../tripo/glb/ken_rig.glb', 2.2], shuiling: ['Shuiling', '../tripo/glb/shuiling_rig.glb', 2.55], santa: ['Santa', '../tripo/glb/santa_rig.glb', 2.9] };
+const ken = await loadActor(...CAST[who], ANIMS); scene.add(ken.root);
+const face = FACES[who] ? addFace(ken, who, CAST[who][2]) : null;
+window.bonesInfo = () => Object.keys(ken.bones); window.proxies = (on) => ken.showProxies(on);
+const letter = await loadProp('../tripo/glb/letter.glb', 0.8); letter.position.set(1.7, 0.9, 0.3); scene.add(letter);
+const door = await loadProp('../tripo/glb/icedoor.glb', 4.2); door.position.set(4.6, 0, -1.5); scene.add(door);
+window.KEN = ken; window.LETTER = letter; window.DOOR = door;
+window.renderFrame = (anim = 'idle', t = 0, cam = [0, 1.6, 7.5, 0, 1.1, 0], fc = null) => {
+  if (fc && face) face.set({ eyes: fc[0], mouth: fc[1], cold: !!fc[2] });
+  window.__rigFrame = (window.__rigFrame || 0) + 1;
+  if (anim === 'tpose') { for (const k in ken.bones) { ken.bones[k].quaternion.copy(ken.restLocal[k].q); ken.bones[k].position.copy(ken.restLocal[k].p); } }
+  else ken.play(anim, t);
+  idle(old, t);
+  S.camera.position.set(cam[0], cam[1], cam[2]); S.camera.lookAt(cam[3], cam[4], cam[5]); S.render();
+};
+// 臉部正面圖（正交、無後製）：量臉的範圍用，回傳畫面對應的世界座標範圍 / orthographic head shot for measuring the face rectangle
+window.faceCap = () => {
+  window.renderFrame('tpose', 0); ken.inner.updateWorldMatrix(true, true);
+  const b = new THREE.Box3(); for (const m of ken.proxies) if (m.name.endsWith('-Head')) b.setFromObject(m);
+  const cx = (b.min.x + b.max.x) / 2, cy = (b.min.y + b.max.y) / 2, h = (b.max.y - b.min.y) * 0.55, w = h * 16 / 9;
+  const cam = new THREE.OrthographicCamera(-w, w, h, -h, 0.1, 50); cam.position.set(cx, cy, 10); cam.lookAt(cx, cy, 0);
+  S.renderer.setRenderTarget(null); S.renderer.render(scene, cam);
+  const hb = ken.bones.Head.getWorldPosition(new THREE.Vector3());
+  return { x0: cx - w, x1: cx + w, y0: cy - h, y1: cy + h, zFront: b.max.z, headBone: hb.toArray(), headBox: [b.min.toArray(), b.max.toArray()] };
+};
+// 取模型貼圖在某個世界座標點（正面射線）的原色 / albedo of the model texture where a front ray at world (x, y) hits
+window.sampleAlbedo = (x, y) => {
+  window.renderFrame('tpose', 0); const rc = new THREE.Raycaster(new THREE.Vector3(x, y, 10), new THREE.Vector3(0, 0, -1)); const meshes = []; ken.inner.traverse(o => { if (o.isSkinnedMesh) meshes.push(o); });
+  const h = rc.intersectObjects(meshes, false)[0]; if (!h) return null; const img = h.object.material.map.image, c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  const d = g.getImageData(Math.floor(h.uv.x * img.width), Math.floor((h.object.material.map.flipY ? 1 - h.uv.y : h.uv.y) * img.height), 1, 1).data; return { rgb: [d[0], d[1], d[2]], z: h.point.z, rough: h.object.material.roughness };
+};
+window.renderFrame('tpose', 0); window.READY = true;
+</script>

@@ -1,0 +1,23 @@
+{
+  "scene": "s01n",
+  "title": "Scene 1 · The Letter (12/01 new storyboard, lines 1–2)",
+  "dur": 20.6,
+  "cues": [
+    {"id": "L01", "start": 3.4},
+    {"id": "L02", "start": 11.0}
+  ],
+  "beats": [
+    {"t": 5.9, "dur": 2.3, "label": "Ershui School"},
+    {"t": 15.6, "dur": 1.4, "label": "a letter"},
+    {"t": 17.0, "dur": 1.6, "label": "Santa", "card": "Santa"}
+  ],
+  "music": {"vol_db": -18, "mood": "musicbox"},
+  "sfx": [
+    {"t": 0.0, "type": "wind", "dur": 8.0, "db": -30},
+    {"t": 10.7, "type": "sparkle", "db": -20},
+    {"t": 12.3, "type": "whoosh", "db": -22},
+    {"t": 13.0, "type": "paper", "db": -18},
+    {"t": 17.0, "type": "sparkle", "db": -18}
+  ],
+  "clips": []
+}

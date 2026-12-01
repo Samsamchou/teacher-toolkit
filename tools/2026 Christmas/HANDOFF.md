@@ -58,3 +58,60 @@
 - **下一步**：老師看第 1–6 幕預覽 → 第 7–8 幕（第 19–24 句）。
   L17 首幀已用新站位重截（14.6 秒，餵食同一側鏡頭；舊的在 `h3/L17/old/`），720p 會用新首幀重新生成。
 - 影音不入庫。
+- **2026-12-01 查出的錯（11/27 交件說「Seedance 已放入」不對）**：全部渲染檔裡 7 段 Seedance 都停在第 1 格（freezedetect：s01 19.3、s02 20.1、s04 7.5、s05 5.0／22.8、s06 14.6／23.0，共約 27 秒）。原因：render.py／film.html 用的 http.server 不支援 Range，`video.seekable` 是 0、跳時間無效；改成 fetch → blob URL 後可正常跳（已測）。尚未改。
+  另外：s06 31.45 秒馴鹿消失（糖吃完時 `Math.max()` 空陣列）；s05 18.3 秒兩句字幕重疊；s02 23.4–24.0、s03 25.1 仍有 0.1–0.2 格穿模；月亮被拉長。
+- 2026-12-01 規格卡 `rdq/RDQ-spec-christmas-refine-s01s06-20261201.md`（confirmed：1C 重新分鏡、2D Tripo 道具＋場景＋馴鹿＋三位人物、3C KIE 上限 2,200；不設時程、越快越好；KIE 已儲值，餘額 10,915.5）。
+  已修：film.html 影片改 blob 載入＋跳格驗證（停格）、s06 糖吃完馴鹿消失、前後句字幕重疊。新增 `engine/freeze.py`（每段 Seedance 要在動，出片前必跑）。
+  重渲 s01-v5、s02-v4、s03-v4、s04-v3、s05-v6、s06-v5；7 段全部在動；預覽 `renders/preview-s01-s06-v2-720p.mp4`。
+  Tripo 試樣：信 9b1e2d68…、冰門 fb81beb8…（各 60 點，餘額 15,755 → 15,635，帳本 `tripo/tripo-ledger.json`），方塊風有保住，還沒匯出 GLB；Ken T-pose 定裝圖 `tripo/ref/ken_tpose.png` 等老師核准；對照圖 `tripo/tripo-trial-compare-1201.jpg`。
+- **下一步**：老師看預覽、選試樣、核准 Ken 定裝圖 → Ken 模型＋骨架（80 點）→ 18 句新分鏡表 → 其餘模型。
+
+## 12/01 下午：Ken 骨架模型、信封與冰門進場景、18 句新分鏡表
+- 老師 12/01 核准 Ken 定裝圖和兩個試樣（「可以，繼續做」）。
+- **Tripo**：Ken 模型 60＋Auto Rig（Humanoid＋Mixamo）20，餘額 15,635 → 15,555；今天累計 200 點。帳本 `tripo/tripo-ledger.json`。
+  GLB 在 `tripo/glb/`（不入庫）：`ken_rig.glb`（26,892 面、有骨架）、`letter.glb`（29,132 面）、`icedoor.glb`（28,418 面）；`python -I engine/check_glb.py` 對面數。
+  下載：Export → Export 後 Chrome 把檔案存成 Downloads 裡的 `*.tmp`（檔頭 glTF），一次抓一個再匯出下一個。
+- **引擎新增**：
+  - `engine/rig.js`（取自 alone，世界空間旋轉差轉套 Mixamo 動作）；動作檔 `tripo/anim/*.fbx`（idle／walk／run／wave／jump／cheer／sit／sad／lie，不入庫）。
+  - `engine/models.js`：`loadProp(url, 高度)`、`matte()`（Tripo 材質金屬度 1，場景沒有環境貼圖會變暗 → 一律改 0）、`splitByCentroid()`（把一整塊模型的門板拆出來）。
+  - `engine/rigtest.html`＋`engine/rigsheet.py`：骨架人物檢查圖（`renders/rig-ken-check-2.jpg`）。vendor 補了 GLTFLoader／FBXLoader／fflate／NURBS（從 how-do-you-go 的 three 0.180 複製）。
+  - `engine/cast.js`：`loadActor(名字, glb, 高度, 動作)` → `root`（有 `userData.actor`）、`play(動作, 秒)`、`facePoint()`、`palm('Left'|'Right')`；每段肢體掛一個隱形方塊給 `check.py` 用（蒙皮網格標 `noCheck`），`rigsheet.py --proxy` 可以把方塊畫出來看（`renders/rig-ken-proxy.jpg`）。
+- **進場景**：`scenes/s01.js` 的信封換成 Tripo 信；`scenes/s03.js` 的冰門換成 Tripo 冰門（高度＝SLOT_Y／0.865，門板範圍 x −0.232～0.22、y 0.08～0.665，兩片可開），抽格 `renders/chk-s03-tripo.jpg`、`chk-s01-tripo.jpg`。第 1、3 幕**還沒重新渲染**。
+- **已知問題**：`check.py` 已改成細緻模型（頂點 >3000）用模型自己的頂點判斷，不再把門洞當實心。改完後第 3 幕仍有真的穿過：8.75–13.25 秒 Ken 0.25 格、水鈴 0.34 格（站在門邊，新門框比舊的厚約 0.35 格），24.75 秒起兩人走進門洞時擦到 0.2–0.3 格（門洞寬 1.8 格，舊的 2 格）。照新分鏡重做第 3 幕時把站位往外移、走門洞正中間。報告 `renders/check-report-tripo-1201.md`。
+- **新分鏡表**：`storyboard/分鏡表-L01-L18-v2-20261201.md`（每句建立→動作→結果三拍、模型清單、要先查姿勢的鏡頭）。
+- **定裝圖**（Codex）：12 張都在 `tripo/ref/`，總表 `tripo/ref-sheet-1201.jpg`。水鈴第一張閉著眼睛，重生成睜眼版（表情貼片要用睜眼當底）。
+- **道具模型 10 個已生成並下載**（各 60 點，共 600；餘額 15,555 → 14,955；今天累計 800 點）：馴鹿、雪人、背包、拐杖糖、禮物、星星、松樹、小木屋、地圖、外套，面數都和 Tripo 頁面核對過。總覽 `renders/tripo-props-lineup-1201.jpg`（`engine/proplineup.html`）。
+  Tripo 連續排隊：上傳 → Generate → 按圖右上垃圾桶 → `find` 新的 file input → 再上傳；匯出時在右側資產清單點縮圖（不用重新載入頁面）→ Export → 對話框 Export → `python -I engine/grab_glb.py <名稱>`（先 `--mark`）。頁面偶爾會短暫顯示未登入，重新載入就好，不要去按 Sign in。
+- **第 1 幕冬天版**：`buildCampus(scene, { winter })` 預設積雪（草地、遠山、屋頂、樹頂、花圃），抽格 `renders/chk-s01-winter-big.jpg`。第 3 幕共用同一個校園，也會變成雪地。
+- **還沒做**：水鈴、Santa 的模型和骨架（定裝圖等老師看，160 點）；馴鹿是一整塊，要用 `splitByCentroid` 拆頭頸和四條腿才能動；表情貼片；第 1–6 幕都還沒照新分鏡重做、也沒重新渲染；Seedance 還沒重拍。
+- **下一步**：老師核准水鈴、Santa 定裝圖 → 兩個角色模型＋骨架 → 表情貼片 → 照新分鏡重做第 1–2 幕（出無字幕猜句子檢查圖）→ 交第 1–2 幕。
+
+## 12/01 傍晚：水鈴骨架、表情貼片、馴鹿拆件、第 1 幕新版試片（第 1–2 句）
+- 老師 12/01 核准水鈴、Santa 定裝圖。**Tripo**：水鈴模型 60＋骨架 20（`tripo/glb/shuiling_rig.glb`，27,196 面）、Santa 模型 60（task `214b1141-e85f-476c-80f7-9d633783e02f`）。
+  Tripo 網頁中途有約 20 分鐘顯示未登入（View Plans／Sign in，重新載入也一樣），沒有去按 Sign in；之後自己恢復。恢復後 Santa Auto Rig 20 點＋匯出完成：`tripo/glb/santa_rig.glb`（26,070 面、有骨架），檢查圖 `renders/rig-santa-check-1.jpg`。**Tripo 餘額 14,795，今天累計 960 點。**
+- **表情**：`engine/face.js`（`addFace(ch, 'ken'|'shuiling', 高度)` → `set({ eyes, mouth, cold })`）。做法是在臉前面掛一片小平面（跟著頭骨），整塊畫成和模型貼圖一樣的膚色再畫像素眼睛、腮紅、嘴巴；位置用 `engine/facecap.py` 拍的正交頭部圖量（`tripo/face/*.png|json`），膚色用 `sampleAlbedo` 從模型貼圖取。檢查圖 `renders/face-ken-1.jpg`、`face-shuiling-1.jpg`。Santa 進來後要照同樣方法加一組。
+- **馴鹿**：`engine/deer.js`（`loadDeer(高度)` → `pose({ neck, turn, legs, bob })`、`walk(ph)`、`muzzle`）。模型頭朝 −X；腿 y<0.245、頭頸 x<−0.03 且 y>0.5。檢查圖 `renders/deer-split-check.jpg`。切口沒有補面，低頭角度大時要從鏡頭確認看不到洞。
+- **`engine/cast.js` 補了**：`strideSpeed(動作)`（走路不滑步）、`lookAt(點, k, 最大角度)`、`proxy(部位)`。
+- **第 1 幕新版** `scenes/s01n.js`＋`timeline/s01n.json`（20.6 秒，第 1–2 句；舊的 `s01.js` 留著，`buildCampus` 還在那裡）：
+  遠景雪地校園＋日出 → 兩人走來（Ken 搓手、牙齒打顫；水鈴在下巴下呵手）→ 校名牌 → 水鈴往天上指 → 信從右上越過頭頂、從 Ken 外側低低滑進手裡 → 拿到胸前 → 信封、蠟封特寫 → 兩人互看。
+  **Q 版手臂只有約 0.5 格，舉不過頭**（頭高 1.3 格）：接東西要在胸前、掌心朝上；往上指只能指到頭旁邊，而且要往鏡頭這側指才看得到。飛來的道具不要從鏡頭和臉之間經過。
+  自動檢查 0 個問題、手和信間隙 0 公分（`renders/check-report-s01n.md`）；無字幕猜句子圖 `renders/guess-s01n-L01-L02.jpg`。
+- 試片 `renders/s01n-v2.mp4`（字幕版）、`s01n-v2-listen.mp4`（聽力版）、`s01n-v2-720p.mp4`；單字卡的 Santa 圖示已換成新模型。
+- **還沒做**：Santa 的表情貼片；第 3 句（Santa 回憶）；第 2 幕還沒開始；`s01n` 還沒有 Seedance 鏡頭；等老師看試片。
+
+## 12/01 晚：老師退件「手指穿過信封」→ 改成真實拿法＋穿透檢查
+- 老師看 `s01n-v2` 的信封特寫：手指穿進信封，不合物理。原因有三個：① 手只是放在信旁邊，沒有照真實拿法；② `rig.js` 假設 T-pose 掌心朝下，Tripo 方塊角色不是，所以「掌心」對到手的側邊；③ `check.py` 的接觸檢查只量外框距離，手插進去也算「間隙 0、有碰到」。
+- 改法（都寫進 `tools/動畫共用踩坑規則.md` §23，並同步到 11 個影片 skill 的短版）：
+  - `engine/cast.js`：用骨頭量真正的掌面（`handRest.n`）、手的尺寸（`handSize`）。
+  - `engine/rig.js`：`curlFingers(ch, side, [三節角度])`、`splayThumb(ch, side, 度)`。
+  - `engine/check.py`：場景可提供 `noThrough(t)` → `[[名稱, 骨架角色, 道具, 容許深度]]`，用蒙皮後的頂點判斷有沒有在道具裡；報告多了「身體穿進道具／沒有穿進道具」。
+  - `scenes/s01n.js`：信壓薄（原本 0.2 格厚）；兩手握左右邊緣、四指繞到正面、拇指張開留在背面；手到位後信的位置由兩手實際位置決定；換手時信往前移不往上。
+  - `engine/stills.py --cam=x,y,z,lx,ly,lz`：指定鏡頭拍特寫（俯視、側面）。
+- 結果：`renders/check-report-s01n.md` 0 個問題，13.00–20.62 秒「沒有穿進道具」。特寫 `renders/chk-grip-2.jpg`（正面）、`chk-grip-top.jpg`（俯視）、`chk-grip-side.jpg`（側面）。試片改版 `renders/s01n-v3.mp4`、`s01n-v3-listen.mp4`、`s01n-v3-720p.mp4`（v2 已刪）。
+- 之後每個拿東西的鏡頭（第 4、5、8、15、18、21 句…）都要：查真實拿法 → `noThrough` 掛鉤 → 三張手部特寫。水鈴、Santa 的手也已經用同一套量法（`loadActor` 自動量）。
+
+## 12/01 收工
+- 已 commit＋push：引擎新檔（cast／rig／face／deer／models／freeze／check_glb／grab_glb／facecap／rigsheet／rigtest／proplineup）、`scenes/s01n.js`、`timeline/s01n.json`、分鏡表、規格卡、Tripo 帳本和臉部量測 JSON、`tools/動畫共用踩坑規則.md` §23–§24。
+- 不入庫（只在 G 槽）：`tripo/glb/*.glb`、`tripo/anim/*.fbx`、`tripo/ref/*.png`（定裝圖）、`tripo/*.jpg`、`renders/`、`audio/`。`.gitignore` 原本有 `!tripo/ref/*.png`，收工時拿掉了。
+- 等老師回覆：試片 `renders/s01n-v3.mp4` 的拿信方式和整體方向。
+
