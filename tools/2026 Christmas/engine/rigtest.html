@@ -54,5 +54,9 @@ window.sampleAlbedo = (x, y) => {
   const h = rc.intersectObjects(meshes, false)[0]; if (!h) return null; const img = h.object.material.map.image, c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
   const d = g.getImageData(Math.floor(h.uv.x * img.width), Math.floor((h.object.material.map.flipY ? 1 - h.uv.y : h.uv.y) * img.height), 1, 1).data; return { rgb: [d[0], d[1], d[2]], z: h.point.z, rough: h.object.material.roughness };
 };
+// 從背後射線：後腦勺的 z 和那裡的貼圖顏色 / ray from behind: the back-of-head depth and texture colour there
+window.sampleBack = (x, y) => { window.renderFrame('tpose', 0); const rc = new THREE.Raycaster(new THREE.Vector3(x, y, -10), new THREE.Vector3(0, 0, 1)); const meshes = []; ken.inner.traverse(o => { if (o.isSkinnedMesh) meshes.push(o); });
+  const h = rc.intersectObjects(meshes, false)[0]; if (!h) return null; const img = h.object.material.map.image, c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  const d = g.getImageData(Math.floor(h.uv.x * img.width), Math.floor((h.object.material.map.flipY ? 1 - h.uv.y : h.uv.y) * img.height), 1, 1).data; return { rgb: [d[0], d[1], d[2]], z: +h.point.z.toFixed(4) }; };
 window.renderFrame('tpose', 0); window.READY = true;
 </script>

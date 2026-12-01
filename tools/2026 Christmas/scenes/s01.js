@@ -28,7 +28,7 @@ const T = {
   hill: () => blockType({ top: (g) => noisy(g, 16, 16, '#4f8a4a', 0.12, 211), side: (g) => noisy(g, 16, 16, '#3f7140', 0.12, 212), bottom: '#3f7140' }, { key: 'hill' }),
 };
 
-export function buildCampus(scene, { winter = true } = {}) {
+export function buildCampus(scene, { winter = true, trees = true } = {}) {
   const t = Object.fromEntries(Object.entries(T).map(([k, f]) => [k, f()]));
   const grass = [], path = [], track = [], wall = [], win = [], roof = [], brick = [], logs = [], leaf = [], hill = [];
   // 地面 / ground
@@ -61,7 +61,7 @@ export function buildCampus(scene, { winter = true } = {}) {
     for (let y = 0; y < h; y++) logs.push([cx, y, cz]);
     for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) for (let z = -3; z <= 3; z++) if (x * x + y * y * 1.4 + z * z <= r * r) leaf.push([cx + x, h + 1 + y, cz + z]);
   };
-  tree(-9, 0); tree(9, 1, 5, 2.8); tree(-20, -6, 5, 3); tree(19, -5); tree(-14, 12, 4, 2.2); tree(15, 13, 5, 2.6); tree(-24, 4, 5, 2.8); tree(24, 6, 4, 2.4);
+  if (trees) { tree(-9, 0); tree(9, 1, 5, 2.8); tree(-20, -6, 5, 3); tree(19, -5); tree(-14, 12, 4, 2.2); tree(15, 13, 5, 2.6); tree(-24, 4, 5, 2.8); tree(24, 6, 4, 2.4); }
   // 遠山（八卦山意象）/ distant hills
   for (let x = -120; x < 120; x += 4) for (let z = -100; z < -64; z += 4) {
     const hh = Math.max(0, Math.round((Math.sin(x * 0.03) * 3 + Math.cos(x * 0.071 + 1) * 2 + 6 - Math.abs(z + 82) * 0.35)));

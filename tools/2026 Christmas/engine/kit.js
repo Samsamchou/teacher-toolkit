@@ -206,7 +206,7 @@ export function projectFaces(camera, pts, headSize = 0.8) {
 
 // ---------- 慢動作特效包 / slow-motion spotlight FX ----------
 // k: 0..1 漸入程度；box: 物件在畫面上的 {x,y,w,h}；label: 小英文標籤
-export function spotlightFX(g, box, k, t, label) {
+export function spotlightFX(g, box, k, t, label, side = 'auto') {   // side='left'：標籤固定放框的左邊（右邊有臉時）/ force the label to the left
   if (k <= 0) return;
   const cx = box.x + box.w / 2, cy = box.y + box.h / 2, R = Math.max(box.w, box.h) * 0.75 + 40;
   g.save();
@@ -227,7 +227,7 @@ export function spotlightFX(g, box, k, t, label) {
     g.font = 'bold 54px "Comic Relief"'; g.textBaseline = 'middle';
     const tw = g.measureText(label).width; let lx = box.x + box.w + pad + 24, ly = cy;
     /* 右邊放不下→左邊→框的上方（都留在畫面內）/ right, else left, else above the frame, always on screen */
-    if (lx + tw + 30 > W - 20) { lx = box.x - pad - 24 - tw - 30; if (lx < 20) { lx = Math.min(W - tw - 50, Math.max(20, cx - tw / 2 - 15)); ly = Math.max(60, box.y - pad - 60); } }
+    if (side === 'left' || lx + tw + 30 > W - 20) { lx = box.x - pad - 24 - tw - 30; if (lx < 20) { lx = Math.min(W - tw - 50, Math.max(20, cx - tw / 2 - 15)); ly = Math.max(60, box.y - pad - 60); } }
     g.fillStyle = 'rgba(255,248,230,0.95)'; g.beginPath(); g.roundRect(lx, ly - 40, tw + 30, 80, 18); g.fill();
     g.lineWidth = 5; g.strokeStyle = '#c83a33'; g.stroke();
     g.fillStyle = '#1f2a5a'; g.fillText(label, lx + 15, ly + 2);

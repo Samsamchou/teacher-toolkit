@@ -1,23 +1,117 @@
 {
   "scene": "s01n",
-  "title": "Scene 1 · The Letter (12/01 new storyboard, lines 1–2)",
-  "dur": 20.6,
+  "title": "Scene 1 · The Letter (12/01 new storyboard, lines 1–3)",
+  "dur": 29.4,
   "cues": [
-    {"id": "L01", "start": 3.4},
-    {"id": "L02", "start": 11.0}
+    {
+      "id": "L01",
+      "start": 3.4
+    },
+    {
+      "id": "L02",
+      "start": 11.0
+    },
+    {
+      "id": "L03",
+      "start": 20.9
+    }
   ],
   "beats": [
-    {"t": 5.9, "dur": 2.3, "label": "Ershui School"},
-    {"t": 15.6, "dur": 1.4, "label": "a letter"},
-    {"t": 17.0, "dur": 1.6, "label": "Santa", "card": "Santa"}
+    {
+      "t": 5.9,
+      "dur": 2.3,
+      "label": "Ershui School"
+    },
+    {
+      "t": 15.6,
+      "dur": 1.4,
+      "label": "a letter"
+    },
+    {
+      "t": 17.0,
+      "dur": 1.6,
+      "label": "Santa",
+      "card": "Santa"
+    },
+    {
+      "t": 21.7,
+      "dur": 1.9,
+      "label": "a big snowstorm"
+    }
   ],
-  "music": {"vol_db": -18, "mood": "musicbox"},
+  "music": {
+    "vol_db": -18,
+    "mood": "musicbox"
+  },
   "sfx": [
-    {"t": 0.0, "type": "wind", "dur": 8.0, "db": -30},
-    {"t": 10.7, "type": "sparkle", "db": -20},
-    {"t": 12.3, "type": "whoosh", "db": -22},
-    {"t": 13.0, "type": "paper", "db": -18},
-    {"t": 17.0, "type": "sparkle", "db": -18}
+    {
+      "t": 0.0,
+      "type": "wind",
+      "dur": 8.0,
+      "db": -30
+    },
+    {
+      "t": 10.7,
+      "type": "sparkle",
+      "db": -20
+    },
+    {
+      "t": 12.3,
+      "type": "whoosh",
+      "db": -22
+    },
+    {
+      "t": 13.0,
+      "type": "paper",
+      "db": -18
+    },
+    {
+      "t": 17.0,
+      "type": "sparkle",
+      "db": -18
+    },
+    {
+      "t": 20.35,
+      "type": "paper",
+      "db": -18
+    },
+    {
+      "t": 20.5,
+      "type": "sparkle",
+      "db": -20
+    },
+    {
+      "t": 21.5,
+      "type": "storm",
+      "dur": 5.2,
+      "db": -20
+    },
+    {
+      "t": 23.3,
+      "type": "whoosh",
+      "db": -18
+    },
+    {
+      "t": 23.9,
+      "type": "whoosh",
+      "db": -20
+    },
+    {
+      "t": 24.4,
+      "type": "whoosh",
+      "db": -20
+    },
+    {
+      "t": 25.0,
+      "type": "whoosh",
+      "db": -20
+    },
+    {
+      "t": 26.2,
+      "type": "wind",
+      "dur": 1.6,
+      "db": -26
+    }
   ],
   "clips": []
 }

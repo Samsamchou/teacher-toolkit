@@ -1,13 +1,15 @@
 // 第 1 幕新版（12/01 新分鏡，第 1–2 句）：下雪的二水國小清晨 → 兩人冷得搓手呵氣 → 天上飄下一封信 → Ken 接住 → 蠟封特寫
 // Scene 1 rebuilt from the 12/01 storyboard (lines 1–2): snowy school at dawn, the children shiver,
 // a letter drifts down, Ken catches it, close-up of the wax seal. Rigged Tripo characters (engine/cast.js).
-// 第 3 句（Santa 的回憶）等 Santa 骨架模型完成後接在後面。
+// 第 3 句：鏡頭推進信裡 → 北極的回憶：Santa 喊救命、大風雪從左邊吹來、聖誕物品一個一個被吹走 → 回到兩人擔心的表情。
 import * as THREE from 'three';
-import { nightSky, iconOf, ease, clamp01, snow, W, H } from '../engine/kit.js';
+import { nightSky, iconOf, ease, clamp01, snow, arrow2d, windLines, W, H } from '../engine/kit.js';
+import { stocking } from '../engine/props.js';
 import { loadProp } from '../engine/models.js';
 import { loadActor } from '../engine/cast.js';
 import { addFace, blinkAt } from '../engine/face.js';
-import { armIK, orientHand, curlFingers, splayThumb } from '../engine/rig.js';
+import { armIK, orientHand } from '../engine/rig.js';
+import { solveSideGrip, sideGrip } from '../engine/hold.js';
 import { buildCampus } from './s01.js';
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -58,12 +60,7 @@ export async function setup({ S, tl }) {
   const L0 = v3(6.5, 7.6, 3.2), L1 = v3(1.2, 6.0, 3.6), L2 = v3(-2.6, 1.9, 2.9);   /* 從右上飄來、越過兩人頭頂，再從 Ken 的外側低低滑進手裡，不經過臉 / over their heads, then in low from Ken's outer side, never across a face */
   const bez = (k, end) => { const a = L0.clone().lerp(L1, k), b = L1.clone().lerp(L2, k), c = L2.clone().lerp(end, k); return a.lerp(b, k).lerp(b.clone().lerp(c, k), k); };
   const DRIFT0 = 10.6, HOLD_TILT = -0.2;
-  // 量手的尺寸：手腕到第二指節的距離 d2、手掌半厚 palm、手指半厚 fing（握邊緣時用來算手腕要放哪裡）
-  // hand measurements for the grip: wrist-to-second-knuckle distance, palm half thickness, finger half thickness
-  const GRIP = {};
-  for (const side of ['Right', 'Left']) { const h = ken.bones[side + 'Hand'], q = h.getWorldQuaternion(new THREE.Quaternion()), f = ken.handRest[side].f.clone().applyQuaternion(q), hs = ken.handSize[side];
-    const hp = h.getWorldPosition(v3()), d2 = Math.min(...['Index', 'Middle', 'Ring', 'Pinky'].map(n => ken.bones[side + 'Hand' + n + '2'].getWorldPosition(v3()).sub(hp).dot(f)));   /* 用最短那根手指（小指）的第二指節 / the shortest finger's second knuckle */
-    GRIP[side] = { d2, palm: Math.max(hs.pMax, 0.01), fing: Math.min(0.06, (hs.pMax - hs.pMin) / 2), hs }; }
+  const ENVG = solveSideGrip(ken, env, { wrap: true, y: -0.02 });
   const letterAt = (t) => bez(ease.io(seg(t, DRIFT0, CATCH)), P_CATCH.clone().add(v3(0.02, 0.23, 0.16)));
 
   function act(t) {
@@ -76,7 +73,7 @@ export async function setup({ S, tl }) {
     const cold = 1 - seg(t, POINT - 0.5, POINT - 0.1);
     if (cold > 0) {
       const rub = Math.sin(t * 13) * 0.05;
-      chest(ken, 0.47, -0.02, tmpA); /* 兩掌相貼：手腕各離中線一個「手腕到掌面」的距離，兩隻手才不會互相穿進去 / palms just touching, never inside each other */
+      chest(ken, 0.52, -0.16, tmpA); /* 兩掌相貼：手腕各離中線一個「手腕到掌面」的距離，兩隻手才不會互相穿進去 / palms just touching, never inside each other */
       armIK(ken, 'Right', tmpB.copy(tmpA).add(v3(-(ken.handSize.Right.pMax + 0.004), rub, 0)), v3(-0.6, -1, -0.2), cold); armIK(ken, 'Left', tmpB.copy(tmpA).add(v3(ken.handSize.Left.pMax + 0.004, -rub, 0)), v3(0.6, -1, -0.2), cold);
       orientHand(ken, 'Right', v3(0.55, 0.45, 0.7), v3(1, 0, 0), cold); orientHand(ken, 'Left', v3(-0.55, 0.45, 0.7), v3(-1, 0, 0), cold);
       sl.facePoint(tmpA).add(v3(0, -0.86, 0.42)); const br = Math.sin(t * 2.2) * 0.03;
@@ -88,7 +85,7 @@ export async function setup({ S, tl }) {
     const L = t < CATCH ? letterAt(Math.max(t, DRIFT0)) : null;
     if (t >= POINT && t < CATCH + 0.3) {
       const k = ease.out(seg(t, POINT, POINT + 0.45)) * (1 - seg(t, CATCH, CATCH + 0.3)), tgt = L || P_CATCH;
-      const sh2 = sl.bones.LeftArm.getWorldPosition(tmpA), dir = tmpB.subVectors(tgt, sh2).normalize(); dir.z = Math.max(dir.z, 0.35); dir.y = Math.min(dir.y, 0.6); dir.normalize();
+      const sh2 = sl.bones.LeftArm.getWorldPosition(tmpA), dir = tmpB.subVectors(tgt, sh2).normalize(); /* Q 版的頭又寬又大、肩膀在頭底下：手臂往上抬會直接穿過頭 → 只能往外、往前指，稍微往上 / the big head sits right over the shoulder: point outward and forward, only slightly up */ dir.set(0.72, 0.22, 0.66).normalize();
       armIK(sl, 'Left', tmpC.copy(sh2).addScaledVector(dir, 0.95), v3(0.3, -1, 0), k); orientHand(sl, 'Left', dir, v3(0, -1, 0), k);
     }
     const reach = ease.io(seg(t, REACH0, CATCH)), bring = ease.io(seg(t, CATCH + 0.1, HOLD));
@@ -98,7 +95,7 @@ export async function setup({ S, tl }) {
     if (t < CATCH) { env.position.copy(L || L0); env.rotation.set(Math.sin(t * 5) * 0.5, t * 2.6, Math.cos(t * 4) * 0.35); }
     if (t >= REACH0) {
       // 接：右手伸到胸前、掌心朝上，信落在掌心上面 / catch: right hand out, palm up, the letter lands on top of it
-      armIK(ken, 'Right', P_CATCH, v3(-0.7, -0.6, -0.3), reach); orientHand(ken, 'Right', v3(0.1, 0.15, 1), v3(0, 1, 0), reach);
+      armIK(ken, 'Right', P_CATCH, v3(-0.35, -1, -0.2), reach); orientHand(ken, 'Right', v3(0.1, 0.15, 1), v3(0, 1, 0), reach);
       if (t >= CATCH) {
         const rp = ken.palm('Right', v3()), lift = Math.sin(Math.min(1, bring / 0.8) * Math.PI) * 0.3;   /* 換手時信先往前離開手（不往上，上面是下巴），手到位後才回來 / move the letter forward while the hands change grip, never up into the chin */
         env.position.copy(rp.add(v3(0.02, 0.18, 0.12))).lerp(holdC, bring); env.position.z += lift;
@@ -111,30 +108,18 @@ export async function setup({ S, tl }) {
     // the thumb stays on the back side; nothing passes through the paper.
     if (t >= CATCH) {
       const g = ease.io(seg(bring, 0.25, 0.8)), curl = seg(bring, 0.84, 1);
-      if (g > 0) { const q = env.quaternion, ex = v3(1, 0, 0).applyQuaternion(q), ey = v3(0, 1, 0).applyQuaternion(q), ez = v3(0, 0, 1).applyQuaternion(q);
-        for (const [side, sx] of [['Right', -1], ['Left', 1]]) {
-          const G = GRIP[side], w = env.position.clone().addScaledVector(ex, sx * (ENV_W / 2 + G.palm + 0.03)).addScaledVector(ez, ENV_T / 2 + G.fing + 0.04 - G.d2).addScaledVector(ey, -0.03);
-          armIK(ken, side, w, v3(sx * 0.7, -0.6, -0.3), g); orientHand(ken, side, ez, ex.clone().multiplyScalar(-sx), g); splayThumb(ken, side, 45 * g); curlFingers(ken, side, [0, 78 * curl, 0]); } }
-      /* 手到位後，信的位置改由兩隻手「實際在哪裡」決定（IK 伸不到完全準的位置，差 1–2 公分就會穿）：
-         左右＝兩個掌面中間（寬度微調到剛好卡在兩掌之間）、前後＝最靠後那根手指的第二指節再往後一個指頭厚度。
-         Once the hands are in place, the letter is fitted to where the hands really are (IK is never exact):
-         sideways between the two palm surfaces (width nudged to fit), front face just behind the rearmost second knuckle. */
-      if (g > 0.5) { const q = env.quaternion, ex = v3(1, 0, 0).applyQuaternion(q), ez = v3(0, 0, 1).applyQuaternion(q), fit = seg(g, 0.5, 1);
-        const rw = ken.bones.RightHand.getWorldPosition(v3()), lw = ken.bones.LeftHand.getWorldPosition(v3());
-        const a0 = rw.dot(ex) + GRIP.Right.palm + 0.012, b0 = lw.dot(ex) - GRIP.Left.palm - 0.012, sc = Math.max(0.8, Math.min(1.2, (b0 - a0) / ENV_W));
-        let zf = 1e9; for (const side of ['Right', 'Left']) for (const n of ['Index', 'Middle', 'Ring', 'Pinky']) zf = Math.min(zf, ken.bones[side + 'Hand' + n + '2'].getWorldPosition(tmpA).dot(ez));
-        const zc = zf - GRIP.Right.fing - 0.015 - ENV_T / 2, c = env.position;
-        c.addScaledVector(ex, ((a0 + b0) / 2 - c.dot(ex)) * fit).addScaledVector(ez, (zc - c.dot(ez)) * fit); env.scale.x = lerp(1, sc, fit); env.updateMatrixWorld(true); }
-      else env.scale.x = 1;
+      if (g > 0) { env.updateMatrixWorld(true); sideGrip(ken, env, ENVG, g, { spread: 0.1 * (1 - curl) }); }   /* 手先張開靠近、再合上；接觸用真正的頂點算（engine/hold.js）/ hands approach open, then close; contact from real vertices */
     }
     // 頭看哪裡 / where the heads look
-    if (t >= POINT - 0.2 && t < CATCH + 0.2) { const k = seg(t, POINT - 0.2, POINT + 0.3) * (1 - seg(t, CATCH - 0.1, CATCH + 0.2)), tgt = L || P_CATCH; ken.lookAt(tgt, k, 50); sl.lookAt(tgt, k, 50); }
+    if (t >= POINT - 0.2 && t < CATCH + 0.2) { const k = seg(t, POINT - 0.2, POINT + 0.3) * (1 - seg(t, CATCH - 0.1, CATCH + 0.2)), tgt = L || P_CATCH; ken.lookAt(tgt, k, 50); sl.lookAt(tgt, k * 0.8, 50); }
     if (t >= CATCH + 0.1 && t < REACT) { const k = seg(t, CATCH + 0.1, CATCH + 0.6) * (1 - seg(t, REACT - 0.3, REACT)); ken.lookAt(env.position, k, 38); sl.lookAt(env.position, k, 42); }
-    if (t >= REACT) { const k = ease.io(seg(t, REACT, REACT + 0.4)) * (1 - seg(t, REACT + 1.0, REACT + 1.4)); ken.lookAt(sl.facePoint(tmpA), k, 40); sl.lookAt(ken.facePoint(tmpB), k, 40); }
+    if (t >= NP_END) { const k = seg(t, NP_END + 0.5, NP_END + 0.9); ken.lookAt(sl.facePoint(tmpA), k, 40); sl.lookAt(ken.facePoint(tmpB), k, 40); }
+    else if (t >= REACT) { const k = ease.io(seg(t, REACT, REACT + 0.4)) * (1 - seg(t, REACT + 1.0, REACT + 1.4)); ken.lookAt(sl.facePoint(tmpA), k, 40); sl.lookAt(ken.facePoint(tmpB), k, 40); }
 
     // ---- 表情 / expressions ----
     const bk = blinkAt(t, 1), bs = blinkAt(t, 4);
-    if (t < POINT - 0.3) { kf.set({ eyes: 'squint', mouth: 'chatter', cold: true }); sf.set({ eyes: bs ? 'blink' : 'worried', mouth: 'o', cold: true }); }
+    if (t >= NP_END) { kf.set({ eyes: 'worried', mouth: 'frown' }); sf.set({ eyes: bs ? 'blink' : 'worried', mouth: 'o' }); }
+    else if (t < POINT - 0.3) { kf.set({ eyes: 'squint', mouth: 'chatter', cold: true }); sf.set({ eyes: bs ? 'blink' : 'worried', mouth: 'o', cold: true }); }
     else if (t < CATCH) { kf.set({ eyes: 'wide', mouth: 'o', cold: true }); sf.set({ eyes: 'wide', mouth: 'open', cold: true }); }
     else if (t < BEAT_L) { kf.set({ eyes: bk ? 'blink' : 'open', mouth: 'talk' }); sf.set({ eyes: bs ? 'blink' : 'open', mouth: 'o' }); }
     else if (t < REACT) { kf.set({ eyes: 'wide', mouth: 'o' }); sf.set({ eyes: 'wide', mouth: 'o' }); }
@@ -149,6 +134,69 @@ export async function setup({ S, tl }) {
     // 金色亮點跟在信後面 / sparkles trail the letter
     spk.forEach((m, i) => { const age = (i / spk.length) * 0.8, tt = t - age; m.visible = tt >= DRIFT0 && tt < CATCH + 0.25; if (!m.visible) return; m.position.copy(letterAt(tt)).add(v3(Math.sin(i * 7.1) * 0.16, -age * 0.5, Math.cos(i * 3.3) * 0.16)); m.material.opacity = 1 - age / 0.8; m.scale.setScalar(1.1 - age); });
     fall.update(t);
+  }
+
+
+  // ================= 第 3 句：信裡的回憶（北極）/ line 3: the memory inside the letter (North Pole) =================
+  const T3 = 20.6, NX = 300, NP_END = T3 + 7.2, SH3 = 2.9;
+  const np = new THREE.Group(); np.position.set(NX, 0, 0); scene.add(np);
+  const npGround = new THREE.Mesh(new THREE.BoxGeometry(120, 1, 120), new THREE.MeshStandardMaterial({ color: '#eef3fa', roughness: 1 })); npGround.position.y = -0.5; npGround.receiveShadow = true; npGround.name = 'terrain-np'; np.add(npGround);
+  for (const [x, z, h] of [[-7.5, -6, 7], [6.5, -7.5, 8], [-3, -11, 9], [10.5, -3.5, 6.5], [-12, -2.5, 7.5]]) { const t = await loadProp('../tripo/glb/pinetree.glb', h); t.position.set(x, 0, z); t.name = 'np-pine'; np.add(t); }
+  // 雪橇（程式方塊）：木板＋兩條滑軌 / a simple block sled: a plank on two runners
+  const sled = new THREE.Group(); sled.position.set(1.9, 0, 0.3); sled.name = 'sled'; np.add(sled);
+  { const wood = new THREE.MeshStandardMaterial({ color: '#8a5a33', roughness: 0.9 }), dark = new THREE.MeshStandardMaterial({ color: '#5d3a1f', roughness: 0.9 });
+    const add = (w, h, d, x, y, z, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; sled.add(b); };
+    add(2.6, 0.16, 1.4, 0, 0.42, 0, wood); for (const z of [-0.58, 0.58]) { add(3.0, 0.12, 0.14, 0.1, 0.06, z, dark); add(0.12, 0.3, 0.12, -0.9, 0.24, z, dark); add(0.12, 0.3, 0.12, 0.9, 0.24, z, dark); } }
+  const SLED_TOP = 0.5;
+  // 聖誕物品：禮物、襪子、星星、拐杖糖（和之後第 14、15 句同一批模型）/ the Christmas things (same models reused later)
+  const things = [];
+  { const gift = await loadProp('../tripo/glb/gift.glb', 0.95), star = await loadProp('../tripo/glb/star.glb', 0.75, { center: true }), cane = await loadProp('../tripo/glb/candycane.glb', 0.95, { center: true });
+    const sock = new THREE.Group(), sk = stocking(); sk.scale.setScalar(1.5); sk.position.y = 0.55; sock.add(sk);
+    const put = (obj, x, y, z, t0) => { obj.name = 'np-thing'; scene.add(obj); things.push({ obj, home: v3(NX + 1.9 + x, y, 0.3 + z), t0 }); };
+    put(gift, -0.72, SLED_TOP, 0.05, 2.65); put(sock, 0.02, SLED_TOP + 0.62, 0.3, 3.32); put(star, 0.52, SLED_TOP + 0.4, -0.3, 4.6); put(cane, 1.12, SLED_TOP + 0.5, 0.35, 3.99); }
+  const santa3 = await loadActor('Santa', '../tripo/glb/santa_rig.glb', SH3, ['idle', 'sad']); scene.add(santa3.root);
+  const nf = addFace(santa3, 'santa', SH3);
+  santa3.root.position.set(NX - 1.7, 0, 0.2); santa3.root.rotation.y = 0.3; santa3.play('idle', 0);
+  const sArm = santa3.bones.RightArm.getWorldPosition(v3()).distanceTo(santa3.bones.RightForeArm.getWorldPosition(v3())) + santa3.bones.RightForeArm.getWorldPosition(v3()).distanceTo(santa3.bones.RightHand.getWorldPosition(v3()));
+  // 大風雪：橫著飛的雪＋一團一團的白色雪塊從左邊壓過來 / the storm: sideways snow plus white cloud blocks sweeping in from the left
+  const storm = snow(scene, { count: 2600, box: [44, 16, 30], center: [NX, 0, 2], speed: 2.6, wind: 17, size: 0.1, opacity: 0.95 });
+  const clouds = Array.from({ length: 16 }, (_, i) => { const sz = 1.6 + (i * 37 % 10) * 0.16, m = new THREE.Mesh(new THREE.BoxGeometry(sz, sz * 0.8, sz), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.42, depthWrite: false, roughness: 1 })); m.name = 'sky-cloud'; scene.add(m); return m; });
+  const stormMark = new THREE.Mesh(new THREE.BoxGeometry(5.5, 5, 3), new THREE.MeshBasicMaterial({ visible: false })); stormMark.name = 'sky-stormmark'; scene.add(stormMark);
+  const CAM3 = v3(NX + 3.2, 2.2, 7.0), NEAR3 = v3(NX + 2.3, 2.35, 3.4), OUT3 = v3(NX + 14, 10, -1);   /* 飛過鏡頭前之後往右上遠處去（越飛越小），不朝鏡頭衝過來把畫面蓋住 / after passing the camera they fly up and away, never straight into the lens */
+  const stormX = (tau) => NX - 20 + Math.max(0, tau - 1.0) * 11;
+  let inNP = false;
+  function northPole(t) {
+    const tau = t - T3; inNP = t >= T3 && t < NP_END;
+    np.visible = santa3.root.visible = storm.points.visible = inNP; ken.root.visible = sl.root.visible = !inNP;
+    for (const th of things) th.obj.visible = inNP; for (const c of clouds) c.visible = false;
+    if (!inNP) return;
+    // ---- Santa ----
+    const sadW = 0.55 * seg(tau, 5.5, 6.1); santa3.root.position.set(NX - 1.7, 0, 0.2); santa3.root.rotation.y = 0.3;
+    santa3.play('idle', tau, { mix: { name: 'sad', t: tau, w: sadW } });
+    const panic = 1 - seg(tau, 2.45, 2.85);
+    if (panic > 0) for (const [side, sx] of [['Right', -1], ['Left', 1]]) {   /* Help!：兩手舉在胸前兩側、掌心朝前，上下急揮（手肘朝下，不靠近頭）/ both hands out in front, palms forward, shaking */
+      const sh = santa3.bones[side + 'Arm'].getWorldPosition(tmpA), tgt = tmpB.copy(sh).add(v3(sx * 0.3, 0.02 + Math.sin(tau * 15 + (sx > 0 ? 1.4 : 0)) * 0.1, 0.62).multiplyScalar(sArm));
+      armIK(santa3, side, tgt, v3(sx * 0.35, -1, -0.2), panic); orientHand(santa3, side, v3(sx * 0.15, 1, 0.25), v3(0, -0.1, 1), panic); }
+    const reach = ease.io(seg(tau, 2.6, 3.0)) * (1 - seg(tau, 5.2, 5.6));
+    if (reach > 0) { const sh = santa3.bones.LeftArm.getWorldPosition(tmpA), dir = tmpB.set(0.74, 0.24, 0.62).normalize();   /* 伸手想抓：往外往前、稍微往上（抬高會穿過頭）/ reaching out and forward, only slightly up */
+      armIK(santa3, 'Left', tmpC.copy(sh).addScaledVector(dir, sArm * 0.96), v3(0.3, -1, -0.2), reach); orientHand(santa3, 'Left', dir, v3(0, -1, 0), reach); }
+    // ---- 物品一個一個被吹走，飛過鏡頭前時放慢 / the things blow away one by one, slowing as they pass the camera ----
+    let flying = null;
+    for (const th of things) { const k = seg(tau, th.t0, th.t0 + 1.15), o = th.obj;
+      if (k <= 0) { o.position.copy(th.home); o.rotation.set(0, th === things[2] ? 0.3 : 0, 0); const tremble = seg(tau, 1.6, th.t0); o.position.x += Math.sin(tau * 31 + th.t0) * 0.02 * tremble; continue; }
+      const kk = k < 0.4 ? ease.out(k / 0.4) * 0.5 : k < 0.62 ? 0.5 + (k - 0.4) / 0.22 * 0.06 : 0.56 + ease.io((k - 0.62) / 0.38) * 0.44;
+      if (kk < 0.5) { o.position.lerpVectors(th.home, NEAR3, kk * 2); o.position.y += Math.sin(kk * 2 * Math.PI) * 0.5; } else o.position.lerpVectors(NEAR3, OUT3, (kk - 0.5) * 2);
+      o.rotation.set((tau - th.t0) * 2.2, (tau - th.t0) * 3.1, (tau - th.t0) * 1.3); o.visible = k < 1; if (k < 1) flying = o; }
+    // ---- 看哪裡、表情 / look and expression ----
+    if (tau >= 1.0 && tau < 2.7) santa3.lookAt(tmpA.set(stormX(tau) + 4, 3.2, 2), seg(tau, 1.0, 1.4) * (1 - seg(tau, 2.4, 2.7)), 45);
+    else if (tau >= 2.7 && tau < 5.5 && flying) santa3.lookAt(flying.position, seg(tau, 2.7, 3.0), 45);
+    else if (tau >= 5.6) santa3.lookAt(tmpA.set(NX + 1.9, 0.6, 0.3), seg(tau, 5.6, 6.2), 40);
+    nf.set({ eyes: tau < 2.7 ? 'wide' : tau < 5.5 ? 'worried' : blinkAt(tau, 7) ? 'blink' : 'worried' });
+    // ---- 風雪 / the storm ----
+    const st = seg(tau, 1.0, 2.2); storm.points.visible = tau >= 0.95; storm.update(t);
+    clouds.forEach((m, i) => { m.visible = tau >= 1.0 && tau < 6.4; if (!m.visible) return; const x = stormX(tau) - (i % 5) * 2.6 + Math.sin(i * 2.1) * 1.2; m.position.set(x, 1.2 + (i * 53 % 7) * 0.85, -4 + (i * 29 % 9) * 1.3); m.rotation.y = tau * 0.6 + i; m.material.opacity = 0.42 * (1 - seg(tau, 5.6, 6.4)); });
+    stormMark.position.set(Math.min(stormX(tau), NX - 4.5), 3.2, 0);
+    scene.fog.color.set('#eef3fa'); scene.fog.near = lerp(26, 6, st); scene.fog.far = lerp(110, 44, st);
   }
 
   // ---- 鏡頭 / camera ----
@@ -171,21 +219,36 @@ export async function setup({ S, tl }) {
     { t: BEAT_S, cam: (t) => { const c = env.position; return [v3(c.x + 0.12, c.y + 0.1, c.z + 0.95 - seg(t, BEAT_S, REACT) * 0.12), v3(c.x, c.y - 0.01, c.z)]; } },
     /* 兩人睜大眼睛互看 / wide-eyed, they look at each other */
     { t: REACT, cam: (t) => [v3(0.3, 1.8, Z_END + 3.5 - (t - REACT) * 0.1), v3(0.05, 1.6, Z_END)] },
+    /* 鏡頭推進信裡 / push into the letter */
+    { t: 19.9, cam: (t) => { const c = env.position, k = ease.io(seg(t, 19.9, T3)); return [v3(c.x + 0.3, c.y + 0.25, c.z + 2.0).lerp(v3(c.x, c.y + 0.02, c.z + 0.55), k), v3(c.x, c.y + 0.1 - k * 0.1, c.z)]; } },
+    /* Help!：Santa 和雪橇上的聖誕物品 / Santa beside the sled of Christmas things */
+    { t: T3, np: true, cam: (t) => [v3(NX + 0.5 - (t - T3) * 0.1, 2.4, 9.0), v3(NX + 0.1, 1.8, 0)] },
+    /* a big snowstorm：風雪從左邊壓過來 / the storm rolls in from the left */
+    { t: T3 + 1.0, np: true, cam: (t) => [v3(NX + 4.2, 1.7, 9.5 - (t - T3 - 1.0) * 0.2), v3(NX - 3.2, 2.9, -1)] },
+    /* blew … away：物品一個一個飛過鏡頭 / the things fly past the camera one by one */
+    { t: T3 + 2.6, np: true, cam: () => [CAM3.clone(), v3(NX + 1.6, 2.2, 0.5)] },
+    /* 空的雪橇，Santa 垂頭 / the empty sled, Santa hangs his head */
+    { t: T3 + 5.5, np: true, cam: (t) => [v3(NX + 0.3, 2.3, 7.8 - (t - T3 - 5.5) * 0.15), v3(NX - 0.2, 1.7, 0)] },
+    /* 回到兩人：擔心 / back to the children, worried */
+    { t: NP_END, cam: (t) => [v3(0.3, 1.9, Z_END + 4.3 - (t - NP_END) * 0.12), v3(0.05, 1.72, Z_END)] },
   ];
   function frame(t) {
     let sh = shots[0]; for (const s of shots) if (t >= s.t) sh = s;
-    act(t);
-    sun.target.position.set(0, 0, 0);
+    scene.fog.color.set('#dfe7f2'); scene.fog.near = 40; scene.fog.far = 130;
+    act(t); northPole(t);
+    const ox = inNP ? NX : 0; sun.position.set(ox - 22, 15, 24); sun.target.position.set(ox, 0, 0);
     const [p, l] = sh.cam(t); camera.position.copy(p); camera.lookAt(l); camera.fov = 36; camera.updateProjectionMatrix();
     sky.dome.position.copy(camera.position); scene.updateMatrixWorld(true);
   }
-  const beatObj = (label) => label === 'Ershui School' ? signMesh : label === 'a letter' ? env : label === 'Santa' ? sealMark : null;
-  const faces = () => [ken.facePoint(v3()), sl.facePoint(v3())];
+  const beatObj = (label) => label === 'Ershui School' ? signMesh : label === 'a letter' ? env : label === 'Santa' ? sealMark : label === 'a big snowstorm' ? stormMark : null;
+  const faces = () => inNP ? [santa3.facePoint(v3())] : [ken.facePoint(v3()), sl.facePoint(v3())];
   const avoidObjs = (t) => t >= DRIFT0 && t < REACT ? [env] : [];
   // 接觸檢查：信拿在胸前時，兩手都要碰到信 / contact check: both hands touch the letter while it is held
-  const noThrough = (t) => t >= CATCH - 0.05 ? [['Ken–信', ken, env, 0.006]] : [];
-  const debug = () => ({ GRIP, ENV_W, ENV_T });
-  const contacts = (t) => t >= HOLD + 0.1 ? [['Ken 右手–信', ken.proxy('RightHand'), env, 0.03], ['Ken 左手–信', ken.proxy('LeftHand'), env, 0.03]] : t >= CATCH && t < CATCH + 0.1 ? [['Ken 右手–信（接住）', ken.proxy('RightHand'), env, 0.05]] : [];
+  const noThrough = (t) => t >= CATCH - 0.05 && !inNP ? [['Ken–信', ken, env, 0.006]] : [];
+  const gaps = (t) => { if (!inNP) return []; const B = things.filter(th => th.obj.visible).map(th => new THREE.Box3().setFromObject(th.obj)), out = []; for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) if (B[i].intersectsBox(B[j])) { const x = B[i].clone().intersect(B[j]).getSize(v3()); out.push([`飛走的東西 ${i + 1}–${j + 1} 重疊`, Math.min(x.x, x.y, x.z), 0.05]); } return out; };
+  const debug = () => ({ ENVG, ENV_W, ENV_T });
+  const touch = (t) => !inNP && t >= HOLD + 0.1 ? [['Ken 右手碰到信', ken, 'Right', env], ['Ken 左手碰到信', ken, 'Left', env]] : [];
+  const contacts = (t) => inNP ? [] : t >= HOLD + 0.1 ? [['Ken 右手–信', ken.proxy('RightHand'), env, 0.03], ['Ken 左手–信', ken.proxy('LeftHand'), env, 0.03]] : t >= CATCH && t < CATCH + 0.1 ? [['Ken 右手–信（接住）', ken.proxy('RightHand'), env, 0.05]] : [];
   function thermometer(g, x, y, a) {
     if (a <= 0) return; g.save(); g.globalAlpha = a; const P = 10;
     g.fillStyle = '#1f2a5a'; g.fillRect(x - P, y - P, P * 5, P * 20); g.fillStyle = '#f4f8ff'; g.fillRect(x, y, P * 3, P * 16);
@@ -193,11 +256,26 @@ export async function setup({ S, tl }) {
     g.font = 'bold 50px "Comic Relief"'; g.lineWidth = 10; g.lineJoin = 'round'; g.strokeStyle = '#1f2a5a'; g.strokeText('cold!', x - 30, y + P * 22.5); g.fillStyle = '#9fd8ff'; g.fillText('cold!', x - 30, y + P * 22.5);
     g.restore();
   }
-  const overlay = (g, t) => { thermometer(g, 1660, 150, seg(t, 3.6, 3.9) * (1 - seg(t, 5.4, 5.7))); };
+  const scr = (p) => { const q = p.clone().project(camera); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
+  const overlay = (g, t) => {
+    thermometer(g, 1660, 150, seg(t, 3.6, 3.9) * (1 - seg(t, 5.4, 5.7)));
+    const tau = t - T3;
+    if (inNP) {
+      windLines(g, t, { a: seg(tau, 1.0, 1.5) * 0.8 * (1 - seg(tau, 5.7, 6.5)), speed: 1100, dir: 1 });
+      /* 箭頭：聖誕物品在這裡 → 被吹走了 / arrows: the Christmas things are here, then away they go */
+      const [px, py] = scr(v3(NX + 1.9, 1.5, 0.3));
+      arrow2d(g, px + 60, py - 330, px + 20, py - 120, { a: seg(tau, 0.25, 0.5) * (1 - seg(tau, 0.85, 1.0)), label: 'Christmas things' });
+      arrow2d(g, W * 0.46, H * 0.4, W * 0.86, H * 0.16, { a: seg(tau, 4.3, 4.6) * (1 - seg(tau, 5.3, 5.5)), label: 'away!', color: '#7fe0ff' });
+      /* 信紙邊框：表示這是信裡寫的事 / a letter-paper border marks this as what the letter says */
+      g.save(); g.lineJoin = 'round'; g.strokeStyle = '#fbf4e2'; g.lineWidth = 44; g.strokeRect(22, 22, W - 44, H - 44); g.strokeStyle = '#c4282c'; g.lineWidth = 6; g.strokeRect(46, 46, W - 92, H - 92); g.restore();
+    }
+    const fl = Math.max(Math.sin(seg(t, T3 - 0.3, T3 + 0.35) * Math.PI), Math.sin(seg(t, NP_END - 0.3, NP_END + 0.3) * Math.PI));
+    if (fl > 0.01) { g.save(); g.globalAlpha = fl; g.fillStyle = '#fffbe6'; g.fillRect(0, 0, W, H); g.restore(); }
+  };
   const santa = await loadActor('Santa', '../tripo/glb/santa_rig.glb', 1.9, ['idle']); santa.play('idle', 0.4);   /* 單字卡圖示用新的 Santa 模型 / the word card uses the new Santa model */
   const santaIcon = iconOf(renderer, santa.root, { yaw: 0.35, pitch: 0.1, dist: 1.45 });
   return {
-    dur: tl.dur, frame, faces, beatObj, overlay, avoidObjs, contacts, noThrough, debug,
+    dur: tl.dur, frame, faces, beatObj, overlay, avoidObjs, contacts, noThrough, gaps, touch, debug, rigged: () => inNP ? [santa3] : [ken, sl],
     cards: { Santa: santaIcon },
     title: (g, t) => {
       const a = clamp01(seg(t, 0.2, 0.8)) * (1 - seg(t, 2.6, 3.2)); if (a <= 0) return;

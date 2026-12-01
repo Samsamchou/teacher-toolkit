@@ -33,7 +33,7 @@ const clamp = (x) => Math.max(0, Math.min(1, x));
 
 // 單字卡出現的時間窗 / card windows: at the target word until 1.4 s after the line, plus beats with card
 const cards = [];
-for (const c of cues) { const m = c.m; if (m.target && sc.cards?.[m.target]) { const first = m.target.split(' ').slice(-1)[0]; cards.push({ word: m.target, t0: c.start + wordTime(m.words, first) - 0.15, t1: c.start + m.dur + 1.4 }); } }
+for (const c of cues) { const m = c.m; if (m.target && sc.cards?.[m.target]) { const first = m.target.split(' ').slice(-1)[0]; cards.push({ word: m.target, t0: c.start + wordTime(m.words, first) - 0.15, t1: Math.min(c.start + m.dur + 1.4, tl.cardEnd?.[m.target] ?? Infinity) }); } }   /* timeline.cardEnd：換鏡頭前先收掉字卡 / hide the card before a cut */
 /* 同一個字的卡片接得上就合併成一張 / merge a beat card into the line card of the same word */
 for (const b of beats) if (b.card && sc.cards?.[b.card]) { const same = cards.find(c => c.word === b.card && c.t1 >= b.t - 0.5); if (same) same.t1 = Math.max(same.t1, b.t + b.dur); else cards.push({ word: b.card, t0: b.t + 0.2, t1: b.t + b.dur }); }
 // 每個時間窗先試算，挑整段都不擋臉的角落 / choose the slot with the least face overlap over the whole window
@@ -64,7 +64,7 @@ function overlay(t, keep) {
   if (sc.overlay && !keep) sc.overlay(ov, t, S.camera);   /* 播影片時不畫 3D 對位的箭頭 / no 3D-anchored arrows over a clip */
   if (!keep) for (const b of beats) {
     const k = clamp((t - b.t) / 0.35) * clamp((b.t + b.dur - t) / 0.35);
-    if (k > 0 && sc.beatObj) { const o = sc.beatObj(b.label); if (o) spotlightFX(ov, screenBox(S.camera, o), k, t, b.label); }
+    if (k > 0 && sc.beatObj) { const o = sc.beatObj(b.label); if (o) spotlightFX(ov, screenBox(S.camera, o), k, t, b.label, b.side); }
   }
   for (const cw of cards) {
     if (t < cw.t0 || t >= cw.t1) continue;

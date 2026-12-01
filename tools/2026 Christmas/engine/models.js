@@ -29,3 +29,14 @@ export function splitByCentroid(mesh, groupOf) {
   for (const k in out) { const g = new THREE.BufferGeometry(); for (const n in geo.attributes) g.setAttribute(n, geo.attributes[n]); g.setIndex(out[k]); g.computeBoundingBox(); g.computeBoundingSphere(); res[k] = g; }
   return res;
 }
+
+// 開口背包：切掉掀開的蓋子和軟背帶，包口整個朝上打開（東西才能從上面放進去、不會穿過蓋子）；蓋子改成往後翻、垂在背面。
+// Open-top bag: the raised flap and loose straps are cut off so things can drop in from above; the flap hangs folded at the back.
+export async function openBag(scale = 1, tint = null, lid = '#e8792a', trim = '#24305e') {
+  const p = await loadProp('../tripo/glb/backpack.glb', 1); let mesh = null; p.traverse(o => { if (o.isMesh) mesh = o; });
+  const parts = splitByCentroid(mesh, (x, y, z) => (z > -0.118 && y < 0.625) ? 'body' : 'cut'); p.updateMatrixWorld(true);
+  const m = new THREE.Mesh(parts.body, mesh.material.clone()); m.applyMatrix4(mesh.matrixWorld); m.castShadow = true; m.receiveShadow = true; m.material.side = THREE.DoubleSide; if (tint) m.material.color.set(tint);
+  const inner = new THREE.Group(); inner.add(m); const box = (w, h, d, x, y, z, c) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 })); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; inner.add(b); };
+  box(0.56, 0.03, 0.06, 0, 0.6, -0.14, trim); box(0.56, 0.34, 0.04, 0, 0.42, -0.15, lid); box(0.56, 0.04, 0.05, 0, 0.25, -0.15, trim);
+  inner.scale.setScalar(scale); const g = new THREE.Group(); g.add(inner); return g;
+}

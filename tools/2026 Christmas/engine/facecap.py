@@ -17,7 +17,7 @@ with sync_playwright() as p:
         pg.wait_for_function('window.READY===true', timeout=120000)
         info = pg.evaluate('window.faceCap()'); png = pg.locator('#gl').screenshot()
         W = lambda px, py: (info['x0'] + px / 1920 * (info['x1'] - info['x0']), info['y1'] - py / 1080 * (info['y1'] - info['y0']))
-        PTS = {'ken': {'skin': (960, 700), 'skin2': (740, 880), 'eye': (800, 740), 'cheek': (765, 805), 'mouth': (960, 845), 'hl': (840, 665)}, 'shuiling': {'skin': (960, 800), 'skin2': (780, 940), 'eye': (835, 820), 'cheek': (785, 890), 'mouth': (957, 903), 'hl': (833, 768)}}.get(who, {})
+        PTS = {'ken': {'skin': (960, 700), 'skin2': (740, 880), 'eye': (800, 740), 'cheek': (765, 805), 'mouth': (960, 845), 'hl': (840, 665)}, 'shuiling': {'skin': (960, 800), 'skin2': (780, 940), 'eye': (835, 820), 'cheek': (785, 890), 'mouth': (957, 903), 'hl': (833, 768)}, 'santa': {'skin': (1000, 700), 'skin2': (760, 690), 'eye': (860, 758), 'beard': (1000, 800), 'nose': (1000, 880)}}.get(who, {})
         info['albedo'] = {k: pg.evaluate('([x,y]) => window.sampleAlbedo(x,y)', list(W(*v))) for k, v in PTS.items()}
         out = root / 'tripo' / 'face'; out.mkdir(exist_ok=True)
         Image.open(io.BytesIO(png)).convert('RGB').save(out / f'{who}-front.png'); (out / f'{who}-front.json').write_text(json.dumps(info)); print(who, info); pg.close()

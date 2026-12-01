@@ -11,7 +11,7 @@ const v3 = (...a) => new THREE.Vector3(...a);
 const seg = (t, a, b) => clamp01((t - a) / (b - a));
 const DESK_TOP = 13 * PX;
 
-function buildRoom(scene) {
+export function buildRoom(scene) {
   const CREAM = '#eee6d2';
   const wall = blockType({ all: (g) => { noisy(g, 16, 16, CREAM, 0.035, 401); } }, { key: 'cwall' });
   const wainscot = blockType({ all: (g) => { noisy(g, 16, 16, '#9bb7a0', 0.05, 402); px(g, 0, 0, '#7c9a82', 16, 1); } }, { key: 'cwains' });

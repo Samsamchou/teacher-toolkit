@@ -8,7 +8,7 @@ import { loadRigged, loadAnim, skinnedWorld, palmPos } from './rig.js';
 import { matte } from './models.js';
 const qe = (x, y, z) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x * Math.PI / 180, y * Math.PI / 180, z * Math.PI / 180));
 // 頭大手短：揮手、歡呼時上臂往外多轉，手才不會蓋住臉 / big head, short arms: swing the upper arms outward
-export const ANIM_FIX = { wave: { RightArm: qe(0, -50, 0) }, cheer: { RightArm: qe(0, -35, 0), LeftArm: qe(0, 35, 0) } };
+export const ANIM_FIX = { wave: { RightArm: qe(0, -50, 0) }, cheer: { RightArm: qe(0, -35, 0), LeftArm: qe(0, 35, 0) }, run: { RightArm: qe(0, 0, -20), LeftArm: qe(0, 0, 20) } };   /* run：上臂往外 20 度，擺手不碰頭 / arms out 20 degrees while running */
 const GROUPS = ['Head', 'Spine2', 'Spine1', 'Spine', 'Hips', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightArm', 'RightForeArm', 'RightHand', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'];
 const key = n => n.replace(/^mixamorig:?/, '');
 export async function loadActor(name, url, height, anims = ['idle'], { animDir = '../tripo/anim/' } = {}) {
@@ -57,9 +57,15 @@ export async function loadActor(name, url, height, anims = ['idle'], { animDir =
     ch.root.position.copy(keep[0]); ch.root.rotation.copy(keep[1]); return (hi - lo) * 2 / d; };
   // 頭轉向某個世界座標點（在 play 之後呼叫）；k＝0–1，最多轉 max 度 / turn the head toward a world point after play()
   const _f = new THREE.Vector3(), _d = new THREE.Vector3(), _q = new THREE.Quaternion(), _pw = new THREE.Quaternion(), _hw = new THREE.Quaternion(), _id = new THREE.Quaternion();
-  ch.lookAt = (point, k = 1, max = 45) => { const H = ch.bones.Head; H.updateWorldMatrix(true, false); ch.facePoint(_d); _f.set(0, 0, 1).applyQuaternion(ch.root.getWorldQuaternion(_q));
-    H.getWorldQuaternion(_hw); _f.set(0, 0, 1).applyQuaternion(_hw.clone().multiply(restHeadInv)); _d.subVectors(point, _d).normalize();
-    _q.setFromUnitVectors(_f, _d); const ang = 2 * Math.acos(Math.min(1, Math.abs(_q.w))), lim = max * Math.PI / 180; _q.slerpQuaternions(_id, _q, k * (ang > lim ? lim / ang : 1));
-    H.parent.getWorldQuaternion(_pw); H.quaternion.copy(_pw.invert().multiply(_q.multiply(_hw))); H.updateWorldMatrix(false, true); };
+  // 左右轉和上下抬分開算（角色自己的座標裡），頭不會歪；往下看最多 down 度——Q 版頭大，再低下巴就插進上臂、臉也看不到。
+  // 12/01：舊寫法 _q.slerpQuaternions(_id, _q, …) 會先把 _q 蓋成 _id，頭從來沒有轉過；改成這個寫法。
+  // Yaw and pitch are solved separately in the actor's own frame, so the head never rolls; looking down is limited (big head, short neck).
+  const _rq = new THREE.Quaternion(), _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion(), _e = new THREE.Euler(0, 0, 0, 'YXZ');
+  ch.lookAt = (point, k = 1, max = 45, down = 6, up = 16) => { if (k <= 0) return; const H = ch.bones.Head; ch.root.updateMatrixWorld(true); ch.facePoint(_d); ch.root.getWorldQuaternion(_rq); H.getWorldQuaternion(_hw); _q.copy(_rq).invert();
+    _f.set(0, 0, 1).applyQuaternion(_qa.copy(_hw).multiply(restHeadInv)).applyQuaternion(_q); _d.subVectors(point, _d).normalize().applyQuaternion(_q);
+    const r = Math.PI / 180, y0 = Math.atan2(_f.x, _f.z), p0 = Math.asin(Math.max(-1, Math.min(1, _f.y))), y1 = Math.max(-max * r, Math.min(max * r, Math.atan2(_d.x, _d.z))), p1 = Math.max(-down * r, Math.min(up * r, Math.asin(Math.max(-1, Math.min(1, _d.y)))));
+    const yN = y0 + (y1 - y0) * k, pN = p0 + (p1 - p0) * k; _qa.setFromEuler(_e.set(-pN, yN, 0, 'YXZ')); _qb.setFromEuler(_e.set(-p0, y0, 0, 'YXZ')).invert();
+    _qa.multiply(_qb); _qa.premultiply(_rq).multiply(_q);   /* 根座標的旋轉換成世界旋轉 / root-frame rotation -> world */
+    H.parent.getWorldQuaternion(_pw); H.quaternion.copy(_pw.invert().multiply(_qa.multiply(_hw))); H.updateWorldMatrix(false, true); };
   return ch;
 }

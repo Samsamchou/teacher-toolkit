@@ -176,6 +176,11 @@ export function splayThumb(ch, side, deg) {
   _ax.copy(ch.handRest[side].f).applyQuaternion(_q0).normalize(); _cq.setFromAxisAngle(_ax, (side === 'Right' ? 1 : -1) * deg * Math.PI / 180   /* 左右手是鏡像，轉向相反 / mirrored hands turn opposite ways */); b.parent.getWorldQuaternion(_cp); b.getWorldQuaternion(_cb);
   b.quaternion.copy(_cp.invert().multiply(_cq.multiply(_cb))); b.updateWorldMatrix(false, true);
 }
+// 把一根骨頭繞世界軸多轉 rad 弧度（例如脊椎往旁邊彎），在 play() 之後、IK 之前呼叫 / rotate a bone about a world axis after play()
+export function bend(ch, name, axis, rad) {
+  const b = ch.bones[name]; if (!b || !rad) return; b.updateWorldMatrix(true, false); _cq.setFromAxisAngle(_ax.copy(axis).normalize(), rad); b.parent.getWorldQuaternion(_cp); b.getWorldQuaternion(_cb);
+  b.quaternion.copy(_cp.invert().multiply(_cq.multiply(_cb))); b.updateWorldMatrix(false, true);
+}
 // 掌心的世界位置（手腕和中指根的中間，再往掌心方向一點點）
 export function palmPos(ch, side, out = new THREE.Vector3()) {
   const Hd = ch.bones[side + 'Hand'], M = ch.bones[side + 'HandMiddle1']; Hd.updateWorldMatrix(true, true);

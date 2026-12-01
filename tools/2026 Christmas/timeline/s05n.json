@@ -1,0 +1,16 @@
+{
+  "scene": "s05n",
+  "title": "Scene 5 · The Snowy Forest (12/01 new storyboard, lines 13–15)",
+  "dur": 18.6,
+  "cues": [ {"id": "L13", "start": 0.4}, {"id": "L14", "start": 6.6}, {"id": "L15", "start": 12.0} ],
+  "beats": [
+    {"t": 15.3, "dur": 1.4, "label": "a gift", "side": "left", "card": "a gift"},
+    {"t": 16.8, "dur": 1.6, "label": "a red ribbon", "side": "left"}
+  ],
+  "music": {"vol_db": -18, "mood": "musicbox"},
+  "sfx": [
+    {"t": 0.0, "type": "wind", "dur": 6.4, "db": -17}, {"t": 6.4, "type": "wind", "dur": 12.0, "db": -28},
+    {"t": 8.5, "type": "sparkle", "db": -22}, {"t": 11.6, "type": "paper", "db": -20}, {"t": 12.06, "type": "paper", "db": -20}, {"t": 12.52, "type": "paper", "db": -20}, {"t": 12.98, "type": "paper", "db": -20}, {"t": 13.44, "type": "paper", "db": -20}, {"t": 15.0, "type": "sparkle", "db": -16}
+  ],
+  "clips": []
+}
