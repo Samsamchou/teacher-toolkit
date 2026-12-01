@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#e6e8ec}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../how-do-you-go/physical-v14/vendor/package/build/three.module.js","three/addons/":"../../how-do-you-go/physical-v14/vendor/package/examples/jsm/"}}</script>
+<canvas id="c"></canvas>
+<script type="module">
+// animtest.html?m=KT&yaw=0.5 — 一個骨架人物 × 每個動作各抽 6 格（列＝動作，欄＝時間），檢查轉套後的動作。
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { loadAnimGLB, loadRigged } from '../3d/engine/rig.js';
+const P = new URLSearchParams(location.search), name = P.get('m') || 'KT', yaw = +(P.get('yaw') || 0);
+const ANIMS = (P.get('a') || '0,1,2').split(','), N = 10;
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.toneMapping = THREE.ACESFilmicToneMapping; r.autoClear = false;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new THREE.DirectionalLight('#fff', 1.6); sun.position.set(2, 4, 5); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshStandardMaterial({ color: '#c9ced6' })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const cam = new THREE.PerspectiveCamera(26, (W / N) / (H / ANIMS.length), .1, 100);
+cam.position.set(0, .95, +(P.get('d')||4.1)); cam.lookAt(0, .72, 0);
+const ch = await loadRigged(`../models/${name}.glb`, 1.45); scene.add(ch.obj); ch.obj.rotation.y = yaw;
+const out = +(P.get('out') || 0);   // 揮手的右上臂往外多張幾度
+const outY = +(P.get('outy') || 0), E = new THREE.Euler(0, -outY * Math.PI / 180, -out * Math.PI / 180, 'YZX');
+const CO = +(P.get('cout') || 35) * Math.PI / 180;
+const EXTRA = { wave: { RightArm: new THREE.Quaternion().setFromEuler(E) },
+  cheer: { RightArm: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -CO, 0)), LeftArm: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, CO, 0)) } };
+const MIXSAD = P.get('sadmix');   // sad 和 idle 混合（0–1，sad 的比例）
+for (const a of ANIMS) ch.bake(a, await loadAnimGLB('../models/anim/'+(P.get('g')||'batch1-kpt')+'.glb', +a));
+r.setClearColor('#e6e8ec'); r.clear();
+const cw = W / N, rh = H / ANIMS.length;
+ANIMS.forEach((a, j) => {
+  const dur = ch.clips[a].duration;
+  for (let i = 0; i < N; i++) {
+    if (a === 'sad' && MIXSAD) ch.play('idle', dur * i / N, { mix: { name: 'sad', t: dur * i / N, w: +MIXSAD } }); else ch.play(a, dur * i / N, { loop: false });
+    r.setViewport(i * cw, H - (j + 1) * rh, cw, rh); r.setScissor(i * cw, H - (j + 1) * rh, cw, rh); r.setScissorTest(true);
+    r.render(scene, cam);
+  }
+});
+window.READY = true;
+</script>

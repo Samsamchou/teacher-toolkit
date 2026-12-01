@@ -23,6 +23,22 @@ export function loadAnim(url) {
   return _src[url];
 }
 
+// Tripo AI Animation 的 GLB（一個檔可有多段動作）：i＝第幾段。骨架和 Mixamo 同名，回傳和 loadAnim 同一種物件
+export function loadAnimGLB(url, i = 0) {
+  const k = url + '#' + i;
+  if (!_src[k]) _src[k] = new GLTFLoader().loadAsync(url).then(g => {
+    const root = g.scene; let sk = null; root.traverse(o => { if (o.isSkinnedMesh && !sk) sk = o.skeleton; });
+    const clip = g.animations[i], mixer = new THREE.AnimationMixer(root);
+    sk.pose(); root.updateWorldMatrix(true, true);
+    const bones = {}, rest = {};
+    for (const b of sk.bones) { bones[key(b.name)] = b; rest[key(b.name)] = b.getWorldQuaternion(new THREE.Quaternion()); }
+    const hipRest = bones.Hips.getWorldPosition(new THREE.Vector3());
+    mixer.clipAction(clip).play();
+    return { root, bones, rest, hipRest, clip, mixer };
+  });
+  return _src[k];
+}
+
 // 目標人物：回傳 { obj（已縮放到 height、腳底在 y=0）, bones, play(name, t), layer(fn) }
 export async function loadRigged(url, height = 1.45) {
   const gltf = await new GLTFLoader().loadAsync(url), inner = gltf.scene;

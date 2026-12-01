@@ -1,0 +1,50 @@
+P01|a wooden photo frame standing upright with its stand, front three-quarter view, light oak wood frame, landscape; the picture area is a completely blank pale grey panel
+P02|a plain modern smartphone, matte dark navy body, rounded corners, switched-off plain black screen, no buttons icons, no camera brand, upright front three-quarter view
+P03|a child-friendly forehead thermometer (infrared, pistol-grip shape, white and mint green body, small blank dark display), three-quarter view
+P04|a Taiwanese elementary school student's backpack, blue and navy, two shoulder straps, front pocket, side pocket, empty of charms, three-quarter front view
+R01|a child's single bed frame with a white mattress, light oak wood low headboard, no pillow, no blanket, three-quarter view from slightly above
+R02|one soft white and pale-blue pillow, slightly dented in the middle, three-quarter view
+R03|a small light oak bedside table with one drawer and one open shelf, three-quarter view
+R04|a small bedside table lamp with a round cream fabric shade and a pale wood base, lamp off, three-quarter view
+R05|a child's study desk, light oak top, two drawers on one side, empty top, three-quarter view
+R06|a child's wooden desk chair with a blue seat cushion, no wheels, three-quarter view
+R07|a low light-oak bookcase full of children's books with plain coloured spines, two small toy blocks, three-quarter view
+R08|a pair of blue window curtains hanging from a wooden rod, drawn open to both sides, soft vertical folds, front view, nothing behind them
+R09|a round wall clock with a pale wood rim and a completely blank white face, no numbers, no hands, front three-quarter view
+R10|a Taiwanese elementary school student desk: light wood top, grey steel legs, open drawer compartment under the top, three-quarter view
+R11|a Taiwanese elementary school student chair: light wood seat and back, grey steel legs, three-quarter view
+R12|a classroom cubby storage cabinet, light wood, 3 rows by 4 columns of open square cubbies, a few plain coloured school bags and hats inside, front three-quarter view
+R13|a low classroom library shelf, light wood, full of picture books with plain coloured covers, two baskets, three-quarter view
+R14|a white classroom ceiling fan with four blades and a short downrod, seen from slightly below
+O01|a three-storey narrow Taiwanese townhouse, cream tiled front, small balcony, flat roof, wooden front door on the ground floor with two stone steps, evening neutral light, three-quarter view
+O02|a two-storey Taiwanese house with a red-brown pitched tile roof, pale yellow walls, front door with two steps, wide window beside the door, three-quarter view
+O03|a three-storey Taiwanese townhouse with light grey stone front, blue window frames, roof terrace with a small water tank, three-quarter view
+O04|a one-storey traditional Taiwanese red-brick house with a dark tile roof, wooden door and two windows, three-quarter view
+O05|a two-storey Taiwanese house with mint green walls, white balcony railing, small awning above the door, potted plants beside the door, three-quarter view
+P05|a pair of child's skipping-rope handles only, two identical chunky red and yellow handles side by side with a small gap, no rope, three-quarter view
+P06|a child's ceramic milk mug, cream white with a wide pale yellow band, one round handle, filled with white milk, three-quarter view from slightly above
+P07|a chunky toy-like instant camera, pale mint body, big round lens, front photo slot, plain with no brand, three-quarter front view
+P08|an open pencil case box, hinged lid standing open behind, blue outside, inside with three pencils, an eraser and several small folded coloured paper notes, three-quarter view from above
+P09|a plain child's tablet computer with a soft yellow protective bumper case, switched-off plain black screen, no buttons icons, upright front three-quarter view
+P10|one closed brown cardboard moving box with two hand holes on the sides and a strip of plain tape on top, three-quarter view
+P11|a child's carry-on suitcase on four wheels, teal hard shell with vertical ridges, telescopic handle pulled up, standing upright, three-quarter view
+R15|a Taiwanese classroom teacher's lectern desk, light wood top and panelled front, three-quarter front view
+R16|a classroom globe on a wooden stand, stylised blue oceans and green land, three-quarter view
+R17|a stack of three brown cardboard moving boxes of different sizes, neatly stacked, plain tape, three-quarter view
+R18|a small low round wooden tea table with four short legs, light wood, three-quarter view
+R19|a slim floor lamp with a pale wood tripod base and a cream fabric shade, lamp off, full height, three-quarter view
+R20|one rolled-up rug lying on the floor, sand-coloured with a simple blue border visible at the roll end, three-quarter view
+O06|a Taiwanese elementary school building, three storeys, long cream and terracotta facade with open corridors and railings, rows of classroom windows, central entrance with steps, a clean roof line, three-quarter view
+O07|a small family sedan car, rounded friendly shape, soft silver-blue, all doors closed, no driver, plain blank licence plates, no badges, three-quarter front view
+O08|a small moving truck with a plain white cargo box and a blue cab, no driver, plain blank licence plates, no text, three-quarter front view
+P12|a small round woven bamboo gift basket with a handle, filled with wrapped coconut sweets and two dragon fruits, plain paper wraps, three-quarter view
+V01|a traditional southern Vietnamese wooden platform bed (bo van): three thick polished dark-brown solid planks side by side resting on two low carved wooden trestles, flat top, no mattress, no headboard, three-quarter view from slightly above
+V02|a simple old dark-brown wooden sideboard cabinet with two doors and two drawers, rural southern Vietnamese home style, three-quarter view
+V03|a standing electric fan, pale turquoise blades and cage, slim white pole, round base, no brand, three-quarter view
+V04|a tiny low wooden stool with a plain rectangular seat and four short legs, hand-made rural Vietnamese style, three-quarter view
+V05|a simple ceramic teapot with four small handle-less teacups on a round wooden tray, white with a thin blue line, three-quarter view from slightly above
+V06|a Vietnamese conical palm-leaf hat (non la), pale straw colour, with a soft plain chin ribbon, resting on its rim, three-quarter view
+V07|a southern Vietnamese market fruit display: five round low woven bamboo trays grouped together on a low mat, heaped with mangoes, dragon fruits, rambutans, bananas and green pomelos, three-quarter view from above
+V08|a southern Vietnamese market vegetable display: five round low woven bamboo trays grouped together on a low mat, heaped with morning glory bundles, cucumbers, tomatoes, limes and herbs, three-quarter view from above
+V09|a simple old-style upright bicycle with a front wire basket and a rear rack, dark green, plain, kickstand down, full side three-quarter view
+V10|a narrow wooden Mekong delta rowing sampan, weathered brown planks, long and slim with gently upturned pointed ends, two flat plank seats, one wooden oar lying inside, three-quarter view from above

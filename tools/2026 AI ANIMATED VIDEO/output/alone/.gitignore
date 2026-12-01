@@ -20,3 +20,5 @@ planning/01-逐句分析表.html
 src/build_table.py
 3d/scenes/*.bak
 3d/fonts/
+planning/03-v4動作表與建模清單.*
+characters/props/

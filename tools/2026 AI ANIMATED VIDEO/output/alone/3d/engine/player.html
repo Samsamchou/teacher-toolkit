@@ -42,7 +42,7 @@ function paperStrip(c, parts, zh, y = 1080 - 84 - 156) {   // 老師 11/15：字
 function popWord(c, word, k) {
   if (k <= 0 || k >= 1) return; const inn = Math.min(1, k / .18), out = k > .78 ? 1 - (k - .78) / .22 : 1;
   const s = (inn < 1 ? .4 + .75 * Math.sin(inn * Math.PI * .5) * (1 + .18 * Math.sin(inn * Math.PI)) : 1) * (.96 + .04 * out);
-  c.save(); c.globalAlpha = out; c.translate(470, 110); c.scale(s, s); c.rotate(-.03);
+  c.save(); c.globalAlpha = out; c.translate(...(S.pop ? S.pop(window._st || 0) : [470, 110])); c.scale(s, s); c.rotate(-.03);
   c.font = '800 96px "Comic Relief","Comic Sans MS",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.lineJoin = 'round'; c.lineWidth = 14; c.strokeStyle = 'rgba(40,24,30,.85)'; c.strokeText(word, 0, 0);
   c.fillStyle = '#fff4d8'; c.fillText(word, 0, 0); c.restore();
@@ -73,6 +73,6 @@ async function aiFrame(st) {
 }
 function aiDip(st) { for (const a of AI) for (const e of [a.t0, a.t1]) { const d = Math.abs(st - e); if (d < .15) { ov.fillStyle = `rgba(0,0,0,${(1 - d / .15) * .85})`; ov.fillRect(0, 0, 1920, 1080); } } }
 window.renderFrame = async t => { const st0 = t + S.songStart; await aiFrame(st0); window._r(t); aiDip(st0); };
-window._r = t => { const st = t + S.songStart; window.SHOT_SHIFT = (nosub || nocard) ? null : shotShift; S.frame(t, st); subs(st); if (!nosub && !nocard) drawCards(ov, st, { gray: S.cardGray ? S.cardGray(st) : 0 }); if (S.overlay) S.overlay(ov, t, st); };
+window._r = t => { const st = t + S.songStart; window._st = st; window.SHOT_SHIFT = (nosub || nocard) ? null : shotShift; S.frame(t, st); subs(st); if (!nosub && !nocard) drawCards(ov, st, { gray: S.cardGray ? S.cardGray(st) : 0 }); if (S.overlay) S.overlay(ov, t, st); };
 window.READY = true;
 </script>

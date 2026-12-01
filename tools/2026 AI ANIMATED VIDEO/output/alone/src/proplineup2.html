@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#e6e7ea}canvas{display:block}.t{position:absolute;font:700 20px 'Microsoft JhengHei';color:#223}</style>
+<script type="importmap">{"imports":{"three":"../../how-do-you-go/physical-v14/vendor/package/build/three.module.js","three/addons/":"../../how-do-you-go/physical-v14/vendor/package/examples/jsm/"}}</script>
+<canvas id="c"></canvas><script type="module">
+// 道具排排站：每格左＝正面 3/4，右＝背面 3/4；標題附尺寸比例（寬:高:深）
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const K='P05 跳繩握把,P06 牛奶杯,P07 拍立得,P08 鉛筆盒,P09 平板,P10 紙箱,P11 行李箱,P12 伴手禮,R15 講桌,R16 地球儀,R17 紙箱堆,R18 矮桌,R19 落地燈,R20 捲地毯,O06 校舍,O07 轎車,O08 貨車,V01 木板床,V02 木櫃,V03 立扇,V04 木矮凳,V05 茶壺茶杯,V06 斗笠,V07 水果攤,V08 蔬菜攤,V09 腳踏車,V10 小木船'.split(',');
+const C=7,R=4,W=innerWidth,H=innerHeight,cw=W/C,ch=H/R;
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.toneMapping=THREE.ACESFilmicToneMapping;r.setScissorTest(true);
+const sc=new THREE.Scene();sc.background=new THREE.Color('#e6e7ea');sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const s=new THREE.DirectionalLight('#fff',1.5);s.position.set(2,4,5);sc.add(s);
+const L=new GLTFLoader();window.INFO={};
+for(let i=0;i<K.length;i++){const [n]=K[i].split(' ');const g=(await L.loadAsync(`../models/props/${n}.glb`)).scene;
+ const b=new THREE.Box3().setFromObject(g,true),z=b.getSize(new THREE.Vector3()),m=b.getCenter(new THREE.Vector3()),k=1/z.length();g.scale.setScalar(k);g.position.copy(m).multiplyScalar(-k);const p=new THREE.Group();p.add(g);sc.add(p);
+ let mt=[];g.traverse(o=>{if(o.isMesh)mt.push([o.material.metalness,!!o.material.metalnessMap,!!o.material.normalMap])});INFO[n]=[z.x.toFixed(2),z.y.toFixed(2),z.z.toFixed(2),JSON.stringify(mt)];
+ const x0=(i%C)*cw,y0=Math.floor(i/C)*ch;
+ for(const [j,y] of [[0,-.6],[1,Math.PI-.6]]){p.rotation.y=y;const cam=new THREE.PerspectiveCamera(22,(cw/2)/(ch-26),.1,20);cam.position.set(0,.7,3.6);cam.lookAt(0,0,0);
+  r.setViewport(x0+j*cw/2,H-y0-ch,cw/2,ch-26);r.setScissor(x0+j*cw/2,H-y0-ch,cw/2,ch-26);r.render(sc,cam);}
+ sc.remove(p);const d=document.createElement('div');d.className='t';d.style.left=x0+8+'px';d.style.top=y0+'px';d.textContent=K[i]+'　'+INFO[n].slice(0,3).join(':');document.body.append(d);}
+window.FACE=INFO;window.READY=true;
+</script>
