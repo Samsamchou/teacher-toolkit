@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:CR;font-weight:400;src:url("../../../../monster-in-my-mind-site/public/world-routines/fonts/ComicRelief-Regular.ttf")}
+@font-face{font-family:CR;font-weight:700;src:url("../../../../monster-in-my-mind-site/public/world-routines/fonts/ComicRelief-Bold.ttf")}
+html,body{margin:0}body{width:1920px;height:1080px;overflow:hidden;font-family:CR,"Microsoft JhengHei",sans-serif;font-weight:700;color:#2b1a55;position:relative}
+.map{position:absolute;inset:0;background:url("../../web/art/world_map.jpg") center/cover}
+.card{position:absolute;left:36px;right:36px;top:58px;height:826px;background:rgba(255,253,238,.95);border-radius:52px;box-shadow:0 14px 30px #0005}
+.ch{position:absolute;bottom:24px;height:650px;filter:drop-shadow(0 10px 8px #0004)}
+.ch.l{left:22px}.ch.r{right:22px}
+.mid{position:absolute;left:372px;right:372px;top:66px;bottom:40px;display:flex;flex-direction:column;gap:38px;justify-content:center}
+.b{border-radius:34px;border:8px solid;padding:30px 40px;line-height:1.35;white-space:nowrap}
+.me{background:#e6faf5;border-color:#6fd0c3;font-size:58px}
+.me .s{width:78px;height:78px;border-radius:50%;border:5px solid #f39c34;background:#fff4d6;display:inline-flex;align-items:center;justify-content:center;font-size:40px;vertical-align:middle;margin-left:14px}
+.me small{display:block;font-size:36px;color:#b2470d;margin-top:12px}
+.you{background:#fff8e3;border-color:#f0bb14;text-align:right;font-size:58px}
+.you b{color:#e2330d;letter-spacing:.02em;white-space:nowrap}
+.you small{display:block;font-size:36px;font-weight:400;margin-top:8px}
+.where{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:linear-gradient(#ffcf5c,#f39c34);border:5px solid #fff;border-radius:999px;padding:4px 40px 8px;font-size:42px;color:#4a2400;box-shadow:0 6px 0 #c76a1c;white-space:nowrap}
+.scene{position:absolute;inset:0;background-size:cover;background-position:center bottom}
+.strip{position:absolute;left:36px;right:36px;top:16px;background:rgba(255,255,255,.95);border-radius:34px;border:6px solid #6fd0c3;padding:8px 30px 10px;box-shadow:0 8px 20px #0004;display:flex;align-items:center;gap:24px}
+.strip .t{flex:1;font-size:48px;line-height:1.36;white-space:nowrap}.strip .t i{font-style:normal;color:#e2330d}
+.clk{flex:0 0 auto;display:flex;align-items:center;gap:16px}
+.dg{background:#1d1730;border:6px solid #f39c34;border-radius:20px;color:#ff5a6e;font:700 48px Consolas,monospace;padding:4px 14px}
+</style></head><body><script>
+const P=new URLSearchParams(location.search),K=P.get('kind'),D=JSON.parse(P.get('d'));
+const L=(x,y,a,r,w,c)=>`<line x1="${x}" y1="${y}" x2="${x+Math.sin(a)*r}" y2="${y-Math.cos(a)*r}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function analog(code,s){const h=+code.slice(0,2)%12,m=+code.slice(2),c=95,r=87;let t=`<circle cx="${c}" cy="${c}" r="${r}" fill="#fff" stroke="#f39c34" stroke-width="10"/>`;
+ for(let i=1;i<=12;i++){const a=i/12*6.28319;t+=`<text x="${c+Math.sin(a)*(r-21)}" y="${c-Math.cos(a)*(r-22)+8}" font-size="24" font-weight="700" text-anchor="middle" font-family="CR" fill="#2b2140">${i}</text>`}
+ t+=L(c,c,(h+m/60)/12*6.28319,r*.38,10,'#e2483d')+L(c,c,m/60*6.28319,r*.58,7,'#1f9e8f')+`<circle cx="${c}" cy="${c}" r="7" fill="#2b2140"/>`;
+ return `<svg width="${s}" height="${s}" viewBox="0 0 190 190">${t}</svg>`}
+if(K==='open'||K==='guess'){document.body.innerHTML=`<div class="map"></div><div class="card"><img class="ch l" src="../../web/art3d/hero_boy.png"><img class="ch r" src="../images/cut-${D.id}.png">
+<div class="mid"><div class="b me">${D.q}<small>${K==='open'?'🔊 Listen first 先聽問句':'🗣 Ask together 全班一起問'}</small></div>
+<div class="b you">${D.stem} <b>? ? : ? ?</b>${K==='open'?'<br>Solve my puzzle!<small>解開我的謎題就知道！</small>':'<small>謎題的 4 個數字是什麼？請說出整句！</small>'}</div></div></div><div class="where">Station ${D.n} · ${D.country.replace('the ','')}</div>`}
+if(K==='title'){document.body.innerHTML=`<div class="map"></div><div class="card" style="top:150px;height:700px"><img class="ch l" style="height:600px" src="../../web/art3d/hero_boy.png"><img class="ch r" style="height:600px" src="../../web/art3d/hero_girl.png">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.35"><div style="font-size:62px;color:#b2470d">World Routines Trip</div><div style="font-size:84px">What time do you <span style="color:#e2330d">___</span>?<br>I <span style="color:#e2330d">___</span> at <span style="color:#e2330d">___</span>.</div><div style="font-size:42px;color:#1f7f73;margin-top:16px">HWG7 Unit 4 · 6 stations</div></div></div>`}
+if(K==='pass'){const h=(+D.code.slice(0,2)+11)%12+1;document.body.innerHTML=`<div class="scene" style="background-image:url('../images/scene-${D.id}.png')"></div>
+<div class="strip"><div class="t">${D.pass[0].replace(/ at (.*)\./,' at <i>$1</i>.')}<br>${D.pass.slice(1).join(' ')}</div><div class="clk"><div class="dg">${h}:${D.code.slice(2)}</div>${analog(D.code,150)}</div></div>`}
+</script></body></html>

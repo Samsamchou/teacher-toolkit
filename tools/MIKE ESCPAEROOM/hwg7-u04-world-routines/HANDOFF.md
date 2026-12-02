@@ -565,3 +565,5 @@ Tripo：老師 11/19 說已儲值（分批），新餘額還沒讀，下一批�
 - 程式：functions/portal-delete.mjs（共用）、routines.mjs（routineDelete／routineDeleteLog）、safari.mjs（safariDelete／safariDeleteLog）、app/components/StudentDelete.tsx。測試 60/60。
 - 部署：比對線上 monsterPortal 原始碼只差本次改動 → functions:monsterPortal＋hosting（cleanup policy 舊錯誤讓 hosting 沒發布，再單獨部署 hosting 一次）。
 - 待老師：正式站親手刪測試學號 50199（Safari 501 班）驗收；iPad 長按實機未試。
+
+- ✅ 2026-12-01 Wayground 課前示範版 6 站（50 張）老師定案，未發布、未 commit。看 `wayground-demo/HANDOFF.md`。

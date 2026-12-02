@@ -1,0 +1,8 @@
+{"stations":[
+{"id":"australia","country":"Australia","voice":"girl","ref":"australia_girl","q":"What time do you get up?","stem":"I get up at","code":"0720","puzzle":"mirror","pass":["I get up at seven twenty.","I eat toast with Vegemite.","Then I ride my bike to school."]},
+{"id":"japan","country":"Japan","voice":"girl","ref":"japan_girl","q":"What time do you have breakfast?","stem":"I have breakfast at","code":"0650","puzzle":"shape","pass":["I have breakfast at six fifty.","I eat rice and eggs.","Then I walk to school with my friends."]},
+{"id":"spain","country":"Spain","voice":"boy","ref":"spain_boy","q":"What time do you go to school?","stem":"I go to school at","code":"0840","puzzle":"homo","pass":["I go to school at eight forty.","I walk to school with my dad.","School starts at 9:00."]},
+{"id":"singapore","country":"Singapore","voice":"boy","ref":"singapore_boy","q":"What time do you have lunch?","stem":"I have lunch at","code":"1345","puzzle":"seg","pass":["I have lunch at one forty-five.","School ends at 1:30.","I eat chicken rice with my grandma."]},
+{"id":"uk","country":"the UK","voice":"girl","ref":"uk_girl","q":"What time do you take a shower?","stem":"I take a shower at","code":"1925","puzzle":"utopia","pass":["I take a shower at seven twenty-five.","I put on my pajamas.","Then I drink warm milk."]},
+{"id":"usa","country":"the USA","voice":"boy","ref":"usa_boy","q":"What time do you go to bed?","stem":"I go to bed at","code":"2050","puzzle":"keypad","pass":["I go to bed at eight fifty.","My mom reads me a story.","Good night!"]}
+]}
