@@ -673,5 +673,19 @@
    "balance_before": 15575,
    "balance_after": 15555
   }
+ ],
+ "2026-12-03 There is/are grammar film: felt Ken (teacher approved 75)": [
+  {
+   "item": "ken_felt T-pose (grammar-film/refs/tpose_ken.png): Image to Model H3.1, task 4a6802b8-49a2-45c9-a78b-d095f1aee1ee, 29,414 faces",
+   "points": 55,
+   "balance_before": 10515,
+   "balance_after": 10460
+  },
+  {
+   "item": "ken_felt Auto Rig Humanoid Mixamo -> hwg5-u04-safari-count/grammar-film/models/ken_felt.glb",
+   "points": 20,
+   "balance_before": 10460,
+   "balance_after": 10440
+  }
  ]
 }

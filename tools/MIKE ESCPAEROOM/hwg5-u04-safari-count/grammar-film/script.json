@@ -1,0 +1,296 @@
+{
+ "note": "HWG5 U04 There is / There are grammar film (rdq/RDQ-spec-hwg5-u04-there-is-are-grammar-film-20261202.md, confirmed 12/02). Lines marked fixed come from the teacher's reference sheets. cards = Chinese / grammar cards drawn by code (no voice). v1 draft 12/03. v1.1 accepted 12/03 (B1 ball to the far side + yellow ring).",
+ "voices": {
+  "ken": {
+   "voice": "en-US-ChristopherNeural",
+   "pitch": "+50Hz",
+   "rate": "-12%"
+  },
+  "friend": {
+   "voice": "en-US-GuyNeural",
+   "pitch": "+40Hz",
+   "rate": "-12%"
+  },
+  "teacher": {
+   "voice": "en-US-JennyNeural",
+   "pitch": "+0Hz",
+   "rate": "-12%"
+  }
+ },
+ "scenes": [
+  {
+   "id": "S0",
+   "part": "Opening",
+   "picture": "Title card THERE IS / THERE ARE over the tabletop safari park; camera glides down to the grass by the park gate where Ken and his friend stand with a baseball.",
+   "cards": [
+    "There is / There are"
+   ],
+   "lines": [
+    [
+     "ken",
+     "Hi! I'm Ken. Let's play ball!"
+    ],
+    [
+     "friend",
+     "OK!"
+    ]
+   ]
+  },
+  {
+   "id": "S1",
+   "part": "1. Three scenes",
+   "picture": "Higher camera looking down: Ken, turned slightly away, throws overhand with his near (right) arm, stepping with the left foot. The ball flies over the friend's raised hands, lands behind him and rolls deep into the picture, stopping in front of a small bush (always in frame). The friend turns to look; Ken points at the ball with his right hand. Yellow ring + small arrow on the ball after it stops (v1.1, accepted 12/03).",
+   "lines": [
+    [
+     "ken",
+     "Look! The ball is over there.",
+     "fixed"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "part": "1. Three scenes",
+   "picture": "They walk to the trees. Two eucalyptus trees: 2 koalas climb one tree, 3 koalas climb the other (5 in all, stop-motion climbing). Ken looks up and points up.",
+   "lines": [
+    [
+     "ken",
+     "Look! There are five koalas.",
+     "fixed"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "part": "1. Three scenes",
+   "picture": "Under one big tree a lion lies asleep (eyes closed, slow breathing). The ball is beside it. Ken stops his friend with an open palm down (calm-down gesture, hand away from his face), whispering.",
+   "lines": [
+    [
+     "ken",
+     "Be quiet. There is one lion.",
+     "fixed"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "part": "2. Big sentences",
+   "picture": "Grammar board over a blurred still of each scene. Each sentence appears big; the key words turn red with a Chinese card under them.",
+   "cards": [
+    "there = 那裡",
+    "There are = 有…",
+    "There is = 有…"
+   ],
+   "lines": [
+    [
+     "ken",
+     "Look! The ball is over there.",
+     "fixed"
+    ],
+    [
+     "teacher",
+     "over there"
+    ],
+    [
+     "ken",
+     "Look! There are five koalas.",
+     "fixed"
+    ],
+    [
+     "teacher",
+     "There are"
+    ],
+    [
+     "ken",
+     "Be quiet. There is one lion.",
+     "fixed"
+    ],
+    [
+     "teacher",
+     "There is"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "part": "3. Grammar: are",
+   "picture": "Still picture of the five koalas. Numbers 1-5 pop up over each koala as they are counted. Card 5 > 1 = 複數. The -s in koalas is circled. Sentence frame There ___ five koalas. A red arrow goes from five koalas back to the blank and ARE drops in.",
+   "cards": [
+    "5 > 1",
+    "複數 > 1",
+    "There ___ five koalas.",
+    "are"
+   ],
+   "lines": [
+    [
+     "teacher",
+     "One, two, three, four, five."
+    ],
+    [
+     "teacher",
+     "Five koalas. More than one."
+    ],
+    [
+     "teacher",
+     "There are five koalas."
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "part": "3. Grammar: is",
+   "picture": "Still picture of the one sleeping lion. Number 1 pops up. Card 單數 = 1. Sentence frame There ___ one lion. A red arrow goes from one lion back to the blank and IS drops in.",
+   "cards": [
+    "單數 = 1",
+    "There ___ one lion.",
+    "is"
+   ],
+   "lines": [
+    [
+     "teacher",
+     "One lion. Only one."
+    ],
+    [
+     "teacher",
+     "There is one lion."
+    ]
+   ]
+  },
+  {
+   "id": "S7",
+   "part": "3. There is -> There's",
+   "picture": "The words There is slide together; the i of is shrinks into an apostrophe: There is -> There's. Card 縮寫.",
+   "cards": [
+    "There is = There's",
+    "縮寫"
+   ],
+   "lines": [
+    [
+     "teacher",
+     "There is. There's."
+    ],
+    [
+     "teacher",
+     "There's one lion."
+    ]
+   ]
+  },
+  {
+   "id": "S8",
+   "part": "3. Rule card",
+   "picture": "Two-column rule card: left five koalas picture + There are + 2, 3, 4, 5... + -s; right one lion picture + There is / There's + one.",
+   "cards": [
+    "There are + 2, 3, 4, 5… (-s)",
+    "There is / There's + one"
+   ],
+   "lines": [
+    [
+     "teacher",
+     "More than one: There are."
+    ],
+    [
+     "teacher",
+     "One: There is."
+    ]
+   ]
+  },
+  {
+   "id": "S9",
+   "part": "4. Repeat after me",
+   "picture": "Each scene picture again with the sentence card; after Ken says it: Your turn! + 3-2-1 countdown (sentence stays on screen).",
+   "lines": [
+    [
+     "teacher",
+     "Repeat after me."
+    ],
+    [
+     "teacher",
+     "Your turn!"
+    ]
+   ],
+   "repeat": [
+    [
+     "ken",
+     "Look! The ball is over there."
+    ],
+    [
+     "ken",
+     "Look! There are five koalas."
+    ],
+    [
+     "ken",
+     "Be quiet. There is one lion."
+    ]
+   ]
+  },
+  {
+   "id": "S10",
+   "part": "5. QUIZ TIME",
+   "picture": "QUIZ TIME title. Each question: the finished Safari clip plays without its voice, then frame There ___ ___ ___. with a 5-second countdown, then the answer appears (are / is / 's in red) and is read.",
+   "lines": [
+    [
+     "teacher",
+     "Quiz time! Look and count."
+    ],
+    [
+     "teacher",
+     "There are six horses."
+    ],
+    [
+     "teacher",
+     "There are seven monkeys."
+    ],
+    [
+     "teacher",
+     "There is one rhino."
+    ],
+    [
+     "teacher",
+     "There is one tiger."
+    ],
+    [
+     "teacher",
+     "There's one tiger."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": 1,
+     "clip": "japan_horses",
+     "count": 6,
+     "answer": "There are six horses."
+    },
+    {
+     "q": 2,
+     "clip": "india_monkeys",
+     "count": 7,
+     "answer": "There are seven monkeys."
+    },
+    {
+     "q": 3,
+     "clip": "kenya_rhino",
+     "count": 1,
+     "answer": "There is one rhino."
+    },
+    {
+     "q": 4,
+     "clip": "v2_japan_tiger",
+     "count": 1,
+     "answer": "There's one tiger.",
+     "show_also": "There is one tiger."
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "part": "Ending",
+   "picture": "Back on the grass: the friend holds the ball in one open palm; Ken and his friend wave goodbye (hands open, beside the head, not covering faces).",
+   "lines": [
+    [
+     "ken",
+     "Great job! See you!"
+    ]
+   ]
+  }
+ ]
+}

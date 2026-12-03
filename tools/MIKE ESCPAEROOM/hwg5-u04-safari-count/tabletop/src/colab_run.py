@@ -126,6 +126,16 @@ def main():
         files += [(WR / "src" / "hands.py", "/content/src/hands.py"), (ROOT / "src" / "gallop.py", "/content/src/gallop.py"), (KF / "audio" / "cues.json", "/content/props/cues.json")]
         files += [(Path.home() / "AppData/Local/Microsoft/Windows/Fonts/ComicRelief-Regular.ttf", "/content/fonts/ComicRelief-Regular.ttf")]
         files = [f for f in files if not f[0].name.startswith(("india_", "singapore_", "taiwan_", "australia_", "japan_"))]
+    if scene.startswith("gf_"):              # There is/are grammar film (12/03): felt Ken, friend = traveler_boy, koalas only
+        WR = ROOT.parents[1] / "hwg7-u04-world-routines" / "tabletop"; KF = ROOT.parent / "kenya-film"; GF = ROOT.parent / "grammar-film"
+        files = [(ROOT / "models" / f"{n}.glb", f"/content/props/{n}.glb") for n in ("australia_koala_a", "australia_koala_b")]
+        files += [(WR / "models" / "traveler_boy.glb", "/content/props/traveler_boy.glb"), (GF / "models" / "ken_felt.glb", "/content/props/ken_felt.glb"),
+                  (KF / "models" / "kf_lion_sleep.glb", "/content/props/kf_lion_sleep.glb")]
+        files += [(p, f"/content/props/{p.name}") for p in sorted((GF / "mouths").glob("ken_*.jpg"))]
+        files += [(p, "/content/props/" + p.name.replace("boy_", "friend_")) for p in sorted((KF / "mouths").glob("boy_*.jpg"))]
+        files += [(THANKS / "engine.py", "/content/src/engine.py"), (ROOT / "src" / f"{scene}.py", f"/content/src/{scene}.py"),
+                  (WR / "src" / "hands.py", "/content/src/hands.py"), (GF / "audio" / "cues.json", "/content/props/cues.json")]
+        files += [(Path.home() / "AppData/Local/Microsoft/Windows/Fonts/ComicRelief-Regular.ttf", "/content/fonts/ComicRelief-Regular.ttf")]
     sync(state, files); STATE.write_text(json.dumps(state, indent=1))
     lines = ["import subprocess, os",
              f"B = '/content/blender/blender -b --factory-startup --python /content/src/{scene}.py -- /content/props /content/fonts'",

@@ -1,0 +1,35 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.*
+*credentials*.json
+
+# Generated caches and local environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Editors and temporary logs
+.vscode/
+.idea/
+*.log
+
+# OS metadata
+Thumbs.db
+.DS_Store
+
+# Safari Count media (teacher 11/25: audio / video not in the repo; the files stay on the G: drive)
+hwg5-u04-safari-count/**/*.mp4
+hwg5-u04-safari-count/**/*.mp3
+hwg5-u04-safari-count/**/*.wav
+hwg5-u04-safari-count/web/count/
+
+# There is/There are grammar film (12/03): images and models stay on the G: drive
+hwg5-u04-safari-count/grammar-film/**/*.png
+hwg5-u04-safari-count/grammar-film/**/*.jpg
+hwg5-u04-safari-count/grammar-film/**/*.glb
+hwg5-u04-safari-count/grammar-film/**/*.npz

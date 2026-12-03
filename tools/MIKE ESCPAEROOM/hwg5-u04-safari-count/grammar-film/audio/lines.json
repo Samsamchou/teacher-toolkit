@@ -1,0 +1,234 @@
+[
+ {
+  "scene": "S0",
+  "n": 0,
+  "who": "ken",
+  "text": "Hi! I'm Ken. Let's play ball!",
+  "file": "S0_0_ken.mp3",
+  "sec": 5.5
+ },
+ {
+  "scene": "S0",
+  "n": 1,
+  "who": "friend",
+  "text": "OK!",
+  "file": "S0_1_friend.mp3",
+  "sec": 1.9
+ },
+ {
+  "scene": "S1",
+  "n": 0,
+  "who": "ken",
+  "text": "Look! The ball is over there.",
+  "file": "S1_0_ken.mp3",
+  "sec": 3.98
+ },
+ {
+  "scene": "S2",
+  "n": 0,
+  "who": "ken",
+  "text": "Look! There are five koalas.",
+  "file": "S2_0_ken.mp3",
+  "sec": 4.27
+ },
+ {
+  "scene": "S3",
+  "n": 0,
+  "who": "ken",
+  "text": "Be quiet. There is one lion.",
+  "file": "S3_0_ken.mp3",
+  "sec": 4.27
+ },
+ {
+  "scene": "S4",
+  "n": 0,
+  "who": "ken",
+  "text": "Look! The ball is over there.",
+  "file": "S4_0_ken.mp3",
+  "sec": 3.98
+ },
+ {
+  "scene": "S4",
+  "n": 1,
+  "who": "teacher",
+  "text": "over there",
+  "file": "S4_1_teacher.mp3",
+  "sec": 1.9
+ },
+ {
+  "scene": "S4",
+  "n": 2,
+  "who": "ken",
+  "text": "Look! There are five koalas.",
+  "file": "S4_2_ken.mp3",
+  "sec": 4.27
+ },
+ {
+  "scene": "S4",
+  "n": 3,
+  "who": "teacher",
+  "text": "There are",
+  "file": "S4_3_teacher.mp3",
+  "sec": 1.87
+ },
+ {
+  "scene": "S4",
+  "n": 4,
+  "who": "ken",
+  "text": "Be quiet. There is one lion.",
+  "file": "S4_4_ken.mp3",
+  "sec": 4.27
+ },
+ {
+  "scene": "S4",
+  "n": 5,
+  "who": "teacher",
+  "text": "There is",
+  "file": "S4_5_teacher.mp3",
+  "sec": 1.87
+ },
+ {
+  "scene": "S5",
+  "n": 0,
+  "who": "teacher",
+  "text": "One, two, three, four, five.",
+  "file": "S5_0_teacher.mp3",
+  "sec": 4.63
+ },
+ {
+  "scene": "S5",
+  "n": 1,
+  "who": "teacher",
+  "text": "Five koalas. More than one.",
+  "file": "S5_1_teacher.mp3",
+  "sec": 4.25
+ },
+ {
+  "scene": "S5",
+  "n": 2,
+  "who": "teacher",
+  "text": "There are five koalas.",
+  "file": "S5_2_teacher.mp3",
+  "sec": 2.62
+ },
+ {
+  "scene": "S6",
+  "n": 0,
+  "who": "teacher",
+  "text": "One lion. Only one.",
+  "file": "S6_0_teacher.mp3",
+  "sec": 3.82
+ },
+ {
+  "scene": "S6",
+  "n": 1,
+  "who": "teacher",
+  "text": "There is one lion.",
+  "file": "S6_1_teacher.mp3",
+  "sec": 2.3
+ },
+ {
+  "scene": "S7",
+  "n": 0,
+  "who": "teacher",
+  "text": "There is. There's.",
+  "file": "S7_0_teacher.mp3",
+  "sec": 3.43
+ },
+ {
+  "scene": "S7",
+  "n": 1,
+  "who": "teacher",
+  "text": "There's one lion.",
+  "file": "S7_1_teacher.mp3",
+  "sec": 2.21
+ },
+ {
+  "scene": "S8",
+  "n": 0,
+  "who": "teacher",
+  "text": "More than one: There are.",
+  "file": "S8_0_teacher.mp3",
+  "sec": 2.88
+ },
+ {
+  "scene": "S8",
+  "n": 1,
+  "who": "teacher",
+  "text": "One: There is.",
+  "file": "S8_1_teacher.mp3",
+  "sec": 2.47
+ },
+ {
+  "scene": "S9",
+  "n": 0,
+  "who": "teacher",
+  "text": "Repeat after me.",
+  "file": "S9_0_teacher.mp3",
+  "sec": 2.26
+ },
+ {
+  "scene": "S9",
+  "n": 1,
+  "who": "teacher",
+  "text": "Your turn!",
+  "file": "S9_1_teacher.mp3",
+  "sec": 1.87
+ },
+ {
+  "scene": "S10",
+  "n": 0,
+  "who": "teacher",
+  "text": "Quiz time! Look and count.",
+  "file": "S10_0_teacher.mp3",
+  "sec": 4.01
+ },
+ {
+  "scene": "S10",
+  "n": 1,
+  "who": "teacher",
+  "text": "There are six horses.",
+  "file": "S10_1_teacher.mp3",
+  "sec": 2.59
+ },
+ {
+  "scene": "S10",
+  "n": 2,
+  "who": "teacher",
+  "text": "There are seven monkeys.",
+  "file": "S10_2_teacher.mp3",
+  "sec": 2.64
+ },
+ {
+  "scene": "S10",
+  "n": 3,
+  "who": "teacher",
+  "text": "There is one rhino.",
+  "file": "S10_3_teacher.mp3",
+  "sec": 2.33
+ },
+ {
+  "scene": "S10",
+  "n": 4,
+  "who": "teacher",
+  "text": "There is one tiger.",
+  "file": "S10_4_teacher.mp3",
+  "sec": 2.4
+ },
+ {
+  "scene": "S10",
+  "n": 5,
+  "who": "teacher",
+  "text": "There's one tiger.",
+  "file": "S10_5_teacher.mp3",
+  "sec": 2.35
+ },
+ {
+  "scene": "S11",
+  "n": 0,
+  "who": "ken",
+  "text": "Great job! See you!",
+  "file": "S11_0_ken.mp3",
+  "sec": 3.79
+ }
+]

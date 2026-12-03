@@ -1,0 +1,15 @@
+Use your built-in image generation tool to create one image, then save it as tpose_ken.png in the current directory.
+
+Image 1 (ref_ken.png) is our character Ken: spiky black hair, orange goggles pushed up on his forehead, navy zip jacket with orange sleeves and thin white piping, navy pants with dark knee pads, orange-and-white sneakers.
+Image 2 (ref_felt_boy.png) shows the exact MATERIAL and STYLE to copy: a handmade felt-and-wood toy figure (wooden face and hands with a soft matte finish, felt fabric clothes with visible stitching, small rosy cheeks, simple friendly face with dark round eyes), photographed on a plain white background.
+
+Make Ken as the same kind of handmade felt-and-wood toy figure as Image 2, same proportions, same face style, same lighting:
+- keep Ken's identity: spiky black hair (felt), orange goggles on the forehead, navy felt zip jacket with orange felt sleeves and thin white piping, navy felt pants with knee pads, orange-and-white felt sneakers
+- no hat, no backpack, nothing in his hands
+- strict T-pose for 3D rigging: facing the camera straight on, arms straight out horizontally to the sides, palms facing down, ALL TEN FINGERS spread open and clearly separated (no fists), legs straight and slightly apart, both feet flat and fully visible
+- arms and hands must not cover the face or body
+- full body from hair tip to shoe soles, centered, small margin
+- plain pure white background, soft even light, no ground shadow
+- no text, no letters, no numbers, no logos
+- landscape 1536x1024
+Reply with the saved file path only.
