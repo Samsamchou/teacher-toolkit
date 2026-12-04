@@ -1,0 +1,341 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Christmas story read aloud — Ken and Shuiling Save Christmas</title>
+<style>
+@font-face{font-family:"Comic Relief";src:url(../fonts/ComicRelief-Bold.ttf);font-weight:bold}
+html,body{margin:0;height:100%;background:#0b1030;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;color:#fff}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#wrap{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}
+#wrap>*{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#tap{position:fixed;left:0;right:0;z-index:3}
+.bar{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:8px 10px;box-sizing:border-box;background:#141a3a}
+#top{top:0;padding-top:max(8px,env(safe-area-inset-top))}
+#bottom{bottom:0;justify-content:center;gap:12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.bar button,.bar a{font:bold 17px "PingFang TC","Microsoft JhengHei",sans-serif;min-height:44px;padding:0 13px;border-radius:11px;border:2px solid rgba(255,255,255,.35);background:#232c63;color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box;touch-action:manipulation}
+.bar button.on{background:#ffd23a;color:#141a3a;border-color:#ffd23a}
+.bar .lbl{font-size:15px;opacity:.8;margin-left:6px}
+.bar .grow{flex:1}
+#bottom button{font-size:22px;min-height:60px;min-width:140px;justify-content:center;border-radius:16px}
+#bMain{min-width:210px!important;background:#ffd23a!important;color:#141a3a!important;border-color:#fff7c2!important}
+#bMain.go{animation:pulse 1.1s ease-in-out infinite}
+#bMain.wait{background:#5b6290!important;color:#fff!important;border-color:#5b6290!important}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,210,58,.7)}50%{transform:scale(1.06);box-shadow:0 0 0 10px rgba(255,210,58,0)}}
+#portrait{display:none;font-size:14px;opacity:.75}
+@media (orientation:portrait){#portrait{display:inline}}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:rgba(5,8,30,.55);z-index:8;cursor:pointer;font-size:26px;font-weight:bold;text-shadow:0 2px 6px #000;text-align:center;padding:20px}
+#start b{font:bold 110px "Comic Relief";color:#ffd23a;text-shadow:0 7px 0 #1f2a5a}
+#start small{font-size:19px;font-weight:normal;opacity:.9}
+#help{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;font-size:19px;background:rgba(20,26,58,.97);border:3px solid #ffd23a;border-radius:16px;padding:16px 22px;line-height:1.75;display:none;max-width:min(560px,88vw)}
+#help b{color:#ffd23a}
+#help button{margin-top:8px;font:bold 18px "PingFang TC","Microsoft JhengHei",sans-serif;padding:8px 18px;border-radius:10px;border:0;background:#ffd23a;color:#141a3a}
+</style>
+<div id="stage"><div id="wrap">
+  <video id="v0" muted playsinline webkit-playsinline preload="auto"></video><video id="v1" muted playsinline webkit-playsinline preload="auto"></video>
+  <canvas id="fx" width="1920" height="1080"></canvas><canvas id="sp" width="1920" height="1080"></canvas><canvas id="ov" width="1920" height="1080"></canvas>
+</div></div>
+<div id="tap"></div>
+<div id="top" class="bar">
+  <a id="bBack" href="/festivals">← festivals</a>
+  <button id="bMode" title="A 鍵">手動</button>
+  <span class="lbl">第二次：</span><button data-sp="2" title="1 鍵">慢 ×2</button><button data-sp="1.5" title="2 鍵">標準 ×1.5</button><button data-sp="1.2" title="3 鍵">快 ×1.2</button>
+  <span class="grow"></span><span id="portrait">↻ 橫放畫面比較大</span>
+  <button id="bMusic" title="M 鍵">音樂 開</button><button id="bFull" title="F 鍵">全螢幕</button><button id="bHelp" title="H 鍵">？</button>
+</div>
+<div id="bottom" class="bar">
+  <button id="bPrev">◀ 上一句</button><button id="bAgain">↻ 再聽一次</button><button id="bMain">⏸ 暫停</button><button id="bNext">下一句 ▶</button>
+</div>
+<div id="start"><b>Start</b><div>點一下開始 / Tap to start</div><small id="startNote">請打開聲音 🔊　先聽一次，再換你念一次</small></div>
+<div id="help">
+  <b>怎麼用</b><br>
+  每一句：先<b>聽</b>一次（字會跟著變色）→ 出現 Your turn → <b>換你念</b>一次。<br>
+  <b>黃色按鈕</b>或<b>點畫面</b>：下一步<br>
+  ◀ 上一句　↻ 再聽一次　下一句 ▶<br>
+  <b>手動／自動</b>：自動會一句接一句播<br>
+  <b>慢／標準／快</b>：只改第二次（你念的那次）的速度<br>
+  鍵盤：空白鍵 下一步　← →　A　1 2 3　M　F　H
+  <div><button id="helpOk">知道了</button></div>
+</div>
+<script type="module">
+// player2d-web.html — 聖誕方塊繪本 2D 朗讀版「學生 iPad 版」（規格卡 rdq/RDQ-spec-christmas-read-aloud-web-20261204.md）
+// 和老師用的 player2d.html 同一套畫面與時間（read2d-ov.js、pages2d.js、timeline.json），差別：
+//   ① 一句一句下載（當句＋後面 2 句），不先下載整支 ② 影片 720p H.264 MP4、聲音 AAC m4a（iPad 一定能播）
+//   ③ 觸控：下方按鈕列（上一句／再聽一次／黃色主按鈕／下一句）、點畫面＝下一步；鍵盤快捷鍵保留
+//   ④ 預設手動、第二次慢 ×2、按鈕一直顯示 ⑤ 不錄音、不登入、不存任何學生資料
+// Student iPad version of the 2D read-aloud player: same pictures and timing as player2d.html, loaded sentence by sentence,
+// H.264/AAC assets, touch buttons, tap = next step. No recording, no login, no student data.
+// 由 build_web.py 產生 index.html（把兩個模組包進來、加 <base>、window.TIMELINE、字型路徑）；這個檔不直接開。
+import { W, H, drawPage, pageSeg, titleCard, paperPage, pageTurn, bookIcon, everyoneIcon } from './read2d-ov.js';
+import { SPEAKERS, PAGES } from './pages2d.js';
+
+const TL = window.TIMELINE, BASE = 'assets/', VER = TL.ver ? '?v=' + TL.ver : '';
+const LEAD = 0.5, TURN = 1.5, FPS = 24, AHEAD = 2;   /* 先載後面 2 句 / prefetch 2 pages ahead */
+const $ = (id) => document.getElementById(id);
+// 舊版 iPad Safari（iPadOS 15）沒有 roundRect / older Safari has no roundRect
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+  r = Math.min(+r || 0, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
+
+const pages = TL.pages.map(p => ({ ...(PAGES[p.id] || {}), ...p }));
+const items = [];   /* 播放順序：頁、換幕翻頁 / play order: pages and page turns */
+pages.forEach((p, i) => { if (i > 0 && p.act !== pages[i - 1].act) items.push({ type: 'turn', from: i - 1, to: i }); items.push({ type: 'page', i }); });
+
+// ---------- 素材：一句一句下載 / assets, loaded sentence by sentence ----------
+// 影片和圖片整個下載成 Blob 再播（跳秒數不必等網路；iPad 不一定照 preload 先載）；聲音下載後用 Web Audio 解碼
+const MIME = { mp4: 'video/mp4', m4a: 'audio/mp4', png: 'image/png' };
+const url = {}, raw = {}, got = {}, imgs = {}, BUF = {}, fails = {};
+let netBytes = 0, netErr = 0;
+const ext = (n) => n.split('.').pop();
+const urlOf = (n) => url[n] || BASE + n + VER;
+const BASE_NEEDS = [TL.music.src, TL.sfx.ding, TL.sfx.paper];
+function needsOf(j) {   /* 這個項目要用到的檔案 / files an item needs */
+  const it = items[j]; if (!it) return [];
+  const ps = it.type === 'turn' ? [pages[it.from], pages[it.to]] : [pages[it.i]], n = [];
+  for (const p of ps) { for (const k of ['clip', 'clipMute', 'voice', 'avatar']) if (p[k]) n.push(p[k]); for (const s of p.sprites || []) n.push(s.src); }
+  return n;
+}
+const isReady = (n) => ext(n) === 'm4a' ? !!BUF[n] : ext(n) === 'png' ? !!imgs[n] : !!got[n];
+const readyItem = (j) => needsOf(j).every(isReady) && (!started || BASE_NEEDS.every(isReady));
+async function loadOne(n) {
+  const r = await fetch(BASE + n + VER); if (!r.ok) throw new Error(`${n} HTTP ${r.status}`);
+  const b = new Blob([await r.blob()], { type: MIME[ext(n)] }); netBytes += b.size; raw[n] = b;
+  if (ext(n) === 'png') { const im = new Image(); im.src = URL.createObjectURL(b); await im.decode().catch(() => {}); imgs[n] = im; }
+  else if (ext(n) === 'm4a') { if (AC) await decodeOne(n); }
+  else url[n] = URL.createObjectURL(b);
+  got[n] = true;
+}
+async function decodeOne(n) {
+  if (BUF[n] || !raw[n]) return;
+  const ab = await raw[n].arrayBuffer();
+  BUF[n] = await new Promise((ok, no) => { const p = AC.decodeAudioData(ab, ok, no); if (p && p.catch) p.catch(no); });   /* 舊 Safari 只有 callback 版 / old Safari is callback-only */
+  if (n === TL.music.src) startMusic();
+}
+function wantList() {   /* 開始前只載片頭；開始後：基本聲音＋當句＋後面 2 句 / before Start only the title */
+  const w = [...needsOf(idx), ...BASE_NEEDS]; let pagesAhead = 0;   /* 當句最優先 / the current item first */
+  if (started) for (let j = idx + 1; j < items.length; j++) { w.push(...needsOf(j)); if (items[j].type === 'page' && ++pagesAhead >= AHEAD) break; }
+  return w;
+}
+let pumping = false;
+async function pump() {   /* 一次載一個檔，每載完一個重新看目前在哪一句 / one file at a time, re-prioritised after each */
+  if (pumping) return; pumping = true;
+  try {
+    for (;;) {
+      const now = performance.now(), n = wantList().find(x => !got[x] && !(fails[x] > now)); if (!n) break;
+      try { await loadOne(n); netErr = 0; }
+      catch (e) { console.warn('載入失敗，稍後重試', n, e); netErr++; fails[n] = performance.now() + Math.min(8000, 1000 * netErr); setTimeout(pump, Math.min(8000, 1000 * netErr) + 50); }
+    }
+  } finally { pumping = false; }
+}
+await document.fonts.load('bold 88px "Comic Relief"');
+const book = bookIcon(), evIcon = everyoneIcon();
+const avatarOf = (p) => (p.avatar && imgs[p.avatar]) || book;
+
+// ---------- 狀態 / state ----------
+let idx = 0, tau = 0, tFx = 0, waiting = null, paused = false, started = false, mode = 'manual', speed = 2, musicOn = true, pendingStart = false, pendingSince = 0;
+let turnFrom = null, turnTo = null;
+const segOf = (p) => p.kind === 'line' ? pageSeg(p.dur, speed, LEAD) : { end: (p.len || 0) + (p.hold || 0) };
+
+// ---------- 畫面元件 / visual elements ----------
+const V = [$('v0'), $('v1')], fx = $('fx'), fxg = fx.getContext('2d'), spg = $('sp').getContext('2d'), ovg = $('ov').getContext('2d');
+function drawSprites(g, p, ct) {   /* 同 player2d.html / same as player2d.html */
+  for (const s of p.sprites || []) {
+    const im = imgs[s.src]; if (!im || ct >= s.t0 + s.dur) continue;
+    let px = 0, py = 0, r = 0, k = 1;
+    if (ct > s.tr && ct < s.t0) { const q = Math.min(1, (ct - s.tr) / 0.15); px = Math.sin(ct * 61 + s.x) * 3 * q; py = -Math.abs(Math.sin(ct * 43 + s.y)) * 4 * q; r = Math.sin(ct * 53 + s.w) * 0.06 * q; }
+    else if (ct >= s.t0) { const u = (ct - s.t0) / s.dur, e = Math.pow(u, 1.7), m = 1 - e;
+      px = 2 * m * e * s.dx * 0.25 + e * e * s.dx; py = 2 * m * e * -s.lift + e * e * s.dy; r = s.rot * e; k = 1 + (s.s1 - 1) * e; }
+    g.save(); g.translate(s.x + s.w / 2 + px, s.y + s.h / 2 + py); g.rotate(r); g.scale(k, k); g.drawImage(im, -s.w / 2, -s.h / 2, s.w, s.h); g.restore();
+  }
+}
+function show(el) { for (const v of V) v.style.visibility = v === el ? 'visible' : 'hidden'; fx.style.visibility = el === fx ? 'visible' : 'hidden'; }
+function vidFor(src) {   /* 兩個 video 輪流用 / two video elements in rotation */
+  let el = V.find(v => v.dataset.src === src); if (el) return el;
+  const cur = V.find(v => v.style.visibility === 'visible'); el = V.find(v => v !== cur) || V[0];
+  el.dataset.src = src; el.dataset.blob = url[src] ? '1' : ''; el.dataset.retry = 0; el.src = urlOf(src); el.load(); return el;
+}
+// 解碼錯誤：改用網址直接播、回到原本的秒數（最多 3 次）/ on a decode error, fall back to the plain URL and carry on
+for (const v of V) v.addEventListener('error', () => {
+  if (!v.dataset.src || (+v.dataset.retry || 0) >= 3) return;
+  const t = v.currentTime, wasPlaying = v.style.visibility === 'visible' && !paused; v.dataset.retry = (+v.dataset.retry || 0) + 1;
+  v.dataset.blob = ''; v.src = BASE + v.dataset.src + VER; v.load(); try { v.currentTime = t; } catch (e) {} if (wasPlaying) v.play().catch(() => {});
+});
+const ready = (el) => el.readyState >= 2 ? Promise.resolve() : new Promise(r => el.addEventListener('loadeddata', r, { once: true }));
+async function seekTo(el, t) { await ready(el); const tt = Math.max(0.001, Math.min(t, el.duration - 0.5 / FPS)); if (Math.abs(el.currentTime - tt) < 1e-4) return;
+  await new Promise((r, no) => { const to = setTimeout(() => no(new Error(`seek ${el.dataset.src} ${tt.toFixed(3)} 逾時`)), 10000);
+    el.addEventListener('seeked', () => { clearTimeout(to); r(); }, { once: true }); el.currentTime = tt; }); }
+function clipTime(p, tau) { const L = p.len; if (p.kind !== 'line') return Math.min(tau, L); const sg = segOf(p); return tau < sg.p2 ? Math.min(tau, L) : Math.min(LEAD + (tau - sg.p2), L); }
+function snapshot(p, atEnd) {   /* 換幕用：這一頁第一格或最後一格的畫面 / first or last picture of a page, for the page turn */
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const fin = () => { const o = document.createElement('canvas'); o.width = W; o.height = H; overlayOn(o.getContext('2d'), p, atEnd ? segOf(p).end - 1e-3 : 0); g.drawImage(o, 0, 0); return c; };
+  if (p.kind === 'end') { paperPage(g, p.lines || [], atEnd ? 1 : 0); return Promise.resolve(c); }
+  // 最後一格用畫面上那一支（有無聲版的頁面是 clipMute），不然會和下一頁搶同一個 video、跳秒數失敗（12/04 測試踩到）
+  // the last frame comes from the clip on screen (clipMute if any); otherwise it fights the next page for the same video element
+  const el = vidFor(atEnd ? p.clipMute || p.clip : p.clip); return seekTo(el, atEnd ? p.len : 0).then(() => { g.drawImage(el, 0, 0, W, H); drawSprites(g, p, atEnd ? p.len : 0); return fin(); });
+}
+
+// ---------- 聲音 / audio ----------
+let AC = null, musicG, voiceG, sfxG, voiceSrc = null, musicSrc = null;
+function initAudio() {   /* 一定要在點擊的當下建立（iPad 規定）/ must be created inside the tap */
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   /* iPad 靜音模式也有聲音 / play even in silent mode */
+  AC = new (window.AudioContext || window.webkitAudioContext)(); AC.resume();
+  const lim = AC.createDynamicsCompressor(); lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.003; lim.release.value = 0.06; lim.connect(AC.destination);
+  const master = AC.createGain(); master.gain.value = TL.G; master.connect(lim);
+  musicG = AC.createGain(); musicG.gain.value = 0; musicG.connect(master); voiceG = AC.createGain(); voiceG.connect(master); sfxG = AC.createGain(); sfxG.connect(master);
+  for (const n of Object.keys(raw)) if (ext(n) === 'm4a') decodeOne(n).catch(e => console.warn(e));
+}
+function startMusic() {
+  if (musicSrc || !AC || !BUF[TL.music.src]) return; const b = BUF[TL.music.src];
+  musicSrc = AC.createBufferSource(); musicSrc.buffer = b; musicSrc.loop = true;
+  if (TL.music.len && b.duration - TL.music.len > 0.01) { musicSrc.loopStart = 0; musicSrc.loopEnd = TL.music.len; }   /* AAC 尾端補的靜音不算進循環 / skip AAC end padding */
+  musicSrc.connect(musicG); musicSrc.start();
+}
+function playBuf(name, gain, when = 0, dest = sfxG) { if (!AC || !BUF[name]) return null; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[name]; g.gain.value = gain; s.connect(g); g.connect(dest); s.start(AC.currentTime + Math.max(0, when)); return s; }
+function stopVoice() { if (voiceSrc) { try { voiceSrc.stop(); } catch (e) {} voiceSrc = null; } }
+function musicTarget() {   /* 同 player2d.html：說話時比人聲低 18 dB；沒有配音時人聲的 1/4 / same curve as player2d.html */
+  if (!musicOn || waiting === 'fin') return 0; const it = items[idx];
+  if (it.type === 'turn') return (pages[it.to].ks ?? TL.ks0) / TL.music.rms;
+  const p = pages[it.i]; let k = p.ks ?? TL.ks0;
+  if (p.kind === 'line') { const sg = segOf(p); if (waiting !== 'p1' && tau < sg.p2 - 0.4) k = p.kv; }
+  if (p.kind === 'title') k *= Math.min(1, tau / 1.0);
+  if (p.kind === 'end') k *= Math.max(0, Math.min(1, (segOf(p).end - tau) / 1.5));
+  return k / TL.music.rms;
+}
+
+// ---------- 播放控制 / transport ----------
+function startItem() {
+  const it = items[idx]; stopVoice(); fxg.clearRect(0, 0, W, H);
+  if (it.type === 'turn') {
+    turnFrom = turnTo = null; snapshot(pages[it.from], true).then(c => { turnFrom = c; }).catch(e => console.warn(e)); snapshot(pages[it.to], false).then(c => { turnTo = c; }).catch(e => console.warn(e));
+    playBuf(TL.sfx.ding, pages[it.to].dg ?? TL.dg0); playBuf(TL.sfx.paper, TL.pg, 0.05); return;
+  }
+  const p = pages[it.i];
+  if (p.kind === 'end') { show(fx); return; }
+  const el = vidFor(p.clip); show(el); try { el.currentTime = Math.min(tau, p.len - 0.05); } catch (e) {} if (!paused) el.play().catch(() => {});
+  if (p.kind === 'line' && p.voice && tau < LEAD + 0.05) voiceSrc = playBuf(p.voice, 1, LEAD - tau, voiceG);
+  const nx = items.slice(idx + 1).find(x => x.type === 'page');   /* 下一頁的片段先放進另一個 video / preload the next clip */
+  if (nx && pages[nx.i].clip && url[pages[nx.i].clip] && !V.some(v => v.dataset.src === pages[nx.i].clip)) { const other = V.find(v => v !== el); other.dataset.src = pages[nx.i].clip; other.dataset.blob = '1'; other.dataset.retry = 0; other.src = url[pages[nx.i].clip]; other.load(); }
+}
+function goItem(j) {
+  idx = Math.max(0, Math.min(items.length - 1, j)); tau = 0; waiting = null; stopVoice(); pump();
+  if (readyItem(idx)) { pendingStart = false; startItem(); }
+  else { pendingStart = true; pendingSince = performance.now(); for (const v of V) v.pause(); }
+}
+function onYourTurn() { const p = pages[items[idx].i]; playBuf(TL.sfx.ding, p.dg ?? TL.dg0); }
+function onPlay2() { const p = pages[items[idx].i]; const el = vidFor(p.clipMute || p.clip); show(el); try { el.currentTime = LEAD; } catch (e) {} if (!paused) el.play().catch(() => {}); }
+function advance(dt) {
+  const it = items[idx], prev = tau; tau += dt;
+  if (it.type === 'turn') { if (tau >= TURN) goItem(idx + 1); return; }
+  const p = pages[it.i], sg = segOf(p);
+  if (p.kind === 'line') {
+    if (prev < sg.yt && tau >= sg.yt) { if (mode === 'manual') { tau = sg.yt - 0.06; waiting = 'p1'; return; } onYourTurn(); }
+    if (prev < sg.p2 && tau >= sg.p2) onPlay2();
+  }
+  if (tau >= sg.end) {
+    tau = sg.end - 1e-3;
+    if (idx >= items.length - 1) waiting = 'fin';
+    else if (mode === 'manual') waiting = 'end';
+    else goItem(idx + 1);
+  }
+}
+function setPaused(v) {
+  paused = v; const el = V.find(e => e.style.visibility === 'visible');
+  if (el) { if (v) el.pause(); else if (!pendingStart && el.currentTime < el.duration - 0.05) el.play().catch(() => {}); }
+  if (AC) (v ? AC.suspend() : AC.resume());
+}
+function onSpace() {   /* 下一步 / next step */
+  if (!started) return begin();
+  if (waiting && paused) setPaused(false);   /* 切回來時是暫停狀態 / coming back from another app */
+  if (waiting === 'p1') { waiting = null; tau = segOf(pages[items[idx].i]).yt; onYourTurn(); return; }
+  if (waiting === 'end') return goItem(idx + 1);
+  if (waiting === 'fin') return goItem(0);
+  setPaused(!paused);
+}
+const pageAtOrBefore = (j) => { while (j > 0 && items[j].type !== 'page') j--; return Math.max(0, j); };
+function onLeft() {   /* 鍵盤 ←：先回這一句開頭，再按一次＝上一句 / keyboard ←: this line's start, then the previous line */
+  if (paused) setPaused(false);
+  if (items[idx].type === 'page' && tau > 1.2 && waiting !== 'fin') return goItem(idx);
+  goItem(pageAtOrBefore(idx - 1));
+}
+function onPrev() { if (paused) setPaused(false); goItem(pageAtOrBefore(pageAtOrBefore(idx) - 1)); }   /* 按鈕：直接上一句 / button: previous line */
+function onAgain() { if (paused) setPaused(false); goItem(pageAtOrBefore(idx)); }   /* 再聽一次這一句 / replay this line */
+function onRight() { if (paused) setPaused(false); let j = idx + 1; while (j < items.length - 1 && items[j].type !== 'page') j++; goItem(j); }
+function begin() { $('start').style.display = 'none'; started = true; initAudio(); pump(); goItem(0); }
+
+// ---------- 畫一格 / draw one frame ----------
+function draw() {
+  if (pendingStart) return;   /* 還在載入：保留上一格 / still loading: keep the last picture */
+  const it = items[idx]; spg.clearRect(0, 0, W, H);
+  if (it.type === 'turn') { if (turnFrom) { show(fx); pageTurn(fxg, turnFrom, turnTo || turnFrom, Math.min(1, tau / TURN)); } ovg.clearRect(0, 0, W, H); return; }   /* 截圖還沒好：留在上一頁最後一格，不黑畫面 / keep the last frame until the snapshot is ready */
+  const p = pages[it.i];
+  if (p.kind === 'end') { show(fx); paperPage(fxg, p.lines || [], Math.min(1, tau / 0.6)); ovg.clearRect(0, 0, W, H); return; }
+  if (p.sprites && p.clip) drawSprites(spg, p, clipTime(p, tau));
+  overlayOn(ovg, p, tau);
+}
+function overlayOn(g, p, tau) {
+  if (p.kind === 'line') drawPage(g, { tau, tFx, seg: segOf(p), slow: speed, M: p, spk: SPEAKERS[p.who], every: SPEAKERS.everyone, avatar: avatarOf(p), evIcon, P: p });
+  else { drawPage(g, { tau, tFx, seg: {}, M: null, P: p }); if (p.kind === 'title') titleCard(g, Math.min(1, Math.max(0, (tau - 0.2) / 0.6)) * Math.min(1, Math.max(0, (segOf(p).end - 0.1 - tau) / 0.6))); }
+}
+
+// ---------- 按鈕與觸控 / buttons and touch ----------
+function fit() {   /* 畫面放在上下按鈕列中間 / fit the picture between the two button bars */
+  const top = $('top').getBoundingClientRect().height, bot = $('bottom').getBoundingClientRect().height, ah = Math.max(100, innerHeight - top - bot);
+  const s = Math.min(innerWidth / W, ah / H), x = (innerWidth - W * s) / 2, y = top + (ah - H * s) / 2;
+  $('stage').style.transform = `translate(${x}px,${y}px) scale(${s})`; const tp = $('tap').style; tp.top = top + 'px'; tp.bottom = bot + 'px';
+}
+let mainKey = '';
+function updateMain() {   /* 黃色主按鈕跟著狀態換字 / the main button follows the state */
+  const it = items[idx], isTitle = it.type === 'page' && pages[it.i].kind === 'title';
+  const k = !started ? 'start' : pendingStart && performance.now() - pendingSince > 300 ? 'load' : waiting === 'p1' ? 'p1' : waiting === 'end' ? (isTitle ? 'first' : 'end') : waiting === 'fin' ? 'fin' : paused ? 'paused' : pendingStart ? mainKey : 'play';
+  if (k === mainKey) return; mainKey = k; const b = $('bMain');
+  b.textContent = { start: '▶ 開始', load: netErr ? '網路不穩，重試中…' : '載入中…', p1: '▶ 換你念', first: '▶ 第 1 句', end: '▶ 下一句', fin: '↺ 從頭再看', paused: '▶ 繼續', play: '⏸ 暫停' }[k] || '⏸ 暫停';
+  b.classList.toggle('go', ['p1', 'first', 'end', 'fin', 'start'].includes(k)); b.classList.toggle('wait', k === 'load');
+}
+function setMode(m) { mode = m; $('bMode').textContent = m === 'manual' ? '手動' : '自動'; $('bMode').classList.toggle('on', m === 'auto'); if (m === 'auto' && waiting && waiting !== 'fin') onSpace(); }
+function setSpeed(s) { speed = s; document.querySelectorAll('[data-sp]').forEach(b => b.classList.toggle('on', +b.dataset.sp === s)); }
+function setMusic(v) { musicOn = v; $('bMusic').textContent = v ? '音樂 開' : '音樂 關'; $('bMusic').classList.toggle('on', !v); }
+const FS = document.documentElement, fsReq = FS.requestFullscreen || FS.webkitRequestFullscreen, fsExit = document.exitFullscreen || document.webkitExitFullscreen;
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+function toggleFull() { try { const r = fsEl() ? fsExit.call(document) : fsReq.call(FS); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+function toggleHelp(v) { const h = $('help'); h.style.display = (v ?? h.style.display !== 'block') ? 'block' : 'none'; }
+if (!fsReq) $('bFull').style.display = 'none';
+fit(); addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 300)); setSpeed(2); setMusic(true);
+$('start').addEventListener('click', () => onSpace());
+$('tap').addEventListener('click', () => { if (!started) return begin(); if (waiting === 'p1' || waiting === 'end') onSpace(); else if (paused) setPaused(false); });   /* 點畫面＝下一步 / tap = next step */
+$('bMain').onclick = () => onSpace();
+$('bPrev').onclick = () => started ? onPrev() : begin();
+$('bAgain').onclick = () => started ? onAgain() : begin();
+$('bNext').onclick = () => started ? onRight() : begin();
+$('bMode').onclick = () => setMode(mode === 'manual' ? 'auto' : 'manual');
+document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => setSpeed(+b.dataset.sp));
+$('bMusic').onclick = () => setMusic(!musicOn);
+$('bFull').onclick = toggleFull;
+$('bHelp').onclick = () => toggleHelp();
+$('helpOk').onclick = () => toggleHelp(false);
+addEventListener('keydown', (e) => {
+  const k = e.key; if ([' ', 'ArrowLeft', 'ArrowRight', 'PageDown', 'PageUp', 'Enter'].includes(k)) e.preventDefault();
+  if (k === ' ' || k === 'Enter' || k === 'PageDown') onSpace(); else if (k === 'ArrowLeft' || k === 'PageUp') { if (started) onLeft(); } else if (k === 'ArrowRight') { if (started) onRight(); }
+  else if (k === 'a' || k === 'A') $('bMode').onclick(); else if (k === '1') setSpeed(2); else if (k === '2') setSpeed(1.5); else if (k === '3') setSpeed(1.2);
+  else if (k === 'm' || k === 'M') setMusic(!musicOn); else if (k === 'f' || k === 'F') toggleFull(); else if (k === 'h' || k === 'H') toggleHelp();
+});
+// 切到別的 App 或關螢幕：自動暫停 / pause when the page is hidden (another app, screen off)
+document.addEventListener('visibilitychange', () => { if (document.hidden && started && !paused) setPaused(true); });
+
+// 開始前：先載片頭，顯示第一格 / before Start: load the title and show its first frame
+pump();
+(async () => { const c = pages[0].clip; while (!got[c]) await new Promise(r => setTimeout(r, 100)); if (!started) { const el = vidFor(c); show(el); seekTo(el, 0.02).catch(() => {}); } })();
+let last = performance.now();
+const loop = (now) => {
+  const dt = Math.min(0.25, (now - last) / 1000); last = now; tFx += dt;   /* iPad 掉格時（低電量 30 fps 以下）字幕仍跟得上影片 / keep pace with the video when frames drop */
+  if (started && !paused && !waiting) { if (pendingStart) { if (readyItem(idx)) { pendingStart = false; startItem(); } } else advance(dt); }
+  if (started) { draw(); if (AC) musicG.gain.setTargetAtTime(musicTarget(), AC.currentTime, 0.15); }
+  else drawPage(ovg, { tau: 0, tFx, seg: {}, M: null, P: pages[0] });
+  updateMain();
+  requestAnimationFrame(loop);
+};
+requestAnimationFrame(loop);
+// 測試用：目前狀態 / for tests: the current state
+window.STATE = () => ({ idx, item: items[idx], tau: +tau.toFixed(2), waiting, paused, pendingStart, mode, speed, musicOn, audio: AC ? AC.state : null, bufs: Object.keys(BUF).length, files: Object.keys(got).length, netMB: +(netBytes / 1e6).toFixed(2), main: $('bMain').textContent,
+  music: musicG ? +musicG.gain.value.toFixed(3) : null, video: (V.find(v => v.style.visibility === 'visible') || {}).dataset?.src || null, vt: +((V.find(v => v.style.visibility === 'visible') || {}).currentTime || 0).toFixed(2) });
+window.ITEMS = items.length;
+window.READY = true;
+</script>

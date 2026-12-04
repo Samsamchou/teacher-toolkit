@@ -1,0 +1,74 @@
+{
+ "scene": "s08n",
+ "title": "Scene 8 · Merry Christmas (12/02 storyboard, lines 22–24)",
+ "dur": 24.8,
+ "cues": [
+  {
+   "id": "L22",
+   "start": 0.4
+  },
+  {
+   "id": "L23",
+   "start": 9.9
+  },
+  {
+   "id": "L24",
+   "start": 17.0
+  }
+ ],
+ "beats": [
+  {
+   "t": 19.2,
+   "dur": 2.3,
+   "label": "Christmas tree",
+   "card": "Christmas tree"
+  }
+ ],
+ "music": {
+  "vol_db": -18,
+  "mood": "musicbox"
+ },
+ "sfx": [
+  {
+   "t": 0.5,
+   "type": "paper",
+   "db": -8
+  },
+  {
+   "t": 1.22,
+   "type": "paper",
+   "db": -8
+  },
+  {
+   "t": 2.6,
+   "type": "whoosh",
+   "db": -20
+  },
+  {
+   "t": 19.0,
+   "type": "sparkle",
+   "db": -18
+  },
+  {
+   "t": 20.0,
+   "type": "sparkle",
+   "db": -18
+  },
+  {
+   "t": 21.1,
+   "type": "sparkle",
+   "db": -14
+  },
+  {
+   "t": 22.2,
+   "type": "sparkle",
+   "db": -18
+  }
+ ],
+ "clips": [
+   {"t": 9.6, "dur": 2.9, "file": "h3/reshoot3d/L23/final_480p.mp4", "from": 0, "line": "L23"}
+ ],
+ "cardEnd": {
+  "Christmas tree": 21.9
+ }
+}

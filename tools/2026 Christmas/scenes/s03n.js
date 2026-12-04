@@ -21,7 +21,9 @@ const v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const seg = (t, a, b) => clamp01((t - a) / (b - a));
 const lerp = (a, b, k) => a + (b - a) * k;
 
-export async function setup({ S, tl }) {
+export async function setup({ S, tl, flat = false }) {   /* flat＝2D 朗讀版（read2d.html）；12/04 起 3D 才有的修正都用它分開 / 2D reading version */
+  /* 12/04 3D 第 9 句擋光（老師：手不高過肩膀、不擋臉）：兩手在胸口高度往前張開、掌心朝光，手指斜斜朝上；2D 照舊 / 3D: open hands at chest height, palms to the light */
+  const SHIELD3D = { y: -0.24, z: -0.38, x: 0.2, fy: 0.4 };
   const { scene, camera, renderer } = S;
   scene.fog = new THREE.Fog('#dfe7f2', 45, 140);
   const sky = nightSky(scene, { top: '#7fb0e6', mid: '#c4dcf3', bottom: '#ffd9b0', stars: 0 });
@@ -128,7 +130,8 @@ export async function setup({ S, tl }) {
       const stepB = ease.io(seg(t, OPEN0 + 0.35, OPEN0 + 0.85)), shield = ease.io(seg(t, OPEN0 + 0.2, OPEN0 + 0.65)) * (1 - seg(t, SUCK - 0.5, SUCK));
       for (const [ch, x, ph, sx] of [[ken, -1.75, 0, -1], [sl, 1.75, 0.6, 1]]) { ch.root.position.set(x, Math.sin(stepB * Math.PI) * 0.04, 3.4 + (sx > 0 ? 0.1 : 0) + stepB * 0.4); ch.root.rotation.set(-0.1 * shield, Math.PI, 0); ch.play('idle', t + ph);
         if (shield > 0) for (const side of ['Left', 'Right']) { const s2 = side === 'Left' ? -1 : 1, sh = ch.bones[side + 'Arm'].getWorldPosition(tA); /* 面向 −Z：左手在 −x；掌心朝光 / palms out toward the light */
-          armIK(ch, side, tB.copy(sh).add(v3(s2 * 0.12, 0.02, -0.38)), v3(s2 * 0.4, -1, 0.1), shield); orientHand(ch, side, v3(s2 * 0.25, 1, -0.15), v3(0, 0, -1), shield); }
+          if (flat) { armIK(ch, side, tB.copy(sh).add(v3(s2 * 0.12, 0.02, -0.38)), v3(s2 * 0.4, -1, 0.1), shield); orientHand(ch, side, v3(s2 * 0.25, 1, -0.15), v3(0, 0, -1), shield); }
+          else { armIK(ch, side, tB.copy(sh).add(v3(s2 * SHIELD3D.x, SHIELD3D.y, SHIELD3D.z)), v3(s2 * 0.6, -1, 0.2), shield); orientHand(ch, side, v3(s2 * 0.3, SHIELD3D.fy, -0.6), v3(0, 0.15, -1), shield); } }
         ch.lookAt(tA.set(x * 0.35, lerp(3.0, 1.6, seg(t, OPEN0, OPEN0 + 0.4)), 0), 0.8, 28); }
       const op = t >= OPEN0; kEyes = op ? 'squint' : 'wide'; sEyes = op ? (bs ? 'blink' : 'squint') : 'wide'; kMouth = op ? 'open' : 'o'; sMouth = op ? 'open' : 'o';
     } else {   /* 被吸進門裡：先離地，身體往門前傾，一前一後飛進去 / pulled off the ground and through the door, one after the other */
@@ -194,5 +197,5 @@ export async function setup({ S, tl }) {
     const fl = seg(t, END - 0.7, END - 0.1); if (fl > 0) { g.save(); g.globalAlpha = fl; g.fillStyle = '#7a2ad0'; g.fillRect(0, 0, W, H); g.restore(); }
   };
   const starIcon = iconOf(renderer, await loadProp('../tripo/glb/star.glb', 1.5, { center: true }), { yaw: 0.2, pitch: 0.05, dist: 2.3 });
-  return { dur: tl.dur, frame, faces, beatObj, overlay, avoidObjs, noThrough, gaps, touch, propPairs, contacts, rigged: () => [ken, sl], cards: { 'a star': starIcon }, debug: () => ({ rimZ, KSTAND: KSTAND.toArray(), HP, SLOT_Y, KZ_TOUCH, P_TOUCH: P_TOUCH.toArray(), STARG, STAR_END: STAR_END.toArray(), starT }) };
+  return { tune: (o) => Object.assign(SHIELD3D, o), dur: tl.dur, frame, faces, beatObj, overlay, avoidObjs, noThrough, gaps, touch, propPairs, contacts, rigged: () => [ken, sl], cards: { 'a star': starIcon }, debug: () => ({ rimZ, KSTAND: KSTAND.toArray(), HP, SLOT_Y, KZ_TOUCH, P_TOUCH: P_TOUCH.toArray(), STARG, STAR_END: STAR_END.toArray(), starT }) };
 }

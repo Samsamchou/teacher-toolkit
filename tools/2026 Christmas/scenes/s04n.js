@@ -20,7 +20,7 @@ const seg = (t, a, b) => clamp01((t - a) / (b - a));
 const lerp = (a, b, k) => a + (b - a) * k;
 const LX = 300;
 
-export async function setup({ S, tl, man }) {
+export async function setup({ S, tl, man, flat = false }) {   /* flat＝2D 朗讀版（read2d.html）；12/04 起 3D 才有的修正都用它分開 / 2D reading version */
   const { scene, camera, renderer } = S;
   const sky = nightSky(scene, { top: DUSK.top, mid: DUSK.mid, bottom: DUSK.bottom, stars: 120 });
   // ---------- 隧道 / the tunnel ----------
@@ -66,7 +66,9 @@ export async function setup({ S, tl, man }) {
   const kbagW = await closedBag(0.3, null, '#e8792a', '#24305e'), sbagW = await closedBag(0.34, '#8fe08a', '#5aa65a', '#2f5d3a'); kbagW.name = 'kbag-worn'; sbagW.name = 'sbag-worn';
   const kWear = wearBag(ken, kbagW, { bot: 0.775, top: 1.07, mid: 0.89, strapTop: 1.10, sx: 0.14, color: '#f2c14e' }), sWear = wearBag(sl, sbagW, { bot: 0.78, top: 1.12, mid: 0.90, strapTop: 1.19, sx: 0.14, color: '#2f5d3a' });
   const CG = solveClasp(ken, 'Left', sl, 'Right', { tilt: 0.45, back: 0.09 });
-  const KSIT = solveSit(ken, { knee: 0 }), SSIT = solveSit(sl, { knee: 0 });
+  /* 12/04 3D：水鈴坐下時上身往後靠一點（0.25 弧度）、手撐在屁股後面一點（check.py 查腿以後：撐地的右前臂陷進大腿／裙子 45 個頂點，舊版就有；Q 版手短，只往外挪手會搆不到地）。2D 不變。
+     3D: Shuiling leans back a little with her hands slightly behind the hips, so the short arms reach the snow without cutting the thigh. */
+  const SIT3D = { fallK: 1.6 }, KSIT = solveSit(ken, { knee: 0 }), SSIT = solveSit(sl, { knee: 0, ...(flat ? {} : { out: 0.3, back: 0.1, lean: 0.25 }) });
   // 頭髮上的霜／雪：從頭頂往下打射線找到頭髮表面，黏在頭骨上 / frost and snow on the hair, anchored to the head bone
   function frostOn(ch, n, seed) { const list = [], rc = new THREE.Raycaster(), r = rng(seed); ch.root.position.set(0, 0, 0); ch.root.rotation.set(0, 0, 0); ch.play('idle', 0); ch.root.updateMatrixWorld(true); const ms = []; ch.inner.traverse(m => { if (m.isSkinnedMesh) { m.skeleton.update(); m.computeBoundingBox(); m.computeBoundingSphere(); ms.push(m); } });
     for (let i = 0; i < n * 4 && list.length < n; i++) { const x = (r() - 0.5) * 1.15, z = (r() - 0.5) * 1.0; rc.set(v3(x, 6, z), v3(0, -1, 0)); const h = rc.intersectObjects(ms, false)[0]; if (!h || h.point.y < 1.5) continue; const s = 0.06 + r() * 0.07, m = new THREE.Mesh(new THREE.BoxGeometry(s, s * 0.6, s), new THREE.MeshStandardMaterial({ color: '#f3f9ff', emissive: '#bfe0ff', emissiveIntensity: 0.25, roughness: 1 })); m.position.copy(h.point); m.name = ch.name + '-frost'; m.userData.noCheck = true; scene.add(m); ch.bones.Head.attach(m); m.userData.s0 = m.scale.x; m.userData.k = r(); list.push(m); } return list; }
@@ -79,6 +81,7 @@ export async function setup({ S, tl, man }) {
   let landed = false;
   function act(t) {
     landed = t >= OUT; const bk = blinkAt(t, 1), bs = blinkAt(t, 4);
+    if (!flat) ken.armsOutK = landed ? 1 + (SIT3D.fallK - 1) * (1 - seg(t, BUMP + 0.4, BUMP + 0.7)) : 1;   /* 3D：掉下來還沒撐地時（腿已經往前伸）手臂多張開一點，前臂才不會陷進大腿；每格都設（單獨抽格和連續渲染一樣）/ every frame */
     tunnel(t, !landed); land.group.visible = landed; tHemi.visible = tKey.visible = tRim.visible = !landed;
     const cold = seg(t, COLD0 + 0.3, COLD1 + 0.3);
     flakes.visible = !landed && t > COLD0; if (flakes.visible) { const P = flakes.geometry.attributes.position; fBase.forEach(([x, y, z], i) => P.setXYZ(i, x, y, 18 - ((z + t * SPEED * 0.9) % 26))); P.needsUpdate = true; flakes.material.opacity = cold; }

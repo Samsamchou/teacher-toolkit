@@ -124,10 +124,28 @@
    "name": "santa Auto Rig (Humanoid+Mixamo)",
    "task": "214b1141-e85f-476c-80f7-9d633783e02f",
    "credits": 20
+  },
+  {
+   "date": "2026-12-02",
+   "name": "fireplace (image to 3D)",
+   "task": "03019998-493b-4132-80b3-5e1afc415f39",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-02",
+   "name": "stocking (image to 3D)",
+   "task": "cb79097c-b622-4f65-9627-0a8b50abe6e6",
+   "credits": 60
+  },
+  {
+   "date": "2026-12-02",
+   "name": "xmastree (image to 3D)",
+   "task": "bb0c8efa-c9e0-4477-89cb-f32ee08d437b",
+   "credits": 60
   }
  ],
- "balance_after": 14795,
- "spent_total": 960,
+ "balance_after": 10515,
+ "spent_total": 1220,
  "glb": {
   "ken_rig": "tripo/glb/ken_rig.glb (26892 tris, skins 1)",
   "letter": "tripo/glb/letter.glb (29132 tris)",
@@ -143,6 +161,12 @@
   "map": "tripo/glb/map.glb (27956 tris)",
   "coat": "tripo/glb/coat.glb (28502 tris)",
   "shuiling_rig": "tripo/glb/shuiling_rig.glb (27196 tris, skins 1)",
-  "santa_rig": "tripo/glb/santa_rig.glb (26070 tris, skins 1)"
- }
+  "santa_rig": "tripo/glb/santa_rig.glb (26070 tris, skins 1)",
+  "fireplace": "tripo/glb/fireplace.glb (26982 tris)",
+  "stocking": "tripo/glb/stocking.glb (27340 tris)",
+  "xmastree": "tripo/glb/xmastree.glb (27238 tris)",
+  "young_santa_rig": "tripo/glb/young_santa_rig.glb (28180 tris, skins 1)"
+ },
+ "note_1202": "12/02 花 180 點（壁爐、襪子、聖誕樹）；帳戶餘額 10,775 → 10,595（12/01 之後另一個專案〈Alone〉也用同一個帳戶）。累計 1,140 點。",
+ "note_1202_egg": "12/02 彩蛋：年輕 Santa（定裝圖 B）模型 60＋Auto Rig 20＝80 點，task cd27cc75-c9c9-434f-a701-1f8336a32270；餘額 10,595 → 10,515。本片累計 1,220。"
 }

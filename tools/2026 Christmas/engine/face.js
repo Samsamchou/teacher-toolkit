@@ -13,11 +13,15 @@ export const FACES = {
   shuiling: { H: 2.55, cap: { x0: -1.4150493, x1: 1.4185906, y0: 1.0495714, y1: 2.6434938 }, z: 0.316, rect: [745, 737, 1170, 965], u: 14.2,
     skin: [238, 197, 167], eye: [28, 27, 25], cheek: [246, 144, 166], lip: [189, 65, 65], eyes: [[4.2, 0.1, 4.1, 8.6], [21.6, 0.1, 4.1, 8.6]], cheeks: [[0, 9.2, 5.8, 3.1], [24.1, 9.2, 5.8, 3.1]], mouth: [14.9, 9.7, 6.8],
     /* Tripo 把正面的臉也貼到後腦勺（量過：背面同樣位置是膚色和黑眼睛）→ 後腦勺蓋一片頭髮色的貼片 / the model has a second face on the back of the head; cover it with hair */
-    back: { rect: [698, 636, 1222, 968], z: -0.3067, hair: [100, 186, 233], dark: [45, 135, 211], light: [150, 210, 245] } },
+    back: { rect: [678, 636, 1242, 988], z: -0.3067, push: 0.016,   /* 12/03 審片：左下角還露出腮紅和膚色的三角形（比貼片凸出約 1 公分）→ 貼片放大一點、再往後推 1.6 公分 / a cheek triangle still poked through */ hair: [100, 186, 233], dark: [45, 135, 211], light: [150, 210, 245] } },
   /* Santa：只有帽沿和鬍子之間那一條皮膚，嘴巴被鬍子蓋住（mouth: null），表情靠眼睛；grow＝睜大時往上長幾個單位
      Santa: only the strip of skin between the hat brim and the beard; the mouth is under the beard, so expressions use the eyes */
   santa: { H: 2.9, cap: { x0: -1.5530375, x1: 1.4302493, y0: 1.3235422, y1: 3.001641 }, z: 0.341, rect: [725, 652, 1275, 775], u: 13.75, grow: 3.4,
     skin: [228, 179, 139], eye: [26, 25, 21], cheek: [228, 179, 139], lip: [150, 40, 45], eyes: [[7.05, 6.5, 6.0, 2.45], [26.7, 6.5, 6.0, 2.45]], cheeks: [], mouth: null },
+  /* 年輕 Santa（彩蛋）：眼睛用模型本來的，只在鬍子中間嘴巴那一塊貼片（八字鬍和下巴鬍子在貼片前面）；量 tripo/face/ysanta-front.png
+     Young Santa (easter egg): keeps the model's own eyes; only the mouth area between the moustache and the chin beard is patched */
+  ysanta: { H: 3.0, cap: { x0: -1.5245424, x1: 1.4606648, y0: 1.4257960, y1: 3.1049750 }, z: 0.2935, rect: [846, 826, 1110, 934], u: 13,   /* 12/03 審片：3/4 側臉時貼片蓋不住原本張開的嘴，左嘴角露出黑色楔形 → 貼片左右各加寬約 35 px / at three-quarter view the original open mouth showed past the patch edge, so the patch is wider */
+    skin: [233, 176, 131], eye: [26, 25, 21], cheek: [233, 176, 131], lip: [150, 45, 40], eyes: [], cheeks: [], mouth: [7.46, 1.2, 9.6] },
 };
 export function addFace(ch, key, height) {
   const F = FACES[key], k = (height ?? F.H) / F.H, PX = 8;
@@ -61,7 +65,7 @@ export function addFace(ch, key, height) {
     const kk = eyes + '|' + m + '|' + cold; if (kk === cur) return; cur = kk;
     R(F.skin, 0, 0, cols + 1, rows + 1);
     for (const c of F.cheeks) R(cold ? [205, 150, 190] : F.cheek, ...c);
-    eye(F.eyes[0], eyes, -1); eye(F.eyes[1], eyes, 1); if (F.mouth) mouth(F.mouth, m); tex.needsUpdate = true; } };
+    if (F.eyes.length) { eye(F.eyes[0], eyes, -1); eye(F.eyes[1], eyes, 1); } if (F.mouth) mouth(F.mouth, m); tex.needsUpdate = true; } };
   api.set({}); ch.face2 = api; return api;
 }
 // 後腦勺的蓋片：模型後腦勺如果也長了一張臉（FACES[key].back），用頭髮顏色的像素貼片蓋掉。addFace 會自動呼叫。
@@ -75,7 +79,7 @@ function addBackCover(ch, key, k, tmp) {
   g.fillStyle = css(B.dark); g.fillRect(0, 0, 3, rows); g.fillRect(cols - 3, 0, 3, rows);   /* 兩側較深，和側邊的頭髮接起來 / darker at the sides to meet the side hair */
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(wx(B.rect[2]) - wx(B.rect[0]), wy(B.rect[1]) - wy(B.rect[3])), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, metalness: 0 }));
-  pl.rotation.y = Math.PI; pl.position.set((wx(B.rect[0]) + wx(B.rect[2])) / 2, (wy(B.rect[1]) + wy(B.rect[3])) / 2, (B.z - 0.014) * k); pl.receiveShadow = true; pl.name = ch.name + '-backcover'; pl.userData.noCheck = true;
+  pl.rotation.y = Math.PI; pl.position.set((wx(B.rect[0]) + wx(B.rect[2])) / 2, (wy(B.rect[1]) + wy(B.rect[3])) / 2, (B.z - 0.014 - (B.push || 0)) * k); pl.receiveShadow = true; pl.name = ch.name + '-backcover'; pl.userData.noCheck = true;
   tmp.add(pl); tmp.updateMatrixWorld(true); ch.bones.Head.attach(pl); return pl;
 }
 // 眨眼：每 3–5 秒一次、閉 0.13 秒（只由時間和編號決定）/ deterministic blink

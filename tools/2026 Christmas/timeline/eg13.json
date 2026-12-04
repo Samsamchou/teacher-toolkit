@@ -1,0 +1,123 @@
+{
+ "scene": "eg13",
+ "note": "彩蛋試片：群育館 E13–E16（全校坐好 → 大樹亮 → 倒數 10→1 → 年輕 Santa 進門說台詞 → 停在畫面）。Ken、水鈴走進來坐下的鏡頭不在這次試片。",
+ "dur": 69.2,
+ "cues": [
+  {
+   "id": "E01",
+   "start": 29.9
+  }
+ ],
+ "beats": [],
+ "egg": {
+  "music": [
+   {
+    "song": "wish",
+    "t0": 0.0,
+    "t1": 8.3,
+    "layers": [
+     "box",
+     "pad",
+     "bass",
+     "sleigh"
+    ],
+    "fade": 0.12
+   },
+   {
+    "song": "fanfare",
+    "t0": 19.0,
+    "t1": 22.0,
+    "db": -1
+   },
+   {
+    "song": "wish",
+    "t0": 19.6,
+    "t1": 37.2,
+    "layers": [
+     "box",
+     "glock",
+     "pad",
+     "bass",
+     "sleigh",
+     "drums"
+    ],
+    "fade": 0.6
+   },
+   {
+    "song": "deck",
+    "t0": 37.2,
+    "t1": 69.2,
+    "layers": [
+     "box",
+     "glock",
+     "pad",
+     "bass",
+     "sleigh",
+     "drums"
+    ],
+    "fade": 0.4
+   }
+  ],
+  "sfx": [
+   {
+    "t": 8.6,
+    "type": "sleigh",
+    "dur": 10.2
+   },
+   {
+    "t": 9.0,
+    "type": "drum",
+    "g": 0.55
+   },
+   {
+    "t": 10.0,
+    "type": "drum",
+    "g": 0.6
+   },
+   {
+    "t": 11.0,
+    "type": "drum",
+    "g": 0.65
+   },
+   {
+    "t": 12.0,
+    "type": "drum",
+    "g": 0.7
+   },
+   {
+    "t": 13.0,
+    "type": "drum",
+    "g": 0.75
+   },
+   {
+    "t": 14.0,
+    "type": "drum",
+    "g": 0.8
+   },
+   {
+    "t": 15.0,
+    "type": "drum",
+    "g": 0.85
+   },
+   {
+    "t": 16.0,
+    "type": "drum",
+    "g": 0.9
+   },
+   {
+    "t": 17.0,
+    "type": "drum",
+    "g": 0.95
+   },
+   {
+    "t": 18.0,
+    "type": "drum",
+    "g": 1.0
+   },
+   {
+    "t": 19.0,
+    "type": "door"
+   }
+  ]
+ }
+}

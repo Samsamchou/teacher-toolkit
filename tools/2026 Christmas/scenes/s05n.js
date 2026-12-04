@@ -18,7 +18,10 @@ const seg = (t, a, b) => clamp01((t - a) / (b - a));
 const lerp = (a, b, k) => a + (b - a) * k;
 const DEEP = 0.34;
 
-export async function setup({ S, tl }) {
+export async function setup({ S, tl, flat = false }) {   /* flat＝2D 朗讀版（read2d.html）；12/04 起 3D 才有的修正都用它分開 / 2D reading version */
+  /* 12/04 第 13 句摀耳朵（老師新規則：手不高過肩膀、不碰頭）。3D 版老師 12/04 選 a（預設）：a＝不摀耳朵，靠瞇眼＋程式疊 loud! 字（畫面上本來就有）；
+     b＝手靠近耳朵但不碰到（out 公尺）；cover＝舊版摀住。網址 &ears=a|b|cover 可以切換看。2D 照舊摀住。/ line 13 in 3D: teacher chose a (no ear covering) on 12/04 */
+  const EARS3D = flat ? 'cover' : (new URLSearchParams(location.search).get('ears') || 'a'), EARS_OUT = 0.06;
   const { scene, camera, renderer } = S;
   const sky = nightSky(scene, { top: DUSK.top, mid: DUSK.mid, bottom: DUSK.bottom, stars: 120 }); scene.fog = new THREE.Fog(DUSK.fog, 18, 70);
   const land = await buildSnowland(scene, { x: 0, snowCount: 700, wind: 5, pines: [[-9, -6, 9], [-4.5, -8.5, 10], [1.5, -7.5, 9], [6.5, -6.5, 9.5], [11, -9, 10], [-13, -10, 10], [-1.5, -13, 11], [5, -13.5, 11], [15, -5, 9], [-16, -4, 9]] });
@@ -80,7 +83,7 @@ export async function setup({ S, tl }) {
         if (moving > 0.01) wadePose(ch, -V_W * Math.max(0, STOP - t) / st + ph, { amt: moving, t: t + ph, lean: 12 });
         else if (up1 > 0.01) { wadePose(ch, 1.5, { amt: up1, t: t + ph, lean: 0 }); }
         else ch.play('idle', t + ph);
-        const ears = ease.io(seg(t, 0.55, 0.95)) * (1 - ease.io(seg(t, 2.35, 2.75))); coverEars(ch, ears);
+        const ears = ease.io(seg(t, 0.55, 0.95)) * (1 - ease.io(seg(t, 2.35, 2.75))); if (EARS3D === 'cover') coverEars(ch, ears); else if (EARS3D === 'b') coverEars(ch, ears, { out: EARS_OUT });
         if (t < STOP) ch.lookAt(ch.facePoint(tA).add(tB.copy(dirW).multiplyScalar(4)).add(v3(0, -0.2, 1.2)), 0.8, 25);
         else if (t < L14 - 0.3) ch.lookAt(ch.facePoint(tA).add(v3(-0.4, -1.5, 2)), 0.8, 35, 9);
         else { ch.root.position.copy(ch === ken ? v3(-1.25, 0, 0.1) : v3(1.35, 0, 0.0)); ch.root.rotation.y = 0; ch.play('idle', t + ph);

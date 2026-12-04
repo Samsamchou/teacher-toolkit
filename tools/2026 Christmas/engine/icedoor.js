@@ -45,5 +45,5 @@ export async function iceDoor(scene, H) {
   set({});
   // 從正面往門射線，回傳那一點表面的 z / z of the door surface at (x, y), from the front
   const rc = new THREE.Raycaster(); const surf = (x, y) => { g.updateMatrixWorld(true); rc.set(V(x, y, 6).add(g.position), V(0, 0, -1)); const h = rc.intersectObjects([mesh, ...leaves.map(l => l.leaf)], false)[0]; return h ? h.point.z : null; };
-  return { g, door, mesh, leaves, glow, lamp, set, surf, H };
+  return { g, door, mesh, leaves, glow, lamp, set, surf, H, beams };
 }

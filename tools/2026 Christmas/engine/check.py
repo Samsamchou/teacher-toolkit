@@ -11,13 +11,15 @@ from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
 ap.add_argument('scenes', nargs='+'); ap.add_argument('--step', type=float, default=0.125)
+ap.add_argument('--t0', type=float, default=0.0); ap.add_argument('--t1', type=float, default=1e9)   # 只查一段時間（修改後快速複查）/ check only a time window
 ap.add_argument('--out', default=None)
+ap.add_argument('--query', default='')   # 12/04：多加的網址參數（例如 open=0&armsout=0 對照舊版）/ extra film.html query, e.g. open=0&armsout=0 for the old behaviour
 a = ap.parse_args()
 here = pathlib.Path(__file__).resolve().parent; root = here.parent
 out = pathlib.Path(a.out) if a.out else root / 'renders' / 'check-report.md'
 
 JS = r"""
-async (step) => {
+async ([step, T0, T1]) => {
   const T = window.THREE, S = window.STAGE, sc = window.SC, scene = S.scene, cam = S.camera, RIG = sc.noThrough ? await import('./rig.js') : null, SOLID = (sc.rigged || sc.noThrough) ? await import('./solid.js') : null;
   const tl = await (await fetch(`../timeline/${new URLSearchParams(location.search).get('scene')}.json`)).json();
   const clips = (tl.clips || []).map(c => [c.t, c.t + c.dur]);
@@ -51,7 +53,7 @@ async (step) => {
   const rc = new T.Raycaster(); const rayTargets = statics.slice();
   const actorMeshes = all.filter(m => actorOf(m));
   const hits = [];
-  for (let t = 0; t < sc.dur; t += step) {
+  for (let t = T0; t < Math.min(sc.dur, T1); t += step) {
     await window.renderFrame(t); scene.updateMatrixWorld(true);
     const clip = inClip(t);
     // 1. 人物穿過固定物件 / actors through static objects
@@ -84,7 +86,7 @@ async (step) => {
     }
     // 3c. 身體互穿：手、手臂、腿不可以跑進自己或別人的頭和身體裡（engine/solid.js）。場景提供 rigged() → [骨架角色…]
     //     limbs must not be inside a head or torso, their own or another character's. The scene exports rigged().
-    if (SOLID) for (const h of SOLID.bodyHits(sc.rigged())) hits.push({ t, kind: 'body-through', who: h.who + ' ' + h.part, what: h.into, v: h.n, clip });
+    if (SOLID) for (const h of SOLID.bodyHits(sc.rigged(), 4, { legs: true })) hits.push({ t, kind: 'body-through', who: h.who + ' ' + h.part, what: h.into, v: h.n, clip });
     /* 手真的碰到道具嗎（頂點距離）：touch(t) → [[名稱, 角色, 'Left'|'Right', 道具, 容許]]；道具互穿：propPairs(t) → [[名稱, A, B]] */
     if (sc.touch) for (const [name, ch, side, obj, tol] of sc.touch(t)) { const g = SOLID.handGap(ch, side, obj); hits.push({ t, kind: g > (tol ?? 0.02) ? 'no-contact' : 'contact-ok', who: name, what: '', v: +g.toFixed(3), clip }); }
     if (sc.propPairs) for (const [name, A, B] of sc.propPairs(t)) { if (!A.visible || !B.visible) continue; const n = SOLID.propInProp(A, B); if (n >= 12) hits.push({ t, kind: 'prop-through', who: name, what: '道具互穿', v: n, clip }); }
@@ -117,14 +119,14 @@ with sync_playwright() as p:
     for name in a.scenes:
         pg = b.new_page(viewport={'width': 1920, 'height': 1080}); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.goto(f'http://127.0.0.1:{port}/engine/film.html?scene={name}&clean=1')
+        pg.goto(f'http://127.0.0.1:{port}/engine/film.html?scene={name}&clean=1' + (('&' + a.query) if a.query else ''))
         for _ in range(240):
             if errs or pg.evaluate('window.READY===true'): break
             pg.wait_for_timeout(500)
         if errs: print(name, 'FAILED', errs[:2]); lines += [f'## {name}', '', f'載入失敗：{errs[0][:200]}', '']; pg.close(); continue
         pg.add_script_tag(type='module', content="import * as T from 'three'; window.THREE = T;")
         pg.wait_for_function('window.THREE !== undefined')
-        r = pg.evaluate(JS, a.step)
+        r = pg.evaluate(JS, [a.step, a.t0, a.t1])
         pg.close()
         groups = {}
         for h in r['hits']: groups.setdefault((h['kind'], h['who'], h['what']), []).append(h)

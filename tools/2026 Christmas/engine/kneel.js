@@ -25,5 +25,5 @@ export function wadePose(ch, steps, { amt = 1, lift = 1, lean = 10, t = 0 } = {}
 }
 // ---- 摀耳朵（engine/probe.py 搜尋出來的位置：手貼著臉側、不穿進頭）/ hands over the ears ----
 const EARS = { Ken: { x: 0.33, y: 0.24, z: 0, fx: 0 }, Shuiling: { x: 0.35, y: 0.24, z: 0, fx: 0.3 } };
-export function coverEars(ch, g = 1) { if (g <= 0) return; const E = EARS[ch.name], q = ch.root.quaternion;
-  for (const [s, sx] of [['Left', 1], ['Right', -1]]) { const sh = ch.bones[s + 'Arm'].getWorldPosition(V()); const w = sh.add(V(sx * E.x, E.y, E.z).applyQuaternion(q)); armIK(ch, s, w, V(sx * 0.8, -1, -0.3).applyQuaternion(q), g); orientHand(ch, s, V(sx * E.fx, 1, 0).applyQuaternion(q), V(-sx, 0, 0).applyQuaternion(q), g); } }
+export function coverEars(ch, g = 1, { out = 0 } = {}) { if (g <= 0) return; const E = EARS[ch.name], q = ch.root.quaternion;   /* out＝手再往外離開頭幾公尺（12/04 B 案：靠近耳朵但不碰到）/ keep the hands this far off the head */
+  for (const [s, sx] of [['Left', 1], ['Right', -1]]) { const sh = ch.bones[s + 'Arm'].getWorldPosition(V()); const w = sh.add(V(sx * (E.x + out), E.y, E.z).applyQuaternion(q)); armIK(ch, s, w, V(sx * 0.8, -1, -0.3).applyQuaternion(q), g); orientHand(ch, s, V(sx * E.fx, 1, 0).applyQuaternion(q), V(-sx, 0, 0).applyQuaternion(q), g); } }

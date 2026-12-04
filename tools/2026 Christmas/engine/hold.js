@@ -61,7 +61,7 @@ export function sideGrip(ch, obj, G, g, { fit = 1, spread = 0 } = {}) {
 
 // 單手握直桿（拐杖糖）：掌心朝前、四指朝外、拇指朝上，桿子貼著掌心，四指往前彎包住（彎到快碰到桿子為止）。
 // stick＝桿子中心在道具座標的 x；hold＝握的高度（道具座標 y）
-export function solveRodGrip(ch, side, obj, { stick = 0, hold = -0.3, splay = 30, hits } = {}) {
+export function solveRodGrip(ch, side, obj, { stick = 0, hold = -0.3, splay = 30, hits, palmOnly = false } = {}) {
   const sx = side === 'Right' ? -1 : 1, keepQ = obj.quaternion.clone(), keepP = obj.position.clone(), rootR = ch.root.rotation.y; ch.root.rotation.y = 0; obj.quaternion.identity();
   const f = V(sx, 0, 0), n = V(0, 0, 1), PV = propVerts(obj), w = ch.bones[side + 'Arm'].getWorldPosition(V()).add(V(sx * 0.3, -0.1, 0.36));
   const pose = (c) => { ch.play('idle', 0); armIK(ch, side, w, V(sx * 0.35, -1, -0.2), 1); orientHand(ch, side, f, n, 1); restFingers(ch, side, 1); splayThumb(ch, side, splay); curlFingers(ch, side, c); };
@@ -70,15 +70,15 @@ export function solveRodGrip(ch, side, obj, { stick = 0, hold = -0.3, splay = 30
   /* 桿子中心在手的 x：指根再往手腕一點；y：握點對齊指根中心 / the stick sits just behind the knuckles */
   const cx = k1 * 0.8 - stick, cy = my - hold, M = new Map(), key = (a, b) => a * 4096 + b;
   for (const p of PV) { const a = Math.floor((p.x + cx) / CELL) + 2048, b = Math.floor((p.y + cy) / CELL) + 2048; for (let da = -1; da <= 1; da++) for (let db = -1; db <= 1; db++) { const k = key(a + da, b + db), v = M.get(k); if (v === undefined || p.z < v) M.set(k, p.z); } }
-  let dz = -1e9; for (const h of hv) { if (/Thumb[23]$/.test(h.b)) continue; const P = M.get(key(Math.floor(h.r.x / CELL) + 2048, Math.floor(h.r.y / CELL) + 2048)); if (P !== undefined) dz = Math.max(dz, h.r.z - P); }
+  let dz = -1e9, lim = ''; for (const h of hv) { if ((palmOnly ? /Thumb/ : /Thumb[23]$/).test(h.b)) continue; const P = M.get(key(Math.floor(h.r.x / CELL) + 2048, Math.floor(h.r.y / CELL) + 2048)); if (P !== undefined && h.r.z - P > dz) { dz = h.r.z - P; lim = h.b; } }   /* palmOnly：整隻拇指都不算（手套拇指根很厚，會把桿子推到掌心前 12 公分，12/03 彩蛋）/ ignore the whole thumb */
   const off = V(cx, cy, dz + CLEAR); let curl = [0, 0, 0];
   for (let a = 84; a >= 0; a -= 6) { pose([a * 0.25, a, a * 0.5]); obj.position.copy(ch.bones[side + 'Hand'].getWorldPosition(V())).add(off); obj.updateMatrixWorld(true); if (hits(ch, obj).n < 4) { curl = [a * 0.25, a, a * 0.5]; break; } }
-  obj.quaternion.copy(keepQ); obj.position.copy(keepP); ch.root.rotation.y = rootR; ch.play('idle', 0); return { off, curl, splay };
+  obj.quaternion.copy(keepQ); obj.position.copy(keepP); ch.root.rotation.y = rootR; ch.play('idle', 0); return { off, curl, splay, lim };
 }
 // yaw＝道具和手一起轉的角度；回傳道具應該在的位置（手腕實際位置＋固定偏移）
-export function rodGrip(ch, side, R, wrist, g, yaw = 0) {
-  const sx = side === 'Right' ? -1 : 1, up = V(0, 1, 0); armIK(ch, side, wrist, V(sx * 0.35, -1, -0.2), g); orientHand(ch, side, V(sx, 0, 0).applyAxisAngle(up, yaw), V(0, 0, 1).applyAxisAngle(up, yaw), g); restFingers(ch, side, g); splayThumb(ch, side, R.splay * g); curlFingers(ch, side, R.curl.map(a => a * g));
-  return ch.bones[side + 'Hand'].getWorldPosition(V()).add(R.off.clone().applyAxisAngle(up, yaw));
+export function rodGrip(ch, side, R, wrist, g, yaw = 0, pitch = 0) {   /* pitch＝桿子往前傾的弧度（拿火柴往前伸）/ lean the rod forward */
+  const sx = side === 'Right' ? -1 : 1, q = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ')); armIK(ch, side, wrist, V(sx * 0.35, -1, -0.2).applyAxisAngle(V(0, 1, 0), yaw), g); orientHand(ch, side, V(sx, 0, 0).applyQuaternion(q), V(0, 0, 1).applyQuaternion(q), g); restFingers(ch, side, g); splayThumb(ch, side, R.splay * g); curlFingers(ch, side, R.curl.map(a => a * g));
+  return ch.bones[side + 'Hand'].getWorldPosition(V()).add(R.off.clone().applyQuaternion(q));
 }
 
 // 手掌平貼牆面（摸門）：f＝手指方向、n＝掌心方向（世界座標，朝牆）、at＝手腕大概的位置；往 n 方向推到最近的頂點剛好碰到 targets。回傳手腕要到的位置。

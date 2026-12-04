@@ -93,39 +93,43 @@ export async function loadFont() { const f = new FontFace('Comic Relief', 'url(.
 
 function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 
-// prog 0..1＝已唸到哪裡；target 單字用金色 / progress wipe; target word drawn gold
-export function karaoke(g, text, prog, { target = null, y = H - 84 - 60, size = 64 } = {}) {
+// prog 0..1＝已唸到哪裡；target 單字用金色；emph（秒數）＝目標單字放大 1.35 倍、換顏色、輕輕跳動（全校帶練版的重播）
+// prog = progress; target word in gold; emph (seconds) = target enlarged 1.35x, recoloured and bouncing (replays in the practice version)
+const EMPH = 1.35;
+function segsOf(text, target) { let ti = -1, tl = 0; if (target) { ti = text.toLowerCase().indexOf(target.toLowerCase()); tl = target.length; } return ti < 0 ? [[text, false]] : [[text.slice(0, ti), false], [text.slice(ti, ti + tl), true], [text.slice(ti + tl), false]]; }
+function lineW(g, text, target, size, emph) { let w = 0; for (const [s, isT] of segsOf(text, target)) { if (!s) continue; g.font = `bold ${isT && emph != null ? Math.round(size * EMPH) : size}px "Comic Relief"`; w += g.measureText(s).width; } g.font = `bold ${size}px "Comic Relief"`; return w; }
+export function karaoke(g, text, prog, { target = null, y = H - 84 - 60, size = 64, emph = null } = {}) {
   g.save(); g.font = `bold ${size}px "Comic Relief"`; g.textBaseline = 'middle';
   const full = g.measureText(text).width;
   if (full > W - 220) {
     // 分成兩行：找最接近中間的空白 / split at the space nearest the middle
     let cut = -1, best = 1e9; for (let i = 0; i < text.length; i++) if (text[i] === ' ') { const d = Math.abs(g.measureText(text.slice(0, i)).width - full / 2); if (d < best) { best = d; cut = i; } }
     const a = text.slice(0, cut), b = text.slice(cut + 1), wa = g.measureText(a).width, wb = g.measureText(b).width, lh = size * 1.25;
-    const bw = Math.max(wa, wb), padX = 46, bh = size * 1.75 + lh, y1 = y - lh / 2, y2 = y + lh / 2;
+    const bw = Math.max(lineW(g, a, target, size, emph), lineW(g, b, target, size, emph)), padX = 46, bh = size * 1.75 + lh, y1 = y - lh / 2, y2 = y + lh / 2;
     g.fillStyle = 'rgba(12,16,40,0.72)'; rr(g, (W - bw) / 2 - padX, y - bh / 2 - lh / 2 + lh / 2 - 0, bw + padX * 2, bh, 26); g.fill();
     g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 3; g.stroke(); g.restore();
     const px = prog * (wa + wb);
-    karaokeLine(g, a, Math.min(1, px / wa), { target, y: y1, size }); karaokeLine(g, b, Math.max(0, (px - wa) / wb), { target, y: y2, size });
+    karaokeLine(g, a, Math.min(1, px / wa), { target, y: y1, size, emph }); karaokeLine(g, b, Math.max(0, (px - wa) / wb), { target, y: y2, size, emph });
     return;
   }
-  const tw = full, x0 = (W - tw) / 2, padX = 46, bh = size * 1.75;
+  const tw = lineW(g, text, target, size, emph), x0 = (W - tw) / 2, padX = 46, bh = size * 1.75;
   g.fillStyle = 'rgba(12,16,40,0.72)'; rr(g, x0 - padX, y - bh / 2, tw + padX * 2, bh, 26); g.fill();
   g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 3; g.stroke();
-  g.restore(); karaokeLine(g, text, prog, { target, y, size });
+  g.restore(); karaokeLine(g, text, prog, { target, y, size, emph });
 }
-function karaokeLine(g, text, prog, { target = null, y, size }) {
-  g.save(); g.font = `bold ${size}px "Comic Relief"`; g.textBaseline = 'middle';
-  const tw = g.measureText(text).width, x0 = (W - tw) / 2;
-  let ti = -1, tl = 0; if (target) { ti = text.toLowerCase().indexOf(target.toLowerCase()); tl = target.length; }
-  const segs = ti < 0 ? [[text, false]] : [[text.slice(0, ti), false], [text.slice(ti, ti + tl), true], [text.slice(ti + tl), false]];
-  const wipeX = x0 + tw * prog;
-  let x = x0;
+function karaokeLine(g, text, prog, { target = null, y, size, emph = null }) {
+  g.save(); g.textBaseline = 'middle';
+  const segs = segsOf(text, target), tw = lineW(g, text, target, size, emph), x0 = (W - tw) / 2;
+  g.font = `bold ${size}px "Comic Relief"`; const baseW = g.measureText(text).width;
+  let x = x0, xb = 0;   /* xb＝在原本字級下走了多寬（進度用原字級算）/ progress is measured at the base size */
   for (const [s, isT] of segs) {
-    if (!s) continue; const sw = g.measureText(s).width;
-    g.lineJoin = 'round'; g.lineWidth = 10; g.strokeStyle = '#141a3a'; g.strokeText(s, x, y);
-    g.fillStyle = isT ? '#ffe9a8' : '#ffffff'; g.fillText(s, x, y);
-    if (wipeX > x) { g.save(); g.beginPath(); g.rect(x, y - size, Math.min(sw, wipeX - x), size * 2); g.clip(); g.fillStyle = isT ? '#ffb21e' : '#5fe0ff'; g.fillText(s, x, y); g.restore(); }
-    x += sw;
+    if (!s) continue; const big = isT && emph != null, fs = big ? Math.round(size * EMPH) : size; g.font = `bold ${fs}px "Comic Relief"`;
+    const sw = g.measureText(s).width; g.font = `bold ${size}px "Comic Relief"`; const swb = g.measureText(s).width; g.font = `bold ${fs}px "Comic Relief"`;
+    const yy = big ? y - Math.abs(Math.sin(emph * 5.5)) * 10 : y, k = Math.max(0, Math.min(1, (prog * baseW - xb) / swb));
+    g.lineJoin = 'round'; g.lineWidth = big ? 14 : 10; g.strokeStyle = big ? '#7a1230' : '#141a3a'; g.strokeText(s, x, yy);
+    g.fillStyle = big ? '#ffe36a' : isT ? '#ffe9a8' : '#ffffff'; g.fillText(s, x, yy);
+    if (k > 0) { g.save(); g.beginPath(); g.rect(x, yy - fs, sw * k, fs * 2); g.clip(); g.fillStyle = big ? '#ff6a3d' : isT ? '#ffb21e' : '#5fe0ff'; g.fillText(s, x, yy); g.restore(); }
+    x += sw; xb += swb;
   }
   g.restore();
 }
@@ -136,9 +140,10 @@ export function wordCard(g, word, icon, a = 1, { x = W - 470, y = 46, w = 420, h
   const s = 0.85 + 0.15 * Math.min(1, a); g.translate(x + w / 2, y + h / 2); g.scale(s, s); g.translate(-w / 2, -h / 2);
   g.fillStyle = '#fff8e6'; rr(g, 0, 0, w, h, 30); g.fill(); g.lineWidth = 8; g.strokeStyle = '#c83a33'; g.stroke();
   g.fillStyle = '#c83a33'; rr(g, 0, 0, w, 16, [30, 30, 0, 0]); g.fill();
-  if (icon) { const iw = 220, ih = 220 * icon.height / icon.width; g.drawImage(icon, (w - iw) / 2, 22, iw, Math.min(ih, 220)); }
-  let fs = 60; g.font = `bold ${fs}px "Comic Relief"`; while (g.measureText(word).width > w - 50 && fs > 30) { fs -= 2; g.font = `bold ${fs}px "Comic Relief"`; } g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.lineWidth = 8; g.strokeStyle = '#ffffff'; g.strokeText(word, w / 2, h - 52); g.fillStyle = '#1f2a5a'; g.fillText(word, w / 2, h - 52);
+  const u = w / 420;   /* 大卡片時圖和字一起放大 / scale the icon and word with the card */
+  if (icon) { const iw = 220 * u, ih = iw * icon.height / icon.width; g.drawImage(icon, (w - iw) / 2, 22 * u, iw, Math.min(ih, 220 * u)); }
+  let fs = Math.round(60 * u); g.font = `bold ${fs}px "Comic Relief"`; while (g.measureText(word).width > w - 50 * u && fs > 30) { fs -= 2; g.font = `bold ${fs}px "Comic Relief"`; } g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineWidth = 8 * u; g.strokeStyle = '#ffffff'; g.strokeText(word, w / 2, h - 52 * u); g.fillStyle = '#1f2a5a'; g.fillText(word, w / 2, h - 52 * u);
   g.restore();
 }
 

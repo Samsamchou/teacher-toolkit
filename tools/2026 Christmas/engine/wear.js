@@ -23,7 +23,7 @@ export async function closedBag(h, tint = null, lidColor = '#e8792a', trim = '#2
 }
 
 // opts：bot/top＝包底、包頂的高度；sx＝背帶離中線；mid＝背帶往側面拐的高度；strapTop＝背帶上端（都是靜止姿勢的世界高度）
-export function wearBag(ch, bag, { bot, top, sx = 0.13, mid, strapTop, color = '#24305e', bagHalf = 0.1 } = {}) {
+export function wearBag(ch, bag, { bot, top, sx = 0.13, mid, strapTop, color = '#24305e', bagHalf = 0.1, tilt = 0 } = {}) {   /* tilt（弧度）＝坐下時包底被屁股往後頂：包的上緣貼背不動，底部往後傾 / seated: the hips push the bottom of the pack back while its top edge stays on the back */
   const keepP = ch.root.position.clone(), keepR = ch.root.rotation.clone(), par = ch.root.parent, bones = {};
   for (const b in ch.bones) { bones[b] = [ch.bones[b].quaternion.clone(), ch.bones[b].position.clone()]; ch.bones[b].quaternion.copy(ch.restLocal[b].q); ch.bones[b].position.copy(ch.restLocal[b].p); }
   ch.root.position.set(0, 0, 0); ch.root.rotation.set(0, 0, 0); ch.root.updateMatrixWorld(true);
@@ -61,7 +61,9 @@ export function wearBag(ch, bag, { bot, top, sx = 0.13, mid, strapTop, color = '
     const mm = bl.clone().add(br).add(tl).add(tr).multiplyScalar(0.25);
     /* 四個角裡最往後的那個決定包的深度：包不會插進背裡；gap＝最鬆那個角離包多遠（檢查用）/ the rearmost corner sets the depth; gap is the loosest corner, for the checker */
     const ds = [bl, br, tl, tr].map(p => p.dot(Z)), gs = grid.map(a => at(a).p.dot(Z)), back = Math.min(...ds, ...gs); self.gap = Math.min(...ds) - back + 0.004;   /* 最貼近的那個角離包多遠 */
-    bag.position.copy(mm).addScaledVector(Z, back - 0.004 - mm.dot(Z)).addScaledVector(Y, -(top - bot) / 2); M.makeBasis(X, Y, Z); bag.quaternion.setFromRotationMatrix(M); bag.updateMatrixWorld(true);
+    bag.position.copy(mm).addScaledVector(Z, back - 0.004 - mm.dot(Z)).addScaledVector(Y, -(top - bot) / 2); M.makeBasis(X, Y, Z); bag.quaternion.setFromRotationMatrix(M);
+    if (tilt) { const h = top - bot, piv = bag.position.clone().addScaledVector(Y, h); bag.position.copy(piv).addScaledVector(Y, -h * Math.cos(tilt)).addScaledVector(Z, -h * Math.sin(tilt)); bag.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(X, tilt)); }
+    bag.updateMatrixWorld(true);
     for (const s of segs) {
       const a = at(s.a, 0.012), b = at(s.b, 0.012); X.subVectors(b.p, a.p); const L = X.length(); if (L < 1e-5) { s.m.visible = false; continue; }
       X.divideScalar(L); Z.copy(a.n).add(b.n).normalize(); Y.crossVectors(Z, X).normalize(); Z.crossVectors(X, Y); M.makeBasis(X, Y, Z);

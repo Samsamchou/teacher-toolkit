@@ -1,0 +1,141 @@
+<!doctype html><meta charset="utf-8"><title>2D reading page</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}#wrap{position:relative;width:1920px;height:1080px}#gl,#ov{position:absolute;left:0;top:0;width:1920px;height:1080px}</style>
+<div id="wrap"><canvas id="gl" width="1920" height="1080"></canvas><canvas id="ov" width="1920" height="1080"></canvas></div>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>
+<script type="module">
+// read2d.html?page=L01 — 2D 朗讀版的一頁（一句）：頭像 0.5 秒 → 第一次播放（配音＋卡拉 OK）→ Your turn 0.8 秒 → 第二次播放（無聲、卡拉 OK 1.5 倍、目標單字放大）
+// One page (one line) of the 2D reading version. The scene is the 3D film's scene for that line, rendered flat with ink outlines;
+// the action is the line's own stretch of the scene at normal speed, with a fixed storybook camera. Play 2 replays the same action and then holds.
+// 嘴巴只在有配音的第一次播放動（老師規則：嘴只在有配音的那一輪動）/ mouths move only in the voiced first play.
+// 參數 / params：&clean=1 不畫字；&bare=1 什麼都不疊（KIE 首幀）；&faceink=0
+//   &clip=1 播放器用的「動作片段」：場景從 t0−0.5 跑到 tMax、只有畫面（字幕、雪由播放器畫）、整段慢慢推近一次；&mute=1 嘴巴不動（第二次播放用）
+//   頁面設定 cam:'scene' ＝用場景自己的鏡頭（片頭、第 3 句暫代頁）；t0 ＝沒有台詞的頁（片頭）自己給起點；still ＝靜態頁的場景時間
+// window.SEG＝各段起點（混音、檢查用）；window.AVATAR_URL＝說話者頭像（播放器用）
+import * as THREE from 'three';
+import { loadFont, W, H, ease, clamp01 } from './kit.js';
+import { makeFlatStage, flattenScene, flatFootShadows } from './flat.js';
+import { PAGES, SPEAKERS } from './pages2d.js';
+import { drawPage, pageSeg, bookIcon, everyoneIcon, subTop } from './read2d-ov.js';
+const q = new URLSearchParams(location.search), id = q.get('page') || 'L01', P = PAGES[id], clean = q.get('clean') === '1';
+const clipMode = q.get('clip') === '1', muteClip = q.get('mute') === '1';
+await loadFont();
+const manArr = await (await fetch('../audio/lines/manifest.json')).json();
+const gate = { mute: false, shift: 0 };   /* 第二次播放時把音量曲線藏起來 → 場景裡的嘴巴自動閉上 / hide the loudness curve in play 2 so the scene's mouths close */
+/* talkTo：身體停在 tMax 後嘴巴照真實時間讀音量（gate.shift 秒）/ body frozen at tMax, mouth keeps reading the loudness curve gate.shift s later */
+const shiftEnv = (e) => { const off = Math.round(gate.shift * 30); return new Proxy(e, { get: (a, j) => (typeof j === 'string' && /^\d+$/.test(j)) ? a[+j + off] : a[j] }); };
+const man = Object.fromEntries(manArr.map(m => [m.id, new Proxy(m, { get: (o, k) => k !== 'env' ? o[k] : gate.mute ? null : (gate.shift > 0 && o.env) ? shiftEnv(o.env) : o.env })]));
+const M = manArr.find(m => m.id === id), spk = SPEAKERS[M ? M.who : 'narrator'], every = SPEAKERS.everyone;
+const tl = await (await fetch(`../timeline/${P.scene}.json`)).json();
+const S = makeFlatStage(document.getElementById('gl'), P.look || {});
+const mod = await import(`../scenes/${P.scene}.js`);
+const sc = await mod.setup({ S, tl, man, flat: true });   /* 12/04 flat：只有 2D 版才開的功能（第 6 句對嘴）/ 2D-only features */
+/* apron：屋子剖面正面外再接幾片同材質地板 [x0, x1, z0, z1, 抬高]（12/04 第 22 句門側鏡頭往下對，左下角原本看到地板外的底色、右下角看到屋外雪地）；花紋位置接著原地板
+   floor aprons in front of the cut-away room, texture continued from the room floor, so a low-aimed camera never sees past the floor edge */
+if (P.apron) { const fl = S.scene.getObjectByName('terrain-floor');
+  if (fl) { fl.updateMatrixWorld(true); const { width: fw, depth: fd } = fl.geometry.parameters, fx0 = fl.position.x - fw / 2, fz1 = fl.position.z + fd / 2, rp = fl.material.map.repeat;
+    for (const [x0, x1, z0, z1, lift = 0] of P.apron) { const w = x1 - x0, d = z1 - z0, m = fl.material.clone(); m.map = fl.material.map.clone();
+      m.map.repeat.set(rp.x * w / fw, rp.y * d / fd); m.map.offset.set((x0 - fx0) * rp.x / fw, (fz1 - z1) * rp.y / fd); m.map.needsUpdate = true;
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.5, d), m); b.position.set((x0 + x1) / 2, -0.25 + lift, (z0 + z1) / 2); b.receiveShadow = true; b.name = 'page-apron'; S.scene.add(b); } } }
+flattenScene(S.scene, { light: P.light ?? 1 });
+/* fill：整頁加一盞冷色補光（場景每格自己設燈、light 調不到的頁，例如第 19 句暗房間）/ a page-level cool fill light for scenes that drive their own lights every frame */
+if (P.fill) { const f = new THREE.HemisphereLight(P.fill.sky || '#a9bcff', P.fill.ground || '#3a4266', P.fill.i ?? 0.5); f.name = 'page-fill'; S.scene.add(f); }
+S.scene.traverse(o => { const m = o.material; if (m && !Array.isArray(m) && m.blending === THREE.AdditiveBlending) o.userData.noInk = true; });   /* 12/04 發光片不描邊（樹頂星星光暈外面原本有黑框）/ no ink on additive glow quads */
+/* 臉部貼片也進描邊圖（不然模型臉上的刻痕會冒出虛線點）/ face planes stay in the ink pass, else the model's carved features show as dotted ink */
+if (q.get('faceink') === '0') S.scene.traverse(o => { if (/-face$|-backcover$/.test(o.name)) o.userData.noInk = true; });
+S.setSoft(sc.rigged().map(c => c.root));
+const feet = P.feet ? flatFootShadows(S.scene, sc.rigged(), P.feet.y ?? 0) : null;
+const ov = document.getElementById('ov').getContext('2d');
+
+// ---- 時間 / timing ----
+const cue = tl.cues.find(c => c.id === id), t0 = P.t0 ?? cue.start, dur = M ? M.dur : 0;
+const LEAD = 0.5, P2 = dur * 1.5;
+const SEG = pageSeg(dur, 1.5, LEAD);
+// tMax＝這一句動作的自然結尾（場景時間）。第一次播放＋Your turn 一路照原速播到 tMax；第二次從頭重播到 tMax 後停格（雪、隧道光點繼續動）
+// tMax = natural end of the line's action. Play 1 runs on through "Your turn" up to tMax; play 2 replays from the start and holds at tMax.
+const tMax = P.tMax ?? (t0 + dur + 0.4);
+const sceneT = (tau) => P.still != null ? P.still : tau < SEG.p1 ? t0 - LEAD + tau : tau < SEG.p2 ? Math.min(tMax, t0 + tau - SEG.p1) : Math.min(tMax, t0 + tau - SEG.p2);
+const talkTo = Math.max(tMax, P.talkTo ?? tMax);   /* 片段裡嘴巴講到哪一秒（身體停在 tMax）/ clip runs on to talkTo with the body held at tMax */
+const CLIPLEN = P.still != null ? 0.1 : talkTo - t0 + LEAD;   /* 動作片段長度 / length of the action clip */
+const sceneCam = P.cam === 'scene';
+let [CP, CL, FOV] = sceneCam ? [[0, 0, 0], [0, 0, -1], 40] : P.cam, camP = new THREE.Vector3(...CP), camL = new THREE.Vector3(...CL), dir = camL.clone().sub(camP).normalize();
+window.setCam = (c) => { [CP, CL, FOV] = c; camP.set(...CP); camL.set(...CL); dir.copy(camL).sub(camP).normalize(); };   /* 調構圖用 / for framing tests */
+// track：鏡頭跟著某個角色的 z 平移（角色走向鏡頭的頁面；構圖對角色固定）/ camera slides along z with a character
+const trackCh = P.track && !sceneCam ? sc.rigged().find(c => c.name === P.track) : null;
+let trackZ0 = 0; if (trackCh) { sc.frame(t0); trackZ0 = trackCh.root.position.z; }
+const trackOff = () => trackCh ? new THREE.Vector3(0, 0, trackCh.root.position.z - trackZ0) : new THREE.Vector3();
+// cuts：同一頁裡依場景秒數切鏡頭（12/04 第 24 句）/ hard cuts inside one page, by scene time; cut cameras do not push
+let curTs = 0; window.setCuts = (c) => { P.cuts = c; };
+function camAt(k) {   /* k：推近了幾成 / how far the slow push has gone */
+  let cut = null; for (const [ct, cc] of (P.cuts || [])) if (curTs >= ct) cut = cc;
+  if (cut && !sceneCam) { S.camera.position.set(...cut[0]); const l = new THREE.Vector3(...cut[1]); S.camera.lookAt(l); window.CAMNOW = { p: S.camera.position.clone(), l }; S.camera.fov = cut[2]; S.camera.updateProjectionMatrix(); return; }
+  if (sceneCam) { window.CAMNOW = { p: S.camera.position.clone(), l: S.camera.getWorldDirection(new THREE.Vector3()).add(S.camera.position) }; return; }   /* 場景自己的鏡頭（sc.frame 已經放好）/ the scene's own camera */
+  const tr = trackOff(), p = camP.clone().addScaledVector(dir, (P.push ?? 0) * k).add(tr), l = camL.clone().addScaledVector(dir, (P.push ?? 0) * k).add(tr);
+  S.camera.position.copy(p); S.camera.lookAt(l); window.CAMNOW = { p: p.clone(), l: l.clone() };   /* 找構圖用 / for framing search */ S.camera.fov = FOV; S.camera.updateProjectionMatrix();
+}
+const placeCam = (tau) => camAt(tau < SEG.yt ? ease.io(clamp01(tau / SEG.yt)) : tau < SEG.p2 ? 1 : ease.io(clamp01((tau - SEG.p2) / P2)));   /* 每次播放各推近一次 / one slow push per play */
+
+// ---- 頭像 / avatar ----
+let avatar = bookIcon(); window.AVATAR_URL = null;
+if (M && M.who !== 'narrator' && M.who !== 'letter' && !sceneCam) {
+  const ch = sc.rigged().find(c => c.name.toLowerCase() === (M.who === 'santa' ? 'santa' : M.who));
+  if (ch) { sc.frame(t0 + (P.avatarAt ?? 0.5)); S.scene.updateMatrixWorld(true);   /* 先更新骨頭位置再量臉 / update bones before measuring the face */
+    const fp = ch.facePoint(new THREE.Vector3()).add(new THREE.Vector3(0, P.avatarDy ?? -0.2, 0)), cp = P.avatarCam ? new THREE.Vector3(...P.avatarCam) : camP.clone().add(trackOff()), d = cp.distanceTo(fp);   /* 12/04 avatarCam：說話的人在頁面鏡頭裡是側臉時，頭像另外從臉的前方拍 / shoot the avatar from in front of the face */   /* 從這一頁的鏡頭位置對準臉、縮小視角 / from the page camera, zoomed onto the face */
+    S.camera.position.copy(cp); S.camera.lookAt(fp); S.camera.fov = 2 * Math.atan(((P.avatarSize ?? 1.1) * H / 600 / 2) / d) * 180 / Math.PI; S.camera.updateProjectionMatrix(); S.render();
+    const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').drawImage(document.getElementById('gl'), W / 2 - 300, H / 2 - 300, 600, 600, 0, 0, 256, 256); avatar = c; window.AVATAR_URL = c.toDataURL('image/png'); }
+}
+const evIcon = everyoneIcon();
+
+function overlay(tau) {
+  if (q.get('bare') === '1' || clipMode) { ov.clearRect(0, 0, W, H); return; }   /* KIE 首幀、動作片段：什麼都不疊 / no overlay */
+  drawPage(ov, { tau, seg: SEG, slow: 1.5, M, spk, every, avatar, evIcon, P, clean });
+}
+// 沒拿東西的手：手指拉回張開（握拳不能接受）/ free hands: fingers back to the open rest pose (no fists)
+function openHand(ch, sides) { for (const n in ch.bones) { const m = n.match(/^(Left|Right)Hand./); if (m && sides.includes(m[1])) ch.bones[n].quaternion.copy(ch.restLocal[n].q); } }
+function openHandsAt(ts) {   /* openHands：{ 名字: ['Left','Right'] } 或 { 名字: { Left: [從, 到] } }（場景時間範圍）/ optionally limited to scene-time ranges */
+  for (const [nm, v] of Object.entries(P.openHands || {})) { const ch = sc.rigged().find(c => c.name === nm); if (!ch) continue;
+    const sides = Array.isArray(v) ? v : Object.entries(v).filter(([, [a, b]]) => ts >= a && ts <= b).map(([k]) => k); if (sides.length) openHand(ch, sides); }
+}
+// &hide=名字（正規式）：藏起這些物件（KIE 首幀的空雪橇，被吹走的東西改由程式疊）
+// &only=名字&oi=第幾個：只留這一個物件、背景洋紅、不加紙紋（切成透明圖片，播放器在 KIE 畫面上疊、讓它飛走）
+// hide objects (empty sled for the KIE first frame); or keep only one object on magenta (cut out as a sprite for the player)
+// &key=00ff00：背景色（預設洋紅）；sprites2d.py 用洋紅和綠色各渲一次、相減算出真正的透明度 / background key colour for difference matting
+const KEY = '#' + (q.get('key') || 'ff00ff');
+const hideRe = q.get('hide') ? new RegExp(q.get('hide')) : null, onlyRe = q.get('only') ? new RegExp(q.get('only')) : null, onlyIdx = q.get('oi') != null ? +q.get('oi') : null;
+if (onlyRe) { S.scene.background = new THREE.Color(KEY); if (S.paper) S.paper.uniforms.amt.value = 0; }
+/* move：2D 頁面把某個物件平移（第 16–18 句大松樹往右 1.8 m，馴鹿頭不再疊在樹幹上、仍在樹冠下）；場景沒有每格重設位置時先扣回上一格加的 / shift an object on 2D pages; undo last frame's shift if the scene did not reset it */
+const MOVES = Object.entries(P.move || {}).map(([n, d]) => [S.scene.getObjectByName(n), new THREE.Vector3(...d)]).filter(x => x[0]);
+function applyMove() { for (const [o, d] of MOVES) { if (o.userData.mv && o.position.equals(o.userData.mv)) o.position.sub(d); o.position.add(d); o.userData.mv = o.position.clone(); } }
+function applyVis() {
+  /* deepFull：深雪不切剖面，整片蓋住（3D 版 3.0 秒後的剖面方塊在 2D 固定鏡頭下像玻璃框）/ keep the deep-snow slab whole instead of the cut-away pit */
+  if (P.deepFull) { const sl = []; S.scene.traverse(o => { if (o.name === 'deepslab') sl.push(o); });
+    if (sl.length && sl.slice(1).some(o => o.visible)) { const m = sl[0]; m.visible = true; m.scale.z = 75; m.position.z = -7.5; if (m.userData.tex) m.userData.tex.repeat.set(m.scale.x, 75); for (const o of sl.slice(1)) o.visible = false; } }
+  if (hideRe) S.scene.traverse(o => { if (hideRe.test(o.name)) o.visible = false; });
+  if (onlyRe) { const keep = new Set(); let k = 0;
+    S.scene.traverse(o => { if (onlyRe.test(o.name)) { if (onlyIdx == null || k === onlyIdx) o.traverse(c => keep.add(c)); k++; } });
+    S.scene.traverse(o => { if ((o.isMesh || o.isPoints || o.isSprite || o.isLine) && !keep.has(o)) o.visible = false; });
+    S.scene.background = new THREE.Color(KEY); }
+}
+window.SEG = SEG; window.DUR = clipMode ? CLIPLEN : SEG.end; window.CLIPLEN = CLIPLEN; window.SC = sc; window.STAGE = S;
+window.renderFrame = async (tau) => {
+  let ts;
+  if (clipMode) { gate.mute = muteClip; const tr = t0 - LEAD + tau; ts = P.still != null ? P.still : Math.min(tr, tMax); gate.shift = P.still != null ? 0 : Math.max(0, tr - ts); sc.frame(ts); curTs = ts; camAt(ease.io(clamp01(tau / CLIPLEN))); }
+  else { gate.mute = tau >= SEG.yt; ts = sceneT(tau); sc.frame(ts); curTs = ts; placeCam(tau); }
+  openHandsAt(ts); applyMove();
+  S.scene.updateMatrixWorld(true);
+  if (feet) feet.update(); applyVis(); S.render(); overlay(tau);
+};
+// 字幕擋人檢查：每個角色（含骨架動作）投影到畫面的外框，和字幕框上緣比 / do the characters reach into the subtitle box?
+window.coverCheck = async (tau) => {
+  await window.renderFrame(tau); const top = M ? subTop(ov, M.text, M.target) : H, out = { tau, subTop: Math.round(top), chars: {} }, v = new THREE.Vector3();
+  // 12/04 改用骨架動作後的頂點（每 4 個取 1 個）：外框 8 個角在近鏡頭會投影放大（L24 量出 y=4633）；最低點只算畫面左右範圍內的頂點
+  // vertices after skinning (every 4th) instead of the 8 box corners, which blow up for close cameras; bottom counts only on-screen-x vertices
+  for (const ch of sc.rigged()) { if (!ch.root.visible) continue; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, yb = -1e9, n = 0; ch.root.updateMatrixWorld(true);
+    ch.root.traverse(o => { if (!o.visible || !o.isMesh || /-face$|-backcover$|shadow/.test(o.name)) return; const pos = o.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += 4) { if (o.isSkinnedMesh) o.getVertexPosition(i, v); else v.fromBufferAttribute(pos, i); v.applyMatrix4(o.matrixWorld).project(S.camera);
+        if (v.z > 1 || v.z < -1) continue; const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H; n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (x >= 0 && x <= W && y <= H && y > yb) yb = y; } });   /* 只算畫面裡看得到的點 / only on-screen points */
+    if (!n) continue; if (yb < -1e8) yb = y1;
+    out.chars[ch.name] = { top: Math.round(y0), bottom: Math.round(yb), x0: Math.round(x0), x1: Math.round(x1), over: Math.round(yb - top) }; }
+  return out;
+};
+window.READY = true;
+</script>

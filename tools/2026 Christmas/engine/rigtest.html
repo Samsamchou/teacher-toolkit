@@ -23,7 +23,7 @@ const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshSta
 const old = makeKen(); old.root.position.set(-2.4, 0, 0); scene.add(old.root);
 const ANIMS = ['idle', 'walk', 'run', 'wave', 'jump', 'cheer', 'sit', 'sad'];
 const who = new URLSearchParams(location.search).get('who') || 'ken';
-const CAST = { ken: ['Ken', '../tripo/glb/ken_rig.glb', 2.2], shuiling: ['Shuiling', '../tripo/glb/shuiling_rig.glb', 2.55], santa: ['Santa', '../tripo/glb/santa_rig.glb', 2.9] };
+const CAST = { ken: ['Ken', '../tripo/glb/ken_rig.glb', 2.2], shuiling: ['Shuiling', '../tripo/glb/shuiling_rig.glb', 2.55], santa: ['Santa', '../tripo/glb/santa_rig.glb', 2.9], ysanta: ['YoungSanta', '../tripo/glb/young_santa_rig.glb', 3.0] };
 const ken = await loadActor(...CAST[who], ANIMS); scene.add(ken.root);
 const face = FACES[who] ? addFace(ken, who, CAST[who][2]) : null;
 window.bonesInfo = () => Object.keys(ken.bones); window.proxies = (on) => ken.showProxies(on);

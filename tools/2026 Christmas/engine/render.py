@@ -3,7 +3,7 @@
   python -I render.py sample.html --query shot=forest --still 1.0
   python -I render.py sample.html --query shot=forest --fps 24 [--t0 0 --t1 4] [--audio a.wav]
 """
-import argparse, subprocess, sys, pathlib, threading, functools, http.server, socketserver
+import argparse, subprocess, sys, pathlib, threading, functools, http.server, socketserver, shutil
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
@@ -24,7 +24,9 @@ url = f'http://127.0.0.1:{port}/{rel}' + (('?' + a.query) if a.query else '')
 stem = pathlib.Path(a.page).stem + (('-' + a.query.replace('=', '').replace('&', '-')) if a.query else '')
 code = 0
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--use-angle=d3d11', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    # --disable-accelerated-video-decode：顯示卡解 VP9 時跳秒數會「解碼錯誤」卡住（player2d.html 12/03 踩過），影片改用 CPU 解
+    # GPU VP9 decoding fails on seek (decode error, the frame hangs), so video is decoded on the CPU
+    b = p.chromium.launch(args=['--use-angle=d3d11', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-accelerated-video-decode'])
     pg = b.new_page(viewport={'width': 1920, 'height': 1080})
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -54,7 +56,7 @@ with sync_playwright() as p:
         if a.audio:
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(silent), '-i', a.audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', str(final)], check=True)
         else:
-            silent.replace(final)
+            shutil.move(str(silent), str(final))   # 可跨磁碟（C:／G: 之間 replace 會失敗）/ works across drives
         print(final, n, 'frames')
     b.close()
 srv.shutdown(); sys.exit(code)

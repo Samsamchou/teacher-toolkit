@@ -10,6 +10,9 @@ import * as THREE from 'three';
 import { skinnedWorld } from './rig.js';
 const key = n => n.replace(/^mixamorig:?/, '');
 const SOLIDS = ['Head', 'Spine2', 'Spine1', 'Spine', 'Hips'];
+// 12/03：大腿、小腿也做成實心（只拿來擋手和別人的腳）。以前只查頭和身體，Q 版手短，手垂著、盤腿時手陷進自己的大腿／裙子／小腿都沒被抓到。
+// Thighs and shins are solids too (tested against arms, and against other actors' legs). Hands sunk into the actor's own thigh, skirt or shin used to go unreported.
+const LEGS = ['LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg'];
 const groupName = (b) => { for (let p = b; p && p.isBone; p = p.parent) { const k = key(p.name); if (SOLIDS.includes(k)) return k; if (/Shoulder/.test(k)) return 'Spine2'; if (k === 'Neck') return 'Head';
   if (/^(Left|Right)(Arm|ForeArm|Hand|UpLeg|Leg|Foot)$/.test(k)) return k; } return 'Hips'; };
 
@@ -66,18 +69,20 @@ export function buildSolids(ch, N = 44) {
     for (let i = 0; i < n; i++) { let bw = -1, bi = 0; for (let k = 0; k < 4; k++) { const w = SW.getComponent(i, k); if (w > bw) { bw = w; bi = SI.getComponent(i, k); } } g[i] = gOf[bi]; skinnedWorld(o, i, v); P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z; }
     out.groups.push({ o, g });
     const idx = o.geometry.index ? o.geometry.index.array : null, cnt = idx ? idx.length : n;
-    for (let i = 0; i < cnt; i += 3) { const a = idx ? idx[i] : i, b = idx ? idx[i + 1] : i + 1, c = idx ? idx[i + 2] : i + 2; if (g[a] !== g[b] || g[a] !== g[c] || !SOLIDS.includes(g[a])) continue;
+    for (let i = 0; i < cnt; i += 3) { const a = idx ? idx[i] : i, b = idx ? idx[i + 1] : i + 1, c = idx ? idx[i + 2] : i + 2; if (g[a] !== g[b] || g[a] !== g[c] || !(SOLIDS.includes(g[a]) || LEGS.includes(g[a]))) continue;
       const bone = ch.bones[g[a]], T = (tri[g[a]] ||= []); for (const q of [a, b, c]) { v.set(P[q * 3], P[q * 3 + 1], P[q * 3 + 2]); bone.worldToLocal(v); T.push(v.x, v.y, v.z); } } }
   for (const name in tri) { const G = gridFromTris(tri[name], N); out.solids[name] = { bone: ch.bones[name], ...G, cellWorld: G.size * ch.bones[name].getWorldScale(new THREE.Vector3()).x }; }
   for (const b in ch.bones) { ch.bones[b].quaternion.copy(keep[b][0]); ch.bones[b].position.copy(keep[b][1]); } ch.inner.updateWorldMatrix(true, true);
   return (ch._solids = out);
 }
 
-const PART = { Hand: '手', ForeArm: '前臂', Arm: '上臂', UpLeg: '大腿', Leg: '小腿', Foot: '腳' }, SOLID_ZH = { Head: '頭', Spine2: '胸', Spine1: '腰', Spine: '腰', Hips: '臀' };
+const PART = { Hand: '手', ForeArm: '前臂', Arm: '上臂', UpLeg: '大腿', Leg: '小腿', Foot: '腳' }, SOLID_ZH = { Head: '頭', Spine2: '胸', Spine1: '腰', Spine: '腰', Hips: '臀', LeftUpLeg: '左大腿', RightUpLeg: '右大腿', LeftLeg: '左小腿', RightLeg: '右小腿' };
 const zh = (g) => (g.startsWith('Left') ? '左' : '右') + PART[g.replace(/^(Left|Right)/, '')];
 // 這一格所有「四肢穿進頭或身體」的地方：回傳 [{ who, part, into, n }]。自己的上臂對自己的胸、大腿對自己的臀本來就連在一起，不算。
 // All limb-inside-body hits this frame. An actor's own upper arm vs own chest and own thigh vs own hips are joined, so skipped.
-export function bodyHits(actors, minVerts = 4) {
+// legs＝true 才查大腿、小腿（檢查工具用）；場景裡拿 bodyHits 當解算分數的（s08n）維持原本只查頭和身體，已定案的畫面不會變。
+// legs: true also tests thighs and shins (check.py passes it); scenes that use bodyHits as a solver score keep the old behaviour.
+export function bodyHits(actors, minVerts = 4, { legs = false } = {}) {
   const res = [], v = new THREE.Vector3(), inv = new THREE.Matrix4(), l = new THREE.Vector3();
   const A = actors.filter(c => c && c.root.visible).map(c => ({ c, s: buildSolids(c) }));
   for (const a of A) { a.c.inner.updateWorldMatrix(true, true);
@@ -86,6 +91,7 @@ export function bodyHits(actors, minVerts = 4) {
     for (const b of A) for (const sn in b.s.solids) { const S = b.s.solids[sn]; S.bone.updateWorldMatrix(true, false); inv.copy(S.bone.matrixWorld).invert();
       for (const gn in pts) { const kind = gn.replace(/^(Left|Right)/, '');
         if (a === b && ((kind === 'Arm' && /Spine/.test(sn)) || (kind === 'UpLeg' && /Hips|Spine$/.test(sn)) || (kind === 'ForeArm' && false))) continue;
+        if (LEGS.includes(sn) && (!legs || (a === b && !/^(Hand|ForeArm|Arm)$/.test(kind)))) continue;   /* 自己的腿對自己的腿不查（走路、盤腿本來就貼在一起）/ own legs vs own legs are not tested */
         const P = pts[gn]; let n = 0;
         for (let i = 0; i < P.length; i += 3) { l.set(P[i], P[i + 1], P[i + 2]).applyMatrix4(inv); const x = Math.floor((l.x - S.org[0]) / S.size), y = Math.floor((l.y - S.org[1]) / S.size), z = Math.floor((l.z - S.org[2]) / S.size);
           if (x < 0 || y < 0 || z < 0 || x >= S.dim[0] || y >= S.dim[1] || z >= S.dim[2]) continue; if (S.core[x + S.dim[0] * (y + S.dim[1] * z)]) n++; }

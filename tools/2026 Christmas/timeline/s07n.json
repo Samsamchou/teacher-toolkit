@@ -1,0 +1,61 @@
+{
+ "scene": "s07n",
+ "title": "Scene 7 · The Cabin (12/02 storyboard, lines 19–21)",
+ "dur": 15.8,
+ "cues": [
+  {
+   "id": "L19",
+   "start": 0.4
+  },
+  {
+   "id": "L20",
+   "start": 4.8
+  },
+  {
+   "id": "L21",
+   "start": 10.0
+  }
+ ],
+ "beats": [
+  {
+   "t": 13.6,
+   "dur": 1.8,
+   "label": "a stocking",
+   "card": "a stocking",
+   "side": "left"
+  }
+ ],
+ "music": {
+  "vol_db": -18,
+  "mood": "musicbox"
+ },
+ "sfx": [
+  {
+   "t": 0.2,
+   "type": "wind",
+   "dur": 2.6,
+   "db": -22
+  },
+  {
+   "t": 5.45,
+   "type": "paper",
+   "db": -16
+  },
+  {
+   "t": 5.95,
+   "type": "whoosh",
+   "db": -20
+  },
+  {
+   "t": 7.4,
+   "type": "sparkle",
+   "db": -22
+  },
+  {
+   "t": 12.2,
+   "type": "sparkle",
+   "db": -18
+  }
+ ],
+ "clips": []
+}

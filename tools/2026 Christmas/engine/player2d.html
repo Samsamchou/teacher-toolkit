@@ -1,0 +1,262 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Ken and Shuiling Save Christmas — Read Together</title>
+<style>
+@font-face{font-family:"Comic Relief";src:url(../fonts/ComicRelief-Bold.ttf);font-weight:bold}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#wrap{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}
+#wrap>*{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#ui{position:fixed;right:10px;top:10px;display:flex;gap:6px;z-index:5;transition:opacity .5s}
+#ui.hide{opacity:0;pointer-events:none}
+#ui button{font:bold 17px "Microsoft JhengHei","Segoe UI",sans-serif;padding:6px 11px;border-radius:9px;border:2px solid rgba(255,255,255,.35);background:rgba(20,26,58,.88);color:#fff;cursor:pointer}
+#ui button.on{background:#ffd23a;color:#141a3a;border-color:#ffd23a}
+#ui .sep{width:8px}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(0,0,0,.3);z-index:6;cursor:pointer;color:#fff;font:bold 26px "Microsoft JhengHei",sans-serif;text-shadow:0 2px 6px #000}
+#start b{font:bold 110px "Comic Relief";color:#ffd23a;text-shadow:0 7px 0 #1f2a5a}
+#hint{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:5;color:#fff;font:bold 22px "Microsoft JhengHei",sans-serif;background:rgba(20,26,58,.85);border:2px solid #ffd23a;border-radius:12px;padding:6px 14px;display:none}
+#help{position:fixed;left:12px;bottom:12px;z-index:5;color:#fff;font:15px "Microsoft JhengHei",sans-serif;background:rgba(20,26,58,.85);border-radius:10px;padding:8px 12px;line-height:1.6;display:none}
+html.render #ui,html.render #start,html.render #hint,html.render #help{display:none!important}
+</style>
+<div id="stage"><div id="wrap">
+  <video id="v0" muted playsinline preload="auto"></video><video id="v1" muted playsinline preload="auto"></video>
+  <img id="still" alt="" style="display:none"><canvas id="fx" width="1920" height="1080"></canvas><canvas id="sp" width="1920" height="1080"></canvas><canvas id="ov" width="1920" height="1080"></canvas>
+</div></div>
+<div id="ui">
+  <button id="bMode" title="A 鍵">手動</button><span class="sep"></span>
+  <button data-sp="2" title="1 鍵">第二次 慢 ×2</button><button data-sp="1.5" title="2 鍵">標準 ×1.5</button><button data-sp="1.2" title="3 鍵">快 ×1.2</button><span class="sep"></span>
+  <button id="bMusic" title="M 鍵">音樂 開</button><button id="bFull" title="F 鍵">全螢幕</button><button id="bHelp" title="H 鍵">？</button>
+</div>
+<div id="start"><b>Start</b><div>點一下或按空白鍵開始</div></div>
+<div id="hint"></div>
+<div id="help">空白鍵：手動＝下一步／自動＝暫停<br>← 回這一句開頭（再按一次＝上一句）　→ 下一句<br>A 手動／自動　1 慢　2 標準　3 快（只影響第二次）<br>M 音樂開關　F 全螢幕　H 說明</div>
+<script type="module">
+// player2d.html — 聖誕方塊繪本 2D 朗讀版播放器（規格卡 rdq/RDQ-spec-christmas-2d-readtwice-20261203.md）
+// 每句：頭像 0.5 秒 → 第一次播放（配音＋卡拉 OK）→ Your turn 0.8 秒 → 第二次播放（無聲、卡拉 OK 慢 1.2／1.5／2 倍）
+// 畫面是預先渲好的「動作片段」（read2d.html?clip=1，沒有字），字幕、頭像、雪由這裡用程式畫（和 read2d.html 共用 read2d-ov.js）。
+// The picture is a pre-rendered action clip; subtitles, avatars and snow are drawn here with the same code as read2d.html.
+//   開發：http 伺服器開 engine/player2d.html?act=act1（素材在 renders/2d/act1/）
+//   錄 MP4：render.py player2d.html --query "act=act1&render=1"（自動模式、標準速度、逐格對準片段時間）
+//   離線單一檔：build2d.py 把這個檔、read2d-ov.js、pages2d.js、字型和全部素材包成一個 HTML（window.BUNDLE）
+import { W, H, drawPage, pageSeg, titleCard, paperPage, pageTurn, bookIcon, everyoneIcon } from './read2d-ov.js';
+import { SPEAKERS, PAGES } from './pages2d.js';
+
+const Q = new URLSearchParams(location.search), RENDER = Q.get('render') === '1', BUNDLE = window.BUNDLE || null;
+if (RENDER) document.documentElement.classList.add('render');
+const ACT = Q.get('act') || 'act1', BASE = `../renders/2d/${ACT}/`;
+const LEAD = 0.5, TURN = 1.5, FPS = 24;
+const $ = (id) => document.getElementById(id);
+
+// ---------- 素材 / assets ----------
+const urlCache = {};
+function bytesOf(name) { const s = atob(BUNDLE.files[name]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+const MIME = { webm: 'video/webm', jpg: 'image/jpeg', png: 'image/png', ogg: 'audio/ogg' };
+function urlOf(name) { if (!urlCache[name]) urlCache[name] = BUNDLE ? URL.createObjectURL(new Blob([bytesOf(name)], { type: MIME[name.split('.').pop()] })) : BASE + 'assets/' + name; return urlCache[name]; }
+async function arrayOf(name) { return BUNDLE ? bytesOf(name).buffer : (await fetch(BASE + 'assets/' + name)).arrayBuffer(); }
+const TL = BUNDLE ? BUNDLE.timeline : await (await fetch(BASE + 'timeline.json')).json();
+await document.fonts.load('bold 88px "Comic Relief"');
+
+// 每頁：timeline.json（片段長度、配音、音量）＋ pages2d.js（雪、光點、信紙框）/ per page: timeline data + visual settings
+const pages = TL.pages.map(p => ({ ...(PAGES[p.id] || {}), ...p }));
+const items = [];   /* 播放順序：頁、換幕翻頁 / play order: pages and page turns */
+pages.forEach((p, i) => { if (i > 0 && p.act !== pages[i - 1].act) items.push({ type: 'turn', from: i - 1, to: i }); items.push({ type: 'page', i }); });
+// 片段先整個讀進記憶體（Blob）：Python 的簡易伺服器不支援 Range，影片沒辦法跳到指定秒數，錄出來會一直停在第一格（12/03 踩過）
+// Load clips into memory first: the simple Python server has no Range support, so seeking fails and every frame stays on frame 0.
+if (!BUNDLE) await Promise.all([...new Set(pages.flatMap(p => [p.clip, p.clipMute]).filter(Boolean))].map(async c => { urlCache[c] = URL.createObjectURL(await (await fetch(BASE + 'assets/' + c)).blob()); }));
+const imgs = {}; for (const p of pages) { if (p.img) { const im = new Image(); im.src = urlOf(p.img); imgs[p.id] = im; } if (p.avatar) { const im = new Image(); im.src = urlOf(p.avatar); imgs[p.id + ':av'] = im; }
+  for (const s of p.sprites || []) { const im = new Image(); im.src = urlOf(s.src); imgs['sp:' + s.src] = im; } }
+await Promise.all(Object.values(imgs).map(im => im.decode().catch(() => {})));
+const book = bookIcon(), evIcon = everyoneIcon();
+const avatarOf = (p) => imgs[p.id + ':av'] || book;
+
+// ---------- 狀態 / state ----------
+let idx = 0, tau = 0, tFx = 0, waiting = null, paused = false, started = RENDER, mode = 'manual', speed = 1.5, musicOn = true;
+let turnFrom = null, turnTo = null;
+const segOf = (p) => p.kind === 'line' ? pageSeg(p.dur, speed, LEAD) : { end: (p.len || 0) + (p.hold || 0) };
+const lenOf = (it) => it.type === 'turn' ? TURN : segOf(pages[it.i]).end;
+
+// ---------- 畫面元件 / visual elements ----------
+const V = [$('v0'), $('v1')], still = $('still'), fx = $('fx'), fxg = fx.getContext('2d'), spg = $('sp').getContext('2d'), ovg = $('ov').getContext('2d');
+// 程式疊的物件（KIE 提示詞不寫它們，§12.9）：照片段秒數畫——風到之前在原位，風到開始抖，t0 起沿曲線往右上飛出畫面、邊轉邊變小
+// Code-drawn props on KIE pages, driven by clip time: at home → tremble when the wind arrives → fly off to the upper right, spinning
+function drawSprites(g, p, ct) {
+  for (const s of p.sprites || []) {
+    const im = imgs['sp:' + s.src]; if (!im || ct >= s.t0 + s.dur) continue;
+    let px = 0, py = 0, r = 0, k = 1;
+    if (ct > s.tr && ct < s.t0) { const q = Math.min(1, (ct - s.tr) / 0.15); px = Math.sin(ct * 61 + s.x) * 3 * q; py = -Math.abs(Math.sin(ct * 43 + s.y)) * 4 * q; r = Math.sin(ct * 53 + s.w) * 0.06 * q; }
+    else if (ct >= s.t0) { const u = (ct - s.t0) / s.dur, e = Math.pow(u, 1.7), m = 1 - e;   /* 越飛越快 / accelerating */
+      px = 2 * m * e * s.dx * 0.25 + e * e * s.dx; py = 2 * m * e * -s.lift + e * e * s.dy; r = s.rot * e; k = 1 + (s.s1 - 1) * e; }
+    g.save(); g.translate(s.x + s.w / 2 + px, s.y + s.h / 2 + py); g.rotate(r); g.scale(k, k); g.drawImage(im, -s.w / 2, -s.h / 2, s.w, s.h); g.restore();
+  }
+}
+function show(el) { for (const v of V) v.style.visibility = v === el ? 'visible' : 'hidden'; still.style.display = el === still ? 'block' : 'none'; fx.style.visibility = el === fx ? 'visible' : 'hidden'; }
+function vidFor(src) {   /* 兩個 video 輪流用：已經載這個片段的就直接用 / two video elements in rotation */
+  let el = V.find(v => v.dataset.src === src); if (el) return el;
+  const cur = V.find(v => v.style.visibility === 'visible'); el = V.find(v => v !== cur) || V[0];
+  el.dataset.src = src; el.src = urlOf(src); el.load(); return el;
+}
+// 教室電腦用顯示卡解影片，萬一跳秒數時解碼錯誤：重新載入、回到原本的秒數繼續（最多 3 次）
+// Classroom PCs decode on the GPU; if a seek ever causes a decode error, reload and carry on from the same time (up to 3 times)
+for (const v of V) v.addEventListener('error', () => {
+  if (RENDER || !v.dataset.src || (+v.dataset.retry || 0) >= 3) return;
+  const t = v.currentTime, wasPlaying = v.style.visibility === 'visible' && !paused; v.dataset.retry = (+v.dataset.retry || 0) + 1;
+  v.src = urlOf(v.dataset.src); v.load(); v.currentTime = t; if (wasPlaying) v.play().catch(() => {});
+});
+const ready = (el) => el.readyState >= 2 ? Promise.resolve() : new Promise(r => el.addEventListener('loadeddata', r, { once: true }));
+async function seekTo(el, t) { await ready(el); const tt = Math.max(0.001, Math.min(t, el.duration - 0.5 / FPS)); if (Math.abs(el.currentTime - tt) < 1e-4) return;
+  await new Promise((r, no) => { const to = setTimeout(() => no(new Error(`seek ${el.dataset.src} ${tt.toFixed(3)} 逾時（錯誤碼 ${el.error && el.error.code}）`)), 10000);
+    el.addEventListener('seeked', () => { clearTimeout(to); r(); }, { once: true }); el.currentTime = tt; });
+  if (el.error) throw new Error(`video ${el.dataset.src} 解碼錯誤 ${el.error.code}`); }   /* 不要默默卡住或停在舊畫面 / fail loudly, never hang or keep an old frame */
+function clipTime(p, tau) {   /* 這一刻片段該在哪一秒 / where the clip should be now */
+  const L = p.len; if (p.kind !== 'line') return Math.min(tau, L);
+  const sg = segOf(p); return tau < sg.p2 ? Math.min(tau, L) : Math.min(LEAD + (tau - sg.p2), L);
+}
+const clipOf = (p, tau) => p.kind === 'line' && p.clipMute && tau >= segOf(p).p2 ? p.clipMute : p.clip;
+function snapshot(p, atEnd) {   /* 換幕用：這一頁第一格或最後一格的畫面（連字幕、雪一起）/ first or last picture of a page, overlay included */
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const fin = () => { const o = document.createElement('canvas'); o.width = W; o.height = H; overlayOn(o.getContext('2d'), p, atEnd ? segOf(p).end - 1e-3 : 0); g.drawImage(o, 0, 0); return c; };
+  if (p.kind === 'end') { paperPage(g, p.lines || [], atEnd ? 1 : 0); return Promise.resolve(c); }
+  if (p.img) { g.drawImage(imgs[p.id], 0, 0, W, H); return Promise.resolve(fin()); }
+  const el = vidFor(p.clip); return seekTo(el, atEnd ? p.len : 0).then(() => { g.drawImage(el, 0, 0, W, H); drawSprites(g, p, atEnd ? p.len : 0); return fin(); });
+}
+
+// ---------- 聲音 / audio ----------
+let AC = null, musicG, voiceG, sfxG, voiceSrc = null; const BUF = {};
+async function initAudio() {
+  AC = new AudioContext();
+  const lim = AC.createDynamicsCompressor(); lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.003; lim.release.value = 0.06; lim.connect(AC.destination);
+  const master = AC.createGain(); master.gain.value = TL.G; master.connect(lim);   /* 整支同一個增益（和 MP4 一樣）/ one gain for everything, as in the MP4 */
+  musicG = AC.createGain(); musicG.gain.value = 0; musicG.connect(master); voiceG = AC.createGain(); voiceG.connect(master); sfxG = AC.createGain(); sfxG.connect(master);
+  const names = new Set([TL.music.src, TL.sfx.ding, TL.sfx.paper, ...pages.filter(p => p.voice).map(p => p.voice)]);
+  await Promise.all([...names].map(async n => { BUF[n] = await AC.decodeAudioData(await arrayOf(n)); }));
+  const m = AC.createBufferSource(); m.buffer = BUF[TL.music.src]; m.loop = true; m.connect(musicG); m.start();
+}
+function playBuf(name, gain, when = 0, dest = sfxG) { if (!AC) return null; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[name]; g.gain.value = gain; s.connect(g); g.connect(dest); s.start(AC.currentTime + Math.max(0, when)); return s; }
+function stopVoice() { if (voiceSrc) { try { voiceSrc.stop(); } catch (e) {} voiceSrc = null; } }
+function musicTarget() {   /* 說話時比人聲低 18 dB；沒有配音時人聲的 1/4 / −18 dB under the voice, 1/4 without voice */
+  if (!musicOn || waiting === 'fin') return 0; const it = items[idx];
+  if (it.type === 'turn') return (pages[it.to].ks ?? TL.ks0) / TL.music.rms;
+  const p = pages[it.i]; let k = p.ks ?? TL.ks0;
+  if (p.kind === 'line') { const sg = segOf(p); if (waiting !== 'p1' && tau < sg.p2 - 0.4) k = p.kv; }
+  if (p.kind === 'title') k *= Math.min(1, tau / 1.0);
+  if (p.kind === 'end') k *= Math.max(0, Math.min(1, (segOf(p).end - tau) / 1.5));
+  return k / TL.music.rms;
+}
+
+// ---------- 播放控制 / transport ----------
+function startItem() {
+  const it = items[idx]; stopVoice(); fxg.clearRect(0, 0, W, H);
+  if (it.type === 'turn') {
+    turnFrom = turnTo = null; snapshot(pages[it.from], true).then(c => { turnFrom = c; }); snapshot(pages[it.to], false).then(c => { turnTo = c; });
+    playBuf(TL.sfx.ding, pages[it.to].dg ?? TL.dg0); playBuf(TL.sfx.paper, TL.pg, 0.05); return;
+  }
+  const p = pages[it.i];
+  if (p.kind === 'end') { show(fx); return; }
+  if (p.img) { still.src = imgs[p.id].src; show(still); }
+  else { const el = vidFor(p.clip); show(el); el.currentTime = Math.min(tau, p.len - 0.05); if (!paused) el.play().catch(() => {}); }
+  if (p.kind === 'line' && p.voice && tau < LEAD + 0.05) voiceSrc = playBuf(p.voice, 1, LEAD - tau, voiceG);
+  const nx = items.slice(idx + 1).find(x => x.type === 'page');   /* 先載下一頁的片段 / preload the next page's clip */
+  if (nx && pages[nx.i].clip && !V.some(v => v.dataset.src === pages[nx.i].clip)) { const cur = V.find(v => v.style.visibility === 'visible'), other = V.find(v => v !== cur); other.dataset.src = pages[nx.i].clip; other.src = urlOf(pages[nx.i].clip); other.load(); }
+}
+function goItem(j) { idx = Math.max(0, Math.min(items.length - 1, j)); tau = 0; waiting = null; hint(null); startItem(); }
+function onYourTurn() { const p = pages[items[idx].i]; playBuf(TL.sfx.ding, p.dg ?? TL.dg0); }
+function onPlay2() { const p = pages[items[idx].i]; if (p.img) return; const el = vidFor(p.clipMute || p.clip); show(el); el.currentTime = LEAD; if (!paused) el.play().catch(() => {}); }
+function advance(dt) {
+  const it = items[idx], prev = tau; tau += dt;
+  if (it.type === 'turn') { if (tau >= TURN) goItem(idx + 1); return; }
+  const p = pages[it.i], sg = segOf(p);
+  if (p.kind === 'line') {
+    if (prev < sg.yt && tau >= sg.yt) { if (mode === 'manual') { tau = sg.yt - 0.06; waiting = 'p1'; hint('空白鍵 ▶ 換大家念（第二次）'); return; } onYourTurn(); }
+    if (prev < sg.p2 && tau >= sg.p2) onPlay2();
+  }
+  if (tau >= sg.end) {
+    tau = sg.end - 1e-3;
+    if (idx >= items.length - 1) { waiting = 'fin'; hint('播完了（← 回到上一句）'); }
+    else if (mode === 'manual') { waiting = 'end'; hint(p.kind === 'title' ? '空白鍵 ▶ 第 1 句' : '空白鍵 ▶ 下一句'); }
+    else goItem(idx + 1);
+  }
+}
+function setPaused(v) {
+  paused = v; const el = V.find(e => e.style.visibility === 'visible');
+  if (el) { if (v) el.pause(); else if (el.currentTime < el.duration - 0.05) el.play().catch(() => {}); }
+  if (AC) (v ? AC.suspend() : AC.resume());
+  hint(v ? '暫停中（空白鍵繼續）' : null);
+}
+function onSpace() {
+  if (!started) return begin();
+  if (waiting === 'p1') { waiting = null; hint(null); tau = segOf(pages[items[idx].i]).yt; onYourTurn(); return; }   /* 直接跳到 yt（從 yt 之前開始會再停一次）/ jump to yt exactly, else it stops again */
+  if (waiting === 'end') return goItem(idx + 1);
+  if (waiting === 'fin') return;
+  setPaused(!paused);
+}
+function onLeft() {
+  if (paused) setPaused(false);
+  if (items[idx].type === 'page' && tau > 1.2 && waiting !== 'fin') return goItem(idx);   /* 回這一句的開頭 / back to the start of this line */
+  let j = idx - 1; while (j > 0 && items[j].type !== 'page') j--; goItem(j);
+}
+function onRight() { if (paused) setPaused(false); let j = idx + 1; while (j < items.length - 1 && items[j].type !== 'page') j++; goItem(j); }
+async function begin() { $('start').style.display = 'none'; started = true; await initAudio(); goItem(0); }
+
+// ---------- 畫一格 / draw one frame ----------
+function draw() {
+  const it = items[idx]; spg.clearRect(0, 0, W, H);
+  if (it.type === 'turn') { show(fx); if (turnFrom) pageTurn(fxg, turnFrom, turnTo || turnFrom, Math.min(1, tau / TURN)); ovg.clearRect(0, 0, W, H); return; }
+  const p = pages[it.i];
+  if (p.kind === 'end') { show(fx); paperPage(fxg, p.lines || [], Math.min(1, tau / 0.6)); ovg.clearRect(0, 0, W, H); return; }
+  if (p.sprites && p.clip) drawSprites(spg, p, clipTime(p, tau));
+  overlayOn(ovg, p, tau);
+}
+function overlayOn(g, p, tau) {
+  if (p.kind === 'line') drawPage(g, { tau, tFx, seg: segOf(p), slow: speed, M: p, spk: SPEAKERS[p.who], every: SPEAKERS.everyone, avatar: avatarOf(p), evIcon, P: p });
+  else { drawPage(g, { tau, tFx, seg: {}, M: null, P: p }); if (p.kind === 'title') titleCard(g, Math.min(1, Math.max(0, (tau - 0.2) / 0.6)) * Math.min(1, Math.max(0, (segOf(p).end - 0.1 - tau) / 0.6))); }
+}
+
+// ---------- 錄 MP4：逐格（自動模式、標準速度）/ MP4 rendering, frame by frame ----------
+const STARTS = []; { let s = 0; for (const it of items) { STARTS.push(s); s += lenOf(it); } window.DUR = s; }
+window.renderFrame = async (T) => {
+  let k = items.length - 1; while (k > 0 && STARTS[k] > T + 1e-9) k--;
+  idx = k; tau = T - STARTS[k]; tFx = T; waiting = null; const it = items[k];
+  if (it.type === 'turn') { if (!it.from_c) { it.from_c = await snapshot(pages[it.from], true); it.to_c = await snapshot(pages[it.to], false); } turnFrom = it.from_c; turnTo = it.to_c; }
+  else { const p = pages[it.i];
+    if (p.img) { fxg.drawImage(imgs[p.id], 0, 0, W, H); show(fx); }
+    else if (p.kind !== 'end') { const el = vidFor(clipOf(p, tau)); el.pause(); await seekTo(el, clipTime(p, tau) + 0.5 / FPS); fxg.drawImage(el, 0, 0, W, H); show(fx); } }
+  draw(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+
+// ---------- 互動 / interaction ----------
+function fit() { const s = Math.min(innerWidth / W, innerHeight / H); const st = $('stage').style; st.transform = `translate(${(innerWidth - W * s) / 2}px,${(innerHeight - H * s) / 2}px) scale(${s})`; }
+let hideT = 0; function poke() { $('ui').classList.remove('hide'); clearTimeout(hideT); hideT = setTimeout(() => $('ui').classList.add('hide'), 3000); }
+function hint(t) { const h = $('hint'); h.textContent = t || ''; h.style.display = t ? 'block' : 'none'; }
+function setMode(m) { mode = m; $('bMode').textContent = m === 'manual' ? '手動' : '自動'; $('bMode').classList.toggle('on', m === 'auto'); if (m === 'auto' && waiting && waiting !== 'fin') onSpace(); }
+function setSpeed(s) { speed = s; document.querySelectorAll('[data-sp]').forEach(b => b.classList.toggle('on', +b.dataset.sp === s)); }
+function setMusic(v) { musicOn = v; $('bMusic').textContent = v ? '音樂 開' : '音樂 關'; $('bMusic').classList.toggle('on', !v); }
+if (!RENDER) {
+  fit(); addEventListener('resize', fit); poke(); addEventListener('mousemove', poke); setSpeed(1.5);
+  $('start').addEventListener('click', () => onSpace());
+  $('bMode').onclick = () => setMode(mode === 'manual' ? 'auto' : 'manual');
+  document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => setSpeed(+b.dataset.sp));
+  $('bMusic').onclick = () => setMusic(!musicOn);
+  $('bFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  $('bHelp').onclick = () => { const h = $('help'); h.style.display = h.style.display === 'block' ? 'none' : 'block'; };
+  addEventListener('keydown', (e) => {
+    const k = e.key; if ([' ', 'ArrowLeft', 'ArrowRight', 'PageDown', 'PageUp', 'Enter'].includes(k)) e.preventDefault();
+    if (k === ' ' || k === 'Enter' || k === 'PageDown') onSpace(); else if (k === 'ArrowLeft' || k === 'PageUp') onLeft(); else if (k === 'ArrowRight') onRight();
+    else if (k === 'a' || k === 'A') $('bMode').onclick(); else if (k === '1') setSpeed(2); else if (k === '2') setSpeed(1.5); else if (k === '3') setSpeed(1.2);
+    else if (k === 'm' || k === 'M') setMusic(!musicOn); else if (k === 'f' || k === 'F') $('bFull').onclick(); else if (k === 'h' || k === 'H') $('bHelp').onclick();
+  });
+  // 開始前：片頭第一格 / before start: the first frame of the title
+  { const p = pages[0]; if (p.clip) { const el = vidFor(p.clip); show(el); seekTo(el, 0.02); } }
+  let last = performance.now();
+  const loop = (now) => {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now; tFx += dt;
+    if (started && !paused && !waiting) advance(dt);
+    if (started) { draw(); if (AC) musicG.gain.setTargetAtTime(musicTarget(), AC.currentTime, 0.15); }
+    else drawPage(ovg, { tau: 0, tFx, seg: {}, M: null, P: pages[0] });
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+} else { $('stage').style.transform = 'none'; }
+// 測試用：目前狀態 / for tests: the current state
+window.STATE = () => ({ idx, item: items[idx], tau: +tau.toFixed(2), waiting, paused, mode, speed, musicOn, audio: AC ? AC.state : null, bufs: Object.keys(BUF).length, music: musicG ? +musicG.gain.value.toFixed(3) : null,
+  video: (V.find(v => v.style.visibility === 'visible') || {}).dataset?.src || null, vt: +((V.find(v => v.style.visibility === 'visible') || {}).currentTime || 0).toFixed(2) });
+window.READY = true;
+</script>

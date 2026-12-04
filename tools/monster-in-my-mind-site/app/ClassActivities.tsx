@@ -46,6 +46,13 @@ export function ClassActivities() {
           <small>{path.startsWith('/festivals') ? 'Feel it. Say it. Create it. / 感受、表達、創作' : '節慶活動'}</small>
           <b aria-hidden="true">→</b>
         </a>
+        {/* 2026-12-04 teacher (RDQ christmas-read-aloud-web): static student read-aloud page, tile on both the home page and festivals. */}
+        <a className="activity-tile" href="/festivals/christmas-story-read-aloud/">
+          <span aria-hidden="true">🎄</span>
+          <strong>Christmas story read aloud</strong>
+          <small>看故事、跟著念 / Watch and read along</small>
+          <b aria-hidden="true">→</b>
+        </a>
         {SHOW_ROUTINES_TILE && !path.startsWith('/festivals') && <a className="activity-tile" href="/world-routines">
           <span aria-hidden="true">🌍</span>
           <strong>World Routines Trip</strong>

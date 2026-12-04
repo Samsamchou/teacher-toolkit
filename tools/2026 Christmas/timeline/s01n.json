@@ -113,5 +113,7 @@
       "db": -26
     }
   ],
-  "clips": []
+  "clips": [
+    {"t": 20.6, "dur": 2.6, "file": "h3/reshoot3d/L03/final_480p.mp4", "from": 0, "line": "L03", "ov": {"overlay": true, "cam": [295.39, 1.6, 5.68, 296.57, 1.25, 0.0]}}
+  ]
 }
