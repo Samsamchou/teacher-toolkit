@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import {LANE,BALL_RADIUS} from './physics.mjs';
 import {CARD_META,EXTRA_SHOTS} from '../bowling-model.mjs';
 import {CardReveal,Coins,ScoreSwap,textPlate} from '../game3d/card-kit.js';
+import {withCardArt} from '../game3d/card-art.mjs';
 
 const L=LANE.length,C=hex=>new THREE.Color(hex);
 const ease=v=>v*v*(3-2*v),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),out=v=>1-Math.pow(1-clamp(v),3);
@@ -24,7 +25,7 @@ export class CardShow{
   constructor(stage,audio){
     this.stage=stage;this.audio=audio;this.effect=null;
     const scene=stage.scene,basic=map=>new THREE.MeshBasicMaterial({map,transparent:true,toneMapped:false,side:THREE.FrontSide});
-    this.kit=new CardReveal({scene,camera:stage.camera,sparks:stage.sparks,audio,meta:id=>CARD_META[id],trail:cardTrail,voice:id=>CARD_SHOW[id].voice});
+    this.kit=new CardReveal({scene,overlay:stage.overlay,camera:stage.camera,sparks:stage.sparks,audio,meta:id=>withCardArt('bowling',id,CARD_META[id]),trail:cardTrail,voice:id=>CARD_SHOW[id].voice});
     // Props, all hidden until a card needs them.
     const glowing=(color,intensity=1.4)=>new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:intensity,roughness:.3});
     this.minis=[0,1].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.105,24,16),glowing('#2f9df0',1.1));m.visible=false;scene.add(m);return m;});

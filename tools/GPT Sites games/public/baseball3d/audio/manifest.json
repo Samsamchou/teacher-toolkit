@@ -1,0 +1,303 @@
+{
+ "generated": "scripts/prepare-baseball3d-audio.mjs",
+ "note": "Ballpark recordings are CC0 (approved list, downloaded 2026-11-28). Announcer: Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz. Crowd \"oh\", fireworks and fanfare clips are shared with /bowling3d/audio.",
+ "sources": {
+  "fs-162886-bat-hit.mp3": {
+   "page": "https://freesound.org/people/martinimeniscus/sounds/162886/",
+   "url": "https://cdn.freesound.org/previews/162/162886_2320755-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "5f8bb7647dd1b5b2dadce418a57bce80e7f276654b04c19d3d20b820b3503720"
+  },
+  "fs-851452-bat-hit-alt.mp3": {
+   "page": "https://freesound.org/people/hashtagsmcgee/sounds/851452/",
+   "url": "https://cdn.freesound.org/previews/851/851452_18730792-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "used": false,
+   "sha256": "757ed0ae143ca4460f5ceba2af4b6ab1c1f5ff09e3950d6c770f2203e0363904"
+  },
+  "fs-860786-softball-hit.mp3": {
+   "page": "https://freesound.org/people/bowlingballout/sounds/860786/",
+   "url": "https://cdn.freesound.org/previews/860/860786_485650-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "used": false,
+   "sha256": "881c2e473170238d65c7e1af466d7847998987f419eb7d707ff43af44949bb64"
+  },
+  "fs-164499-glove-catch.mp3": {
+   "page": "https://freesound.org/people/martinimeniscus/sounds/164499/",
+   "url": "https://cdn.freesound.org/previews/164/164499_2320755-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "3f08011ebc1819c3bf603a50137efb1f9f5596de62f9f67032658d691402dde2"
+  },
+  "fs-816984-glove-alt.mp3": {
+   "page": "https://freesound.org/people/Luisa_Sanchez/sounds/816984/",
+   "url": "https://cdn.freesound.org/previews/816/816984_17552599-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "used": false,
+   "sha256": "73cc314095af7662b190420f1299b07fc5276216cc7a35b7e2801f1b467804d9"
+  },
+  "fs-662261-ball-fence.mp3": {
+   "page": "https://freesound.org/people/jamesdrake89/sounds/662261/",
+   "url": "https://cdn.freesound.org/previews/662/662261_4980667-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "1d1dff8119023f97cf34f4e7286c005e9959e0d912f2b193d661a610a0ecabca"
+  },
+  "fs-813533-dirt-drag.mp3": {
+   "page": "https://freesound.org/people/C-V/sounds/813533/",
+   "url": "https://cdn.freesound.org/previews/813/813533_8956746-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "5aaaceae396e8de13373dc0a5001025c5b3c324cff6f396f05af55402e8a03a4"
+  },
+  "fs-426174-soil-slide.mp3": {
+   "page": "https://freesound.org/people/NeoSpica/sounds/426174/",
+   "url": "https://cdn.freesound.org/previews/426/426174_7704891-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "used": false,
+   "sha256": "d8c155e9098832b78caa879212bbe48a959c2527d796a79e3fbfe5eeee5bb3fb"
+  },
+  "fs-649156-mlb-cheer.mp3": {
+   "page": "https://freesound.org/people/tylermyers1992/sounds/649156/",
+   "url": "https://cdn.freesound.org/previews/649/649156_7149873-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "7ba488cac0c318a468ab1d206441edcd06591a7b1ef8e15abc684a27dac4b6b0"
+  },
+  "fs-691975-homerun-crowd.mp3": {
+   "page": "https://freesound.org/people/bmadore/sounds/691975/",
+   "url": "https://cdn.freesound.org/previews/691/691975_5111753-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "ddb685d4d7d452d44faee7cca8bd185f41ef9e6118a2389e435e6f6a69a6d7bf"
+  },
+  "fs-424295-park-ambience.mp3": {
+   "page": "https://freesound.org/people/Douglas711/sounds/424295/",
+   "url": "https://cdn.freesound.org/previews/424/424295_3609277-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "ec174fb1393f5a180677a4915bbe278c3816fc925a41c25ef1d8fe11284ca8df"
+  },
+  "fs-436790-thunder.mp3": {
+   "page": "https://freesound.org/people/roboroo/sounds/436790/",
+   "url": "https://cdn.freesound.org/previews/436/436790_3206727-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "d3e263739ab0aaeba0a79819fc2326f746c5e298ab51363420ef6a6a8a878b65"
+  },
+  "fs-392980-rain-loop.mp3": {
+   "page": "https://freesound.org/people/dmk67/sounds/392980/",
+   "url": "https://cdn.freesound.org/previews/392/392980_5183830-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "05f1aca879844336dcf3f4f9dace5cf813aaa574eea85abe1dba1137512f101d"
+  },
+  "tts-bb-play_ball.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Play ball!",
+   "sha256": "bf52f1f14dc5638dd8bb3fe4ab57bb79a3948e9de7369cde768f88b4b72a22b2"
+  },
+  "tts-bb-strike_out.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Strike out!",
+   "sha256": "277b95a2b1bf89ad95fc71a2e8bc73d6d294f65797fc4ca07f62d34bd05808ae"
+  },
+  "tts-bb-power_shot.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Power shot!",
+   "sha256": "968dd672b8ae91e569400b24fca9b677a6166dbb95aa062f618f86fbf4ffaca0"
+  },
+  "tts-bb-curve_ball.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Curve ball!",
+   "sha256": "9bd80273cff6edf98d0e83fb3ffb1aa37f0db478117b880b29ff681c4c99a5d6"
+  },
+  "tts-bb-home_run.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Home run!",
+   "sha256": "c855cb3a40a143da5b14884fd695c52cb9be254f5f07f0da1fdbf37bb6b25aa6"
+  },
+  "tts-bb-what_a_catch.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "What a catch!",
+   "sha256": "54c3fae2b97c6c30d610ec7f17a282bc9bf0b3269a60759ff892167f4b7d596d"
+  },
+  "tts-bb-safe.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Safe!",
+   "sha256": "50e331fa2c699ad038ac9b16ad318a87e505fe9e88cf1116d2bb66a12fc9e481"
+  },
+  "tts-bb-out.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Out!",
+   "sha256": "ab688443308794a273c7501f0462813cc1171c42b7c4184aad57abf8448c87f6"
+  },
+  "tts-bb-nice_swing.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Nice swing!",
+   "sha256": "36df50e52e3ac58dc09ed7283dc43d4a883aeae8ef1a1465051f27d8c90bb4b0"
+  },
+  "tts-bb-winner.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Winner!",
+   "sha256": "0b2068ed658a8a93f7f4a99a9054a69f66bd705647cf5025d75cec964b823249"
+  }
+ },
+ "clips": {
+  "bb_crack": {
+   "file": "bb-crack.wav",
+   "bytes": 49742,
+   "sha256": "f7125f88a64fc7596bc9d7ae5c2d52a90206a3ab6cedc74bec0611f71a0ef4e3",
+   "source": "fs-162886-bat-hit.mp3",
+   "processing": "0–0.6 s, silence trimmed, mono, peak -1 dB"
+  },
+  "bb_glove": {
+   "file": "bb-glove.wav",
+   "bytes": 41814,
+   "sha256": "15745e543c06744c6afc68351e2eb2a7c81c11212ad964dc24804cea1ae36c73",
+   "source": "fs-164499-glove-catch.mp3",
+   "processing": "0.1–0.7 s, silence trimmed, mono, peak -2 dB"
+  },
+  "bb_wall": {
+   "file": "bb-wall.wav",
+   "bytes": 97998,
+   "sha256": "3e5b241a6fa891b6498391a2b9222630f89554a09c12eb311d48aad1fa23fb71",
+   "source": "fs-662261-ball-fence.mp3",
+   "processing": "18.3–19.5 s, silence trimmed, mono, peak -2 dB"
+  },
+  "bb_slide": {
+   "file": "bb-slide.wav",
+   "bytes": 83834,
+   "sha256": "1fc8aeb0c764190af1b33fce71e10825cbf29c4e08ad4176222427c80982a151",
+   "source": "fs-813533-dirt-drag.mp3",
+   "processing": "2–2.95 s, mono, peak -4 dB"
+  },
+  "bb_thunder": {
+   "file": "bb-thunder.mp3",
+   "bytes": 66081,
+   "sha256": "a085e2bb6e23edbe9ac7f6afcdacb74a1d2f8988f458babc5dd53411845e3537",
+   "source": "fs-436790-thunder.mp3",
+   "processing": "0–4.1 s, fades, MP3 128 kbps"
+  },
+  "bb_cheer": {
+   "file": "bb-cheer.mp3",
+   "bytes": 80710,
+   "sha256": "606521675f3a50e8a47257dad6df82ed779c997ac7cfddd503d93aa103fc069b",
+   "source": "fs-649156-mlb-cheer.mp3",
+   "processing": "11–16 s, fades, MP3 128 kbps"
+  },
+  "bb_roar": {
+   "file": "bb-roar.mp3",
+   "bytes": 104533,
+   "sha256": "e537594fe971a2bac590123869154251002e893c26cae44777565e57348bdbe0",
+   "source": "fs-691975-homerun-crowd.mp3",
+   "processing": "17–23.5 s, fades, MP3 128 kbps"
+  },
+  "bb_park": {
+   "file": "bb-park.mp3",
+   "bytes": 140478,
+   "sha256": "7612e672630364369578d63d434510ad33f7464698df840e5efad333327359e8",
+   "source": "fs-424295-park-ambience.mp3",
+   "processing": "13–24.5 s, last 1.5 s cross-faded into the start (10 s loop), peak −6 dB, MP3 112 kbps"
+  },
+  "bb_rain": {
+   "file": "bb-rain.mp3",
+   "bytes": 112684,
+   "sha256": "037c9c98611c2a2599504920066695690b97f6c0ec12dc3c1546785a7194315c",
+   "source": "fs-392980-rain-loop.mp3",
+   "processing": "0.2–9.4 s, last 1.2 s cross-faded into the start (8 s loop), peak −6 dB, MP3 112 kbps"
+  },
+  "voice_play_ball": {
+   "file": "voice-play-ball.mp3",
+   "text": "Play ball!",
+   "bytes": 18539,
+   "sha256": "c3cd12061e8e23afa9cf36af7c42265801819fa25b1694f2c1b80ca64db13e50",
+   "source": "tts-bb-play_ball.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_strike_out": {
+   "file": "voice-strike-out.mp3",
+   "text": "Strike out!",
+   "bytes": 18539,
+   "sha256": "4b4edda5480d44bfc43bca863b1abe563d24fb7b3727973adcc3ca17ed432fe6",
+   "source": "tts-bb-strike_out.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_power_shot": {
+   "file": "voice-power-shot.mp3",
+   "text": "Power shot!",
+   "bytes": 18539,
+   "sha256": "022f059d79f2f8c21a17237fb744273b651b14559a0e52c377bc4a8c1a67bea8",
+   "source": "tts-bb-power_shot.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_curve_ball": {
+   "file": "voice-curve-ball.mp3",
+   "text": "Curve ball!",
+   "bytes": 18539,
+   "sha256": "d4b0138ae93c98213ed84ecee3af6e4f11ad9eb18be621a47fe9d5e5d59ca602",
+   "source": "tts-bb-curve_ball.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_home_run": {
+   "file": "voice-home-run.mp3",
+   "text": "Home run!",
+   "bytes": 18539,
+   "sha256": "21f21d702886fa44a51f382c9db598cc98051c5ead0dbd439b5b56d095ca195c",
+   "source": "tts-bb-home_run.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_what_a_catch": {
+   "file": "voice-what-a-catch.mp3",
+   "text": "What a catch!",
+   "bytes": 18539,
+   "sha256": "9094e1422c4b1b37af6c0a12b9e9757d340a415a4f38fd810b5179de70ddc36d",
+   "source": "tts-bb-what_a_catch.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_safe": {
+   "file": "voice-safe.mp3",
+   "text": "Safe!",
+   "bytes": 18539,
+   "sha256": "73412b097bbe4da114175487d4942bee775bccf2619db1c51ba16fb7b7603097",
+   "source": "tts-bb-safe.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_out": {
+   "file": "voice-out.mp3",
+   "text": "Out!",
+   "bytes": 18539,
+   "sha256": "6c1fbfa13b3088a78543693fa944c27ac2b454c2f7bef699b8d732fdf68198d6",
+   "source": "tts-bb-out.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_nice_swing": {
+   "file": "voice-nice-swing.mp3",
+   "text": "Nice swing!",
+   "bytes": 18539,
+   "sha256": "fa23c206008ff91ccbe922d23d3446fcebcfa1e7b1eadd484cf13c6b86c807b1",
+   "source": "tts-bb-nice_swing.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_winner": {
+   "file": "voice-winner.mp3",
+   "text": "Winner!",
+   "bytes": 18539,
+   "sha256": "7932479fc6757b2f5c1d9dccbb93e82d8360e8145fdcb73818e0a783333dd616",
+   "source": "tts-bb-winner.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  }
+ }
+}

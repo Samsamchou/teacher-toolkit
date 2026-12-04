@@ -1,0 +1,66 @@
+{
+ "generated": "scripts/prepare-plinko3d-audio.mjs",
+ "note": "Announcer: generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz; leading silence trimmed, loudness normalised, mono MP3 96 kbps.",
+ "clips": {
+  "voice_jackpot": {
+   "file": "voice-jackpot.mp3",
+   "text": "Jackpot!",
+   "bytes": 8194,
+   "sha256": "5bf5723f8b39238a282931db4b5931bbfce9ac96c3fee28122ca115d8ab5f0fe"
+  },
+  "voice_ball_two": {
+   "file": "voice-ball-two.mp3",
+   "text": "Ball two!",
+   "bytes": 7880,
+   "sha256": "9d58afbfe097ae073c219183221df5041417689e89f6e6da5f8d82e0d5fb3f14"
+  },
+  "voice_double_pegs": {
+   "file": "voice-double-pegs.mp3",
+   "text": "Double pegs!",
+   "bytes": 9761,
+   "sha256": "bf0f857f70fe5967215ff67a64a353aa9e2d4e5fe68f9ad43a7a6398bf72542b"
+  },
+  "voice_double_slot": {
+   "file": "voice-double-slot.mp3",
+   "text": "Double slot!",
+   "bytes": 9448,
+   "sha256": "bb4cc1fb200e6cff36a9068254e6f5d30d3c401871a4cfc7e35adf25a01927a1"
+  },
+  "voice_bonus_10": {
+   "file": "voice-bonus-10.mp3",
+   "text": "Bonus ten!",
+   "bytes": 10075,
+   "sha256": "0e2ffc827c616674e639d95530adb2d66f04a4656e9318122c966e8f7132264f"
+  },
+  "voice_second_chance": {
+   "file": "voice-second-chance.mp3",
+   "text": "Second chance!",
+   "bytes": 11328,
+   "sha256": "54e4ca55056f9137902d985330928d9409c1d4733d57bd07e40eee8107d530c3"
+  },
+  "voice_big_ball": {
+   "file": "voice-big-ball.mp3",
+   "text": "Big ball!",
+   "bytes": 7253,
+   "sha256": "a4b2ae10b5197e40ec0d8bf1130e81a87dd164010c9dc29999a8c8b3580f4ce1"
+  },
+  "voice_safe_landing": {
+   "file": "voice-safe-landing.mp3",
+   "text": "Safe landing!",
+   "bytes": 10702,
+   "sha256": "5ed728ea718cabaf78f34553fdee66a5fe1a654ca2517a732dcbcec259d1f8e7"
+  },
+  "voice_nice_drop": {
+   "file": "voice-nice-drop.mp3",
+   "text": "Nice drop!",
+   "bytes": 8507,
+   "sha256": "539f06bf13686e1665847d2268612b5f8f4c5abef16fb26f7fec67b1d566666f"
+  },
+  "voice_winner": {
+   "file": "voice-winner.mp3",
+   "text": "Winner!",
+   "bytes": 6313,
+   "sha256": "65eb288819eabf75f716c5d962237db5697c3f5e212d2419b5d9c39af16991b8"
+  }
+ }
+}

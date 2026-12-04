@@ -12,7 +12,7 @@ export class Stage3D{
     const renderer=this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;
     renderer.shadowMap.enabled=quality==='high';renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    const scene=this.scene=new THREE.Scene();
+    const scene=this.scene=new THREE.Scene();this.overlay=new THREE.Scene();
     scene.background=new THREE.Color(fog);scene.fog=new THREE.Fog(fog,fogNear,fogFar);
     const pmrem=new THREE.PMREMGenerator(renderer);
     scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.35;pmrem.dispose();
@@ -42,7 +42,11 @@ export class Stage3D{
     this.quality='low';this.composer=null;this.bloom=null;this.renderer.shadowMap.enabled=false;if(this.key)this.key.castShadow=false;
     if(this.viewport)this.resize(...this.viewport);
   }
-  render(){if(this.composer)this.composer.render();else this.renderer.render(this.scene,this.camera);}
+  render(){
+    if(this.composer)this.composer.render();else this.renderer.render(this.scene,this.camera);
+    // Overlay (power cards): drawn after the glow and tone mapping so its colours and text stay exactly as painted.
+    if(this.overlay.children.some(child=>child.visible)){const r=this.renderer;r.autoClear=false;r.clearDepth();r.render(this.overlay,this.camera);r.autoClear=true;}
+  }
   dispose(){
     this.scene.traverse(object=>{object.geometry?.dispose?.();const m=object.material;if(m){m.map?.dispose?.();m.dispose?.();}});
     this.scene.environment?.dispose?.();this.composer?.dispose?.();this.renderer.dispose();

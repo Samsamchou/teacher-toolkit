@@ -17,3 +17,11 @@ h1,h2,h3{font-family:inherit;font-weight:850;letter-spacing:-.04em;color:var(--i
 span.bilingual{font-size:inherit;color:inherit}.upload-zone>span.bilingual{font-size:calc(26px * var(--text-scale));color:#25204d}.upload-zone .bilingual>span[lang=en]{font-size:inherit;color:inherit}
 
 .site-footer>span:first-child{color:#4521b3}
+
+/* World Pup Soccer home card; game styling stays in the lazy game module. */
+.worldpup-home-card .card-art{background:radial-gradient(ellipse at 28% 25%,#318b68 0,#145750 65%,#173a4a 100%)}
+.worldpup-home-card .worldpup-home-art{display:block;width:100%;height:100%;max-width:440px;overflow:visible}
+.worldpup-home-card .card-content h3{color:#126246}
+.baseball-home-card .card-art{background:radial-gradient(ellipse at 50% 90%,#d98e5f 0 26%,#49bf5a 27% 62%,#2a6fd6 63%)}
+.baseball-home-card .card-art img{height:86%;width:auto;filter:drop-shadow(0 6px 0 #0003)}
+.baseball-home-card .card-content h3{color:#1b3f8f}

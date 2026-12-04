@@ -6,8 +6,8 @@ import {join} from 'node:path';
 
 const folder=process.argv[2],origin='https://gamesinclass-5d9d1.web.app';
 const manifest=JSON.parse(readFileSync(join(folder,'build-manifest.json'),'utf8'));
-const wanted=manifest.list.filter(file=>['/index.html','/release.json'].includes(file.path)||file.path.startsWith('/bowling3d/')||file.path.startsWith('/basket3d/')||file.path==='/basketball/hold.png'
-  ||/^\/assets\/(index|BowlingGame|bowling3d|Basket3DLane|plan-worker|jsx-runtime)/.test(file.path)||/^\/spin\/fonts\//.test(file.path));
+const wanted=manifest.list.filter(file=>['/index.html','/release.json'].includes(file.path)||file.path.startsWith('/bowling3d/')||file.path.startsWith('/basket3d/')||file.path.startsWith('/soccer3d/')||file.path.startsWith('/plinko3d/')||file.path.startsWith('/baseball3d/')||file.path==='/basketball/hold.png'||file.path.startsWith('/cards/')
+  ||/^\/assets\/(index|BowlingGame|bowling3d|Basket3DLane|Soccer3DLane|WorldPupSoccerGame|Plinko3DLane|PlinkOhGame|BaseballGame|plan-worker|jsx-runtime)/.test(file.path)||/^\/spin\/fonts\//.test(file.path));
 const results=[];
 for(const file of wanted){
   const response=await fetch(origin+encodeURI(file.path)+`?verify=${Date.now()}`,{cache:'no-store'});

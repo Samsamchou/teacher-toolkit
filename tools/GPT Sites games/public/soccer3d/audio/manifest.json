@@ -1,0 +1,290 @@
+{
+ "generated": "scripts/prepare-soccer3d-audio.mjs",
+ "note": "Pitch recordings are CC0 (approved list, downloaded 2026-11-27). Announcer: Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz. Crowd \"oh\", card, replay and fanfare clips are shared with /bowling3d/audio.",
+ "sources": {
+  "fs-261267-kick.mp3": {
+   "page": "https://freesound.org/people/musita182/sounds/261267/",
+   "url": "https://cdn.freesound.org/previews/261/261267_2399519-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "a3528faad72f837bf06a9bc2f52a5a38d0df2fcf6346c2af2f198bd1069a725c"
+  },
+  "fs-555042-kick-alt.mp3": {
+   "page": "https://freesound.org/people/bittermelonheart/sounds/555042/",
+   "url": "https://cdn.freesound.org/previews/555/555042_11910076-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "used": false,
+   "sha256": "7b5b6bd8f7567832c98f030e94783dba04108d74fef42fb24d5b2bbf1abb3949"
+  },
+  "fs-813410-net.mp3": {
+   "page": "https://freesound.org/people/Luisa_Sanchez/sounds/813410/",
+   "url": "https://cdn.freesound.org/previews/813/813410_17552599-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "used": false,
+   "sha256": "094928cab68000fc6114b50a64e54a132260fb7b7656c5c12c435a4a2342edee"
+  },
+  "fs-816989-net-short.mp3": {
+   "page": "https://freesound.org/people/Luisa_Sanchez/sounds/816989/",
+   "url": "https://cdn.freesound.org/previews/816/816989_17552599-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "d06264a41ee5eab42bcb2588ca041592f3b8b11c50bfaa2a4b1836266659f44e"
+  },
+  "fs-164536-glove-catch.mp3": {
+   "page": "https://freesound.org/people/martinimeniscus/sounds/164536/",
+   "url": "https://cdn.freesound.org/previews/164/164536_2320755-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "167d0a5cfe20df2847256590d1bbf7f5d14e66f1ec84f268b1951b1eca6b360b"
+  },
+  "fs-336000-pole-hit.mp3": {
+   "page": "https://freesound.org/people/Ev-Dawg/sounds/336000/",
+   "url": "https://cdn.freesound.org/previews/336/336000_1772601-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "a58b68374f823b002d5984013ca679e8e12dbb7f733c2e5d2e99a85de77d4859"
+  },
+  "fs-406490-hoop-pipe.mp3": {
+   "page": "https://freesound.org/people/Anthousai/sounds/406490/",
+   "url": "https://cdn.freesound.org/previews/406/406490_5923045-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "3cd54e4b3515b23241ded1f1d65ef86a6fa3d514a38ba358d009d025e4b847c3"
+  },
+  "fs-218318-referee-whistle.mp3": {
+   "page": "https://freesound.org/people/SpliceSound/sounds/218318/",
+   "url": "https://cdn.freesound.org/previews/218/218318_1480854-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "7392e39a07d47ffbbf174677e7b82ab91fe936dbcf17a9c8d947ca763d1ad0b3"
+  },
+  "fs-631849-whistle-alt.mp3": {
+   "page": "https://freesound.org/people/Musik-Fan/sounds/631849/",
+   "url": "https://cdn.freesound.org/previews/631/631849_13817463-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "used": false,
+   "sha256": "a26702b9fe1a8493fff94b26f01a09746aede14bd6450df7ca7f9c1b95d1a707"
+  },
+  "fs-528799-goal-crowd.mp3": {
+   "page": "https://freesound.org/people/D.jones/sounds/528799/",
+   "url": "https://cdn.freesound.org/previews/528/528799_11431915-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "06b918aa8986ac38bd5f189f0038b08f4194760f36801f5e588093cd842a6235"
+  },
+  "fs-829455-stadium-goal.mp3": {
+   "page": "https://freesound.org/people/itmightgetloud/sounds/829455/",
+   "url": "https://cdn.freesound.org/previews/829/829455_3625328-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "sha256": "0f5b0bf37d3c41b52fbfbba9400f3db904f94af50d68e385b2537db781fccdb2"
+  },
+  "fs-397434-crowd-cheer.mp3": {
+   "page": "https://freesound.org/people/FoolBoyMedia/sounds/397434/",
+   "url": "https://cdn.freesound.org/previews/397/397434_4019029-hq.mp3",
+   "licence": "CC0 1.0 (Freesound; HQ preview MP3)",
+   "used": false,
+   "sha256": "b621e391cb850ff79d8c215faf295119e747340803429ffbb383b5eaf4a132d2"
+  },
+  "tts-sc-goal.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Goal!",
+   "sha256": "b2934610ec5b8339a835babe90f48396a444a164a8a52c8f917fd7bf8e9e7feb"
+  },
+  "tts-sc-what_a_save.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "What a save!",
+   "sha256": "7fb6033d35c6baec24bf80518a9c187f9a01da98339064037e0422e9ab9d76ea"
+  },
+  "tts-sc-final_shot.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Final shot!",
+   "sha256": "1cfd38e112536f14ed1761ba4c007a2e1fedd9064bcc6d5ab8c50184d1e570ff"
+  },
+  "tts-sc-golden_ball.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Golden ball!",
+   "sha256": "9495a09e78b6bf9d51c6169865d0cfd6c838cb25c6a647682ca1a32ef145dabd"
+  },
+  "tts-sc-silver_ball.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Silver ball!",
+   "sha256": "fbfcb2e554c0aafa283c79b7da0e41376a80b0d0b6ad556f04f0b61daa043cab"
+  },
+  "tts-sc-cheeky_cat.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Cheeky cat!",
+   "sha256": "cdf01f7957e4bb353a43c34e3148492f73eea776dd0b403b65837cb5446a4dd3"
+  },
+  "tts-sc-yellow_card.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Yellow card!",
+   "sha256": "0ea39bb3b4e2295d4de2bf0722fc4d5812c775ef30e9b4552358882dd8ce7119"
+  },
+  "tts-sc-red_card.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Red card!",
+   "sha256": "294a931bc45d22353f6f7531e1d7f011857a8d9141865f606b1ef520b6288e6d"
+  },
+  "tts-sc-so_close.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "So close!",
+   "sha256": "4428310d74180851cccdb87d2b2712e51815c722469509f7a4c18ade47d79d68"
+  },
+  "tts-sc-winner.mp3": {
+   "page": null,
+   "url": null,
+   "licence": "Generated with edge-tts 7.3.1, voice en-US-GuyNeural, rate +6%, pitch +8Hz",
+   "text": "Winner!",
+   "sha256": "1058006dd8ce1a7e80c8c6b004d6673483020f1eef018f3cd1fbbded6eb21759"
+  }
+ },
+ "clips": {
+  "sc_kick": {
+   "file": "sc-kick.wav",
+   "bytes": 34552,
+   "sha256": "aff56a402dbad9ef326fa0cd4fb84da87db9d4f87bbe5c7ed9f8a55b9dec607a",
+   "source": "fs-261267-kick.mp3",
+   "processing": "0–0.45 s, silence trimmed, mono, peak -1 dB"
+  },
+  "sc_net": {
+   "file": "sc-net.wav",
+   "bytes": 52122,
+   "sha256": "d3a0aff425c34c0454b914c4191269ca4d7201d6e5e1d1c445da3010714f20e6",
+   "source": "fs-816989-net-short.mp3",
+   "processing": "0.08–0.72 s, silence trimmed, mono, peak -3 dB"
+  },
+  "sc_save": {
+   "file": "sc-save.wav",
+   "bytes": 44074,
+   "sha256": "6c3bc605514301273c924ae7c8408e8bf8fbf2e4f1531777ab3b588aa725781b",
+   "source": "fs-164536-glove-catch.mp3",
+   "processing": "0.2–0.75 s, silence trimmed, mono, peak -2 dB"
+  },
+  "sc_post": {
+   "file": "sc-post.mp3",
+   "bytes": 17285,
+   "sha256": "afbf2e537d98bc50661f65c540a6faf24ea934fbce413779974bd6ac3b38f781",
+   "source": "fs-336000-pole-hit.mp3 + fs-406490-hoop-pipe.mp3",
+   "processing": "pole hit 0–0.47 s over hoop pipe 0–1.4 s at 0.55, mono, peak −2 dB, MP3 96 kbps"
+  },
+  "sc_whistle": {
+   "file": "sc-whistle.mp3",
+   "bytes": 13837,
+   "sha256": "f8ee224f856a096de45d036cce9038fa696e0c100fbeb9046d254d9f6f9fb3c6",
+   "source": "fs-218318-referee-whistle.mp3",
+   "processing": "0–1.2 s, silence trimmed, mono, peak −4 dB, MP3 96 kbps"
+  },
+  "sc_whistle_long": {
+   "file": "sc-whistle-long.mp3",
+   "bytes": 35466,
+   "sha256": "0c469dbc1dba4aae67abfdbe73827aab0a675bd13e6186da3c3e88b241225648",
+   "source": "fs-218318-referee-whistle.mp3",
+   "processing": "two blasts (0–0.75 s) at 0 and 0.42 s, then the blast slowed to half speed with atempo (same pitch) at 0.9 s, mono, peak −4 dB, MP3 96 kbps"
+  },
+  "sc_roar": {
+   "file": "sc-roar.mp3",
+   "bytes": 88651,
+   "sha256": "69c8883615908357202aeeeef575bdf4a54d22b6e21206e83377a166a1eedce0",
+   "source": "fs-829455-stadium-goal.mp3",
+   "processing": "14.8–20.3 s (second take), fades, MP3 128 kbps"
+  },
+  "sc_cheer": {
+   "file": "sc-cheer.mp3",
+   "bytes": 64827,
+   "sha256": "7534c63dc4aa8807d153455bf72479b0d677bf7a0f1e2096d5463b17c630b91a",
+   "source": "fs-528799-goal-crowd.mp3",
+   "processing": "4.2–8.2 s, fades, MP3 128 kbps"
+  },
+  "voice_goal": {
+   "file": "voice-goal.mp3",
+   "text": "Goal!",
+   "bytes": 17912,
+   "sha256": "3a11bd336907dfb3ac8b4608ffd7870d14cc36a6a37d03949aa0beaa894709dc",
+   "source": "tts-sc-goal.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_what_a_save": {
+   "file": "voice-what-a-save.mp3",
+   "text": "What a save!",
+   "bytes": 17912,
+   "sha256": "b3aa9c227f5fd185b2c0976f63753772d770773ea4e61d5477b31f61ba2b14ee",
+   "source": "tts-sc-what_a_save.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_final_shot": {
+   "file": "voice-final-shot.mp3",
+   "text": "Final shot!",
+   "bytes": 17912,
+   "sha256": "61ef4d9fa9add11060d6e58564e56c3f8db5f5f327658eaaefc2fd4cc819dc97",
+   "source": "tts-sc-final_shot.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_golden_ball": {
+   "file": "voice-golden-ball.mp3",
+   "text": "Golden ball!",
+   "bytes": 17912,
+   "sha256": "6da8eefb74bb63f5301bed8bc6c72287bc51445b3b3cf62c056372210721b12a",
+   "source": "tts-sc-golden_ball.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_silver_ball": {
+   "file": "voice-silver-ball.mp3",
+   "text": "Silver ball!",
+   "bytes": 17912,
+   "sha256": "5f1c396b241e8eb939d773dd2c0575e75f167a648a373b15ac25997bd0ceea06",
+   "source": "tts-sc-silver_ball.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_cheeky_cat": {
+   "file": "voice-cheeky-cat.mp3",
+   "text": "Cheeky cat!",
+   "bytes": 17912,
+   "sha256": "7c8c16b5201167588f719384f2b6b46798030ae5f135bc354c1806185a5b173d",
+   "source": "tts-sc-cheeky_cat.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_yellow_card": {
+   "file": "voice-yellow-card.mp3",
+   "text": "Yellow card!",
+   "bytes": 17912,
+   "sha256": "8ff69122a0f4aa010f011b1c092e18004dee031c1e0c6c99039c0bd5fcdfa079",
+   "source": "tts-sc-yellow_card.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_red_card": {
+   "file": "voice-red-card.mp3",
+   "text": "Red card!",
+   "bytes": 17912,
+   "sha256": "c07a290cc2a7075b10057db5c316f083724a13aab558c9934c6f1b4250352bc9",
+   "source": "tts-sc-red_card.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_so_close": {
+   "file": "voice-so-close.mp3",
+   "text": "So close!",
+   "bytes": 17912,
+   "sha256": "55751973581f6d88acee552859b0f0e4ead2329402e69b12299d13b7c54c79f6",
+   "source": "tts-sc-so_close.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice_winner": {
+   "file": "voice-winner.mp3",
+   "text": "Winner!",
+   "bytes": 17912,
+   "sha256": "937065942ba83d6316c00a077419524da1a3a4ba40d2ecedab03bfa1317ba786",
+   "source": "tts-sc-winner.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  }
+ }
+}

@@ -41,8 +41,10 @@
 .b3-hud span{padding:.25em .7em;border-radius:.7em;background:#190a3acc;border:.12em solid #ffffff99;color:#fff;animation:b3-bump .45s ease-out}
 .b3-hud b{font-size:1.35em;color:#ffe21f;margin-left:.25em}.b3-hud .b3-hud-active{border-color:#ffe21f;background:#5a1fb0cc}
 @keyframes b3-bump{0%{transform:scale(1.5);filter:brightness(2)}100%{transform:scale(1)}}
-.b3-okay{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);min-width:5.5em;padding:.25em 1em;font:inherit;font-weight:900;font-size:clamp(22px,4vw,64px);border-radius:.45em;border:.1em solid #fff;background:linear-gradient(#7dff6b,#19b951);color:#06351b;cursor:pointer;box-shadow:0 .12em 0 #065f32,0 0 1em #7dff6b;animation:b3-okay 1s ease-in-out infinite alternate}
-@keyframes b3-okay{to{transform:translateX(-50%) scale(1.07)}}
+/* Small OKAY beside the card (the card is 61% of the stage height, so its right edge is ~22cqh right of centre). */
+.b3-lane{container-type:size}
+.b3-okay{position:absolute;left:calc(50% + 25cqh);top:50%;transform:translateY(-50%);padding:.3em .8em;font:inherit;font-weight:900;font-size:clamp(16px,4.2cqh,40px);border-radius:.5em;border:.08em solid #fff;background:linear-gradient(#7dff6b,#19b951);color:#06351b;cursor:pointer;box-shadow:0 .12em 0 #065f32,0 0 1em #7dff6b;animation:b3-okay 1s ease-in-out infinite alternate}
+@keyframes b3-okay{to{transform:translateY(-50%) scale(1.07)}}
 .b3-card strong{color:#fff;-webkit-text-stroke:.05em #190a3a;text-shadow:0 .05em 0 #190a3a,0 0 .5em #27e0ff}
 .b3-lose strong{color:#d9f56b;-webkit-text-stroke:.05em #3e1010;animation:b3-drop 1.6s cubic-bezier(.3,0,.8,.4) .5s forwards}
 .b3-double strong{background:linear-gradient(#fff6b0,#f7b42e 60%,#c9650a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.04em #fff;filter:drop-shadow(0 .05em 0 #7a3d05) drop-shadow(0 0 .3em #ffcf2e)}
@@ -60,3 +62,7 @@
 .bw-lane-3d .bw-aim-row3d .bw-aim-zone.selected{transform:translateY(-8px) scale(1.08);box-shadow:0 8px 0 #3b125d,0 0 0 4px #ffe21f,0 0 22px #ffe21f}
 
 .b3-counts .b3-hit{background:linear-gradient(#7dff6b,#19b951);color:#06351b;border-color:#fff}
+
+/* Soccer 3D: clickable goal zones over the canvas (the zones themselves are painted in 3D). */
+.s3-zone{position:absolute;z-index:3;background:transparent;border:0;cursor:pointer;border-radius:6px}
+.s3-zone:hover,.s3-zone:focus-visible{outline:4px solid #fff;outline-offset:-4px;background:rgba(255,255,255,.12)}

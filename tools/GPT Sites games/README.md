@@ -1,5 +1,43 @@
 # Classroom Club / 上課互動遊戲大集合
 
+<!-- baseball-20261128 -->
+## 2026-11-28 Baseball（新遊戲，已正式部署）
+
+新的 3D 分組棒球遊戲：老師口頭出題並按 CORRECT／WRONG，答對的隊伍選打擊區把球打向外野牆的分數，再選要跑到哪一壘（跑越遠分數越高、成功率越低）。只要揮棒就一定有分數（OUT 也有 1 分）。2–5 隊、1–10 回合，第 1、3、5 隊右打、第 2、4 隊左打；有強力球、曲球、下雨打雷。玩法參考 Baamboozle Baseball，角色、球場、音效都是自己做的（Codex 生圖、Freesound CC0 錄音、edge-tts 播報）。
+
+版本 `2026.11.28-baseball.1`／production，只發布 Hosting（13:54），讀回 179／179 檔一致。驗證層級：規則測試 15 項、本機瀏覽器完整一場、正式站讀回。登入後的正式畫面、音效聽感、流暢度、教室大螢幕、iPad 都還沒驗。
+
+[部署紀錄](DEPLOYMENT-BASEBALL-20261128.md)、[製作紀錄](BASEBALL3D-PILOT-20261128.md)、[規格](rdq/RDQ-spec-baseball-3d-20261128.md)、[音效清單](qa/baseball3d-audio-20261128/LIST.md)、[畫面](qa/baseball-game-20261128/question.jpg)。
+<!-- /baseball-20261128 -->
+
+<!-- plinko3d-20261127 -->
+## 2026-11-27 Plink-oh! 3D（已正式部署）
+
+Plink-oh! 改成 3D 釘板：分數由 3D 真實彈跳（Rapier）決定，碰到的柱子發光、音階上升後爆掉，最高分槽有煙火，有卡的球有慢動作重播。六張功能卡沿用原規則，老師選卡後在 3D 釘板翻卡、按 OKAY 才放球；放球區可直接點板子或用左右方向鍵。播報是同一位播報員的錄音。規則與計分（`plinkoh-model.mjs`、`plinkoh-cards.mjs`）沒有改；沒有 WebGL 2 時退回原本 2D；Phonics 接的 Plink-oh 用同一個元件。
+
+版本 `2026.11.27-plinko-3d.1`／production，只發布 Hosting（16:42），讀回 136／136 檔一致。驗證層級：單元測試、本機瀏覽器（完整一場、五張卡、重新整理接續）、正式站讀回。登入後的正式畫面、教室大螢幕、iPad、喇叭音量、Phonics 流程都還沒驗。
+
+[部署紀錄](DEPLOYMENT-PLINKO-3D-20261127.md)、[製作紀錄](PLINKO3D-PILOT-20261127.md)、[規格](rdq/RDQ-spec-soccer-plinkoh-3d-20261127.md)。
+<!-- /plinko3d-20261127 -->
+
+<!-- soccer3d-20261127 -->
+## 2026-11-27 World Pup Soccer 3D（已正式部署）
+
+World Pup Soccer 改成 3D 球場：守門員撲救、球網鼓起、慢動作重播、最後一球全場暗下＋聚光燈；五張卡沿用原規則，卡面是插圖＋卡名＋一句英文，Yellow／Red Card 有裁判舉牌與分數板。音效換成 CC0 真實錄音（清單經教師同意後下載）與同一位播報員。規則與計分沒有改；沒有 WebGL 2 時退回原本 2D。Unscramble 的 Soccer 獎勵一起變 3D。
+
+版本 `2026.11.27-soccer-3d.1`／production，只發布 Hosting（12:26），讀回 124／124 檔一致。驗證層級：單元測試、本機瀏覽器（整套比賽、五張卡、重新整理接續）、正式站讀回。登入後的正式畫面、教室大螢幕、iPad、喇叭音量都還沒驗。
+
+[部署紀錄](DEPLOYMENT-SOCCER-3D-20261127.md)、[製作紀錄](SOCCER3D-PILOT-20261127.md)、[規格](rdq/RDQ-spec-soccer-plinkoh-3d-20261127.md)、[遊戲畫面](qa/soccer3d-game-20261127/in-game.png)、[音效來源](public/soccer3d/audio/manifest.json)。
+<!-- /soccer3d-20261127 -->
+
+<!-- power-card-art-20261127 -->
+## 2026-11-27 Bowling／Basketball 功能卡牌插圖（已正式部署）
+
+版本 `2026.11.27-power-card-art.1`／production，只發布 Hosting（08:22）。教師大螢幕試玩後回報 OKAY 框遮字、卡牌看不懂：12 張 3D 卡面改為插圖＋卡名＋一句英文（9 張 Codex 插圖，`public/cards/`），OKAY 縮小放在卡牌右側，卡牌不再被霧與光暈洗淡，設定頁與 2D 備援也換成同一套插圖。測試 127／127；正式站讀回 97／97 檔一致。登入後畫面、投影與 iPad 待教師驗收。
+
+[部署紀錄](DEPLOYMENT-POWER-CARD-ART-20261127.md)、[規格](rdq/RDQ-spec-power-card-art-20261127.md)、[卡牌總覽](qa/power-card-art-20261127/all-card-faces.png)。
+<!-- /power-card-art-20261127 -->
+
 <!-- basketball-hold-20261126 -->
 ## 2026-11-26 Animal Basketball 等待時雙手拿球（已正式部署）
 

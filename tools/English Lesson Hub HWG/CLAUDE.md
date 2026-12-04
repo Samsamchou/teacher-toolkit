@@ -32,6 +32,8 @@
 
 ## 目前狀態（截至 2026-11-24 部署）
 
+- **2026-12-04 新任務（還沒動工）**：3D 單人遊戲接入（Bowling、Basketball、Soccer 3D＋新遊戲 Baseball），規格卡 `rdq/RDQ-spec-3d-single-games-20261204.md` 已 confirmed。重點：一堂課只下載一次、iPad 輕量素材、每回合 5–8 秒；第一段只做 Soccer（只部署 Hosting）給老師 iPad 量秒數，第二段其他三款（Baseball 要部署 liveV2，保留 7 個 LIVE_* 設定）。3D 原始碼在 `../GPT Sites games/src/{soccer3d,bowling3d,basket3d,baseball3d,game3d}`。
+
 - 2026-11-24：拖放／下拉題正解與干擾可只差大小寫（Street／street）已上線（liveV2 `livev2-00027-nux`、Hosting `0da483dc7c8e9fae`），見 `rdq/DEPLOYMENT-drag-case-20261124.md`。
 
 - 2026-11-19：分配作答頁母音題結束後回饋框顯示字母組合顏色已上線（liveV2 `livev2-00026-xat`、Hosting `34412addf3b034e1`），見 `rdq/DEPLOYMENT-vowel-assignment-combo-20261119.md`。

@@ -2,6 +2,7 @@
 // (game3d/card-kit.js); the effects here belong to the court. Rules stay in basketball-model.mjs.
 import * as THREE from 'three';
 import {CardReveal,Coins,ScoreSwap,textPlate} from '../game3d/card-kit.js';
+import {withCardArt} from '../game3d/card-art.mjs';
 import {HOOP} from './shots.mjs';
 import {CARD_META,RULES} from '../basketball-model.mjs';
 
@@ -27,7 +28,7 @@ export const cardTrail=id=>(BASKET_CARDS[id]?.trail||['#ffffff']).map(C);
 export class BasketCards{
   constructor(stage,audio){
     this.stage=stage;this.audio=audio;this.effect=null;const scene=stage.scene;
-    this.kit=new CardReveal({scene,camera:stage.camera,sparks:stage.sparks,audio,meta:id=>BASKET_CARDS[id],trail:cardTrail,voice:id=>BASKET_CARDS[id].voice});
+    this.kit=new CardReveal({scene,overlay:stage.overlay,camera:stage.camera,sparks:stage.sparks,audio,meta:id=>withCardArt('basketball',id,BASKET_CARDS[id]),trail:cardTrail,voice:id=>BASKET_CARDS[id].voice});
     this.coins=new Coins(scene);this.swap=new ScoreSwap(scene);
     this.minis=[0,1].map(()=>{const m=new THREE.Mesh(stage.ball.geometry,new THREE.MeshStandardMaterial({map:stage.ballMaterial.map,emissive:'#4cc3ff',emissiveIntensity:.9,roughness:.6}));
       m.visible=false;scene.add(m);return m;});

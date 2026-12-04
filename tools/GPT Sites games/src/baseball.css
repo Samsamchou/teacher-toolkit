@@ -1,0 +1,54 @@
+/* Baseball game shell: header, team set-up, help. The ballpark's own controls are in baseball3d/baseball3d.css. */
+.bbg-app{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0,#2f7ad9 0,#1b3f8f 45%,#14204f 100%);color:#fff;font-family:'Comic Relief','Noto Sans TC',system-ui,sans-serif;overflow:hidden}
+.bbg-app button,.bbg-app input,.bbg-app select{font-family:inherit}
+.bbg-app button{cursor:pointer}
+.bbg-app :focus-visible{outline:4px solid #ffe21f;outline-offset:3px}
+.bbg-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#0f1a44;border-bottom:4px solid #ffd21f}
+.bbg-back{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid #fff;background:#e63946;color:#fff;font-weight:900;font-size:15px}
+.bbg-wordmark{display:flex;flex-direction:column;align-items:center;line-height:1}
+.bbg-wordmark span{font-size:11px;letter-spacing:.2em;opacity:.8}
+.bbg-wordmark strong{font-size:clamp(22px,3.4vw,38px);font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 3px 0 #e63946}
+.bbg-wordmark i{font-style:normal;color:#ffd21f}
+.bbg-actions{display:flex;gap:8px}
+.bbg-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid #ffffffaa;background:#1f3a8a;color:#fff}
+.bbg-icon[aria-pressed=true]{background:#7a1030}
+.bbg-warning{flex:none;padding:8px 16px;background:#7a1030;font-weight:700;font-size:15px;text-align:center}
+.bbg-board{flex:1;min-height:0;position:relative}
+.bbg-board>.b3-stage{position:absolute;inset:0}
+.bbg-b{display:flex;flex-direction:column;line-height:1.2}.bbg-b b{font-weight:900}.bbg-b small{font-size:.72em;font-weight:400;opacity:.9}
+.bbg-setup{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px;padding:18px 16px 28px}
+.bbg-resume{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;padding:10px 18px;border-radius:16px;background:#ffd21f;color:#2a1a05;font-weight:700}
+.bbg-resume span{display:flex;flex-direction:column}.bbg-resume small{font-weight:400;font-size:.85em}
+.bbg-resume button{display:flex;align-items:center;gap:4px;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid #2a1a05;background:#fff;font-weight:900;font-size:15px;color:#2a1a05}
+.bbg-title{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.bbg-eyebrow{font-size:14px;font-weight:900;letter-spacing:.22em;color:#ffd21f}
+.bbg-title h1{margin:0;color:#fff;font-size:clamp(28px,5vw,58px);font-weight:900;line-height:1;text-shadow:0 4px 0 #0f1a44}
+.bbg-title h1 em{font-style:normal;color:#ffd21f}
+.bbg-config{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.bbg-config label{display:flex;align-items:center;gap:10px;font-size:17px}
+.bbg-config select{min-width:74px;min-height:46px;padding:4px 10px;border-radius:12px;border:3px solid #ffd21f;background:#fff;color:#14204f;font-size:22px;font-weight:900}
+.bbg-total{display:flex;flex-direction:column;align-items:center;padding:4px 16px;border-radius:14px;background:#0f1a44aa;font-weight:900;font-size:15px}
+.bbg-total b{font-size:26px;color:#ffd21f;line-height:1}.bbg-total small{font-weight:400;font-size:12px}
+.bbg-teams{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%;max-width:1180px}
+.bbg-team{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(150px,18vw,210px);padding:12px 12px 14px;border-radius:22px;background:#fff;color:#14204f;border:5px solid var(--team);box-shadow:0 7px 0 #0f1a4488}
+.bbg-number{position:absolute;left:10px;top:8px;font-weight:900;font-size:20px;color:var(--team)}
+.bbg-player{height:clamp(96px,15vh,150px);width:auto}
+.bbg-team input{width:100%;min-height:44px;padding:4px 8px;border-radius:12px;border:3px solid var(--team);text-align:center;font-size:19px;font-weight:900;color:#14204f;background:#f6f8ff}
+.bbg-bats{padding:3px 16px;border-radius:999px;background:#14204f;color:#fff;font-size:15px;text-align:center}
+.bbg-bats small{opacity:1}
+.bbg-options{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;padding:12px 20px;border-radius:18px;background:#0f1a44aa;max-width:1180px}
+.bbg-check,.bbg-volume{display:flex;align-items:center;gap:10px;font-size:16px;min-height:44px}
+.bbg-check input{width:24px;height:24px;accent-color:#ffd21f}
+.bbg-volume input{width:140px;accent-color:#ffd21f}.bbg-volume span{min-width:3em;font-weight:900}
+.bbg-start{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:8px 34px;border-radius:999px;border:4px solid #fff;background:linear-gradient(#5be07a,#16a34a);color:#fff;font-size:clamp(22px,3vw,34px);font-weight:900;box-shadow:0 7px 0 #0b5c2a;text-shadow:0 2px 0 #0b3d1d}
+.bbg-start small{font-size:.55em;font-weight:700;text-shadow:none}
+.bbg-start:hover{filter:brightness(1.1)}.bbg-start:active{translate:0 4px;box-shadow:0 3px 0 #0b5c2a}
+.bbg-unsupported{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+.bbg-unsupported h1{margin:0;font-size:clamp(24px,4vw,44px)}.bbg-unsupported p{max-width:34em;font-size:19px;line-height:1.6;margin:0}
+.bbg-modal-backdrop{position:absolute;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:#060b22cc}
+.bbg-modal{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:760px;max-height:92%;overflow:auto;padding:22px 26px;border-radius:24px;background:#fff;color:#14204f;border:6px solid #ffd21f}
+.bbg-modal h2{display:flex;align-items:center;gap:10px;margin:0;font-size:28px;font-weight:900}.bbg-modal h2 small{font-size:.6em;font-weight:700}
+.bbg-modal ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:10px;font-size:18px}
+.bbg-modal .bbg-b small{font-size:.85em;opacity:1;color:#3a4a80}
+@media (max-width:640px){.bbg-wordmark span{display:none}.bbg-team{width:44vw}}
+@media (prefers-reduced-motion:reduce){.bbg-start:active{translate:none}}

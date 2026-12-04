@@ -14,20 +14,40 @@ function glow(){
   g.fillStyle=grad;g.fillRect(0,0,64,64);return texture(c);
 }
 
+/**
+ * The card's face: POWER UP, a picture of what the card does, its name and one short English line.
+ * meta: {name, symbol, color, dark, art?, text?}. Without a picture the big symbol is drawn instead;
+ * the picture loads in the background and the texture is redrawn when it arrives.
+ */
 export function cardFaceTexture(meta){
-  const [c,g]=canvas(512,720);
-  rounded(g,8,8,496,704,54);g.fillStyle='#fff';g.fill();
-  rounded(g,26,26,460,668,40);g.fillStyle=meta.dark;g.fill();
-  const grad=g.createLinearGradient(0,50,0,660);grad.addColorStop(0,meta.color);grad.addColorStop(1,meta.dark);
-  rounded(g,44,44,424,632,30);g.fillStyle=grad;g.fill();
-  g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.ellipse(256,70,300,120,0,0,7);g.fill();
-  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
-  g.font=`900 44px ${FONT}`;g.fillStyle='#fff';g.fillText('POWER UP',256,98);
-  g.font=`900 ${meta.symbol.length>2?190:230}px ${FONT}`;g.lineWidth=34;g.strokeStyle=meta.dark;g.strokeText(meta.symbol,256,330,400);
-  g.lineWidth=12;g.strokeStyle='#fff';g.strokeText(meta.symbol,256,330,400);g.fillStyle='#ffe21f';g.fillText(meta.symbol,256,330,400);
-  rounded(g,64,520,384,112,26);g.fillStyle='#190a3a';g.fill();g.lineWidth=6;g.strokeStyle='#fff';g.stroke();
-  g.font=`900 ${meta.name.length>11?46:54}px ${FONT}`;g.fillStyle='#fff';g.fillText(meta.name.toUpperCase(),256,578,360);
-  return texture(c);
+  const [c,g]=canvas(512,720),tex=texture(c);
+  const draw=picture=>{
+    g.clearRect(0,0,512,720);
+    rounded(g,8,8,496,704,54);g.fillStyle='#fff';g.fill();
+    rounded(g,26,26,460,668,40);g.fillStyle=meta.dark;g.fill();
+    const grad=g.createLinearGradient(0,50,0,660);grad.addColorStop(0,meta.color);grad.addColorStop(1,meta.dark);
+    rounded(g,44,44,424,632,30);g.fillStyle=grad;g.fill();
+    g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.ellipse(256,70,300,120,0,0,7);g.fill();
+    g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+    g.font=`900 40px ${FONT}`;g.fillStyle='#fff';g.fillText('POWER UP',256,86);
+    if(picture){
+      // Picture in a light window so it reads on every card colour.
+      // A soft window: a bright white one blooms on the projector and washes out the whole card.
+      rounded(g,62,116,388,348,28);g.fillStyle='rgba(255,255,255,.5)';g.fill();g.lineWidth=5;g.strokeStyle='rgba(255,255,255,.85)';g.stroke();
+      const box=332,scale=Math.min(box/picture.width,box/picture.height),w=picture.width*scale,h=picture.height*scale;
+      g.drawImage(picture,256-w/2,290-h/2,w,h);
+    }else{
+      g.font=`900 ${meta.symbol.length>2?170:210}px ${FONT}`;g.lineWidth=30;g.strokeStyle=meta.dark;g.strokeText(meta.symbol,256,290,400);
+      g.lineWidth=12;g.strokeStyle='#fff';g.strokeText(meta.symbol,256,290,400);g.fillStyle='#ffe21f';g.fillText(meta.symbol,256,290,400);
+    }
+    rounded(g,52,482,408,184,28);g.fillStyle='#190a3a';g.fill();g.lineWidth=6;g.strokeStyle='#fff';g.stroke();
+    g.font=`900 ${meta.name.length>11?46:54}px ${FONT}`;g.fillStyle='#ffe21f';g.fillText(meta.name.toUpperCase(),256,536,380);
+    if(meta.text){g.font=`900 ${meta.text.length>18?36:42}px ${FONT}`;g.fillStyle='#fff';g.fillText(meta.text,256,612,380);}
+    tex.needsUpdate=true;
+  };
+  draw(null);
+  if(meta.art&&typeof Image!=='undefined'){const img=new Image();img.onload=()=>draw(img);img.src=meta.art;}
+  return tex;
 }
 function cardBackTexture(){
   const [c,g]=canvas(512,720);
@@ -47,16 +67,17 @@ export function textPlate(lines,{w=512,h=224,fill='#190a3a',stroke='#fff',color=
 }
 
 export class CardReveal{
-  /** options: {scene, camera, sparks, audio, meta(id), trail(id)→Color[], voice(id)→announcer text} */
+  /** options: {scene, overlay (drawn on top without glow or tone mapping), camera, sparks, audio, meta(id), trail(id)→Color[], voice(id)→announcer text} */
   constructor(options){
     Object.assign(this,options);this.reveal=null;this.faces=new Map();
-    const basic=map=>new THREE.MeshBasicMaterial({map,transparent:true,toneMapped:false,side:THREE.FrontSide});
+    // fog:false — the scene fog washed the card out to a pale colour on the projector.
+    const basic=map=>new THREE.MeshBasicMaterial({map,transparent:true,toneMapped:false,fog:false,side:THREE.FrontSide});
     this.card=new THREE.Group(); // two faces back to back
     this.front=new THREE.Mesh(new THREE.PlaneGeometry(.46,.65),basic(null));
     this.back=new THREE.Mesh(new THREE.PlaneGeometry(.46,.65),basic(cardBackTexture()));this.back.rotation.y=Math.PI;
     this.halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glow(),transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));
     this.halo.scale.setScalar(1.5);this.halo.position.z=-.05;
-    this.card.add(this.halo,this.front,this.back);this.card.visible=false;this.card.renderOrder=8;this.scene.add(this.card);
+    this.card.add(this.halo,this.front,this.back);this.card.visible=false;this.card.renderOrder=8;(this.overlay||this.scene).add(this.card);
     this.tmpQ=new THREE.Quaternion();this.tmpV=new THREE.Vector3();
   }
   holdPoint(){ // a spot in front of the camera where the card is shown

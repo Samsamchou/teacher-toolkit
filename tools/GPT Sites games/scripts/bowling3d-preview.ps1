@@ -9,7 +9,7 @@ foreach($name in @('src','functions','public','scripts')){
     & robocopy (Join-Path $source $name) (Join-Path $runtime $name) /E /NFL /NDL /NJH /NJS /NP | Out-Null
     if($LASTEXITCODE -ge 8){throw "Could not copy $name"}
 }
-foreach($name in @('index.html','bowling3d-pilot.html','basket3d-pilot.html','vite.config.js','package.json','package-lock.json')){
+foreach($name in @('index.html','bowling3d-pilot.html','basket3d-pilot.html','soccer3d-pilot.html','plinko3d-pilot.html','baseball3d-pilot.html','vite.config.js','package.json','package-lock.json')){
     Copy-Item -LiteralPath (Join-Path $source $name) -Destination $runtime -Force
 }
 if($SyncOnly){Write-Output "Synced to $runtime";return}
@@ -25,5 +25,5 @@ if($BuildOnly){
     if($LASTEXITCODE -ne 0){throw 'Bowling 3D preview build failed'}
     return
 }
-Write-Output "Open http://127.0.0.1:$Port/bowling3d-pilot.html or /basket3d-pilot.html"
+Write-Output "Open http://127.0.0.1:$Port/bowling3d-pilot.html , /basket3d-pilot.html, /soccer3d-pilot.html /plinko3d-pilot.html or /baseball3d-pilot.html"
 npm run dev -- --port $Port

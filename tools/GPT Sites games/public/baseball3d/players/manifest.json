@@ -1,0 +1,66 @@
+{
+ "generated": "scripts/prepare-baseball-players.py",
+ "source": "generated-images/baseball-characters-20261128",
+ "poses": {
+  "ready": {
+   "w": 332,
+   "h": 618,
+   "sha256": "fc831771e5c3344fdb79ba473c28e4e9a6e4f93033fedf8c0ebbcda080366ac7",
+   "maskSha256": "2908993a4fac2ae1ed626c2784b479abc2ffee338ff5287c5cd48a7b9ae0ae8f"
+  },
+  "swing": {
+   "w": 278,
+   "h": 622,
+   "sha256": "086c432b04814916904826f5004acf69b92b1dd52838f84ef28cacbbcc112928",
+   "maskSha256": "bae79013a65c937a598ecd1e8a02c8f51bd989cf9f64a8aeb36e5d5162762f05"
+  },
+  "swingR": {
+   "w": 277,
+   "h": 622,
+   "sha256": "56d2e067498f82fb5647128921f0533ef84240d1cfd88f802462e4f74df925c7",
+   "maskSha256": "93f05e39db7c7977179db2ee310a601f8cc494b29e7695203d0709c6ece1d93a"
+  },
+  "readyR": {
+   "w": 332,
+   "h": 613,
+   "sha256": "33f473986c6ec236291d93face4c1fb9ddce7bf698d7a4a56f12b182d62d2ac0",
+   "maskSha256": "058303222e6db848bcec52803ca6d7e4ea758e838c9e7b8b16c6c11dbd06b52e"
+  },
+  "stand": {
+   "w": 306,
+   "h": 534,
+   "sha256": "7dcd4d002bf440ea56e96717217fa19bea7f5f91feef7b01ec24ab9db9ad8470",
+   "maskSha256": "1b4c0320044b065b56019ac617c6f48367b818b3abbaaa1e710064b055e0705d"
+  },
+  "catch": {
+   "w": 365,
+   "h": 601,
+   "sha256": "86ea15f0e49113d429ae3df0b389270dbeca23d5dbc776668d0602da271bd4bd",
+   "maskSha256": "d50273af61d334ee7e74cba1689d5216df2f2177fc1e5251c6ebbf2e6195258d"
+  },
+  "throw": {
+   "w": 385,
+   "h": 557,
+   "sha256": "027831284c4d5c91d535768fc2dd5e7e43f9f7e3258f307505e9bb0fb52375bd",
+   "maskSha256": "6ddde17c02310a3cfad3b15c1db590b5d061f2e83b2f8d23ea26edc1d2b0ad0b"
+  },
+  "run": {
+   "w": 361,
+   "h": 485,
+   "sha256": "c65fd819a499edb3a31364b78400c7c3ed7d18682a08b47ac98a6a52df1c2cfa",
+   "maskSha256": "acdf4aa8baa60acbe823e2c50e398a73387385114331dec09999ce0fd0616818"
+  },
+  "cheer": {
+   "w": 341,
+   "h": 463,
+   "sha256": "5d74ed3701eaa8fe7600dfde131ee15453f1593fafb10a0edec031c2a768916d",
+   "maskSha256": "71bbdd5aabf658242ad5cc78c1b1a3f7b9a925e52c483e0fe2dde370efd8f697"
+  },
+  "sad": {
+   "w": 240,
+   "h": 501,
+   "sha256": "6a8697dc37430c59670f54bf85ea367e9e2ccece2a414302acd13e73966771db",
+   "maskSha256": "e8c90a0d068e4b5ba11fb64d9d0c56c2921774bbdf4c2dd4571c433c141dc364"
+  }
+ }
+}

@@ -1,6 +1,7 @@
 import {bowlingImage} from './bowling-media';
 import React from 'react';
 import {BALL_SKINS,CARD_META,EXTRA_SHOTS} from './bowling-model.mjs';
+import {cardArt} from './game3d/card-art.mjs';
 
 function Mark({type}){
   const common={stroke:'#fff',strokeWidth:7,strokeLinecap:'round',strokeLinejoin:'round',fill:'none'};
@@ -52,7 +53,7 @@ export function PowerCardArt({type,compact=false}){
     <rect x="16" y="17" width="148" height="184" rx="13" fill={meta.color} stroke="#ffe59f" strokeWidth="3"/>
     <path d="M17 35Q90 9 163 35" fill="none" stroke="#ffffff66" strokeWidth="11"/>
     <text x="90" y="38" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="900" letterSpacing="2">POWER UP</text>
-    <g transform="translate(18 43) scale(1.02)"><Mark type={type}/></g>
+    {cardArt('bowling',type)?<image href={cardArt('bowling',type)} x="22" y="46" width="136" height="118" preserveAspectRatio="xMidYMid meet"/>:<g transform="translate(18 43) scale(1.02)"><Mark type={type}/></g>}
     <rect x="24" y="170" width="132" height="26" rx="9" fill="#190a3a" stroke="#fff" strokeWidth="2"/>
     <text x="90" y="188" textAnchor="middle" fill="#fff" fontSize={type==='double-points'?14:13} fontWeight="950">{meta.name.toUpperCase()}</text>
     <circle cx="31" cy="28" r="3" fill="#fff"/><circle cx="149" cy="28" r="3" fill="#fff"/>

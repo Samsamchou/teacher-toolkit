@@ -10,7 +10,7 @@ const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDir
 const files=walk('dist').map(file=>({path:file.split('\\').join('/').replace(/^dist/,''),bytes:statSync(file).size,
   sha256:createHash('sha256').update(readFileSync(file)).digest('hex')})).sort((a,b)=>a.path.localeCompare(b.path));
 const release=JSON.parse(readFileSync('dist/release.json','utf8')),bytes=files.reduce((sum,file)=>sum+file.bytes,0);
-const key=files.filter(file=>['/index.html','/release.json','/bowling3d/audio/manifest.json','/basket3d/audio/manifest.json'].includes(file.path)||/^\/assets\/(index|BowlingGame|bowling3d|Basket3DLane|plan-worker)/.test(file.path));
+const key=files.filter(file=>['/index.html','/release.json','/bowling3d/audio/manifest.json','/basket3d/audio/manifest.json','/soccer3d/audio/manifest.json','/plinko3d/audio/manifest.json','/baseball3d/audio/manifest.json','/baseball3d/players/manifest.json'].includes(file.path)||/^\/assets\/(index|BowlingGame|bowling3d|Basket3DLane|Soccer3DLane|WorldPupSoccerGame|Plinko3DLane|PlinkOhGame|BaseballGame|plan-worker)/.test(file.path));
 mkdirSync(out,{recursive:true});
 writeFileSync(join(out,'build-manifest.json'),JSON.stringify({builtAt:new Date().toISOString(),version:release.version,baseVersion:release.baseVersion,files:files.length,bytes,list:files},null,1));
 writeFileSync(join(out,'key-files.json'),JSON.stringify({version:release.version,keyFiles:key},null,1));
