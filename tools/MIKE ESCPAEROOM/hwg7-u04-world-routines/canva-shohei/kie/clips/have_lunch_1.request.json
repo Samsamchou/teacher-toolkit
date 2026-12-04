@@ -1,0 +1,12 @@
+{
+ "prompt": "Reference image 1 is the opening frame: start from exactly this picture and keep its composition, camera, felt-and-wood tabletop miniature look, colours and lighting unchanged. Reference image 2 is the character sheet of the boy: he keeps exactly this face, hair, skin and outfit from the first frame to the last. The boy lifts a big bite of rice with his chopsticks from the bowl up to his mouth, eats it with a happy face and puffed cheeks, then scoops more rice. Steam rises from the bowls. Big, clear, exaggerated, cartoon-like movement that a child understands at once, smooth and slow enough to follow. Hands keep five fingers and hold things the real way, hands never cover his face, nothing floats, nothing passes through anything. Nobody speaks. No captions, no text, no letters or numbers anywhere. No cuts, no camera move, no new characters.",
+ "resolution": "480p",
+ "aspect_ratio": "4:3",
+ "duration": 5,
+ "web_search": false,
+ "generate_audio": false,
+ "reference_image_urls": [
+  "https://tempfile.redpandaai.co/kieai/12208804/shohei/have_lunch_first.png",
+  "https://tempfile.redpandaai.co/kieai/12208804/shohei/traveler_boy_nohat.png"
+ ]
+}

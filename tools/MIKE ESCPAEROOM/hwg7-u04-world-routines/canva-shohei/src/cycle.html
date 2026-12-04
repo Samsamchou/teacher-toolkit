@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:CR;font-weight:400;src:url("../../../../monster-in-my-mind-site/public/world-routines/fonts/ComicRelief-Regular.ttf")}
+@font-face{font-family:CR;font-weight:700;src:url("../../../../monster-in-my-mind-site/public/world-routines/fonts/ComicRelief-Bold.ttf")}
+html,body{margin:0;background:transparent}
+#s{position:relative;overflow:hidden;font-family:CR,sans-serif;color:#1d2b4a}
+.c{position:absolute;border-radius:24px;border:6px solid #fff;box-shadow:0 6px 14px #0003;overflow:hidden;background:#e9eef3 center/cover;box-sizing:border-box}
+.c.q{background:#f4f6fa;border:6px dashed #8aa6c8;box-shadow:none;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:700;color:#e2483d}
+.c.glow{border-color:#ffd23f;box-shadow:0 0 0 8px #ffd23f88,0 0 40px 12px #ffd23fcc}
+.l{position:absolute;text-align:center;line-height:1.12}
+.l b{display:block;font-weight:700;letter-spacing:.02em}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style></head><body><div id="s"></div><script>
+const P=new URLSearchParams(location.search), mode=P.get('mode'), MISS=(P.get('miss')||'').split(',').filter(Boolean), miss=MISS[0]||'', start=+(P.get('start')||0), glow=P.get('glow')==='1', noimg=P.get('noimg')==='1', hands=P.get('hands')!=='0', hide=P.get('hide')==='1';
+const L={get_up:['MORNING','Get up'],have_breakfast:['MORNING','Have breakfast'],go_to_school:['MORNING','Go to school'],have_lunch:['AFTERNOON','Have lunch'],
+ go_home:['AFTERNOON','Go home'],do_homework:['EVENING','Do homework'],have_dinner:['EVENING','Have dinner'],take_a_shower:['EVENING','Take a shower'],go_to_bed:['NIGHT','Go to bed']};
+// Shohei's times from the Canva deck (teacher 12/04; TODO marks = not in the deck, waiting for the teacher)
+const T={get_up:'6:00',have_breakfast:'6:30',go_to_school:'7:30',have_lunch:'12:00',go_home:'5:00',do_homework:'6:00',have_dinner:'7:00',take_a_shower:'8:00',go_to_bed:'10:00'};
+let W,H,cw,ch,slots,clock,arrows,fs;
+if(mode==='9'){W=1600;H=885;cw=280;ch=210;fs=27;const t=46,b=H-22-52-ch;
+ slots=[['get_up',20,t],['have_breakfast',340,t],['go_to_school',980,t],['have_lunch',1300,t],['go_home',1300,b],['do_homework',980,b],['have_dinner',660,b],['take_a_shower',340,b],['go_to_bed',20,b]];
+ clock=[800,350,148];
+ arrows=[[302,t+ch/2,338,t+ch/2,0],[622,t+70,976,t+70,-60],[1262,t+ch/2,1298,t+ch/2,0],[1440,t+ch+62,1440,b-50,0],[1298,b+ch/2,1262,b+ch/2,0],[978,b+ch/2,942,b+ch/2,0],[658,b+ch/2,622,b+ch/2,0],[338,b+ch/2,302,b+ch/2,0],[160,b-46,160,t+ch+62,0]];}
+else if(mode==='8'||mode==='7'){W=1600;H=885;cw=280;ch=210;fs=27;const t=46,b=H-22-52-ch;
+ // What is missing?: the routines left, in cycle order, with NO empty slot (teacher 12/04: an empty box gives the answer away);
+ // start = which of them sits top-left (RDQ 12/04 ①: the cycle starts in the middle, so a wrong first cell gives nothing away)
+ let ORDER=['get_up','have_breakfast','go_to_school','have_lunch','go_home','do_homework','have_dinner','take_a_shower','go_to_bed'].filter(k=>!MISS.includes(k));
+ ORDER=ORDER.slice(start).concat(ORDER.slice(0,start));
+ const pos=mode==='8'?[[20,t],[340,t],[980,t],[1300,t],[1300,b],[873,b],[447,b],[20,b]]:[[20,t],[340,t],[980,t],[1300,t],[1300,b],[660,b],[20,b]];
+ slots=ORDER.map((k,i)=>[k,...pos[i]]);
+ clock=[800,350,148];
+ arrows=[[302,t+ch/2,338,t+ch/2,0],[622,t+70,976,t+70,-60],[1262,t+ch/2,1298,t+ch/2,0],[1440,t+ch+62,1440,b-50,0]].concat(mode==='8'?
+  [[1296,b+ch/2,1157,b+ch/2,0],[869,b+ch/2,731,b+ch/2,0],[443,b+ch/2,304,b+ch/2,0]]:[[1296,b+ch/2,944,b+ch/2,0],[656,b+ch/2,304,b+ch/2,0]],[[160,b-46,160,t+ch+62,0]]);}
+else{W=878;H=891;cw=260;ch=195;fs=27;
+ slots=[['get_up',36,58],['go_to_school',582,58],['have_lunch',582,468],['do_homework',309,612],['go_to_bed',36,468]];
+ clock=[439,400,138];
+ arrows=[[300,150,578,150,-40],[712,316,712,420,0],[640,722,580,750,0],[305,800,180,730,30],[166,425,166,316,0]];}
+const s=document.getElementById('s');s.style.width=W+'px';s.style.height=H+'px';
+let h='';
+for(const [k,x,y] of slots){const q=k===miss&&!glow;
+ h+=`<div class="c${q?' q':''}${k===miss&&glow?' glow':''}" id="cell-${k}" style="${hide&&k!==miss?'visibility:hidden;':''}left:${x}px;top:${y}px;width:${cw}px;height:${ch}px;${q||noimg?'':`background-image:url('../cells/${k}.png')`}">${q?'?':''}</div>`;
+ // teacher 12/04: time of day small, right above the picture; the routine words big, under the picture
+ h+=`<div class="l" style="left:${x-20}px;width:${cw+40}px;top:${y-29}px;font-size:19px;color:#5a6b86;font-weight:700;letter-spacing:.06em">${q?'':L[k][0]}</div>`;
+ h+=`<div class="l" style="left:${x-30}px;width:${cw+60}px;top:${y+ch+4}px;font-size:${fs+9}px;font-weight:700">${q?'? ? ?':L[k][1]}</div>`;}
+const [cx,cy,r]=clock;let g='';
+const arr=(x1,y1,x2,y2,bend)=>{const mx=(x1+x2)/2,my=(y1+y2)/2+bend;return `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="#3d84b8" stroke-width="9" stroke-linecap="round" marker-end="url(#ah)"/>`};
+for(const a of arrows) g+=arr(...a);
+// ring arrows around the clock
+const R2=r+26;for(let i=0;i<3;i++){const a0=i*2.094+0.35,a1=a0+1.55;g+=`<path d="M${cx+R2*Math.cos(a0)} ${cy+R2*Math.sin(a0)} A${R2} ${R2} 0 0 1 ${cx+R2*Math.cos(a1)} ${cy+R2*Math.sin(a1)}" fill="none" stroke="#7fb6d6" stroke-width="12" stroke-linecap="round" marker-end="url(#ah2)"/>`;}
+g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fffef8" stroke="#3d84b8" stroke-width="12"/>`;
+for(let i=1;i<=12;i++){const a=i/12*6.2832;g+=`<text x="${cx+Math.sin(a)*(r-30)}" y="${cy-Math.cos(a)*(r-30)+11}" font-size="${i%3?24:32}" font-weight="700" text-anchor="middle" fill="#1d2b4a" font-family="CR">${i}</text>`;}
+for(let i=0;i<60;i++){const a=i/60*6.2832,l=i%5?6:12;g+=`<line x1="${cx+Math.sin(a)*(r-8)}" y1="${cy-Math.cos(a)*(r-8)}" x2="${cx+Math.sin(a)*(r-8-l)}" y2="${cy-Math.cos(a)*(r-8-l)}" stroke="#1d2b4a" stroke-width="${i%5?2:4}"/>`;}
+// smile like the original clock
+g+=`<path d="M${cx-34} ${cy+40} Q${cx} ${cy+66} ${cx+34} ${cy+40}" fill="none" stroke="#e2483d" stroke-width="6" stroke-linecap="round"/><circle cx="${cx-30}" cy="${cy-18}" r="7" fill="#1d2b4a"/><circle cx="${cx+30}" cy="${cy-18}" r="7" fill="#1d2b4a"/>`;
+if(hands) g+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*0.42}" y2="${cy+r*0.12}" stroke="#e2483d" stroke-width="11" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx-r*0.1}" y2="${cy-r*0.68}" stroke="#1f9e8f" stroke-width="8" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="10" fill="#1d2b4a"/>`;
+h+=`<svg width="${W}" height="${H}"><defs><marker id="ah" markerWidth="5" markerHeight="5" refX="2.6" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5z" fill="#3d84b8"/></marker><marker id="ah2" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#7fb6d6"/></marker></defs>${g}</svg>`;
+let cards=[];
+if(P.get('reveal')==='1'){
+ // one card in the centre, or two side by side (What are missing?); time of day small above, routine big below, Shohei's time under it (RDQ ③)
+ cards=MISS.length>1?[[250,150,420,315],[930,150,420,315]]:[[590,150,420,315]];
+ h=`<div style="position:absolute;inset:0;background:rgba(255,253,245,.82)"></div>`;
+ cards.forEach(([X,Y,w,hh],i)=>{const k=MISS[i];
+  h+=`<div class="c glow" style="left:${X}px;top:${Y}px;width:${w}px;height:${hh}px"></div>`+
+  `<div class="l" style="left:${X-80}px;width:${w+160}px;top:${Y-34}px;font-size:24px;color:#5a6b86;font-weight:700;letter-spacing:.06em">${L[k][0]}</div>`+
+  `<div class="l" style="left:${X-80}px;width:${w+160}px;top:${Y+hh+10}px;font-size:54px;color:#c0392b;font-weight:700">${L[k][1]}</div>`+
+  `<div class="l" style="left:${X-80}px;width:${w+160}px;top:${Y+hh+76}px;font-size:40px;color:#1d2b4a;font-weight:700">at ${T[k]}</div>`;});}
+s.innerHTML=h; window.SLOTS={W,H,cw,ch,slots,clock,cards,card:cards[0]||null};
+</script></body></html>

@@ -1,0 +1,1 @@
+{"W": 1600, "H": 885, "cw": 280, "ch": 210, "slots": [["get_up", 20, 46], ["have_breakfast", 340, 46], ["go_to_school", 980, 46], ["have_lunch", 1300, 46], ["go_home", 1300, 601], ["do_homework", 980, 601], ["have_dinner", 660, 601], ["take_a_shower", 340, 601], ["go_to_bed", 20, 601]], "clock": [800, 350, 148], "card": null}

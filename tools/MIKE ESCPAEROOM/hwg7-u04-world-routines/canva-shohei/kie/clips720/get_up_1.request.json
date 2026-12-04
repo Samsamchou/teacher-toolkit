@@ -1,0 +1,12 @@
+{
+ "prompt": "Reference image 1 is the opening frame: start from exactly this picture and keep its composition, camera, felt-and-wood tabletop miniature look, colours and lighting unchanged. Reference image 2 is the character sheet of the boy: he keeps exactly this face, hair, skin and outfit from the first frame to the last. The alarm clock shakes and rings. The boy opens his eyes wide, then throws both arms high up over his head in a huge happy stretch, yawning with his mouth open, and holds the big stretch. Big, clear, exaggerated, cartoon-like movement that a child understands at once, smooth and slow enough to follow. Hands keep five fingers and hold things the real way, hands never cover his face, nothing floats, nothing passes through anything. Nobody speaks. No captions, no text, no letters or numbers anywhere. No cuts, no camera move, no new characters.",
+ "resolution": "720p",
+ "aspect_ratio": "4:3",
+ "duration": 5,
+ "web_search": false,
+ "generate_audio": false,
+ "reference_image_urls": [
+  "https://tempfile.redpandaai.co/kieai/12208804/shohei/get_up_first.png",
+  "https://tempfile.redpandaai.co/kieai/12208804/shohei/traveler_boy_pyjamas.png"
+ ]
+}

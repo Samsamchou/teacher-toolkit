@@ -687,5 +687,31 @@
    "balance_before": 10460,
    "balance_after": 10440
   }
+ ],
+ "2026-12-04 Shohei deck What is missing?: traveler boy no hat + pyjamas (teacher chose 乙, 150)": [
+  {
+   "item": "traveler_boy_nohat T-pose (refs/traveler_boy_nohat.png): H3.1, task fbd727ce-cdc9-49ae-8e15-9cbfcd2e951e",
+   "points": 55,
+   "balance_before": 10440,
+   "balance_after": 10385
+  },
+  {
+   "item": "traveler_boy_pyjamas T-pose (refs/traveler_boy_pyjamas.png): H3.1, task 20b04fdc-83b6-4705-8305-adfe68ac58a0",
+   "points": 55,
+   "balance_before": 10385,
+   "balance_after": 10330
+  },
+  {
+   "item": "traveler_boy_nohat Auto Rig Humanoid Mixamo -> tabletop/models/traveler_boy_nohat.glb (28,172 faces, 54 bones)",
+   "points": 20,
+   "balance_before": 10330,
+   "balance_after": 10310
+  },
+  {
+   "item": "traveler_boy_pyjamas Auto Rig Humanoid Mixamo -> tabletop/models/traveler_boy_pyjamas.glb (28,520 faces, 54 bones)",
+   "points": 20,
+   "balance_before": 10310,
+   "balance_after": 10290
+  }
  ]
 }
