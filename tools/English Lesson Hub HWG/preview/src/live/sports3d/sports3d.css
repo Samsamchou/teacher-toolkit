@@ -1,0 +1,22 @@
+/* Overlay styles copied from GPT Sites games src/bowling3d/bowling3d.css, plus the Lesson Hub single-player frame. */
+.b3-stage{position:relative;overflow:hidden;background:#000;min-height:0}
+.b3-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.b3-flash{position:absolute;inset:0;background:#fff;pointer-events:none;transition:opacity .22s ease-out}
+.b3-bars i{position:absolute;left:0;right:0;height:0;background:#000;transition:height .22s ease}
+.b3-bars i:first-child{top:0}.b3-bars i:last-child{bottom:0}.b3-bars.on i{height:9%}
+.b3-replay{position:absolute;top:11%;left:3%;padding:6px 16px;border-radius:10px;background:#e3122f;color:#fff;font-weight:900;font-size:clamp(18px,2.6vw,38px);letter-spacing:2px;animation:b3-blink 1s steps(2) infinite}
+.b3-replay small{font-size:.5em;opacity:.9;margin-left:8px}
+.b3-label{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);pointer-events:none;animation:b3-pop 1.7s cubic-bezier(.2,1.5,.4,1) both}
+.b3-label strong{display:block;font-size:clamp(48px,9.5vw,180px);font-weight:900;line-height:1;white-space:nowrap;color:#ffe21f;-webkit-text-stroke:.055em #2a0850;paint-order:stroke fill;text-shadow:0 .05em 0 #2a0850,0 .1em .22em #000a,0 0 .5em #ff3fd0}
+.b3-strike strong{background:linear-gradient(#fff36b,#ff9a1f 55%,#ff3fd0);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.045em #fff;filter:drop-shadow(0 .05em 0 #2a0850) drop-shadow(0 0 .25em #ff3fd0)}
+.b3-spare strong{color:#27e0ff}.b3-miss strong{color:#fff;-webkit-text-stroke-color:#7a1030}
+.b3-ok strong,.b3-good strong{font-size:clamp(60px,12vw,220px)}
+.b3-banner{position:absolute;left:50%;top:44%;transform:translateX(-50%);padding:.2em .7em;border-radius:.5em;background:#ff5a1f;border:.12em solid #fff;color:#fff;font-weight:900;font-size:clamp(16px,2.6vw,44px);white-space:nowrap;animation:b3-pop 1.2s .25s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 0 1em #ff9a1f}
+@keyframes b3-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-8deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.18) rotate(3deg)}30%{transform:translate(-50%,-50%) scale(1) rotate(-1deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.04) rotate(0)}}
+.b3-banner{animation-name:b3-pop-x}
+@keyframes b3-pop-x{0%{opacity:0;transform:translateX(-50%) scale(.2)}30%{opacity:1;transform:translateX(-50%) scale(1.15)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+.b3-lane{container-type:size}
+.b3-okay{position:absolute;left:calc(50% + 25cqh);top:50%;transform:translateY(-50%);padding:.3em .8em;font:inherit;font-weight:900;font-size:clamp(16px,4.2cqh,40px);border-radius:.5em;border:.08em solid #fff;background:linear-gradient(#7dff6b,#19b951);color:#06351b;cursor:pointer;box-shadow:0 .12em 0 #065f32,0 0 1em #7dff6b;animation:b3-okay 1s ease-in-out infinite alternate}
+.b3-lane{position:absolute;inset:0;font-family:'Comic Relief','Noto Sans TC',system-ui,sans-serif}
+.s3-zone{position:absolute;z-index:3;background:transparent;border:0;cursor:pointer;border-radius:6px}
+.s3-zone:hover,.s3-zone:focus-visible{outline:4px solid #fff;outline-offset:-4px;background:rgba(255,255,255,.12)}

@@ -24,7 +24,7 @@ const play = (f, code, s, extra = {}) => f.call('s1', 'assignmentRewardPlay', co
 const finish = (f, code, s) => f.call('s1', 'assignmentRewardFinish', code, { turnId: s.reward.pending.id, revision: s.run.revision });
 
 test('assignments accept the five classroom games and reject unknown games', async () => {
-  for (const game of ['basketball', 'plinkoh', 'slot', 'bowling', 'worldpup']) assert.equal((await fixture().create({ game })).game, game);
+  for (const game of ['basketball', 'plinkoh', 'slot', 'bowling', 'worldpup', 'baseball']) assert.equal((await fixture().create({ game })).game, game);
   await assert.rejects(fixture().create({ game: 'pinball' }), /設定無效/);
 });
 

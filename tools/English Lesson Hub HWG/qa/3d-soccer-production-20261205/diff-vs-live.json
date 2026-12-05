@@ -1,0 +1,50 @@
+{
+ "unchanged": 180,
+ "changed": [
+  "index.html"
+ ],
+ "added": [
+  "assets/LiveApp-DZteaSmK.js",
+  "assets/SportRewards-7otYfcx3.js",
+  "assets/SportRewards-9Be_cNKB.css",
+  "assets/client-DVWvnxxa.js",
+  "assets/domain-OeXEZ0pV.js",
+  "assets/domain-nxf5s0nZ.js",
+  "assets/index-Bc4N5iSc.js",
+  "assets/jsx-runtime-BkYz1wMz.js",
+  "assets/lesson-data-nqiElhZ8.js",
+  "assets/preload-DNckl-VY.js",
+  "assets/preload-helper-Czpn1I53.js",
+  "assets/react-dom-5jgvSMIP.js",
+  "assets/soccer-host-BGZZjqwG.js",
+  "assets/worldpup-countries-CrsadPqF.js",
+  "assets/worldpup-layouts-Dm31yYvb.js",
+  "assets/worldpup-model-DuC105nr.js",
+  "live-3d/soccer/audio-v1/aww.mp3",
+  "live-3d/soccer/audio-v1/manifest.json",
+  "live-3d/soccer/audio-v1/sc-cheer.mp3",
+  "live-3d/soccer/audio-v1/sc-kick.mp3",
+  "live-3d/soccer/audio-v1/sc-net.mp3",
+  "live-3d/soccer/audio-v1/sc-save.mp3",
+  "live-3d/soccer/audio-v1/sc-whistle.mp3",
+  "live-3d/soccer/audio-v1/voice-goal.mp3",
+  "live-3d/soccer/audio-v1/voice-what-a-save.mp3",
+  "survivors/v1/game.pck",
+  "survivors/v2/engine.pck"
+ ],
+ "errors": [],
+ "liveIndexAssetsNotInBuild": [
+  "assets/index-CizG4AVt.js",
+  "assets/preload-helper-CUZXG5J3.js",
+  "assets/lesson-data-QU-X4F08.js"
+ ],
+ "previousReleaseFilesNotInBuild": [],
+ "summary": {
+  "built": 229,
+  "compared": 208,
+  "unchanged": 180,
+  "changed": 1,
+  "added": 27,
+  "errors": 0
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "unchanged": 260,
+ "changed": [
+  "index.html"
+ ],
+ "added": [
+  "assets/LiveApp-cpZX9FOs.js",
+  "assets/SportRewards-BppiCWg0.js",
+  "assets/baseball-host-BlSzw5ur.js",
+  "assets/basket-host-BCPTNtqF.js",
+  "assets/bowling-host-C7cR0UnJ.js",
+  "assets/index-DZao5rOD.js",
+  "assets/perf-guard-sb_EFNoJ.js",
+  "assets/soccer-host-CkMjDOxD.js",
+  "assets/sports3d-frame-CoOqAUzk.js",
+  "survivors/v1/game.pck",
+  "survivors/v2/engine.pck"
+ ],
+ "errors": [],
+ "liveIndexAssetsNotInBuild": [
+  "assets/index-BeUfDkaK.js"
+ ],
+ "previousReleaseFilesNotInBuild": [],
+ "summary": {
+  "built": 301,
+  "compared": 272,
+  "unchanged": 260,
+  "changed": 1,
+  "added": 11,
+  "errors": 0
+ }
+}

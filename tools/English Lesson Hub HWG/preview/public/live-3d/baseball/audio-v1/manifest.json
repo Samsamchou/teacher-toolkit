@@ -1,0 +1,59 @@
+{
+ "note": "Mono 96 kbps copies of the teacher-approved Baseball sounds (CC0 recordings and edge-tts calls; licences in GPT Sites games public/baseball3d/audio/manifest.json).",
+ "files": {
+  "bb-crack.mp3": {
+   "sha256": "0b39ba20ea95c121ec2abb3accc00b6f650b6a438890375867e646d84e8f823f",
+   "bytes": 7567,
+   "source": "GPT Sites games public/baseball3d/audio/bb-crack.wav",
+   "sourceSha256": "f7125f88a64fc7596bc9d7ae5c2d52a90206a3ab6cedc74bec0611f71a0ef4e3"
+  },
+  "bb-glove.mp3": {
+   "sha256": "47119d37b0e61cc45c1039899a975604e8c0ff4f719a400d4da1e6a6a5b0147e",
+   "bytes": 6626,
+   "source": "GPT Sites games public/baseball3d/audio/bb-glove.wav",
+   "sourceSha256": "15745e543c06744c6afc68351e2eb2a7c81c11212ad964dc24804cea1ae36c73"
+  },
+  "bb-wall.mp3": {
+   "sha256": "84416fd7518a663cdc381ba99ad4af2ef7419d35a04ab2b816e5b24e2d6acd3a",
+   "bytes": 14150,
+   "source": "GPT Sites games public/baseball3d/audio/bb-wall.wav",
+   "sourceSha256": "3e5b241a6fa891b6498391a2b9222630f89554a09c12eb311d48aad1fa23fb71"
+  },
+  "bb-cheer.mp3": {
+   "sha256": "7e6b2fd2fdf5ed8888cbc3f839716db2d53fc389f60a7029f699c9efdd46f610",
+   "bytes": 61170,
+   "source": "GPT Sites games public/baseball3d/audio/bb-cheer.mp3",
+   "sourceSha256": "606521675f3a50e8a47257dad6df82ed779c997ac7cfddd503d93aa103fc069b"
+  },
+  "bb-roar.mp3": {
+   "sha256": "5849133a548a56df6adef45dc4e5704272231e6699a6353a830551d2d84ecc14",
+   "bytes": 79038,
+   "source": "GPT Sites games public/baseball3d/audio/bb-roar.mp3",
+   "sourceSha256": "e537594fe971a2bac590123869154251002e893c26cae44777565e57348bdbe0"
+  },
+  "voice-power-shot.mp3": {
+   "sha256": "da3c30ba7a35baa1caa0f890a4ad191585ec54b65d174f6103b587d791ad35a0",
+   "bytes": 19165,
+   "source": "GPT Sites games public/baseball3d/audio/voice-power-shot.mp3",
+   "sourceSha256": "022f059d79f2f8c21a17237fb744273b651b14559a0e52c377bc4a8c1a67bea8"
+  },
+  "voice-curve-ball.mp3": {
+   "sha256": "bf8128ca551f4856e17117c235dae93e4c28afedc58574f16c4bc7833be1b3eb",
+   "bytes": 19165,
+   "source": "GPT Sites games public/baseball3d/audio/voice-curve-ball.mp3",
+   "sourceSha256": "d4b0138ae93c98213ed84ecee3af6e4f11ad9eb18be621a47fe9d5e5d59ca602"
+  },
+  "voice-home-run.mp3": {
+   "sha256": "aa3726a07de725a571187339d8db3a40bcc151c7a487c195dc02c28ee4eb38d0",
+   "bytes": 19165,
+   "source": "GPT Sites games public/baseball3d/audio/voice-home-run.mp3",
+   "sourceSha256": "21f21d702886fa44a51f382c9db598cc98051c5ead0dbd439b5b56d095ca195c"
+  },
+  "voice-what-a-catch.mp3": {
+   "sha256": "ac0003d3382024c4e435ceda4091ff08526143f222691f1008ef51794b325bed",
+   "bytes": 19165,
+   "source": "GPT Sites games public/baseball3d/audio/voice-what-a-catch.mp3",
+   "sourceSha256": "9094e1422c4b1b37af6c0a12b9e9757d340a415a4f38fd810b5179de70ddc36d"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "zip": "previous-liveV2-source.zip",
+  "files": 44,
+  "changed": [
+    "generated/assignment-domain.mjs",
+    "generated/reward-sports.mjs",
+    "generated/rewards.mjs"
+  ],
+  "new": [],
+  "missingLocally": [
+    ".env.hwg7teaching"
+  ]
+}

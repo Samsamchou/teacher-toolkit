@@ -166,9 +166,12 @@ function PegBoard({ turn, frame, zone }) {
 }
 import { createSlotAudio } from './slot-audio.mjs';
 import { playBasketballCue } from './basketball-sounds.mjs';
+import { preload3D, is3DReady, unlock3D, onSlowDevice } from './sports3d/preload.mjs';
+// The 3D court is a separate download fetched once per lesson (preload3D); this panel is small.
+import Basket3DView from './sports3d/Basket3DView.jsx';
 const SportRewards = React.lazy(() => import('./SportRewards.jsx'));
 export function RewardGames(props) {
-  return ['bowling','worldpup'].includes(props.room.reward?.game)
+  return ['bowling','worldpup','baseball'].includes(props.room.reward?.game)
     ? <React.Suspense fallback={<p role="status">正在載入遊戲…</p>}><SportRewards key={props.room.reward.game} {...props}/></React.Suspense>
     : <LegacyRewardGames {...props}/>;
 }
@@ -194,6 +197,13 @@ function LegacyRewardGames({ room, onRoom, call = api, note, doneText, soundOn =
     [frame, setFrame] = useState(null),
     [zone, setZone] = useState(null),
     [animationDone, setAnimationDone] = useState(false);
+  // Basketball uses the 3D court when this device can show it and it is ready; a turn already started in 2D finishes in 2D.
+  const [three, setThree] = useState(() => room.reward?.game === "basketball" && is3DReady("basketball")), threeRef = useRef(three);
+  threeRef.current = three;
+  // A device marked too slow for 3D (sports3d/perf-guard.mjs) finishes the open shot in 3D, then plays in 2D.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => onSlowDevice(() => setSlow(true)), []);
+  useEffect(() => { if (slow && three && !room.reward?.pending) setThree(false); }, [slow, three, !!room.reward?.pending]);
   const guard = useRef(false),
     request = useRef(null),
     audio = useRef(null),
@@ -223,6 +233,12 @@ function LegacyRewardGames({ room, onRoom, call = api, note, doneText, soundOn =
     } catch {}
   }, [muted, reduced, volume]);
   useEffect(()=>{slotAudio.current.volume(volume);if(muted)slotAudio.current.stop();},[volume,muted]);
+  useEffect(() => {
+    if (room.reward?.game !== "basketball" || three) return;
+    let alive = true;
+    preload3D("basketball").then((ok) => { if (alive && ok && !latest.current.reward?.pending) setThree(true); });
+    return () => { alive = false; };
+  }, [room.reward?.game, three, !!room.reward?.pending]);
   useEffect(
     () => () => {
       audio.current?.close().catch(() => {});
@@ -289,6 +305,8 @@ function LegacyRewardGames({ room, onRoom, call = api, note, doneText, soundOn =
     setProgress(0);
     setFrame(null);
     if (!active) return;
+    // 3D basketball: the court plays the shot and finishes the turn when its show ends (Basket3DView onShow).
+    if (active.game === "basketball" && threeRef.current) return;
     let handle,
       start,
       last,
@@ -358,7 +376,7 @@ function LegacyRewardGames({ room, onRoom, call = api, note, doneText, soundOn =
     guard.current = true;
     setBusy(true);
     setError("");
-    if(reward.game === "slot"){setSoundMessage("");if(!muted)slotAudio.current.start(volume);}else sound();
+    if(reward.game === "slot"){setSoundMessage("");if(!muted)slotAudio.current.start(volume);}else if(reward.game === "basketball" && threeRef.current)unlock3D("basketball",{muted,volume});else sound();
     if (reward.game === "plinkoh" && Number.isInteger(extra.zone)) setZone(extra.zone);
     // Keep the same request after transport errors, including its original wallet version.
     request.current ??= {
@@ -425,7 +443,8 @@ function LegacyRewardGames({ room, onRoom, call = api, note, doneText, soundOn =
       {soundMessage && <p role="status">{soundMessage}</p>}
       {reward.game === "basketball" && (
         <>
-          <Court turn={turn} progress={active ? progress : 1} animal={animal} />
+          {three ? <Basket3DView active={active} animal={animal} reduced={reduced} muted={muted} volume={volume} onShow={(playing) => { if (!playing && latest.current.reward?.pending) { setAnimationDone(true); void finish(latest.current.reward.pending.id); } }} />
+            : <Court turn={turn} progress={active ? progress : 1} animal={animal} />}
           <label>
             選擇動物{" "}
             <select

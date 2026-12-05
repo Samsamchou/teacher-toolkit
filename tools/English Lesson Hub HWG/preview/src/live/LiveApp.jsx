@@ -25,6 +25,7 @@ import { SlideEditor, SlideCanvasView, CanvasQuestionStem } from './SlideCanvas.
 import { applyTheme, canvasFor, mediaElement, restoreOriginal, slideToQuestion } from './slide-canvas.mjs';
 import { ImageSearch } from "./ImageSearch.jsx";
 import { RewardGames } from "./RewardGames.jsx";
+import { preload3D } from "./sports3d/preload.mjs";
 import { TeacherMusic } from './TeacherMusic.jsx';
 import { useStudentFeedbackAudio } from './StudentFeedbackAudio.jsx';
 import { VowelEditor, VowelQuestion } from "./VowelQuestion.jsx";
@@ -995,6 +996,8 @@ function Classroom({ initial, onExit }) {
     [embeddedVideoPlaying, setEmbeddedVideoPlaying] = useState(false);
   const feedbackAudio = useStudentFeedbackAudio();
   const current = useRef(initial);
+  // Students start downloading a 3D reward game in the background while they answer the first question.
+  useEffect(() => { if (student && room?.rewardGame) preload3D(room.rewardGame); }, [room?.rewardGame]);
   const busy = useRef(false);
   useEffect(() => {
     if (student) window.scrollTo({top:0,behavior:"instant"});

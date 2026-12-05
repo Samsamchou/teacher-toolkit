@@ -1,5 +1,15 @@
 # English Lesson Hub V03 — Results 通行碼部署交接
 
+> 最新狀態（2026-12-05 15:12，**已正式部署**：只 Hosting `c08f436301f33d5b` → `06802633ca08a731`，讀回 301／301，liveV2 不變；見 `../rdq/DEPLOYMENT-3d-slow-device-20261205.md`；未 commit）：舊 iPad 自動降畫質／退回 2D。`src/live/sports3d/perf-guard.mjs`（四個 host 每畫一格交給偵測；`preload.mjs` 對慢裝置不再用 3D；`SportRewards.jsx`／`RewardGames.jsx` 在沒有進行中回合時切 2D）。演出中低於每秒 18 格：先降像素，再慢就從下一回合起用 2D；記在 localStorage `lh-3d-slow` 7 天，`?3d=1` 重設。測試 343／343、functions 10／10、建置成功。部署只要 Hosting（liveV2 仍 `livev2-00028-keh`）。紀錄 `../rdq/PILOT-3d-slow-device-20261205.md`。
+
+<!-- lesson-hub-3d-phase2-20261205:handoff -->
+> 最新狀態（2026-12-05 11:01，**已正式部署**：liveV2 `livev2-00027-nux` → `livev2-00028-keh`（LIVE_* 與 Secret 不變）、Hosting `c08f436301f33d5b`，讀回 299／299；見 `../rdq/DEPLOYMENT-3d-phase2-20261205.md`；學校 iPad 實機待教師驗收；未 commit）：第二段 Bowling 3D、Animal Basketball 3D 與新遊戲 Baseball 接進課堂與分配的單人遊戲。Baseball 規則在伺服器（`src/live/reward-sports.mjs`，已同步 `functions/generated/`）：每次機會揮棒一次、只選打擊區 1–7、曲球在揮棒後才決定、每次揮棒至少 1 分（全壘打飛出 8 分、接殺 1 分）；遊戲清單 `rewards.mjs`／`assignment-domain.mjs` 已加。3D：`src/live/sports3d/baseball-*`＋`baseball-host.js`／`Baseball3DView.jsx`（右打者、無雨、30 fps），球員 WebP 339 KB、音效 242 KB；沒有 WebGL 2 用 `SportRewards.jsx` 的 `BaseballField` 2D 牆。作業頁高度規則在 `assignments.css`。測試 342／342、functions 10／10。紀錄 `../rdq/PILOT-3d-phase2-20261205.md`、截圖 `qa/3d-phase2-20261205/`。
+<!-- /lesson-hub-3d-phase2-20261205:handoff -->
+
+<!-- lesson-hub-3d-soccer-20261205:handoff -->
+> 最新狀態（2026-12-05 08:03，**已正式部署**：只 Hosting `4f97d3c3d9354694`，liveV2 不變 `livev2-00027-nux`，讀回 229/229；見 `rdq/DEPLOYMENT-3d-soccer-single-20261205.md`；學校 iPad 實機待教師驗收）：課堂與分配的 World Pup Soccer 換成 3D 球場（`src/live/sports3d/`），學生加入時背景下載（約 310 KB）、整堂課只建一次、第二回合起無新下載；不支援 WebGL 2 或 `?no3d=1` 用原本 2D。下一段：Bowling、Basketball、Baseball（規格 `rdq/RDQ-spec-3d-single-games-20261204.md`）。
+<!-- /lesson-hub-3d-soccer-20261205:handoff -->
+
 <!-- lesson-hub-drag-case-20261124:handoff -->
 > 最新狀態（2026-11-24，**已正式部署**：liveV2 `livev2-00027-nux`、Hosting `0da483dc7c8e9fae`，LIVE_* 保留，讀回 209/209；見 `rdq/DEPLOYMENT-drag-case-20261124.md`；教師正式站實測待驗收）：拖放與下拉選單題的正解和干擾可以只差大小寫（Street／street），課程能通過檢查並開始 Teacher-led；學生要選到大小寫完全一樣的卡才算對；打字填空仍不分大小寫；完全相同（Street／Street）仍擋。`src/live/parity.mjs` 新增 `exact`／`sameAnswer`／`caseOnlyDistractors`，判分 details 對「只差大小寫」加 `caseOnly`（學生端快照本來就不含 details）。分配作答頁題目結束後（測驗交卷、練習用完）回饋框顯示「🔠 注意大小寫」（`feedbackFor` 的 `caseHint`）；編輯頁干擾答案下方顯示「只差大小寫」提示。課堂 Teacher-led 的拖放題需全對才結束（mastery），所以課堂不會出現「注意大小寫」。**部署需 Hosting＋liveV2**（共用 `functions/generated/parity.mjs`、`assignment-domain.mjs` 已同步）。規格 `rdq/RDQ-spec-drag-case-sensitive-20261124.md`；證據 `qa/drag-case-20261124/`（Node 335/335、Functions 10/10、2 張本機截圖）。未 commit。
 <!-- /lesson-hub-drag-case-20261124:handoff -->

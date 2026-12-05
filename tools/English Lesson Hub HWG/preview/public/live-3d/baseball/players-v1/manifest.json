@@ -1,0 +1,61 @@
+{
+ "generated": "scratchpad bb-lite-assets.py (2026-12-05) from GPT Sites games public/baseball3d/players",
+ "poses": {
+  "readyR": {
+   "w": 332,
+   "h": 613,
+   "sha256": "262fce8a5ffa46674b3b93d77b3b7f84a732a98567a059b12b667eb3672da463",
+   "maskSha256": "7776f0ce80d04385a89de9e41fa1641ff4a59d881ea4ed33bbfe053b74bb814a",
+   "sourceSha256": "33f473986c6ec236291d93face4c1fb9ddce7bf698d7a4a56f12b182d62d2ac0"
+  },
+  "swingR": {
+   "w": 277,
+   "h": 622,
+   "sha256": "ddfddf632137f07b0f39275edc9b2ec6698aecde68d938f319f5c8eec8171c2d",
+   "maskSha256": "1277fd5f23912a757c2ff180f55c98948e38f4487646ca994ac48a8777f3d7d8",
+   "sourceSha256": "56d2e067498f82fb5647128921f0533ef84240d1cfd88f802462e4f74df925c7"
+  },
+  "stand": {
+   "w": 306,
+   "h": 534,
+   "sha256": "2d15da8a2915e6aada7e940fb2134bda6df396abd2c50dc619ffc11e058f3ac2",
+   "maskSha256": "13db1d977709b331ce8f9e27e809d9748c9552c9ec739c9d40012a5de1424700",
+   "sourceSha256": "7dcd4d002bf440ea56e96717217fa19bea7f5f91feef7b01ec24ab9db9ad8470"
+  },
+  "catch": {
+   "w": 365,
+   "h": 601,
+   "sha256": "3f231d053bc101dd4c17304546846606c2e7e4892620591cd5e290d29d3a2dac",
+   "maskSha256": "fff028d8339f038386db4948acf3ae4c0aeda2a9a25b06859d6d288e31108c73",
+   "sourceSha256": "86ea15f0e49113d429ae3df0b389270dbeca23d5dbc776668d0602da271bd4bd"
+  },
+  "throw": {
+   "w": 385,
+   "h": 557,
+   "sha256": "a73e57afef0aded9c4072d5ce6569db659ac0cd9f6afcde59c59b2b805847cc4",
+   "maskSha256": "46ab5079cf43487df3087f41dab238473b33f111635cf56ad27a9fa824f88336",
+   "sourceSha256": "027831284c4d5c91d535768fc2dd5e7e43f9f7e3258f307505e9bb0fb52375bd"
+  },
+  "run": {
+   "w": 361,
+   "h": 485,
+   "sha256": "4ee37ed5fe1e51b22fd24d7224834ac621a7a866f2aadd61a94d003f3d25a311",
+   "maskSha256": "e5526f2252e2ae6aec6b24757f57db2147c6babda25b1cbe1884f035ef75c41c",
+   "sourceSha256": "c65fd819a499edb3a31364b78400c7c3ed7d18682a08b47ac98a6a52df1c2cfa"
+  },
+  "cheer": {
+   "w": 341,
+   "h": 463,
+   "sha256": "e99a54fcd329578a1aaaed3e7921f67ea2b28d91c790a02bc3ddc362f447575f",
+   "maskSha256": "cec349142cdf2a06c80f565bda9a30adce06a680b32b13ac3dda87745705755c",
+   "sourceSha256": "5d74ed3701eaa8fe7600dfde131ee15453f1593fafb10a0edec031c2a768916d"
+  },
+  "sad": {
+   "w": 240,
+   "h": 501,
+   "sha256": "25a5299f271730f2ff3dd71a9197e9c81512c453dbca791606a0327384bfe0f5",
+   "maskSha256": "dcd509e6da087122124a060750ef0342f51664255b32ae46b18e6f9c70abe89a",
+   "sourceSha256": "6a8697dc37430c59670f54bf85ea367e9e2ccece2a414302acd13e73966771db"
+  }
+ }
+}

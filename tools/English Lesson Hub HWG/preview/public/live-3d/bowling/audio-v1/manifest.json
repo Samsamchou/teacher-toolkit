@@ -1,0 +1,57 @@
+{
+ "note": "Short list of the Bowling 3D clips from GPT Sites games public/bowling3d/audio (CC0 recordings listed for and approved by the teacher on 2026-11-26, edge-tts announcer). WAV clips re-encoded to mono MP3 96 kbps for iPads. Full credits: GPT Sites games public/bowling3d/audio/manifest.json.",
+ "files": {
+  "aww.mp3": {
+   "bytes": 28883,
+   "sha256": "6a1ae862e761e6c21fbcab53c26b0b3a1e816cfcbcc440226ebd5fbb4f9ab280"
+  },
+  "cheer-big.mp3": {
+   "bytes": 59812,
+   "sha256": "4e6a88a5711d7b544e685ffe6f3a17b13b4ebc87ea960ac3abbb75a2194b261d"
+  },
+  "cheer.mp3": {
+   "bytes": 51870,
+   "sha256": "b1ef1636360668538b395986a0864cd1329a9f0c0a65ee6a2a85a9004f961925"
+  },
+  "pin-hit-1.mp3": {
+   "bytes": 4119,
+   "sha256": "8068b57fcbb28935f90a08fc1546373268e384bdde64ee7c5897bf90fee16b77"
+  },
+  "pin-hit-2.mp3": {
+   "bytes": 4432,
+   "sha256": "b1e71da8b88dd9a83638d37a7afaa47e712c01eb53bacab10b1ef89d57973a9e"
+  },
+  "pin-hit-3.mp3": {
+   "bytes": 4119,
+   "sha256": "59aa76ef0c5917f54dd83cb0b30f83463435247aa83e1734c77e51bbae1203ae"
+  },
+  "pins.mp3": {
+   "bytes": 16344,
+   "sha256": "6edbc79e50380d4f935b07bbb9e6fdf8d2243db2e16ffb5f05ade6854dea3925"
+  },
+  "roll.mp3": {
+   "bytes": 37346,
+   "sha256": "a8c999c00356175f2d11ba198b3199e07f34ba4b50c454bf9462bd9f24701d4c"
+  },
+  "strike.mp3": {
+   "bytes": 15717,
+   "sha256": "a18ab0e1d25c984ef3b1263eb610185d8897bd6b1bbdf331ac7aebeefbccd079"
+  },
+  "voice-gutter-ball.mp3": {
+   "bytes": 17912,
+   "sha256": "9146fd6cfee53d5128b4396be5f1744a7ca352d76bd862185aee6aa31207fbd2"
+  },
+  "voice-nice-shot.mp3": {
+   "bytes": 17912,
+   "sha256": "62139e378b97e7f5b4aa5ab0e186f23cf67ad881a121fa824eab1cc5804b9a1c"
+  },
+  "voice-spare.mp3": {
+   "bytes": 17912,
+   "sha256": "6a55ed17fa148e930b5abd6201e46e6f39d2e685b034f03f8353ed88e9336197"
+  },
+  "voice-strike.mp3": {
+   "bytes": 17912,
+   "sha256": "0028e0c289e00df0929b14537083722cde6678528ae90e6874ef366ff5c76c25"
+  }
+ }
+}

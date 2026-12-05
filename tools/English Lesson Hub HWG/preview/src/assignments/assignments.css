@@ -150,11 +150,12 @@
 .as-game-stage .lh-reward-slot-machine>*{margin:0}
 .as-game-stage button.lh-reward-spin{min-height:64px;min-width:240px;padding:8px 28px;border-radius:999px;border:0;background:linear-gradient(135deg,#ff4f9a,#8a3ff0);color:#fff;font:inherit;font-size:26px;font-weight:bold;box-shadow:0 6px 0 #5a1f8f;cursor:pointer}
 .as-game-stage button.lh-reward-spin:disabled{opacity:.5;cursor:default}
-/* Bowling / World Pup: the lane or stadium takes the free height; choosers become one compact row. */
+/* Bowling / World Pup / Baseball: the lane or stadium takes the free height; choosers become one compact row. */
 .as-game-stage .lh-sports{max-width:none}
 .as-game-stage .lh-sports>label{display:flex;align-items:center;gap:10px;font-size:15px}
 .as-game-stage .lh-sports>label select{flex:1;max-width:320px;min-height:40px}
-.as-game-stage .lh-bowling-stage,.as-game-stage .lh-soccer-stage{flex:1 1 0;min-height:120px;margin:0}
+.as-game-stage .lh-bowling-stage,.as-game-stage .lh-soccer-stage,.as-game-stage .lh-baseball-stage{flex:1 1 0;min-height:120px;margin:0}
+.as-game-stage .lh-baseball-2d{flex:1 1 0;min-height:120px;margin:0;align-content:center}
 .as-game-page .lh-bowling-stage .bw-lane-stage{height:100%}
 .as-game-page .lh-soccer-stage .wp-stadium{height:100%}
 .as-game-stage .lh-sports>p{font-size:14px}

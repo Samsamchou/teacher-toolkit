@@ -32,7 +32,10 @@
 
 ## 目前狀態（截至 2026-11-24 部署）
 
-- **2026-12-04 新任務（還沒動工）**：3D 單人遊戲接入（Bowling、Basketball、Soccer 3D＋新遊戲 Baseball），規格卡 `rdq/RDQ-spec-3d-single-games-20261204.md` 已 confirmed。重點：一堂課只下載一次、iPad 輕量素材、每回合 5–8 秒；第一段只做 Soccer（只部署 Hosting）給老師 iPad 量秒數，第二段其他三款（Baseball 要部署 liveV2，保留 7 個 LIVE_* 設定）。3D 原始碼在 `../GPT Sites games/src/{soccer3d,bowling3d,basket3d,baseball3d,game3d}`。
+- **2026-12-05 15:12 舊 iPad 自動降畫質／退回 2D 已上線（只 Hosting `06802633ca08a731`，讀回 301／301，liveV2 不變；見 `rdq/DEPLOYMENT-3d-slow-device-20261205.md`；未 commit）**：`src/live/sports3d/perf-guard.mjs`，四款 3D 都接上。演出中低於每秒 18 格（每 3 秒檢查）→ 先降像素，再慢 → 這台裝置下一回合起用 2D（記 7 天，`?3d=1` 重設）。測試 343／343。紀錄 `rdq/PILOT-3d-slow-device-20261205.md`。部署只要 Hosting。
+- **2026-12-05 11:01 第二段已上線（liveV2 `livev2-00028-keh`＋Hosting `c08f436301f33d5b`，讀回 299／299，見 `rdq/DEPLOYMENT-3d-phase2-20261205.md`；未 commit；等老師 iPad 驗收）**：Bowling 3D、Animal Basketball 3D（只改前端）＋新遊戲 Baseball（伺服器規則 `reward-sports.mjs`：只選打擊區 1–7、每次揮棒至少 1 分；3D `sports3d/baseball-*`，球員 WebP `public/live-3d/baseball/players-v1/`，2D 備援）。測試 342／342。紀錄 `rdq/PILOT-3d-phase2-20261205.md`。部署 Functions 前 Temp 副本的 `functions/` 要先 `npm ci`。
+- **2026-12-05 08:03 第一段 Soccer 3D 已上線（只 Hosting `4f97d3c3d9354694`，讀回 229／229，liveV2 不變 `livev2-00027-nux`，見 `rdq/DEPLOYMENT-3d-soccer-single-20261205.md`）**：`src/live/sports3d/`（整堂課只建一次的球場 `soccer-host.js`、背景預載 `preload.mjs`、`Soccer3DView.jsx`）、音效 `public/live-3d/soccer/audio-v1/`，`package.json` 加 three。第一次下載約 310 KB，第二回合起無新下載；`?no3d=1` 強制 2D。紀錄 `rdq/PILOT-3d-soccer-single-20261205.md`。等教師用學校 iPad 驗收（按下即開始、流暢、聲音）→ 第二段 Bowling、Basketball、Baseball（Baseball 要部署 liveV2）。
+- **2026-12-04 新任務（規格）**：3D 單人遊戲接入（Bowling、Basketball、Soccer 3D＋新遊戲 Baseball），規格卡 `rdq/RDQ-spec-3d-single-games-20261204.md` 已 confirmed。重點：一堂課只下載一次、iPad 輕量素材、每回合 5–8 秒；第一段只做 Soccer（只部署 Hosting）給老師 iPad 量秒數，第二段其他三款（Baseball 要部署 liveV2，保留 7 個 LIVE_* 設定）。3D 原始碼在 `../GPT Sites games/src/{soccer3d,bowling3d,basket3d,baseball3d,game3d}`。
 
 - 2026-11-24：拖放／下拉題正解與干擾可只差大小寫（Street／street）已上線（liveV2 `livev2-00027-nux`、Hosting `0da483dc7c8e9fae`），見 `rdq/DEPLOYMENT-drag-case-20261124.md`。
 

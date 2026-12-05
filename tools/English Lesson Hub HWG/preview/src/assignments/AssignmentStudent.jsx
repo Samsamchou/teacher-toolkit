@@ -15,6 +15,7 @@ import {createGameAudio} from './game-audio.mjs';
 import {battleSeconds} from './battle-pacing.mjs';
 import {AssignmentGamePage,hasRewardTurns} from './AssignmentReward.jsx';
 import {REWARD_GAME_IDS} from './assignment-domain.mjs';
+import {preload3D} from '../live/sports3d/preload.mjs';
 // Classroom reward-game assignments stay on the question screen; there is no Forest map.
 const rewardMode=a=>REWARD_GAME_IDS.includes(a?.game);
 const restoredFeedback=s=>{if(s.feedback?.blockId===s.block?.id)return s.feedback;const r=s.run?.records[s.block?.id];return r?.count?{blockId:s.block.id,outcome:r.fullOrdinal?'full':r.status,score:s.assignment.mode==='exam'?r.first:r.best,max:r.max,ordinal:r.count,retry:!r.closed,adopted:s.assignment.mode==='exam'?r.first:r.best,reward:s.run.awards[s.block.id]}:null;};
@@ -40,6 +41,8 @@ export function AssignmentStudent({code,api:rawApi=defaultApi}){
  useEffect(()=>{setRetryReady(false);if(!feedback?.retry)return;const t=setTimeout(()=>setRetryReady(true),1200);return()=>clearTimeout(t);},[feedback]);
  useEffect(()=>{if(phase!=='playing')return;const t=setInterval(()=>checkpoint().catch(e=>{setError(e.message);setPhase('paused');}),10000);const pause=()=>{if(document.hidden)setPhase('paused');};document.addEventListener('visibilitychange',pause);return()=>{clearInterval(t);document.removeEventListener('visibilitychange',pause);};},[phase,snapshot?.run.index]);
  useEffect(()=>()=>clearTimeout(openTimer.current),[]);
+ // A 3D reward game is downloaded in the background while the student answers, once for the whole assignment.
+ useEffect(()=>{const g=snapshot?.assignment?.game;if(rewardMode(snapshot?.assignment))preload3D(g);},[snapshot?.assignment?.game]);
  // A started turn always reopens the game page; earned chances flip to it after 1.5 s.
  useEffect(()=>{const s=snapshot;if(!s?.run||!rewardMode(s.assignment)||!s.reward)return;if(s.reward.pending){setGamePage(true);return;}
   if(s.assignment.mode==='exam'||s.run.completedAt||!feedback||feedback.retry||!hasRewardTurns(s.reward)||autoOpened.current===s.reward.blockId)return;

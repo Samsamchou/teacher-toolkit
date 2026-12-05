@@ -1,0 +1,53 @@
+{
+ "note": "Short list of the Animal Basketball 3D clips from GPT Sites games public/basket3d/audio (CC0 recordings approved by the teacher on 2026-11-26, edge-tts announcer); aww.mp3 from public/bowling3d/audio. WAV clips re-encoded to mono MP3 96 kbps. Full credits: GPT Sites games public/basket3d/audio/manifest.json.",
+ "files": {
+  "aww.mp3": {
+   "bytes": 28883,
+   "sha256": "6a1ae862e761e6c21fbcab53c26b0b3a1e816cfcbcc440226ebd5fbb4f9ab280"
+  },
+  "bb-board.mp3": {
+   "bytes": 7880,
+   "sha256": "430c878413dad0e536273e64be1e7bc0491a831fdd40a7dca75f1ffef4d1e571"
+  },
+  "bb-bounce.mp3": {
+   "bytes": 3492,
+   "sha256": "b8ca471abe8fdfc7fb1dc758579d0dad53bcc36e8e02bc32077fc08de9344710"
+  },
+  "bb-cheer-big.mp3": {
+   "bytes": 67753,
+   "sha256": "0083d0e2546b363c17686fb0775649a2028c41528bdd03b0744d55ec864a2738"
+  },
+  "bb-cheer.mp3": {
+   "bytes": 48527,
+   "sha256": "f90da6fed8bfc9c6bf0119fe6b72ec6d7c91c0adafab1227a461bbbe0d2ee918"
+  },
+  "bb-rim-1.mp3": {
+   "bytes": 10388,
+   "sha256": "0e402578cfa7ea71e1ae864da65b67a00f5bddeddb505229fa33d9c84fae2279"
+  },
+  "bb-squeak-1.mp3": {
+   "bytes": 4746,
+   "sha256": "25dc1d5691b6f3307ec23d8bb2999c9062bdaf034828bd81cc92adeb1a7a67c4"
+  },
+  "bb-swish-1.mp3": {
+   "bytes": 5686,
+   "sha256": "e3025b4b23e3d3d056626b70a1437f815a9ce31391376d33cc413208580fe4b7"
+  },
+  "voice-one-point.mp3": {
+   "bytes": 17912,
+   "sha256": "62999251cbfb705ef72635d05bea3b6468b3a1aef21cefff72c88c691ed95e7d"
+  },
+  "voice-so-close.mp3": {
+   "bytes": 17912,
+   "sha256": "a510198839aa7e0d6ae3d5fa9fd19902a51cdf5c99835b8cd39cc71e0e7ed390"
+  },
+  "voice-three-points.mp3": {
+   "bytes": 17912,
+   "sha256": "661096da33f9170250e340109434ca675984fc3c78003d01602168696f1b5f75"
+  },
+  "voice-two-points.mp3": {
+   "bytes": 17912,
+   "sha256": "d967da22cc72d411de11abd55b34b28d6b9a3c3075829d6e8434fc281c223654"
+  }
+ }
+}

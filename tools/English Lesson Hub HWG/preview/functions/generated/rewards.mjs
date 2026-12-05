@@ -8,6 +8,7 @@ export const REWARD_GAMES = Object.freeze({
   slot: "Slot Machine",
   bowling: "Bowling Game",
   worldpup: "World Pup Soccer",
+  baseball: "Baseball",
 });
 export const SLOT_ITEMS = ["🍎", "🌟", "💎", "🔔", "🍒", "7️⃣"];
 const reject = (message) => {

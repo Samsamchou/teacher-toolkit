@@ -7,7 +7,7 @@ export const LEVEL_NAMES=['單字森林','月光池畔','水晶林地','古老�
 export const TIER_NAMES=['','傳說','史詩','稀有','基本'];
 const DAY=86400000;
 // Classroom reward games that an assignment may use instead of Forest of Words.
-export const REWARD_GAME_IDS=['basketball','plinkoh','slot','bowling','worldpup'];
+export const REWARD_GAME_IDS=['basketball','plinkoh','slot','bowling','worldpup','baseball'];
 export const isRewardAssignment=a=>REWARD_GAME_IDS.includes(a?.game);
 export const isStudentId=v=>/^[3-6]\d{2}(0[1-9]|[12]\d|30)$/.test(v||'');
 export function shuffled(values,seed) {

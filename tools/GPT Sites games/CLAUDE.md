@@ -50,7 +50,7 @@
 
 ## 待辦
 
--1. Baseball：11/28 13:54 已部署（`2026.11.28-baseball.1`）。等教師教室驗收（登入後畫面、音效聽感與音量、流暢度、大螢幕、iPad）。第二階段：Unscramble／Phonics 獎勵接入、更多角色造型。11/27–11/28 的程式與文件已 commit＋push（`f8fe07b`，167 檔；原圖、音效原檔、截圖、參考影片不入庫）。下一個任務：3D 單人遊戲接入 Lesson Hub（規格 `../English Lesson Hub HWG/rdq/RDQ-spec-3d-single-games-20261204.md`，12/04 confirmed，未動工）。（以下為當天稍早的進度）試片 11/28 完成（本機）。正式角色已換上（教師選 A 版握棒）、規則改成揮棒一定有分數。音效已換成教師同意的 CC0 錄音＋播報（`public/baseball3d/audio/`，`scripts/prepare-baseball3d-audio.mjs`）。等教師試玩試聽回饋 → 接進正式遊戲（首頁入口、存檔）→ 準備部署。
+-1. Baseball：11/28 13:54 已部署（`2026.11.28-baseball.1`）。等教師教室驗收（登入後畫面、音效聽感與音量、流暢度、大螢幕、iPad）。第二階段：Unscramble／Phonics 獎勵接入、更多角色造型。11/27–11/28 的程式與文件已 commit＋push（`f8fe07b`，167 檔；原圖、音效原檔、截圖、參考影片不入庫）。3D 單人遊戲接入 Lesson Hub：12/05 四款（Soccer、Bowling、Basketball、Baseball）＋舊 iPad 自動降畫質／退回 2D 都已上 Lesson Hub 正式站（見 `../English Lesson Hub HWG/CLAUDE.md`），改這裡的 3D 時記得 Lesson Hub 的 `src/live/sports3d/` 是精簡複本。（以下為當天稍早的進度）試片 11/28 完成（本機）。正式角色已換上（教師選 A 版握棒）、規則改成揮棒一定有分數。音效已換成教師同意的 CC0 錄音＋播報（`public/baseball3d/audio/`，`scripts/prepare-baseball3d-audio.mjs`）。等教師試玩試聽回饋 → 接進正式遊戲（首頁入口、存檔）→ 準備部署。
 
 0. World Pup Soccer 3D（`2026.11.27-soccer-3d.1`）與 Plink-oh 3D（`2026.11.27-plinko-3d.1`，16:42，讀回 136／136）都已部署：等教師在教室驗收（登入後畫面、大螢幕、iPad、喇叭音量；Plink-oh 另含 Phonics 流程）。紀錄：`PLINKO3D-PILOT-20261127.md`、`DEPLOYMENT-PLINKO-3D-20261127.md`。真國旗（51 面）要另外列清單。
 1. 教師在正式站登入後驗收 Bowling 3D、Basketball 3D 與 Soccer 3D：流暢度、聲音、六張功能卡、Unscramble 獎勵、Phonics 接入版；教室電腦、投影、iPad／Safari。

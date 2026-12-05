@@ -1,0 +1,53 @@
+{
+ "note": "Short list of the World Pup Soccer 3D clips from GPT Sites games (public/soccer3d/audio, CC0 recordings approved by the teacher on 2026-11-27, edge-tts announcer); aww.mp3 from public/bowling3d/audio. WAV clips re-encoded to mono MP3 96 kbps for iPads. Full credits: GPT Sites games public/soccer3d/audio/manifest.json and public/bowling3d/audio/manifest.json.",
+ "files": {
+  "aww.mp3": {
+   "bytes": 28883,
+   "sha256": "6a1ae862e761e6c21fbcab53c26b0b3a1e816cfcbcc440226ebd5fbb4f9ab280"
+  },
+  "sc-cheer.mp3": {
+   "bytes": 64827,
+   "sha256": "7534c63dc4aa8807d153455bf72479b0d677bf7a0f1e2096d5463b17c630b91a",
+   "source": "fs-528799-goal-crowd.mp3",
+   "processing": "4.2–8.2 s, fades, MP3 128 kbps"
+  },
+  "sc-kick.mp3": {
+   "bytes": 5373,
+   "sha256": "a34d8858aa92746d21a0a62d55f360f108d2c16a79a001c84884346bd27a41ec",
+   "source": "fs-261267-kick.mp3",
+   "processing": "0–0.45 s, silence trimmed, mono, peak -1 dB"
+  },
+  "sc-net.mp3": {
+   "bytes": 7880,
+   "sha256": "81dcd09dda33d4eac0da0414477f900ec60b7cb72b35bb5bd098057e1f0cdc56",
+   "source": "fs-816989-net-short.mp3",
+   "processing": "0.08–0.72 s, silence trimmed, mono, peak -3 dB"
+  },
+  "sc-save.mp3": {
+   "bytes": 6940,
+   "sha256": "5fb4b6aa250cad8c053c564737b3427e43f7f9ee2b393d381602643add5943df",
+   "source": "fs-164536-glove-catch.mp3",
+   "processing": "0.2–0.75 s, silence trimmed, mono, peak -2 dB"
+  },
+  "sc-whistle.mp3": {
+   "bytes": 13837,
+   "sha256": "f8ee224f856a096de45d036cce9038fa696e0c100fbeb9046d254d9f6f9fb3c6",
+   "source": "fs-218318-referee-whistle.mp3",
+   "processing": "0–1.2 s, silence trimmed, mono, peak −4 dB, MP3 96 kbps"
+  },
+  "voice-goal.mp3": {
+   "bytes": 17912,
+   "sha256": "3a11bd336907dfb3ac8b4608ffd7870d14cc36a6a37d03949aa0beaa894709dc",
+   "text": "Goal!",
+   "source": "tts-sc-goal.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  },
+  "voice-what-a-save.mp3": {
+   "bytes": 17912,
+   "sha256": "b3aa9c227f5fd185b2c0976f63753772d770773ea4e61d5477b31f61ba2b14ee",
+   "text": "What a save!",
+   "source": "tts-sc-what_a_save.mp3",
+   "processing": "silence trimmed, mono, MP3 96 kbps"
+  }
+ }
+}
