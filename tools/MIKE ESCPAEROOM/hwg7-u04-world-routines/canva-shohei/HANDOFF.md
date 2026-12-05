@@ -72,3 +72,39 @@
 - `src/leo_clips.py` → `clips/leo/1_get_up.mp4`～`9_go_to_bed.mp4`：1440×1080、8.5 秒，動作先播 2.5 秒再念主句（Brian 聲音），Comic Relief 卡拉 OK（動作片語橘、時間紅），−16 LUFS；語音辨識核對 9 支都對。檢查圖 `leo-day/check/clips_all.jpg`。
 - Canva 副本 DAHcwQEnOQI（已存檔，39 頁）：第 2–6 頁影片換成 Leo 版（4:3 框 906.7×680、上方置中），動作片語後加時間（get up 6:15、go to school 7:25、have lunch 12:15、do homework 5:45、go to bed 9:30）；第 7 頁是新的黑底頁「Leo's Day full film」，**整支影片由老師自己拖進去**（106 MB，Chrome 上傳工具一次上限 10 MB）。原第 7 頁以後全部往後一頁（What is missing? 變第 12–21 頁）。
 - 上傳方法：檔案複製到 C 槽 scratchpad 英文路徑 → Uploads 面板 file input（每次重新找 ref，每次 ≤10 MB）→ 點縮圖放到第 1 頁 → API 讀出 videoId → insert_fill 到目標頁 → 刪掉第 1 頁暫放的影片。
+
+## 2026-12-05 Leo 默劇 9 支（猜生活作息）
+
+- 規格卡：`../rdq/RDQ-spec-leo-mime-9-20261205.md`（confirmed：1A 無字無答案卡、2B 每支 2 段 × 5 秒 720p、3B 小聲配樂＋結尾叮；建議①②③④全採納）。老師：**KIE 不要設定上限**（仍記帳、每批回報）。
+- 手勢表：`leo-mime/gestures.md` v1（9 個動作＝〈Leo 的一天〉同一組）。
+- 首幀：`kie/frames/mime_stage_M43.png`（老師選 M；M＝W 版裁切放大，再裁 4:3）。Leo 戴帽子、不背書包、空手站講台、黑板空白。程式 `src/mime_frame.py`（Codex CLI）。
+- 拍攝：`src/mime_kie.py <key> [key:s2] --res 720p` → `kie/mime/<key>_720p_s1/s2.mp4`；第 2 段首幀＝第 1 段最後一格；ledger film='leo-mime'。
+- 合成：`src/mime_build.py [key]` → `clips/leo-mime/<n>_<key>.mp4`（1440×1080、0.5 秒開頭停格、結尾停 1 秒＋叮、配樂 −26 LUFS）；`--mix` → `mix_shuffled.mp4`＋`answers.txt`（No. 1–9 號碼卡，種子 20261205）。檢查圖在 `leo-mime/check/`。
+- 花費：默劇累計 1,259 點（480p 試拍 152、720p 全拍 738、重拍 369）。
+- 踩坑：
+  1. **參考模式（reference_image_urls）不照首幀構圖**（Leo 被拉近、腳被切）→ 改**首幀模式 `first_frame_url`**，首幀先裁成 4:3。
+  2. 提示詞**一寫物品或地點（shower、water、cup、straw、bowl、pencil、knife），KIE 就把東西畫出來**，連「holding」「sipping」也會冒出食物、吸管、碗 → 只寫身體動作：張開空手、食指在手掌寫、握空拳鋸、咬空氣，規則逐一列出不准出現的東西。
+  3. 縮圖看不出小道具（吸管、食物）→ 一定要放大裁切 Leo 那一塊檢查。
+  4. have lunch 第 2 段 2.8 秒冒出碗 → `CUT2={'have_lunch': 2.6}` 剪掉（整支 9.1 秒）。
+  5. 被退的舊檔在 `kie/mime/take1/`、`take2/`、`*-ref_*`、`*-v2_*`，沒有刪。
+- have breakfast v3 改成「還想睡、咬空氣、醒來比讚」，沒有吸管喝豆漿，和 get up／go to bed 可能較像，等老師課堂判斷。
+- 12/05 老師：三餐、go to school、go home 加提示 → 右側提示欄（x 1158、寬 262）＝〈Leo 的一天〉時鐘（Leo 的時間）＋Codex 毛氈圖樣 `kie/frames/icon_{sunrise,noon,night,school,home}.png`（`src/mime_icons.py`）。早餐＝6:40＋日出、上學＝7:25＋學校、午餐＝12:15＋正午太陽、回家＝4:30＋夕陽房子、晚餐＝7:10＋月亮。`mime_build.py` 的 HINT 表控制；合輯已重做。
+
+### 12/05 關機前待辦（老師開機後接著做）
+- 老師：5 支（breakfast、school、lunch、go home、dinner）提示欄**拿掉時鐘、只留提示圖樣**；只有 **go home 要重拍**，其他 4 支不重拍。
+- 規格卡草稿 `../rdq/RDQ-spec-leo-mime-gohome-retake-20261205.md`（draft，等老師回 3 題：go home 哪裡不好／新手勢／720p 直拍或先 480p）。
+- 去時鐘只改 `src/mime_build.py` 的 `hint_panel`（0 點），重建 5 支＋`--mix`；go home 重拍用 `src/mime_kie.py go_home`，舊片段先移到 `kie/mime/take3/`。
+
+### 12/05 16:07 交接（老師要關機）
+- RDQ `../rdq/RDQ-spec-leo-mime-gohome-retake-20261205.md` 已確認：1C、2B（開門→彎腰脫鞋→放下書包、累癱鬆口氣，不揮手）、3A（720p 直拍）；建議①②③④採納。
+- ✅ 提示欄已拿掉時鐘、只留提示圖（300 px 卡片在右上角，`mime_build.py` 的 `hint_panel`，PX/PW/PY=1100/324/40）；2、3、4、7 已重建並抽格（`leo-mime/check/nohint_*.jpg`），不擋手。
+- go home 新手勢已寫進 `src/mime_kie.py`；舊片段在 `kie/mime/take3/`。第 1 段已拍好（41 點），第 2 段 16:06 送出（task 085b47fc…）。
+- **開機後接著做**：確認 `kie/mime/go_home_720p_s2.mp4` 存在（沒有就看 `kie/mime/gohome_retake.log`，只重拍第 2 段：`python -X utf8 src/mime_kie.py go_home:s2`）→ `python -X utf8 src/mime_build.py go_home` → 抽格查道具／揮手／背帶／白氣 → `python -X utf8 src/mime_build.py --mix` → 傳 5 支＋合輯給老師。
+- 16:10 更新：go home 第 2 段也拍好了（兩段共 82 點，默劇累計見 `kie/ledger.json`）。開機後從「`mime_build.py go_home`」那一步開始。
+
+### 12/05 go home 重拍結果
+- 第 1 段（開門→彎腰拉靴子）一次就好。第 2 段拍了 4 次：①「從肩上放下東西」→KIE 把背心脫成兩個袋子；②接第 1 段最後一格（彎腰、背心被帽子遮住）→站起來後背心消失、鏡頭拉近；③改從站姿首幀（`go_home:s2f`）→背心對了，但「膝蓋微彎」讓 Leo 坐上一顆黑色圓凳；④老師選「站著鬆口氣」：雙腿站直、手背擦額頭、肩膀垂下、鬆口氣微笑 → 可用（擦額頭時手臂遮眼約 0.5 秒）。
+- 第 2 段從站姿首幀開始，`mime_build.py` 的 `XFADE = {'go_home': 0.3}` 用 0.3 秒淡入淡出接起來；舊片段在 `kie/mime/take3〜take6/`。
+- 踩坑：**第 1 段結尾若遮住服裝（彎腰、背對），第 2 段不要接最後一格**，改從站姿首幀＋淡接；提示詞不要寫「膝蓋彎」（會冒出凳子）、不要寫「從肩上拿下」（會脫衣服）。
+- go home 共花 205 點（第 1 段 41＋第 2 段 4×41）；默劇累計 1,464 點，KIE 餘額 8,487.9。
+- ✅ 12/05 老師定案：9 支（5 支右上角提示圖、無時鐘；get up／do homework／take a shower／go to bed 不加提示）＋mix_shuffled.mp4。

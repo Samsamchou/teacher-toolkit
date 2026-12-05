@@ -1,0 +1,12 @@
+{
+ "prompt": "Reference image 1 is the opening frame: start from exactly this picture and keep its composition, camera, felt-and-wood tabletop miniature look, colours and lighting unchanged. Reference image 2 is the character sheet of the boy: he keeps exactly this face, hair, skin, felt safari hat and outfit from the first frame to the last; his hat stays on his head the whole time; he wears NO backpack. He is a mime actor on the classroom stage: he acts with INVISIBLE things only - his hands are empty and no object ever appears. He stays on the same spot on the wooden platform, facing us, his boots on the platform. He scrubs his arms and shoulders with his hands as if washing with soap, then sweeps his hands back from his head as if pushing water off his hair, and shakes his hands dry. Big, clear, exaggerated, cartoon-like mime movement that a child understands at once, smooth and slow enough to follow. Hands keep five fingers, hands never cover his face or mouth, nothing floats, nothing passes through anything. Nobody speaks. The chalkboard stays blank. No captions, no text, no letters or numbers anywhere. No cuts, no camera move, no zoom, no new characters, no props.",
+ "resolution": "480p",
+ "aspect_ratio": "4:3",
+ "duration": 5,
+ "web_search": false,
+ "generate_audio": false,
+ "reference_image_urls": [
+  "https://tempfile.redpandaai.co/kieai/12208804/shohei/take_a_shower_480p_s2_first.png",
+  "https://tempfile.redpandaai.co/kieai/12208804/shohei/traveler_boy.png"
+ ]
+}
