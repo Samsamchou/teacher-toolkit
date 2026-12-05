@@ -1,0 +1,754 @@
+[
+ {
+  "i": 0,
+  "t0": 0.8,
+  "who": "nova",
+  "text": "Hi, class! I'm Ms. Nova.",
+  "heard": "Hi, class. I'm Ms. Nova.",
+  "ok": true
+ },
+ {
+  "i": 1,
+  "t0": 3.908,
+  "who": "cosmo",
+  "text": "And I'm Mr. Cosmo! What do you do in your free time?",
+  "heard": "And I'm Mr. Cosmo.  What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 2,
+  "t0": 9.286,
+  "who": "nova",
+  "text": "Today, let's learn free time activities!",
+  "heard": "Today, let's learn free time activities.",
+  "ok": true
+ },
+ {
+  "i": 4,
+  "t0": 20.839,
+  "who": "nova",
+  "text": "Go jogging. Look at the O in go.",
+  "heard": "Go jogging.  Look at the O and go.",
+  "ok": false
+ },
+ {
+  "i": 6,
+  "t0": 25.116,
+  "who": "nova",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 11,
+  "t0": 33.404,
+  "who": "nova",
+  "text": "No. So. Go!",
+  "heard": "No. So. Go.",
+  "ok": true
+ },
+ {
+  "i": 12,
+  "t0": 36.703,
+  "who": "cosmo",
+  "text": "Now the O in jog.",
+  "heard": "Now the owen jog.",
+  "ok": false
+ },
+ {
+  "i": 14,
+  "t0": 39.549,
+  "who": "cosmo",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 19,
+  "t0": 47.606,
+  "who": "cosmo",
+  "text": "Hot. Dog. Jog!",
+  "heard": "Hot  Dog  Jog",
+  "ok": true
+ },
+ {
+  "i": 20,
+  "t0": 52.231,
+  "who": "nova",
+  "text": "And the I in ging.",
+  "heard": "and the I.N. Jing.",
+  "ok": false
+ },
+ {
+  "i": 22,
+  "t0": 54.636,
+  "who": "nova",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 27,
+  "t0": 62.29,
+  "who": "nova",
+  "text": "Jog... ging. Jogging!",
+  "heard": "Jog Jing, jogging.",
+  "ok": false
+ },
+ {
+  "i": 28,
+  "t0": 65.16,
+  "who": "nova",
+  "text": "Repeat after me. Go jogging.",
+  "heard": "Repeat after me.  Go jogging.",
+  "ok": true
+ },
+ {
+  "i": 30,
+  "t0": 71.579,
+  "who": "nova",
+  "text": "Go jogging.",
+  "heard": "Go Jogging!",
+  "ok": true
+ },
+ {
+  "i": 33,
+  "t0": 86.607,
+  "who": "cosmo",
+  "text": "Listen to music. Look at the I in lis.",
+  "heard": "Listen to music.  Look at the eye and lease.",
+  "ok": false
+ },
+ {
+  "i": 36,
+  "t0": 94.059,
+  "who": "cosmo",
+  "text": "The E in ten is soft and short. The T is quiet.",
+  "heard": "The E in 10 is soft and short.  The T is quiet.",
+  "ok": false
+ },
+ {
+  "i": 38,
+  "t0": 100.464,
+  "who": "cosmo",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 43,
+  "t0": 108.978,
+  "who": "cosmo",
+  "text": "Lis... ten. Listen!",
+  "heard": "Liss, unlisten.",
+  "ok": false
+ },
+ {
+  "i": 44,
+  "t0": 111.143,
+  "who": "nova",
+  "text": "The O in to.",
+  "heard": "The ON2",
+  "ok": false
+ },
+ {
+  "i": 46,
+  "t0": 113.805,
+  "who": "nova",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 51,
+  "t0": 122.264,
+  "who": "nova",
+  "text": "Do. Two. To!",
+  "heard": "Do.  To.  To.",
+  "ok": false
+ },
+ {
+  "i": 52,
+  "t0": 125.416,
+  "who": "nova",
+  "text": "The U in mu says its name.",
+  "heard": "The Yuen Mu says its name.",
+  "ok": false
+ },
+ {
+  "i": 54,
+  "t0": 128.921,
+  "who": "nova",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 59,
+  "t0": 137.721,
+  "who": "nova",
+  "text": "Cute. Use. Mu!",
+  "heard": "Cute.  Use.  Mayu.",
+  "ok": false
+ },
+ {
+  "i": 60,
+  "t0": 141.234,
+  "who": "cosmo",
+  "text": "And the I in sic.",
+  "heard": "and the eye in sick",
+  "ok": false
+ },
+ {
+  "i": 63,
+  "t0": 146.099,
+  "who": "cosmo",
+  "text": "Mu... sic. Music!",
+  "heard": "Mayu, Zic, Music",
+  "ok": false
+ },
+ {
+  "i": 64,
+  "t0": 149.882,
+  "who": "cosmo",
+  "text": "Repeat after me. Listen to music.",
+  "heard": "Repeat after me.  Listen to music.",
+  "ok": true
+ },
+ {
+  "i": 66,
+  "t0": 157.518,
+  "who": "cosmo",
+  "text": "Listen to music.",
+  "heard": "Listen to music.",
+  "ok": true
+ },
+ {
+  "i": 69,
+  "t0": 171.521,
+  "who": "nova",
+  "text": "Play baseball. Look at A and Y in play. They say A!",
+  "heard": "Play baseball.  Look at A and Y in play.  They say A.",
+  "ok": true
+ },
+ {
+  "i": 71,
+  "t0": 178.841,
+  "who": "nova",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 76,
+  "t0": 188.282,
+  "who": "nova",
+  "text": "Day. Say. Play!",
+  "heard": "Day. Say. Play.",
+  "ok": true
+ },
+ {
+  "i": 77,
+  "t0": 191.478,
+  "who": "cosmo",
+  "text": "Base has a magic E. The A says A, too!",
+  "heard": "Bass has a magic E.  The A says A, too.",
+  "ok": false
+ },
+ {
+  "i": 80,
+  "t0": 200.488,
+  "who": "cosmo",
+  "text": "Cake. Name. Base!",
+  "heard": "cake name vase",
+  "ok": false
+ },
+ {
+  "i": 81,
+  "t0": 205.299,
+  "who": "nova",
+  "text": "Now A, L, L in ball.",
+  "heard": "Now, A-L, Ellen Vol.",
+  "ok": false
+ },
+ {
+  "i": 83,
+  "t0": 209.588,
+  "who": "nova",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 88,
+  "t0": 217.85,
+  "who": "nova",
+  "text": "Tall. Wall. Ball!",
+  "heard": "Tall, wall, ball",
+  "ok": true
+ },
+ {
+  "i": 89,
+  "t0": 220.918,
+  "who": "nova",
+  "text": "Base... ball. Baseball!",
+  "heard": "Base fall.  Base fall.",
+  "ok": false
+ },
+ {
+  "i": 90,
+  "t0": 223.884,
+  "who": "nova",
+  "text": "Repeat after me. Play baseball.",
+  "heard": "Repeat after me.  Play baseball.",
+  "ok": true
+ },
+ {
+  "i": 92,
+  "t0": 230.355,
+  "who": "nova",
+  "text": "Play baseball.",
+  "heard": "Play Baseball.",
+  "ok": true
+ },
+ {
+  "i": 95,
+  "t0": 244.744,
+  "who": "cosmo",
+  "text": "Play basketball. Play. We know this one!",
+  "heard": "play basketball  play  we know this one",
+  "ok": true
+ },
+ {
+  "i": 98,
+  "t0": 254.546,
+  "who": "cosmo",
+  "text": "Look at the A in bas.",
+  "heard": "Look at the ANBAS.",
+  "ok": false
+ },
+ {
+  "i": 100,
+  "t0": 257.76,
+  "who": "cosmo",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 105,
+  "t0": 265.792,
+  "who": "cosmo",
+  "text": "Cat. Hat. Bas!",
+  "heard": "cat, hat, base",
+  "ok": false
+ },
+ {
+  "i": 106,
+  "t0": 270.39,
+  "who": "nova",
+  "text": "The E in ket sounds like a short I.",
+  "heard": "The in-cut sounds like a short eye.",
+  "ok": false
+ },
+ {
+  "i": 109,
+  "t0": 276.033,
+  "who": "nova",
+  "text": "And ball, like baseball.",
+  "heard": "And ball like baseball.",
+  "ok": true
+ },
+ {
+  "i": 112,
+  "t0": 281.714,
+  "who": "nova",
+  "text": "Bas... ket... ball. Basketball!",
+  "heard": "Base, kit, ball.  Basketball.",
+  "ok": false
+ },
+ {
+  "i": 113,
+  "t0": 285.539,
+  "who": "nova",
+  "text": "Repeat after me. Play basketball.",
+  "heard": "Repeat after me.  Play basketball.",
+  "ok": true
+ },
+ {
+  "i": 115,
+  "t0": 292.226,
+  "who": "nova",
+  "text": "Play basketball.",
+  "heard": "Play basketball.",
+  "ok": true
+ },
+ {
+  "i": 118,
+  "t0": 306.919,
+  "who": "cosmo",
+  "text": "Ride a bike. Ride and bike both have a magic E. The I says I!",
+  "heard": "Ride a bike. Ride and bike both have a magic E. The ice says I.",
+  "ok": false
+ },
+ {
+  "i": 120,
+  "t0": 315.271,
+  "who": "cosmo",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 125,
+  "t0": 323.646,
+  "who": "cosmo",
+  "text": "Five. Nine. Ride. Bike!",
+  "heard": "five, nine, ride, bike.",
+  "ok": true
+ },
+ {
+  "i": 126,
+  "t0": 329.963,
+  "who": "cosmo",
+  "text": "Repeat after me. Ride a bike.",
+  "heard": "Repeat after me  Ride a bike",
+  "ok": true
+ },
+ {
+  "i": 128,
+  "t0": 337.256,
+  "who": "cosmo",
+  "text": "Ride a bike.",
+  "heard": "ride a bike.",
+  "ok": true
+ },
+ {
+  "i": 131,
+  "t0": 350.8,
+  "who": "nova",
+  "text": "Study English. Look at the U in stu.",
+  "heard": "Study English.  Look at the UN Stu.",
+  "ok": false
+ },
+ {
+  "i": 133,
+  "t0": 355.104,
+  "who": "nova",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 138,
+  "t0": 362.776,
+  "who": "nova",
+  "text": "Sun. Bus. Stu!",
+  "heard": "Sunday bus, Stu.",
+  "ok": false
+ },
+ {
+  "i": 139,
+  "t0": 365.623,
+  "who": "nova",
+  "text": "Y at the end says E.",
+  "heard": "Y at the end says E.",
+  "ok": true
+ },
+ {
+  "i": 141,
+  "t0": 368.865,
+  "who": "nova",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 146,
+  "t0": 377.187,
+  "who": "nova",
+  "text": "Happy. Baby. Study!",
+  "heard": "Happy baby study",
+  "ok": true
+ },
+ {
+  "i": 147,
+  "t0": 380.71,
+  "who": "cosmo",
+  "text": "In English, the big E sounds like a short I!",
+  "heard": "In English, the biggie sounds like a short eye.",
+  "ok": false
+ },
+ {
+  "i": 150,
+  "t0": 387.274,
+  "who": "cosmo",
+  "text": "And the I in lish.",
+  "heard": "and the iron lish.",
+  "ok": false
+ },
+ {
+  "i": 153,
+  "t0": 392.123,
+  "who": "cosmo",
+  "text": "Eng... lish. English!",
+  "heard": "I-N-G, Glish  English",
+  "ok": false
+ },
+ {
+  "i": 154,
+  "t0": 396.244,
+  "who": "cosmo",
+  "text": "Repeat after me. Study English.",
+  "heard": "Repeat after me.  Study English.",
+  "ok": true
+ },
+ {
+  "i": 156,
+  "t0": 403.955,
+  "who": "cosmo",
+  "text": "Study English.",
+  "heard": "Study English.",
+  "ok": true
+ },
+ {
+  "i": 159,
+  "t0": 417.11,
+  "who": "cosmo",
+  "text": "Surf the Internet. Look at U and R in surf.",
+  "heard": "surf the internet look at you and are in surf",
+  "ok": false
+ },
+ {
+  "i": 161,
+  "t0": 423.004,
+  "who": "cosmo",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 166,
+  "t0": 431.36,
+  "who": "cosmo",
+  "text": "Turn. Nurse. Surf!",
+  "heard": "turn  nurse  surf",
+  "ok": true
+ },
+ {
+  "i": 167,
+  "t0": 436.317,
+  "who": "nova",
+  "text": "The comes before Internet. Here, the E says E.",
+  "heard": "that comes before Internet.  Here, the E says E.",
+  "ok": false
+ },
+ {
+  "i": 170,
+  "t0": 444.404,
+  "who": "nova",
+  "text": "The I in In.",
+  "heard": "The INN.",
+  "ok": false
+ },
+ {
+  "i": 173,
+  "t0": 448.689,
+  "who": "nova",
+  "text": "E and R in ter. Same as U, R!",
+  "heard": "and aren't the same as you are.",
+  "ok": false
+ },
+ {
+  "i": 176,
+  "t0": 454.63,
+  "who": "cosmo",
+  "text": "And the E in net.",
+  "heard": "and the E in net.",
+  "ok": true
+ },
+ {
+  "i": 178,
+  "t0": 457.411,
+  "who": "cosmo",
+  "text": "Repeat after me.",
+  "heard": "Repeat after me.",
+  "ok": true
+ },
+ {
+  "i": 183,
+  "t0": 465.403,
+  "who": "cosmo",
+  "text": "Red. Bed. Net!",
+  "heard": "red bed gnat",
+  "ok": false
+ },
+ {
+  "i": 184,
+  "t0": 469.897,
+  "who": "cosmo",
+  "text": "In... ter... net. Internet!",
+  "heard": "in TUR  net  internet",
+  "ok": false
+ },
+ {
+  "i": 185,
+  "t0": 475.388,
+  "who": "cosmo",
+  "text": "Repeat after me. Surf the Internet.",
+  "heard": "Repeat after me.  Surf the internet.",
+  "ok": true
+ },
+ {
+  "i": 187,
+  "t0": 483.198,
+  "who": "cosmo",
+  "text": "Surf the Internet.",
+  "heard": "Surf the Internet!",
+  "ok": true
+ },
+ {
+  "i": 190,
+  "t0": 500.63,
+  "who": "nova",
+  "text": "Watch TV. In watch, the A sounds like the O in jog!",
+  "heard": "Watch TV.  In Watch, the A sounds like the O in Jog.",
+  "ok": true
+ },
+ {
+  "i": 193,
+  "t0": 509.212,
+  "who": "nova",
+  "text": "Watch. T, V. Watch TV!",
+  "heard": "Watch TV. Watch TV.",
+  "ok": false
+ },
+ {
+  "i": 194,
+  "t0": 513.06,
+  "who": "nova",
+  "text": "Repeat after me. Watch TV.",
+  "heard": "Repeat after me.  Watch TV.",
+  "ok": true
+ },
+ {
+  "i": 196,
+  "t0": 519.577,
+  "who": "nova",
+  "text": "Watch TV.",
+  "heard": "Watch TV.",
+  "ok": true
+ },
+ {
+  "i": 199,
+  "t0": 531.706,
+  "who": "cosmo",
+  "text": "Here are three more!",
+  "heard": "Here are three more.",
+  "ok": true
+ },
+ {
+  "i": 201,
+  "t0": 539.909,
+  "who": "cosmo",
+  "text": "Go camping.",
+  "heard": "Go camping!",
+  "ok": true
+ },
+ {
+  "i": 202,
+  "t0": 541.462,
+  "who": "cosmo",
+  "text": "Repeat after me. Go camping.",
+  "heard": "Repeat after me.  Go camping!",
+  "ok": true
+ },
+ {
+  "i": 204,
+  "t0": 548.867,
+  "who": "cosmo",
+  "text": "Go camping.",
+  "heard": "Go camping!",
+  "ok": true
+ },
+ {
+  "i": 207,
+  "t0": 557.16,
+  "who": "nova",
+  "text": "Play online games.",
+  "heard": "Play online games.",
+  "ok": true
+ },
+ {
+  "i": 208,
+  "t0": 559.125,
+  "who": "nova",
+  "text": "Repeat after me. Play online games.",
+  "heard": "Repeat after me.  Play online games.",
+  "ok": true
+ },
+ {
+  "i": 210,
+  "t0": 566.011,
+  "who": "nova",
+  "text": "Play online games.",
+  "heard": "Play online games.",
+  "ok": true
+ },
+ {
+  "i": 213,
+  "t0": 576.377,
+  "who": "cosmo",
+  "text": "Play the recorder.",
+  "heard": "Play the recorder.",
+  "ok": true
+ },
+ {
+  "i": 214,
+  "t0": 578.143,
+  "who": "cosmo",
+  "text": "Repeat after me. Play the recorder.",
+  "heard": "Repeat after me.  Play the recorder.",
+  "ok": true
+ },
+ {
+  "i": 216,
+  "t0": 585.768,
+  "who": "cosmo",
+  "text": "Play the recorder.",
+  "heard": "Play the recorder.",
+  "ok": true
+ },
+ {
+  "i": 219,
+  "t0": 594.578,
+  "who": "nova",
+  "text": "Let's say them all together!",
+  "heard": "Let's say them all together.",
+  "ok": true
+ },
+ {
+  "i": 220,
+  "t0": 596.672,
+  "who": "relay",
+  "text": "Go jogging, listen to music, play baseball, play basketball, ride a bike, study English, surf the Internet, watch TV, go camping, play online games, play the recorder!",
+  "heard": "go jogging, listen to music, play baseball, play basketball, ride a bike, study English,  surf the internet, watch TV, go camping, play online games, play the recorder.",
+  "ok": true
+ },
+ {
+  "i": 222,
+  "t0": 622.227,
+  "who": "cosmo",
+  "text": "Great job! See you next time!",
+  "heard": "Great job!  See you next time.",
+  "ok": true
+ },
+ {
+  "i": 223,
+  "t0": 626.14,
+  "who": "nova",
+  "text": "Bye-bye, class!",
+  "heard": "Bye-bye class.",
+  "ok": true
+ }
+]

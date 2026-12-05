@@ -1,0 +1,7142 @@
+{
+ "part": "A",
+ "dur": 628.954,
+ "voices": {
+  "nova-say": "en-US-AvaNeural",
+  "nova-zh": "zh-TW-HsiaoChenNeural",
+  "cosmo-say": "en-US-GuyNeural",
+  "cosmo-zh": "gemini:Charon"
+ },
+ "rate": "-20%",
+ "sections": {
+  "01-open": [
+   0.8,
+   19.839
+  ],
+  "03-jogging": [
+   20.839,
+   85.607
+  ],
+  "03-music": [
+   86.607,
+   170.521
+  ],
+  "03-baseball": [
+   171.521,
+   243.744
+  ],
+  "03-basketball": [
+   244.744,
+   305.919
+  ],
+  "03-bike": [
+   306.919,
+   349.8
+  ],
+  "03-english": [
+   350.8,
+   416.11
+  ],
+  "03-internet": [
+   417.11,
+   499.63
+  ],
+  "03-tv": [
+   500.63,
+   530.706
+  ],
+  "03-more": [
+   531.706,
+   538.909
+  ],
+  "03-camping": [
+   539.909,
+   556.16
+  ],
+  "03-games": [
+   557.16,
+   575.377
+  ],
+  "03-recorder": [
+   576.377,
+   593.578
+  ],
+  "04-review": [
+   594.578,
+   612.815
+  ],
+  "05-end": [
+   613.815,
+   627.454
+  ]
+ },
+ "segs": [
+  {
+   "i": 0,
+   "sec": "01-open",
+   "who": "nova",
+   "kind": "say",
+   "vis": "Nova 揮手 P02，名牌在臉旁",
+   "text": "Hi, class! I'm Ms. Nova.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Hi",
+     "t0": 0.625,
+     "t1": 1.016
+    },
+    {
+     "w": "class",
+     "t0": 1.047,
+     "t1": 1.672
+    },
+    {
+     "w": "I'm",
+     "t0": 2.138,
+     "t1": 2.497
+    },
+    {
+     "w": "Ms.",
+     "t0": 2.513,
+     "t1": 2.716
+    },
+    {
+     "w": "Nova",
+     "t0": 2.731,
+     "t1": 3.325
+    }
+   ],
+   "t0": 0.8,
+   "t1": 3.458
+  },
+  {
+   "i": 1,
+   "sec": "01-open",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "Cosmo 揮手 P02",
+   "text": "And I'm Mr. Cosmo! What do you do in your free time?",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "And",
+     "t0": 3.801,
+     "t1": 4.035
+    },
+    {
+     "w": "I'm",
+     "t0": 4.067,
+     "t1": 4.301
+    },
+    {
+     "w": "Mr.",
+     "t0": 4.332,
+     "t1": 4.738
+    },
+    {
+     "w": "Cosmo",
+     "t0": 4.77,
+     "t1": 5.504
+    },
+    {
+     "w": "What",
+     "t0": 6.626,
+     "t1": 6.892
+    },
+    {
+     "w": "do",
+     "t0": 6.923,
+     "t1": 7.001
+    },
+    {
+     "w": "you",
+     "t0": 7.017,
+     "t1": 7.173
+    },
+    {
+     "w": "do",
+     "t0": 7.204,
+     "t1": 7.454
+    },
+    {
+     "w": "in",
+     "t0": 7.47,
+     "t1": 7.579
+    },
+    {
+     "w": "your",
+     "t0": 7.61,
+     "t1": 7.813
+    },
+    {
+     "w": "free",
+     "t0": 7.845,
+     "t1": 8.126
+    },
+    {
+     "w": "time",
+     "t0": 8.157,
+     "t1": 8.688
+    }
+   ],
+   "t0": 3.908,
+   "t1": 8.836
+  },
+  {
+   "i": 2,
+   "sec": "01-open",
+   "who": "nova",
+   "kind": "say",
+   "vis": "all（11 張片語卡）",
+   "text": "Today, let's learn free time activities!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Today",
+     "t0": 9.143,
+     "t1": 9.69
+    },
+    {
+     "w": "let's",
+     "t0": 9.784,
+     "t1": 10.049
+    },
+    {
+     "w": "learn",
+     "t0": 10.065,
+     "t1": 10.346
+    },
+    {
+     "w": "free",
+     "t0": 10.362,
+     "t1": 10.596
+    },
+    {
+     "w": "time",
+     "t0": 10.612,
+     "t1": 10.893
+    },
+    {
+     "w": "activities",
+     "t0": 10.909,
+     "t1": 11.815
+    }
+   ],
+   "t0": 9.286,
+   "t1": 11.92
+  },
+  {
+   "i": 3,
+   "sec": "01-open",
+   "who": "nova",
+   "kind": "zh",
+   "vis": "all",
+   "text": "今天要學 11 種休閒活動，看課本紅線的字母，一個一個把母音唸清楚。",
+   "voices": [
+    "zh-TW-HsiaoChenNeural"
+   ],
+   "words": [
+    {
+     "w": "今天",
+     "t0": 12.258,
+     "t1": 12.726
+    },
+    {
+     "w": "要",
+     "t0": 12.758,
+     "t1": 12.961
+    },
+    {
+     "w": "學",
+     "t0": 12.976,
+     "t1": 13.195
+    },
+    {
+     "w": "11",
+     "t0": 13.226,
+     "t1": 13.57
+    },
+    {
+     "w": "種",
+     "t0": 13.617,
+     "t1": 13.836
+    },
+    {
+     "w": "休閒",
+     "t0": 13.867,
+     "t1": 14.273
+    },
+    {
+     "w": "活動",
+     "t0": 14.336,
+     "t1": 14.945
+    },
+    {
+     "w": "看",
+     "t0": 15.367,
+     "t1": 15.523
+    },
+    {
+     "w": "課本",
+     "t0": 15.601,
+     "t1": 15.898
+    },
+    {
+     "w": "紅線的",
+     "t0": 15.961,
+     "t1": 16.539
+    },
+    {
+     "w": "字母",
+     "t0": 16.586,
+     "t1": 17.195
+    },
+    {
+     "w": "一個",
+     "t0": 17.539,
+     "t1": 17.82
+    },
+    {
+     "w": "一個",
+     "t0": 17.82,
+     "t1": 18.101
+    },
+    {
+     "w": "把",
+     "t0": 18.117,
+     "t1": 18.351
+    },
+    {
+     "w": "母音",
+     "t0": 18.351,
+     "t1": 18.695
+    },
+    {
+     "w": "唸",
+     "t0": 18.758,
+     "t1": 18.929
+    },
+    {
+     "w": "清楚",
+     "t0": 18.992,
+     "t1": 19.695
+    }
+   ],
+   "t0": 12.37,
+   "t1": 19.839
+  },
+  {
+   "i": 4,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；go 的 o 亮",
+   "text": "Go jogging. Look at the O in go.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Go",
+     "t0": 20.674,
+     "t1": 20.955
+    },
+    {
+     "w": "jogging",
+     "t0": 20.971,
+     "t1": 21.705
+    },
+    {
+     "w": "Look",
+     "t0": 22.171,
+     "t1": 22.483
+    },
+    {
+     "w": "at",
+     "t0": 22.499,
+     "t1": 22.577
+    },
+    {
+     "w": "the",
+     "t0": 22.593,
+     "t1": 22.718
+    },
+    {
+     "w": "O",
+     "t0": 22.733,
+     "t1": 22.874
+    },
+    {
+     "w": "in",
+     "t0": 22.89,
+     "t1": 23.015
+    },
+    {
+     "w": "go",
+     "t0": 23.03,
+     "t1": 23.483
+    }
+   ],
+   "t0": 20.839,
+   "t1": 23.632
+  },
+  {
+   "i": 5,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕；示範",
+   "clip": "Close-mid_back_rounded_vowel",
+   "visemes": [
+    "M05_U"
+   ],
+   "t0": 24.082,
+   "t1": 24.666,
+   "env": [
+    0.278,
+    0.738,
+    0.813,
+    0.84,
+    1.0,
+    0.796,
+    0.754,
+    0.709,
+    0.618,
+    0.447,
+    0.418,
+    0.333,
+    0.333,
+    0.307,
+    0.168,
+    0.039,
+    0.025,
+    0.013
+   ]
+  },
+  {
+   "i": 6,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 24.969,
+     "t1": 25.547
+    },
+    {
+     "w": "after",
+     "t0": 25.563,
+     "t1": 25.922
+    },
+    {
+     "w": "me",
+     "t0": 25.938,
+     "t1": 26.234
+    }
+   ],
+   "t0": 25.116,
+   "t1": 26.386
+  },
+  {
+   "i": 7,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕；第 1 輪",
+   "clip": "Close-mid_back_rounded_vowel",
+   "visemes": [
+    "M05_U"
+   ],
+   "t0": 26.836,
+   "t1": 27.42,
+   "env": [
+    0.278,
+    0.738,
+    0.813,
+    0.84,
+    1.0,
+    0.796,
+    0.754,
+    0.709,
+    0.618,
+    0.447,
+    0.418,
+    0.333,
+    0.333,
+    0.307,
+    0.168,
+    0.039,
+    0.025,
+    0.013
+   ]
+  },
+  {
+   "i": 8,
+   "sec": "03-jogging",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 27.67,
+   "t1": 29.67
+  },
+  {
+   "i": 9,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕；第 2 輪",
+   "clip": "Close-mid_back_rounded_vowel",
+   "visemes": [
+    "M05_U"
+   ],
+   "t0": 30.12,
+   "t1": 30.704,
+   "env": [
+    0.278,
+    0.738,
+    0.813,
+    0.84,
+    1.0,
+    0.796,
+    0.754,
+    0.709,
+    0.618,
+    0.447,
+    0.418,
+    0.333,
+    0.333,
+    0.307,
+    0.168,
+    0.039,
+    0.025,
+    0.013
+   ]
+  },
+  {
+   "i": 10,
+   "sec": "03-jogging",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 30.954,
+   "t1": 32.954
+  },
+  {
+   "i": 11,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；ex:no,so",
+   "text": "No. So. Go!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "No.",
+     "t0": 33.246,
+     "t1": 33.918
+    },
+    {
+     "w": "So",
+     "t0": 34.384,
+     "t1": 35.055
+    },
+    {
+     "w": "Go",
+     "t0": 35.509,
+     "t1": 36.102
+    }
+   ],
+   "t0": 33.404,
+   "t1": 36.253
+  },
+  {
+   "i": 12,
+   "sec": "03-jogging",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；jog 的 o 亮",
+   "text": "Now the O in jog.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Now",
+     "t0": 36.593,
+     "t1": 36.999
+    },
+    {
+     "w": "the",
+     "t0": 37.015,
+     "t1": 37.202
+    },
+    {
+     "w": "O",
+     "t0": 37.218,
+     "t1": 37.452
+    },
+    {
+     "w": "in",
+     "t0": 37.468,
+     "t1": 37.624
+    },
+    {
+     "w": "jog",
+     "t0": 37.64,
+     "t1": 38.218
+    }
+   ],
+   "t0": 36.703,
+   "t1": 38.321
+  },
+  {
+   "i": 13,
+   "sec": "03-jogging",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕；示範",
+   "clip": "short-o-1",
+   "visemes": [
+    "M02_A"
+   ],
+   "t0": 38.771,
+   "t1": 39.099,
+   "env": [
+    0.002,
+    1.0,
+    0.946,
+    0.65,
+    0.228,
+    0.136,
+    0.073,
+    0.027,
+    0.016,
+    0.004
+   ]
+  },
+  {
+   "i": 14,
+   "sec": "03-jogging",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 39.44,
+     "t1": 40.096
+    },
+    {
+     "w": "after",
+     "t0": 40.128,
+     "t1": 40.581
+    },
+    {
+     "w": "me",
+     "t0": 40.596,
+     "t1": 41.018
+    }
+   ],
+   "t0": 39.549,
+   "t1": 41.099
+  },
+  {
+   "i": 15,
+   "sec": "03-jogging",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕；第 1 輪",
+   "clip": "short-o-1",
+   "visemes": [
+    "M02_A"
+   ],
+   "t0": 41.549,
+   "t1": 41.878,
+   "env": [
+    0.002,
+    1.0,
+    0.946,
+    0.65,
+    0.228,
+    0.136,
+    0.073,
+    0.027,
+    0.016,
+    0.004
+   ]
+  },
+  {
+   "i": 16,
+   "sec": "03-jogging",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 42.128,
+   "t1": 44.128
+  },
+  {
+   "i": 17,
+   "sec": "03-jogging",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕；第 2 輪",
+   "clip": "short-o-1",
+   "visemes": [
+    "M02_A"
+   ],
+   "t0": 44.578,
+   "t1": 44.906,
+   "env": [
+    0.002,
+    1.0,
+    0.946,
+    0.65,
+    0.228,
+    0.136,
+    0.073,
+    0.027,
+    0.016,
+    0.004
+   ]
+  },
+  {
+   "i": 18,
+   "sec": "03-jogging",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；o 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 45.156,
+   "t1": 47.156
+  },
+  {
+   "i": 19,
+   "sec": "03-jogging",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；ex:hot,dog",
+   "text": "Hot. Dog. Jog!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Hot",
+     "t0": 47.5,
+     "t1": 48.11
+    },
+    {
+     "w": "Dog",
+     "t0": 49.216,
+     "t1": 49.888
+    },
+    {
+     "w": "Jog",
+     "t0": 50.966,
+     "t1": 51.685
+    }
+   ],
+   "t0": 47.606,
+   "t1": 51.781
+  },
+  {
+   "i": 20,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；ging 的 i 亮",
+   "text": "And the I in ging.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "And",
+     "t0": 52.065,
+     "t1": 52.378
+    },
+    {
+     "w": "the",
+     "t0": 52.456,
+     "t1": 52.55
+    },
+    {
+     "w": "I",
+     "t0": 52.565,
+     "t1": 52.706
+    },
+    {
+     "w": "in",
+     "t0": 52.721,
+     "t1": 52.878
+    },
+    {
+     "w": "ging",
+     "t0": 52.893,
+     "t1": 53.315
+    }
+   ],
+   "t0": 52.231,
+   "t1": 53.468
+  },
+  {
+   "i": 21,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；i 發音按鈕；示範",
+   "clip": "short-i-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 53.918,
+   "t1": 54.186,
+   "env": [
+    0.005,
+    0.849,
+    1.0,
+    0.605,
+    0.165,
+    0.042,
+    0.006,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "i": 22,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；i 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 54.488,
+     "t1": 55.066
+    },
+    {
+     "w": "after",
+     "t0": 55.082,
+     "t1": 55.441
+    },
+    {
+     "w": "me",
+     "t0": 55.457,
+     "t1": 55.754
+    }
+   ],
+   "t0": 54.636,
+   "t1": 55.905
+  },
+  {
+   "i": 23,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；i 發音按鈕；第 1 輪",
+   "clip": "short-i-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 56.355,
+   "t1": 56.622,
+   "env": [
+    0.005,
+    0.849,
+    1.0,
+    0.605,
+    0.165,
+    0.042,
+    0.006,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "i": 24,
+   "sec": "03-jogging",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；i 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 56.872,
+   "t1": 58.872
+  },
+  {
+   "i": 25,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；i 發音按鈕；第 2 輪",
+   "clip": "short-i-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 59.322,
+   "t1": 59.59,
+   "env": [
+    0.005,
+    0.849,
+    1.0,
+    0.605,
+    0.165,
+    0.042,
+    0.006,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "i": 26,
+   "sec": "03-jogging",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；i 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 59.84,
+   "t1": 61.84
+  },
+  {
+   "i": 27,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；分開再合起",
+   "text": "Jog... ging. Jogging!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Jog",
+     "t0": 62.119,
+     "t1": 62.713
+    },
+    {
+     "w": "ging",
+     "t0": 62.76,
+     "t1": 63.307
+    },
+    {
+     "w": "Jogging",
+     "t0": 63.773,
+     "t1": 64.554
+    }
+   ],
+   "t0": 62.29,
+   "t1": 64.71
+  },
+  {
+   "i": 28,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；第 1 輪",
+   "text": "Repeat after me. Go jogging.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 65.013,
+     "t1": 65.591
+    },
+    {
+     "w": "after",
+     "t0": 65.606,
+     "t1": 65.966
+    },
+    {
+     "w": "me",
+     "t0": 65.981,
+     "t1": 66.278
+    },
+    {
+     "w": "Go",
+     "t0": 66.744,
+     "t1": 67.025
+    },
+    {
+     "w": "jogging",
+     "t0": 67.041,
+     "t1": 67.775
+    }
+   ],
+   "t0": 65.16,
+   "t1": 67.929
+  },
+  {
+   "i": 29,
+   "sec": "03-jogging",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 68.629,
+   "t1": 71.129
+  },
+  {
+   "i": 30,
+   "sec": "03-jogging",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；第 2 輪",
+   "text": "Go jogging.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Go",
+     "t0": 71.414,
+     "t1": 71.695
+    },
+    {
+     "w": "jogging",
+     "t0": 71.711,
+     "t1": 72.445
+    }
+   ],
+   "t0": 71.579,
+   "t1": 72.616
+  },
+  {
+   "i": 31,
+   "sec": "03-jogging",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 73.316,
+   "t1": 75.816
+  },
+  {
+   "i": 32,
+   "sec": "03-jogging",
+   "who": "cosmo",
+   "kind": "zh",
+   "vis": "phrase:jogging；hi:go-o:紫；hi:jog-o:橘；hi:ging-i:橘；「慢跑」",
+   "text": "go jogging 就是「慢跑」。go 的 o 唸長音，jog 的 o 唸短音。",
+   "voices": [
+    "gemini:Charon"
+   ],
+   "words": [
+    {
+     "w": "・",
+     "t0": 76.266,
+     "t1": 76.746
+    },
+    {
+     "w": "・",
+     "t0": 76.886,
+     "t1": 77.406
+    },
+    {
+     "w": "・",
+     "t0": 77.926,
+     "t1": 78.866
+    },
+    {
+     "w": "・",
+     "t0": 79.906,
+     "t1": 80.286
+    },
+    {
+     "w": "・",
+     "t0": 80.426,
+     "t1": 80.726
+    },
+    {
+     "w": "・",
+     "t0": 81.066,
+     "t1": 81.486
+    },
+    {
+     "w": "・",
+     "t0": 81.606,
+     "t1": 82.086
+    },
+    {
+     "w": "・",
+     "t0": 82.846,
+     "t1": 83.286
+    },
+    {
+     "w": "・",
+     "t0": 83.406,
+     "t1": 83.666
+    },
+    {
+     "w": "・",
+     "t0": 83.986,
+     "t1": 84.226
+    },
+    {
+     "w": "・",
+     "t0": 84.406,
+     "t1": 84.546
+    },
+    {
+     "w": "・",
+     "t0": 84.746,
+     "t1": 84.926
+    },
+    {
+     "w": "・",
+     "t0": 85.446,
+     "t1": 85.626
+    }
+   ],
+   "t0": 76.266,
+   "t1": 85.607
+  },
+  {
+   "i": 33,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；lis 的 i 亮",
+   "text": "Listen to music. Look at the I in lis.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Listen",
+     "t0": 86.497,
+     "t1": 87.012
+    },
+    {
+     "w": "to",
+     "t0": 87.043,
+     "t1": 87.2
+    },
+    {
+     "w": "music",
+     "t0": 87.215,
+     "t1": 87.856
+    },
+    {
+     "w": "Look",
+     "t0": 88.947,
+     "t1": 89.275
+    },
+    {
+     "w": "at",
+     "t0": 89.306,
+     "t1": 89.4
+    },
+    {
+     "w": "the",
+     "t0": 89.431,
+     "t1": 89.572
+    },
+    {
+     "w": "I",
+     "t0": 89.587,
+     "t1": 89.822
+    },
+    {
+     "w": "in",
+     "t0": 89.853,
+     "t1": 90.009
+    },
+    {
+     "w": "lis",
+     "t0": 90.04,
+     "t1": 90.603
+    }
+   ],
+   "t0": 86.607,
+   "t1": 90.642
+  },
+  {
+   "i": 34,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；學過的音",
+   "clip": "short-i-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 91.092,
+   "t1": 91.359,
+   "env": [
+    0.005,
+    0.849,
+    1.0,
+    0.605,
+    0.165,
+    0.042,
+    0.006,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "i": 35,
+   "sec": "03-music",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 91.609,
+   "t1": 93.609
+  },
+  {
+   "i": 36,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；ten 的 e 亮；t 變淡",
+   "text": "The E in ten is soft and short. The T is quiet.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "The",
+     "t0": 93.941,
+     "t1": 94.129
+    },
+    {
+     "w": "E",
+     "t0": 94.16,
+     "t1": 94.426
+    },
+    {
+     "w": "in",
+     "t0": 94.441,
+     "t1": 94.613
+    },
+    {
+     "w": "ten",
+     "t0": 94.645,
+     "t1": 95.035
+    },
+    {
+     "w": "is",
+     "t0": 95.051,
+     "t1": 95.207
+    },
+    {
+     "w": "soft",
+     "t0": 95.223,
+     "t1": 95.676
+    },
+    {
+     "w": "and",
+     "t0": 95.707,
+     "t1": 95.816
+    },
+    {
+     "w": "short",
+     "t0": 95.832,
+     "t1": 96.41
+    },
+    {
+     "w": "The",
+     "t0": 97.532,
+     "t1": 97.735
+    },
+    {
+     "w": "T",
+     "t0": 97.766,
+     "t1": 98.126
+    },
+    {
+     "w": "is",
+     "t0": 98.141,
+     "t1": 98.313
+    },
+    {
+     "w": "quiet",
+     "t0": 98.329,
+     "t1": 98.954
+    }
+   ],
+   "t0": 94.059,
+   "t1": 99.008
+  },
+  {
+   "i": 37,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；e 發音按鈕；示範",
+   "clip": "Mid-central_vowel",
+   "visemes": [
+    "M08_mid"
+   ],
+   "t0": 99.458,
+   "t1": 100.014,
+   "env": [
+    0.0,
+    0.307,
+    0.784,
+    1.0,
+    0.789,
+    0.805,
+    0.751,
+    0.719,
+    0.531,
+    0.401,
+    0.32,
+    0.251,
+    0.219,
+    0.16,
+    0.059,
+    0.017,
+    0.006
+   ]
+  },
+  {
+   "i": 38,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；e 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 100.356,
+     "t1": 101.012
+    },
+    {
+     "w": "after",
+     "t0": 101.043,
+     "t1": 101.496
+    },
+    {
+     "w": "me",
+     "t0": 101.512,
+     "t1": 101.934
+    }
+   ],
+   "t0": 100.464,
+   "t1": 102.015
+  },
+  {
+   "i": 39,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；e 發音按鈕；第 1 輪",
+   "clip": "Mid-central_vowel",
+   "visemes": [
+    "M08_mid"
+   ],
+   "t0": 102.465,
+   "t1": 103.021,
+   "env": [
+    0.0,
+    0.307,
+    0.784,
+    1.0,
+    0.789,
+    0.805,
+    0.751,
+    0.719,
+    0.531,
+    0.401,
+    0.32,
+    0.251,
+    0.219,
+    0.16,
+    0.059,
+    0.017,
+    0.006
+   ]
+  },
+  {
+   "i": 40,
+   "sec": "03-music",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；e 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 103.271,
+   "t1": 105.271
+  },
+  {
+   "i": 41,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；e 發音按鈕；第 2 輪",
+   "clip": "Mid-central_vowel",
+   "visemes": [
+    "M08_mid"
+   ],
+   "t0": 105.721,
+   "t1": 106.278,
+   "env": [
+    0.0,
+    0.307,
+    0.784,
+    1.0,
+    0.789,
+    0.805,
+    0.751,
+    0.719,
+    0.531,
+    0.401,
+    0.32,
+    0.251,
+    0.219,
+    0.16,
+    0.059,
+    0.017,
+    0.006
+   ]
+  },
+  {
+   "i": 42,
+   "sec": "03-music",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；e 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 106.528,
+   "t1": 108.528
+  },
+  {
+   "i": 43,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；分開再合起",
+   "text": "Lis... ten. Listen!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Liss",
+     "t0": 108.883,
+     "t1": 109.445
+    },
+    {
+     "w": "un.",
+     "t0": 109.789,
+     "t1": 110.023
+    },
+    {
+     "w": "Listen",
+     "t0": 110.055,
+     "t1": 110.57
+    }
+   ],
+   "t0": 108.978,
+   "t1": 110.693
+  },
+  {
+   "i": 44,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；to 的 o 亮",
+   "text": "The O in to.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "The",
+     "t0": 110.973,
+     "t1": 111.223
+    },
+    {
+     "w": "O",
+     "t0": 111.239,
+     "t1": 111.442
+    },
+    {
+     "w": "in",
+     "t0": 111.458,
+     "t1": 111.629
+    },
+    {
+     "w": "to",
+     "t0": 111.645,
+     "t1": 112.051
+    }
+   ],
+   "t0": 111.143,
+   "t1": 112.235
+  },
+  {
+   "i": 45,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；o 發音按鈕；示範",
+   "clip": "Close_back_rounded_vowel",
+   "visemes": [
+    "M05_U"
+   ],
+   "t0": 112.685,
+   "t1": 113.355,
+   "env": [
+    0.262,
+    0.378,
+    0.5,
+    0.534,
+    0.51,
+    0.481,
+    0.423,
+    0.775,
+    0.846,
+    1.0,
+    0.908,
+    0.584,
+    0.372,
+    0.364,
+    0.301,
+    0.269,
+    0.351,
+    0.238,
+    0.128,
+    0.036,
+    0.002
+   ]
+  },
+  {
+   "i": 46,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；o 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 113.657,
+     "t1": 114.235
+    },
+    {
+     "w": "after",
+     "t0": 114.251,
+     "t1": 114.61
+    },
+    {
+     "w": "me",
+     "t0": 114.626,
+     "t1": 114.923
+    }
+   ],
+   "t0": 113.805,
+   "t1": 115.074
+  },
+  {
+   "i": 47,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；o 發音按鈕；第 1 輪",
+   "clip": "Close_back_rounded_vowel",
+   "visemes": [
+    "M05_U"
+   ],
+   "t0": 115.524,
+   "t1": 116.194,
+   "env": [
+    0.262,
+    0.378,
+    0.5,
+    0.534,
+    0.51,
+    0.481,
+    0.423,
+    0.775,
+    0.846,
+    1.0,
+    0.908,
+    0.584,
+    0.372,
+    0.364,
+    0.301,
+    0.269,
+    0.351,
+    0.238,
+    0.128,
+    0.036,
+    0.002
+   ]
+  },
+  {
+   "i": 48,
+   "sec": "03-music",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；o 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 116.444,
+   "t1": 118.444
+  },
+  {
+   "i": 49,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；o 發音按鈕；第 2 輪",
+   "clip": "Close_back_rounded_vowel",
+   "visemes": [
+    "M05_U"
+   ],
+   "t0": 118.894,
+   "t1": 119.564,
+   "env": [
+    0.262,
+    0.378,
+    0.5,
+    0.534,
+    0.51,
+    0.481,
+    0.423,
+    0.775,
+    0.846,
+    1.0,
+    0.908,
+    0.584,
+    0.372,
+    0.364,
+    0.301,
+    0.269,
+    0.351,
+    0.238,
+    0.128,
+    0.036,
+    0.002
+   ]
+  },
+  {
+   "i": 50,
+   "sec": "03-music",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；o 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 119.814,
+   "t1": 121.814
+  },
+  {
+   "i": 51,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；ex:do,two",
+   "text": "Do. Two. To!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Do",
+     "t0": 122.099,
+     "t1": 122.708
+    },
+    {
+     "w": "Two",
+     "t0": 123.174,
+     "t1": 123.752
+    },
+    {
+     "w": "To",
+     "t0": 124.205,
+     "t1": 124.799
+    }
+   ],
+   "t0": 122.264,
+   "t1": 124.966
+  },
+  {
+   "i": 52,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；mu 的 u 亮",
+   "text": "The U in mu says its name.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "The",
+     "t0": 125.24,
+     "t1": 125.427
+    },
+    {
+     "w": "U",
+     "t0": 125.443,
+     "t1": 125.615
+    },
+    {
+     "w": "in",
+     "t0": 125.63,
+     "t1": 125.724
+    },
+    {
+     "w": "mu",
+     "t0": 125.74,
+     "t1": 125.943
+    },
+    {
+     "w": "says",
+     "t0": 125.959,
+     "t1": 126.24
+    },
+    {
+     "w": "its",
+     "t0": 126.255,
+     "t1": 126.443
+    },
+    {
+     "w": "name",
+     "t0": 126.459,
+     "t1": 127.037
+    }
+   ],
+   "t0": 125.416,
+   "t1": 127.181
+  },
+  {
+   "i": 53,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；u 發音按鈕；示範",
+   "clip": "En-us-u",
+   "visemes": [
+    "M03_E",
+    "M05_U"
+   ],
+   "t0": 127.631,
+   "t1": 128.471,
+   "env": [
+    0.006,
+    0.01,
+    0.022,
+    0.157,
+    0.311,
+    0.498,
+    0.789,
+    1.0,
+    0.96,
+    0.847,
+    0.479,
+    0.36,
+    0.238,
+    0.204,
+    0.22,
+    0.203,
+    0.212,
+    0.216,
+    0.12,
+    0.037,
+    0.014,
+    0.01,
+    0.006,
+    0.006,
+    0.004,
+    0.002
+   ]
+  },
+  {
+   "i": 54,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；u 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 128.774,
+     "t1": 129.352
+    },
+    {
+     "w": "after",
+     "t0": 129.368,
+     "t1": 129.727
+    },
+    {
+     "w": "me",
+     "t0": 129.743,
+     "t1": 130.04
+    }
+   ],
+   "t0": 128.921,
+   "t1": 130.191
+  },
+  {
+   "i": 55,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；u 發音按鈕；第 1 輪",
+   "clip": "En-us-u",
+   "visemes": [
+    "M03_E",
+    "M05_U"
+   ],
+   "t0": 130.641,
+   "t1": 131.481,
+   "env": [
+    0.006,
+    0.01,
+    0.022,
+    0.157,
+    0.311,
+    0.498,
+    0.789,
+    1.0,
+    0.96,
+    0.847,
+    0.479,
+    0.36,
+    0.238,
+    0.204,
+    0.22,
+    0.203,
+    0.212,
+    0.216,
+    0.12,
+    0.037,
+    0.014,
+    0.01,
+    0.006,
+    0.006,
+    0.004,
+    0.002
+   ]
+  },
+  {
+   "i": 56,
+   "sec": "03-music",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；u 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 131.731,
+   "t1": 133.731
+  },
+  {
+   "i": 57,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；u 發音按鈕；第 2 輪",
+   "clip": "En-us-u",
+   "visemes": [
+    "M03_E",
+    "M05_U"
+   ],
+   "t0": 134.181,
+   "t1": 135.021,
+   "env": [
+    0.006,
+    0.01,
+    0.022,
+    0.157,
+    0.311,
+    0.498,
+    0.789,
+    1.0,
+    0.96,
+    0.847,
+    0.479,
+    0.36,
+    0.238,
+    0.204,
+    0.22,
+    0.203,
+    0.212,
+    0.216,
+    0.12,
+    0.037,
+    0.014,
+    0.01,
+    0.006,
+    0.006,
+    0.004,
+    0.002
+   ]
+  },
+  {
+   "i": 58,
+   "sec": "03-music",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；u 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 135.271,
+   "t1": 137.271
+  },
+  {
+   "i": 59,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；ex:cute,use",
+   "text": "Cute. Use. Mu!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Cute",
+     "t0": 137.562,
+     "t1": 138.171
+    },
+    {
+     "w": "Use",
+     "t0": 138.637,
+     "t1": 139.465
+    },
+    {
+     "w": "Myoo",
+     "t0": 139.918,
+     "t1": 140.621
+    }
+   ],
+   "t0": 137.721,
+   "t1": 140.784
+  },
+  {
+   "i": 60,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；sic 的 i 亮",
+   "text": "And the I in sic.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "And",
+     "t0": 141.126,
+     "t1": 141.36
+    },
+    {
+     "w": "the",
+     "t0": 141.392,
+     "t1": 141.532
+    },
+    {
+     "w": "I",
+     "t0": 141.548,
+     "t1": 141.798
+    },
+    {
+     "w": "in",
+     "t0": 141.813,
+     "t1": 142.017
+    },
+    {
+     "w": "sic",
+     "t0": 142.048,
+     "t1": 142.61
+    }
+   ],
+   "t0": 141.234,
+   "t1": 142.682
+  },
+  {
+   "i": 61,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；學過的音",
+   "clip": "short-i-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 143.132,
+   "t1": 143.399,
+   "env": [
+    0.005,
+    0.849,
+    1.0,
+    0.605,
+    0.165,
+    0.042,
+    0.006,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "i": 62,
+   "sec": "03-music",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 143.649,
+   "t1": 145.649
+  },
+  {
+   "i": 63,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；分開再合起",
+   "text": "Mu... sic. Music!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Myoo",
+     "t0": 145.98,
+     "t1": 146.621
+    },
+    {
+     "w": "zick",
+     "t0": 146.918,
+     "t1": 147.48
+    },
+    {
+     "w": "Music",
+     "t0": 148.586,
+     "t1": 149.383
+    }
+   ],
+   "t0": 146.099,
+   "t1": 149.432
+  },
+  {
+   "i": 64,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；第 1 輪",
+   "text": "Repeat after me. Listen to music.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 149.773,
+     "t1": 150.429
+    },
+    {
+     "w": "after",
+     "t0": 150.46,
+     "t1": 150.914
+    },
+    {
+     "w": "me",
+     "t0": 150.929,
+     "t1": 151.351
+    },
+    {
+     "w": "Listen",
+     "t0": 152.442,
+     "t1": 152.957
+    },
+    {
+     "w": "to",
+     "t0": 152.989,
+     "t1": 153.145
+    },
+    {
+     "w": "music",
+     "t0": 153.16,
+     "t1": 153.801
+    }
+   ],
+   "t0": 149.882,
+   "t1": 153.868
+  },
+  {
+   "i": 65,
+   "sec": "03-music",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 154.568,
+   "t1": 157.068
+  },
+  {
+   "i": 66,
+   "sec": "03-music",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；第 2 輪",
+   "text": "Listen to music.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Listen",
+     "t0": 157.407,
+     "t1": 157.923
+    },
+    {
+     "w": "to",
+     "t0": 157.954,
+     "t1": 158.11
+    },
+    {
+     "w": "music",
+     "t0": 158.126,
+     "t1": 158.766
+    }
+   ],
+   "t0": 157.518,
+   "t1": 158.849
+  },
+  {
+   "i": 67,
+   "sec": "03-music",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 159.549,
+   "t1": 162.049
+  },
+  {
+   "i": 68,
+   "sec": "03-music",
+   "who": "nova",
+   "kind": "zh",
+   "vis": "phrase:music；hi:lis-i:橘；hi:ten-e:綠；hi:to-o:紫；hi:mu-u:紫；hi:sic-i:橘；「聽音樂」",
+   "text": "listen to music 就是「聽音樂」。listen 的 t 不發音；music 的 u 唸字母 U 的名字。",
+   "voices": [
+    "zh-TW-HsiaoChenNeural"
+   ],
+   "words": [
+    {
+     "w": "listen",
+     "t0": 162.402,
+     "t1": 162.793
+    },
+    {
+     "w": "to",
+     "t0": 162.855,
+     "t1": 162.949
+    },
+    {
+     "w": "music",
+     "t0": 162.98,
+     "t1": 163.418
+    },
+    {
+     "w": "就是",
+     "t0": 163.496,
+     "t1": 163.934
+    },
+    {
+     "w": "聽",
+     "t0": 164.23,
+     "t1": 164.355
+    },
+    {
+     "w": "音樂",
+     "t0": 164.449,
+     "t1": 165.012
+    },
+    {
+     "w": "listen",
+     "t0": 166.165,
+     "t1": 166.524
+    },
+    {
+     "w": "的",
+     "t0": 166.571,
+     "t1": 166.712
+    },
+    {
+     "w": "t",
+     "t0": 166.774,
+     "t1": 166.962
+    },
+    {
+     "w": "不",
+     "t0": 167.009,
+     "t1": 167.134
+    },
+    {
+     "w": "發音",
+     "t0": 167.149,
+     "t1": 167.665
+    },
+    {
+     "w": "music",
+     "t0": 167.993,
+     "t1": 168.399
+    },
+    {
+     "w": "的",
+     "t0": 168.43,
+     "t1": 168.571
+    },
+    {
+     "w": "u",
+     "t0": 168.587,
+     "t1": 168.727
+    },
+    {
+     "w": "唸",
+     "t0": 168.774,
+     "t1": 168.946
+    },
+    {
+     "w": "字",
+     "t0": 169.024,
+     "t1": 169.196
+    },
+    {
+     "w": "母",
+     "t0": 169.227,
+     "t1": 169.399
+    },
+    {
+     "w": "U",
+     "t0": 169.43,
+     "t1": 169.524
+    },
+    {
+     "w": "的",
+     "t0": 169.571,
+     "t1": 169.712
+    },
+    {
+     "w": "名字",
+     "t0": 169.712,
+     "t1": 170.368
+    }
+   ],
+   "t0": 162.499,
+   "t1": 170.521
+  },
+  {
+   "i": 69,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；ay 亮",
+   "text": "Play baseball. Look at A and Y in play. They say A!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Play",
+     "t0": 171.36,
+     "t1": 171.704
+    },
+    {
+     "w": "baseball",
+     "t0": 171.72,
+     "t1": 172.47
+    },
+    {
+     "w": "Look",
+     "t0": 172.935,
+     "t1": 173.248
+    },
+    {
+     "w": "at",
+     "t0": 173.264,
+     "t1": 173.389
+    },
+    {
+     "w": "A",
+     "t0": 173.404,
+     "t1": 173.795
+    },
+    {
+     "w": "and",
+     "t0": 173.81,
+     "t1": 174.092
+    },
+    {
+     "w": "Y",
+     "t0": 174.123,
+     "t1": 174.357
+    },
+    {
+     "w": "in",
+     "t0": 174.373,
+     "t1": 174.498
+    },
+    {
+     "w": "play",
+     "t0": 174.514,
+     "t1": 175.014
+    },
+    {
+     "w": "They",
+     "t0": 175.467,
+     "t1": 175.764
+    },
+    {
+     "w": "say",
+     "t0": 175.779,
+     "t1": 176.185
+    },
+    {
+     "w": "A",
+     "t0": 176.248,
+     "t1": 176.623
+    }
+   ],
+   "t0": 171.521,
+   "t1": 176.78
+  },
+  {
+   "i": 70,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；ay 發音按鈕；示範",
+   "clip": "En-us-A_upper",
+   "visemes": [
+    "M08_mid",
+    "M03_E"
+   ],
+   "t0": 177.23,
+   "t1": 178.391,
+   "env": [
+    0.024,
+    0.026,
+    0.023,
+    0.019,
+    0.031,
+    0.025,
+    0.098,
+    0.545,
+    0.887,
+    0.953,
+    0.985,
+    1.0,
+    0.987,
+    0.721,
+    0.506,
+    0.299,
+    0.238,
+    0.174,
+    0.113,
+    0.103,
+    0.152,
+    0.135,
+    0.136,
+    0.138,
+    0.101,
+    0.114,
+    0.113,
+    0.092,
+    0.082,
+    0.06,
+    0.083,
+    0.043,
+    0.031,
+    0.024,
+    0.022
+   ]
+  },
+  {
+   "i": 71,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；ay 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 178.693,
+     "t1": 179.272
+    },
+    {
+     "w": "after",
+     "t0": 179.287,
+     "t1": 179.647
+    },
+    {
+     "w": "me",
+     "t0": 179.662,
+     "t1": 179.959
+    }
+   ],
+   "t0": 178.841,
+   "t1": 180.11
+  },
+  {
+   "i": 72,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；ay 發音按鈕；第 1 輪",
+   "clip": "En-us-A_upper",
+   "visemes": [
+    "M08_mid",
+    "M03_E"
+   ],
+   "t0": 180.56,
+   "t1": 181.721,
+   "env": [
+    0.024,
+    0.026,
+    0.023,
+    0.019,
+    0.031,
+    0.025,
+    0.098,
+    0.545,
+    0.887,
+    0.953,
+    0.985,
+    1.0,
+    0.987,
+    0.721,
+    0.506,
+    0.299,
+    0.238,
+    0.174,
+    0.113,
+    0.103,
+    0.152,
+    0.135,
+    0.136,
+    0.138,
+    0.101,
+    0.114,
+    0.113,
+    0.092,
+    0.082,
+    0.06,
+    0.083,
+    0.043,
+    0.031,
+    0.024,
+    0.022
+   ]
+  },
+  {
+   "i": 73,
+   "sec": "03-baseball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；ay 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 181.971,
+   "t1": 183.971
+  },
+  {
+   "i": 74,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；ay 發音按鈕；第 2 輪",
+   "clip": "En-us-A_upper",
+   "visemes": [
+    "M08_mid",
+    "M03_E"
+   ],
+   "t0": 184.421,
+   "t1": 185.582,
+   "env": [
+    0.024,
+    0.026,
+    0.023,
+    0.019,
+    0.031,
+    0.025,
+    0.098,
+    0.545,
+    0.887,
+    0.953,
+    0.985,
+    1.0,
+    0.987,
+    0.721,
+    0.506,
+    0.299,
+    0.238,
+    0.174,
+    0.113,
+    0.103,
+    0.152,
+    0.135,
+    0.136,
+    0.138,
+    0.101,
+    0.114,
+    0.113,
+    0.092,
+    0.082,
+    0.06,
+    0.083,
+    0.043,
+    0.031,
+    0.024,
+    0.022
+   ]
+  },
+  {
+   "i": 75,
+   "sec": "03-baseball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；ay 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 185.832,
+   "t1": 187.832
+  },
+  {
+   "i": 76,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；ex:day,say",
+   "text": "Day. Say. Play!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Day",
+     "t0": 188.122,
+     "t1": 188.716
+    },
+    {
+     "w": "Say",
+     "t0": 189.181,
+     "t1": 189.869
+    },
+    {
+     "w": "Play",
+     "t0": 190.322,
+     "t1": 190.9
+    }
+   ],
+   "t0": 188.282,
+   "t1": 191.028
+  },
+  {
+   "i": 77,
+   "sec": "03-baseball",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；a_e 弧線；e 變淡",
+   "text": "Base has a magic E. The A says A, too!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Base",
+     "t0": 191.369,
+     "t1": 191.776
+    },
+    {
+     "w": "has",
+     "t0": 191.807,
+     "t1": 192.026
+    },
+    {
+     "w": "a",
+     "t0": 192.057,
+     "t1": 192.135
+    },
+    {
+     "w": "magic",
+     "t0": 192.151,
+     "t1": 192.666
+    },
+    {
+     "w": "E",
+     "t0": 192.682,
+     "t1": 193.088
+    },
+    {
+     "w": "The",
+     "t0": 194.194,
+     "t1": 194.397
+    },
+    {
+     "w": "A",
+     "t0": 194.429,
+     "t1": 194.616
+    },
+    {
+     "w": "says",
+     "t0": 194.647,
+     "t1": 195.054
+    },
+    {
+     "w": "A",
+     "t0": 195.069,
+     "t1": 195.335
+    },
+    {
+     "w": "too",
+     "t0": 195.569,
+     "t1": 196.069
+    }
+   ],
+   "t0": 191.478,
+   "t1": 196.177
+  },
+  {
+   "i": 78,
+   "sec": "03-baseball",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；學過的音",
+   "clip": "En-us-A_upper",
+   "visemes": [
+    "M08_mid",
+    "M03_E"
+   ],
+   "t0": 196.627,
+   "t1": 197.788,
+   "env": [
+    0.024,
+    0.026,
+    0.023,
+    0.019,
+    0.031,
+    0.025,
+    0.098,
+    0.545,
+    0.887,
+    0.953,
+    0.985,
+    1.0,
+    0.987,
+    0.721,
+    0.506,
+    0.299,
+    0.238,
+    0.174,
+    0.113,
+    0.103,
+    0.152,
+    0.135,
+    0.136,
+    0.138,
+    0.101,
+    0.114,
+    0.113,
+    0.092,
+    0.082,
+    0.06,
+    0.083,
+    0.043,
+    0.031,
+    0.024,
+    0.022
+   ]
+  },
+  {
+   "i": 79,
+   "sec": "03-baseball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 198.038,
+   "t1": 200.038
+  },
+  {
+   "i": 80,
+   "sec": "03-baseball",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；ex:cake,name",
+   "text": "Cake. Name. Base!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Cake",
+     "t0": 200.376,
+     "t1": 201.111
+    },
+    {
+     "w": "Name",
+     "t0": 202.201,
+     "t1": 202.967
+    },
+    {
+     "w": "Base",
+     "t0": 204.029,
+     "t1": 204.795
+    }
+   ],
+   "t0": 200.488,
+   "t1": 204.849
+  },
+  {
+   "i": 81,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；ball 的 a 亮",
+   "text": "Now A, L, L in ball.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Now",
+     "t0": 205.152,
+     "t1": 205.699
+    },
+    {
+     "w": "A",
+     "t0": 205.777,
+     "t1": 206.09
+    },
+    {
+     "w": "L",
+     "t0": 206.262,
+     "t1": 206.746
+    },
+    {
+     "w": "L",
+     "t0": 207.183,
+     "t1": 207.387
+    },
+    {
+     "w": "in",
+     "t0": 207.402,
+     "t1": 207.543
+    },
+    {
+     "w": "ball",
+     "t0": 207.558,
+     "t1": 207.996
+    }
+   ],
+   "t0": 205.299,
+   "t1": 208.117
+  },
+  {
+   "i": 82,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；a 發音按鈕；示範",
+   "clip": "Open-mid_back_rounded_vowel",
+   "visemes": [
+    "M05_U"
+   ],
+   "t0": 208.567,
+   "t1": 209.138,
+   "env": [
+    0.228,
+    0.97,
+    1.0,
+    0.994,
+    0.965,
+    0.798,
+    0.851,
+    0.879,
+    0.705,
+    0.835,
+    0.696,
+    0.632,
+    0.532,
+    0.527,
+    0.353,
+    0.076,
+    0.028,
+    0.005
+   ]
+  },
+  {
+   "i": 83,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；a 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 209.441,
+     "t1": 210.019
+    },
+    {
+     "w": "after",
+     "t0": 210.034,
+     "t1": 210.394
+    },
+    {
+     "w": "me",
+     "t0": 210.409,
+     "t1": 210.706
+    }
+   ],
+   "t0": 209.588,
+   "t1": 210.857
+  },
+  {
+   "i": 84,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；a 發音按鈕；第 1 輪",
+   "clip": "Open-mid_back_rounded_vowel",
+   "visemes": [
+    "M05_U"
+   ],
+   "t0": 211.307,
+   "t1": 211.878,
+   "env": [
+    0.228,
+    0.97,
+    1.0,
+    0.994,
+    0.965,
+    0.798,
+    0.851,
+    0.879,
+    0.705,
+    0.835,
+    0.696,
+    0.632,
+    0.532,
+    0.527,
+    0.353,
+    0.076,
+    0.028,
+    0.005
+   ]
+  },
+  {
+   "i": 85,
+   "sec": "03-baseball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；a 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 212.128,
+   "t1": 214.128
+  },
+  {
+   "i": 86,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；a 發音按鈕；第 2 輪",
+   "clip": "Open-mid_back_rounded_vowel",
+   "visemes": [
+    "M05_U"
+   ],
+   "t0": 214.578,
+   "t1": 215.15,
+   "env": [
+    0.228,
+    0.97,
+    1.0,
+    0.994,
+    0.965,
+    0.798,
+    0.851,
+    0.879,
+    0.705,
+    0.835,
+    0.696,
+    0.632,
+    0.532,
+    0.527,
+    0.353,
+    0.076,
+    0.028,
+    0.005
+   ]
+  },
+  {
+   "i": 87,
+   "sec": "03-baseball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；a 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 215.4,
+   "t1": 217.4
+  },
+  {
+   "i": 88,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；ex:tall,wall",
+   "text": "Tall. Wall. Ball!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Tall",
+     "t0": 217.689,
+     "t1": 218.267
+    },
+    {
+     "w": "Wall",
+     "t0": 218.732,
+     "t1": 219.342
+    },
+    {
+     "w": "Ball",
+     "t0": 219.795,
+     "t1": 220.357
+    }
+   ],
+   "t0": 217.85,
+   "t1": 220.468
+  },
+  {
+   "i": 89,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；分開再合起",
+   "text": "Base... ball. Baseball!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Base",
+     "t0": 220.751,
+     "t1": 221.485
+    },
+    {
+     "w": "ball",
+     "t0": 221.548,
+     "t1": 222.048
+    },
+    {
+     "w": "Baseball",
+     "t0": 222.513,
+     "t1": 223.31
+    }
+   ],
+   "t0": 220.918,
+   "t1": 223.434
+  },
+  {
+   "i": 90,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；第 1 輪",
+   "text": "Repeat after me. Play baseball.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 223.737,
+     "t1": 224.315
+    },
+    {
+     "w": "after",
+     "t0": 224.331,
+     "t1": 224.69
+    },
+    {
+     "w": "me",
+     "t0": 224.706,
+     "t1": 225.002
+    },
+    {
+     "w": "Play",
+     "t0": 225.468,
+     "t1": 225.812
+    },
+    {
+     "w": "baseball",
+     "t0": 225.827,
+     "t1": 226.577
+    }
+   ],
+   "t0": 223.884,
+   "t1": 226.705
+  },
+  {
+   "i": 91,
+   "sec": "03-baseball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 227.405,
+   "t1": 229.905
+  },
+  {
+   "i": 92,
+   "sec": "03-baseball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；第 2 輪",
+   "text": "Play baseball.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Play",
+     "t0": 230.195,
+     "t1": 230.538
+    },
+    {
+     "w": "baseball",
+     "t0": 230.554,
+     "t1": 231.304
+    }
+   ],
+   "t0": 230.355,
+   "t1": 231.443
+  },
+  {
+   "i": 93,
+   "sec": "03-baseball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 232.143,
+   "t1": 234.643
+  },
+  {
+   "i": 94,
+   "sec": "03-baseball",
+   "who": "cosmo",
+   "kind": "zh",
+   "vis": "phrase:baseball；hi:ay:紫；hi:base-a_e:紫；hi:ball-a:綠；「打棒球」",
+   "text": "play baseball 就是「打棒球」。ay 和 a 加字尾不發音的 e，都唸字母 A 的名字。",
+   "voices": [
+    "gemini:Charon"
+   ],
+   "words": [
+    {
+     "w": "・",
+     "t0": 235.253,
+     "t1": 235.613
+    },
+    {
+     "w": "・",
+     "t0": 235.733,
+     "t1": 235.953
+    },
+    {
+     "w": "・",
+     "t0": 236.073,
+     "t1": 236.193
+    },
+    {
+     "w": "・",
+     "t0": 236.633,
+     "t1": 236.873
+    },
+    {
+     "w": "・",
+     "t0": 237.013,
+     "t1": 237.113
+    },
+    {
+     "w": "・",
+     "t0": 237.233,
+     "t1": 237.653
+    },
+    {
+     "w": "・",
+     "t0": 238.393,
+     "t1": 238.933
+    },
+    {
+     "w": "・",
+     "t0": 239.093,
+     "t1": 239.233
+    },
+    {
+     "w": "・",
+     "t0": 239.373,
+     "t1": 240.153
+    },
+    {
+     "w": "・",
+     "t0": 240.293,
+     "t1": 241.033
+    },
+    {
+     "w": "・",
+     "t0": 241.453,
+     "t1": 242.093
+    },
+    {
+     "w": "・",
+     "t0": 242.253,
+     "t1": 242.653
+    },
+    {
+     "w": "・",
+     "t0": 242.793,
+     "t1": 242.893
+    },
+    {
+     "w": "・",
+     "t0": 243.573,
+     "t1": 243.753
+    }
+   ],
+   "t0": 235.093,
+   "t1": 243.744
+  },
+  {
+   "i": 95,
+   "sec": "03-basketball",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；ay 亮",
+   "text": "Play basketball. Play. We know this one!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Play",
+     "t0": 244.63,
+     "t1": 244.912
+    },
+    {
+     "w": "basketball",
+     "t0": 244.927,
+     "t1": 245.974
+    },
+    {
+     "w": "Play",
+     "t0": 247.08,
+     "t1": 247.721
+    },
+    {
+     "w": "We",
+     "t0": 248.815,
+     "t1": 249.096
+    },
+    {
+     "w": "know",
+     "t0": 249.127,
+     "t1": 249.393
+    },
+    {
+     "w": "this",
+     "t0": 249.408,
+     "t1": 249.643
+    },
+    {
+     "w": "one",
+     "t0": 249.674,
+     "t1": 250.096
+    }
+   ],
+   "t0": 244.744,
+   "t1": 250.235
+  },
+  {
+   "i": 96,
+   "sec": "03-basketball",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；學過的音",
+   "clip": "En-us-A_upper",
+   "visemes": [
+    "M08_mid",
+    "M03_E"
+   ],
+   "t0": 250.685,
+   "t1": 251.846,
+   "env": [
+    0.024,
+    0.026,
+    0.023,
+    0.019,
+    0.031,
+    0.025,
+    0.098,
+    0.545,
+    0.887,
+    0.953,
+    0.985,
+    1.0,
+    0.987,
+    0.721,
+    0.506,
+    0.299,
+    0.238,
+    0.174,
+    0.113,
+    0.103,
+    0.152,
+    0.135,
+    0.136,
+    0.138,
+    0.101,
+    0.114,
+    0.113,
+    0.092,
+    0.082,
+    0.06,
+    0.083,
+    0.043,
+    0.031,
+    0.024,
+    0.022
+   ]
+  },
+  {
+   "i": 97,
+   "sec": "03-basketball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 252.096,
+   "t1": 254.096
+  },
+  {
+   "i": 98,
+   "sec": "03-basketball",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；bas 的 a 亮",
+   "text": "Look at the A in bas.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Look",
+     "t0": 254.431,
+     "t1": 254.743
+    },
+    {
+     "w": "at",
+     "t0": 254.775,
+     "t1": 254.868
+    },
+    {
+     "w": "the",
+     "t0": 254.9,
+     "t1": 255.04
+    },
+    {
+     "w": "A",
+     "t0": 255.072,
+     "t1": 255.306
+    },
+    {
+     "w": "in",
+     "t0": 255.322,
+     "t1": 255.509
+    },
+    {
+     "w": "bas",
+     "t0": 255.54,
+     "t1": 256.493
+    }
+   ],
+   "t0": 254.546,
+   "t1": 256.545
+  },
+  {
+   "i": 99,
+   "sec": "03-basketball",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；a 發音按鈕；示範",
+   "clip": "short-a-1",
+   "visemes": [
+    "M02_A"
+   ],
+   "t0": 256.995,
+   "t1": 257.31,
+   "env": [
+    0.002,
+    1.0,
+    0.84,
+    0.654,
+    0.257,
+    0.104,
+    0.047,
+    0.017,
+    0.006,
+    0.002
+   ]
+  },
+  {
+   "i": 100,
+   "sec": "03-basketball",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；a 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 257.651,
+     "t1": 258.308
+    },
+    {
+     "w": "after",
+     "t0": 258.339,
+     "t1": 258.792
+    },
+    {
+     "w": "me",
+     "t0": 258.808,
+     "t1": 259.23
+    }
+   ],
+   "t0": 257.76,
+   "t1": 259.311
+  },
+  {
+   "i": 101,
+   "sec": "03-basketball",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；a 發音按鈕；第 1 輪",
+   "clip": "short-a-1",
+   "visemes": [
+    "M02_A"
+   ],
+   "t0": 259.761,
+   "t1": 260.076,
+   "env": [
+    0.002,
+    1.0,
+    0.84,
+    0.654,
+    0.257,
+    0.104,
+    0.047,
+    0.017,
+    0.006,
+    0.002
+   ]
+  },
+  {
+   "i": 102,
+   "sec": "03-basketball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；a 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 260.326,
+   "t1": 262.326
+  },
+  {
+   "i": 103,
+   "sec": "03-basketball",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；a 發音按鈕；第 2 輪",
+   "clip": "short-a-1",
+   "visemes": [
+    "M02_A"
+   ],
+   "t0": 262.776,
+   "t1": 263.092,
+   "env": [
+    0.002,
+    1.0,
+    0.84,
+    0.654,
+    0.257,
+    0.104,
+    0.047,
+    0.017,
+    0.006,
+    0.002
+   ]
+  },
+  {
+   "i": 104,
+   "sec": "03-basketball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；a 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 263.342,
+   "t1": 265.342
+  },
+  {
+   "i": 105,
+   "sec": "03-basketball",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；ex:cat,hat",
+   "text": "Cat. Hat. Bas!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Cat",
+     "t0": 265.684,
+     "t1": 266.356
+    },
+    {
+     "w": "Hat",
+     "t0": 267.446,
+     "t1": 268.04
+    },
+    {
+     "w": "Bass",
+     "t0": 269.118,
+     "t1": 269.884
+    }
+   ],
+   "t0": 265.792,
+   "t1": 269.94
+  },
+  {
+   "i": 106,
+   "sec": "03-basketball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；ket 的 e 亮",
+   "text": "The E in ket sounds like a short I.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "The",
+     "t0": 270.231,
+     "t1": 270.45
+    },
+    {
+     "w": "E",
+     "t0": 270.465,
+     "t1": 270.559
+    },
+    {
+     "w": "in",
+     "t0": 270.575,
+     "t1": 270.7
+    },
+    {
+     "w": "ket",
+     "t0": 270.715,
+     "t1": 271.044
+    },
+    {
+     "w": "sounds",
+     "t0": 271.059,
+     "t1": 271.403
+    },
+    {
+     "w": "like",
+     "t0": 271.419,
+     "t1": 271.59
+    },
+    {
+     "w": "a",
+     "t0": 271.606,
+     "t1": 271.669
+    },
+    {
+     "w": "short",
+     "t0": 271.684,
+     "t1": 272.059
+    },
+    {
+     "w": "I",
+     "t0": 272.075,
+     "t1": 272.45
+    }
+   ],
+   "t0": 270.39,
+   "t1": 272.616
+  },
+  {
+   "i": 107,
+   "sec": "03-basketball",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；學過的音",
+   "clip": "short-i-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 273.066,
+   "t1": 273.333,
+   "env": [
+    0.005,
+    0.849,
+    1.0,
+    0.605,
+    0.165,
+    0.042,
+    0.006,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "i": 108,
+   "sec": "03-basketball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 273.583,
+   "t1": 275.583
+  },
+  {
+   "i": 109,
+   "sec": "03-basketball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；ball 亮",
+   "text": "And ball, like baseball.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "And",
+     "t0": 275.868,
+     "t1": 276.181
+    },
+    {
+     "w": "ball",
+     "t0": 276.196,
+     "t1": 276.665
+    },
+    {
+     "w": "like",
+     "t0": 276.743,
+     "t1": 277.087
+    },
+    {
+     "w": "baseball",
+     "t0": 277.118,
+     "t1": 277.852
+    }
+   ],
+   "t0": 276.033,
+   "t1": 277.993
+  },
+  {
+   "i": 110,
+   "sec": "03-basketball",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；學過的音",
+   "clip": "Open-mid_back_rounded_vowel",
+   "visemes": [
+    "M05_U"
+   ],
+   "t0": 278.443,
+   "t1": 279.014,
+   "env": [
+    0.228,
+    0.97,
+    1.0,
+    0.994,
+    0.965,
+    0.798,
+    0.851,
+    0.879,
+    0.705,
+    0.835,
+    0.696,
+    0.632,
+    0.532,
+    0.527,
+    0.353,
+    0.076,
+    0.028,
+    0.005
+   ]
+  },
+  {
+   "i": 111,
+   "sec": "03-basketball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 279.264,
+   "t1": 281.264
+  },
+  {
+   "i": 112,
+   "sec": "03-basketball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；分開再合起",
+   "text": "Bas... ket... ball. Basketball!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Bass",
+     "t0": 281.548,
+     "t1": 282.204
+    },
+    {
+     "w": "kit",
+     "t0": 282.517,
+     "t1": 282.829
+    },
+    {
+     "w": "ball",
+     "t0": 283.017,
+     "t1": 283.485
+    },
+    {
+     "w": "Basketball",
+     "t0": 283.951,
+     "t1": 284.935
+    }
+   ],
+   "t0": 281.714,
+   "t1": 285.089
+  },
+  {
+   "i": 113,
+   "sec": "03-basketball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；第 1 輪",
+   "text": "Repeat after me. Play basketball.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 285.391,
+     "t1": 285.969
+    },
+    {
+     "w": "after",
+     "t0": 285.985,
+     "t1": 286.344
+    },
+    {
+     "w": "me",
+     "t0": 286.36,
+     "t1": 286.657
+    },
+    {
+     "w": "Play",
+     "t0": 287.122,
+     "t1": 287.482
+    },
+    {
+     "w": "basketball",
+     "t0": 287.497,
+     "t1": 288.435
+    }
+   ],
+   "t0": 285.539,
+   "t1": 288.576
+  },
+  {
+   "i": 114,
+   "sec": "03-basketball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 289.276,
+   "t1": 291.776
+  },
+  {
+   "i": 115,
+   "sec": "03-basketball",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；第 2 輪",
+   "text": "Play basketball.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Play",
+     "t0": 292.053,
+     "t1": 292.413
+    },
+    {
+     "w": "basketball",
+     "t0": 292.428,
+     "t1": 293.366
+    }
+   ],
+   "t0": 292.226,
+   "t1": 293.518
+  },
+  {
+   "i": 116,
+   "sec": "03-basketball",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 294.218,
+   "t1": 296.718
+  },
+  {
+   "i": 117,
+   "sec": "03-basketball",
+   "who": "cosmo",
+   "kind": "zh",
+   "vis": "phrase:basketball；hi:ay:紫；hi:bas-a:橘；hi:ket-e:橘；hi:ball-a:綠；「打籃球」",
+   "text": "play basketball 就是「打籃球」。basket 是籃子，ket 的 e 唸起來像短 i。",
+   "voices": [
+    "gemini:Charon"
+   ],
+   "words": [
+    {
+     "w": "・",
+     "t0": 297.168,
+     "t1": 298.708
+    },
+    {
+     "w": "・",
+     "t0": 298.828,
+     "t1": 299.688
+    },
+    {
+     "w": "・",
+     "t0": 300.428,
+     "t1": 300.828
+    },
+    {
+     "w": "・",
+     "t0": 301.068,
+     "t1": 301.888
+    },
+    {
+     "w": "・",
+     "t0": 302.448,
+     "t1": 302.748
+    },
+    {
+     "w": "・",
+     "t0": 302.968,
+     "t1": 303.088
+    },
+    {
+     "w": "・",
+     "t0": 303.228,
+     "t1": 303.428
+    },
+    {
+     "w": "・",
+     "t0": 303.848,
+     "t1": 304.368
+    },
+    {
+     "w": "・",
+     "t0": 304.628,
+     "t1": 305.048
+    },
+    {
+     "w": "・",
+     "t0": 305.288,
+     "t1": 305.448
+    },
+    {
+     "w": "・",
+     "t0": 305.748,
+     "t1": 305.928
+    }
+   ],
+   "t0": 297.168,
+   "t1": 305.919
+  },
+  {
+   "i": 118,
+   "sec": "03-bike",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；i_e 弧線；e 變淡",
+   "text": "Ride a bike. Ride and bike both have a magic E. The I says I!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Ride",
+     "t0": 306.802,
+     "t1": 307.193
+    },
+    {
+     "w": "a",
+     "t0": 307.224,
+     "t1": 307.302
+    },
+    {
+     "w": "bike",
+     "t0": 307.318,
+     "t1": 307.834
+    },
+    {
+     "w": "Ride",
+     "t0": 308.924,
+     "t1": 309.33
+    },
+    {
+     "w": "and",
+     "t0": 309.362,
+     "t1": 309.471
+    },
+    {
+     "w": "bike",
+     "t0": 309.502,
+     "t1": 309.862
+    },
+    {
+     "w": "both",
+     "t0": 309.877,
+     "t1": 310.174
+    },
+    {
+     "w": "have",
+     "t0": 310.205,
+     "t1": 310.393
+    },
+    {
+     "w": "a",
+     "t0": 310.409,
+     "t1": 310.487
+    },
+    {
+     "w": "magic",
+     "t0": 310.502,
+     "t1": 311.002
+    },
+    {
+     "w": "E",
+     "t0": 311.034,
+     "t1": 311.409
+    },
+    {
+     "w": "The",
+     "t0": 312.518,
+     "t1": 312.721
+    },
+    {
+     "w": "I",
+     "t0": 312.737,
+     "t1": 312.877
+    },
+    {
+     "w": "says",
+     "t0": 312.909,
+     "t1": 313.377
+    },
+    {
+     "w": "I",
+     "t0": 313.393,
+     "t1": 313.799
+    }
+   ],
+   "t0": 306.919,
+   "t1": 313.883
+  },
+  {
+   "i": 119,
+   "sec": "03-bike",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；i 發音按鈕；示範",
+   "clip": "En-us-I",
+   "visemes": [
+    "M02_A",
+    "M03_E"
+   ],
+   "t0": 314.333,
+   "t1": 314.821,
+   "env": [
+    0.12,
+    0.341,
+    0.683,
+    1.0,
+    0.744,
+    0.738,
+    0.579,
+    0.557,
+    0.437,
+    0.305,
+    0.26,
+    0.173,
+    0.11,
+    0.11,
+    0.067
+   ]
+  },
+  {
+   "i": 120,
+   "sec": "03-bike",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；i 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 315.162,
+     "t1": 315.818
+    },
+    {
+     "w": "after",
+     "t0": 315.849,
+     "t1": 316.302
+    },
+    {
+     "w": "me",
+     "t0": 316.318,
+     "t1": 316.74
+    }
+   ],
+   "t0": 315.271,
+   "t1": 316.821
+  },
+  {
+   "i": 121,
+   "sec": "03-bike",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；i 發音按鈕；第 1 輪",
+   "clip": "En-us-I",
+   "visemes": [
+    "M02_A",
+    "M03_E"
+   ],
+   "t0": 317.271,
+   "t1": 317.759,
+   "env": [
+    0.12,
+    0.341,
+    0.683,
+    1.0,
+    0.744,
+    0.738,
+    0.579,
+    0.557,
+    0.437,
+    0.305,
+    0.26,
+    0.173,
+    0.11,
+    0.11,
+    0.067
+   ]
+  },
+  {
+   "i": 122,
+   "sec": "03-bike",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；i 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 318.009,
+   "t1": 320.009
+  },
+  {
+   "i": 123,
+   "sec": "03-bike",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；i 發音按鈕；第 2 輪",
+   "clip": "En-us-I",
+   "visemes": [
+    "M02_A",
+    "M03_E"
+   ],
+   "t0": 320.459,
+   "t1": 320.946,
+   "env": [
+    0.12,
+    0.341,
+    0.683,
+    1.0,
+    0.744,
+    0.738,
+    0.579,
+    0.557,
+    0.437,
+    0.305,
+    0.26,
+    0.173,
+    0.11,
+    0.11,
+    0.067
+   ]
+  },
+  {
+   "i": 124,
+   "sec": "03-bike",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；i 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 321.196,
+   "t1": 323.196
+  },
+  {
+   "i": 125,
+   "sec": "03-bike",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；ex:five,nine",
+   "text": "Five. Nine. Ride. Bike!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Five",
+     "t0": 323.493,
+     "t1": 324.29
+    },
+    {
+     "w": "Nine",
+     "t0": 325.381,
+     "t1": 326.021
+    },
+    {
+     "w": "Ride",
+     "t0": 327.099,
+     "t1": 327.756
+    },
+    {
+     "w": "Bike",
+     "t0": 328.818,
+     "t1": 329.474
+    }
+   ],
+   "t0": 323.646,
+   "t1": 329.513
+  },
+  {
+   "i": 126,
+   "sec": "03-bike",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；第 1 輪",
+   "text": "Repeat after me. Ride a bike.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 329.854,
+     "t1": 330.511
+    },
+    {
+     "w": "after",
+     "t0": 330.542,
+     "t1": 330.995
+    },
+    {
+     "w": "me",
+     "t0": 331.011,
+     "t1": 331.432
+    },
+    {
+     "w": "Ride",
+     "t0": 332.523,
+     "t1": 332.914
+    },
+    {
+     "w": "a",
+     "t0": 332.945,
+     "t1": 333.023
+    },
+    {
+     "w": "bike",
+     "t0": 333.039,
+     "t1": 333.554
+    }
+   ],
+   "t0": 329.963,
+   "t1": 333.606
+  },
+  {
+   "i": 127,
+   "sec": "03-bike",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 334.306,
+   "t1": 336.806
+  },
+  {
+   "i": 128,
+   "sec": "03-bike",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；第 2 輪",
+   "text": "Ride a bike.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Ride",
+     "t0": 337.139,
+     "t1": 337.53
+    },
+    {
+     "w": "a",
+     "t0": 337.561,
+     "t1": 337.639
+    },
+    {
+     "w": "bike",
+     "t0": 337.655,
+     "t1": 338.17
+    }
+   ],
+   "t0": 337.256,
+   "t1": 338.243
+  },
+  {
+   "i": 129,
+   "sec": "03-bike",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 338.943,
+   "t1": 341.443
+  },
+  {
+   "i": 130,
+   "sec": "03-bike",
+   "who": "nova",
+   "kind": "zh",
+   "vis": "phrase:bike；hi:ride-i_e:紫；hi:bike-i_e:紫；「騎腳踏車」",
+   "text": "ride a bike 就是「騎腳踏車」。i 加字尾不發音的 e，i 唸字母 I 的名字。",
+   "voices": [
+    "zh-TW-HsiaoChenNeural"
+   ],
+   "words": [
+    {
+     "w": "ride",
+     "t0": 341.787,
+     "t1": 342.115
+    },
+    {
+     "w": "a",
+     "t0": 342.115,
+     "t1": 342.193
+    },
+    {
+     "w": "bike",
+     "t0": 342.271,
+     "t1": 342.505
+    },
+    {
+     "w": "就是",
+     "t0": 342.552,
+     "t1": 343.052
+    },
+    {
+     "w": "騎",
+     "t0": 343.349,
+     "t1": 343.537
+    },
+    {
+     "w": "腳踏車",
+     "t0": 343.568,
+     "t1": 344.443
+    },
+    {
+     "w": "i",
+     "t0": 345.549,
+     "t1": 345.69
+    },
+    {
+     "w": "加字尾",
+     "t0": 345.752,
+     "t1": 346.424
+    },
+    {
+     "w": "不",
+     "t0": 346.471,
+     "t1": 346.596
+    },
+    {
+     "w": "發音的",
+     "t0": 346.612,
+     "t1": 347.237
+    },
+    {
+     "w": "e",
+     "t0": 347.315,
+     "t1": 347.534
+    },
+    {
+     "w": "i",
+     "t0": 347.893,
+     "t1": 348.034
+    },
+    {
+     "w": "唸",
+     "t0": 348.065,
+     "t1": 348.237
+    },
+    {
+     "w": "字母",
+     "t0": 348.315,
+     "t1": 348.705
+    },
+    {
+     "w": "I",
+     "t0": 348.721,
+     "t1": 348.83
+    },
+    {
+     "w": "的",
+     "t0": 348.846,
+     "t1": 348.971
+    },
+    {
+     "w": "名字",
+     "t0": 348.971,
+     "t1": 349.643
+    }
+   ],
+   "t0": 341.893,
+   "t1": 349.8
+  },
+  {
+   "i": 131,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；stu 的 u 亮",
+   "text": "Study English. Look at the U in stu.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Study",
+     "t0": 350.637,
+     "t1": 351.262
+    },
+    {
+     "w": "English",
+     "t0": 351.278,
+     "t1": 351.996
+    },
+    {
+     "w": "Look",
+     "t0": 352.462,
+     "t1": 352.775
+    },
+    {
+     "w": "at",
+     "t0": 352.79,
+     "t1": 352.868
+    },
+    {
+     "w": "the",
+     "t0": 352.884,
+     "t1": 352.962
+    },
+    {
+     "w": "U",
+     "t0": 352.978,
+     "t1": 353.103
+    },
+    {
+     "w": "in",
+     "t0": 353.118,
+     "t1": 353.259
+    },
+    {
+     "w": "stu",
+     "t0": 353.275,
+     "t1": 353.79
+    }
+   ],
+   "t0": 350.8,
+   "t1": 353.928
+  },
+  {
+   "i": 132,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；u 發音按鈕；示範",
+   "clip": "short-u-1",
+   "visemes": [
+    "M08_mid"
+   ],
+   "t0": 354.378,
+   "t1": 354.654,
+   "env": [
+    0.003,
+    1.0,
+    0.861,
+    0.339,
+    0.141,
+    0.042,
+    0.008,
+    0.003,
+    0.001
+   ]
+  },
+  {
+   "i": 133,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；u 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 354.957,
+     "t1": 355.535
+    },
+    {
+     "w": "after",
+     "t0": 355.55,
+     "t1": 355.91
+    },
+    {
+     "w": "me",
+     "t0": 355.925,
+     "t1": 356.222
+    }
+   ],
+   "t0": 355.104,
+   "t1": 356.373
+  },
+  {
+   "i": 134,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；u 發音按鈕；第 1 輪",
+   "clip": "short-u-1",
+   "visemes": [
+    "M08_mid"
+   ],
+   "t0": 356.823,
+   "t1": 357.1,
+   "env": [
+    0.003,
+    1.0,
+    0.861,
+    0.339,
+    0.141,
+    0.042,
+    0.008,
+    0.003,
+    0.001
+   ]
+  },
+  {
+   "i": 135,
+   "sec": "03-english",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；u 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 357.35,
+   "t1": 359.35
+  },
+  {
+   "i": 136,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；u 發音按鈕；第 2 輪",
+   "clip": "short-u-1",
+   "visemes": [
+    "M08_mid"
+   ],
+   "t0": 359.8,
+   "t1": 360.076,
+   "env": [
+    0.003,
+    1.0,
+    0.861,
+    0.339,
+    0.141,
+    0.042,
+    0.008,
+    0.003,
+    0.001
+   ]
+  },
+  {
+   "i": 137,
+   "sec": "03-english",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；u 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 360.326,
+   "t1": 362.326
+  },
+  {
+   "i": 138,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；ex:sun,bus",
+   "text": "Sun. Bus. Stu!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Sun.",
+     "t0": 362.606,
+     "t1": 363.215
+    },
+    {
+     "w": "Bus",
+     "t0": 363.231,
+     "t1": 363.809
+    },
+    {
+     "w": "Stuh",
+     "t0": 364.274,
+     "t1": 365.009
+    }
+   ],
+   "t0": 362.776,
+   "t1": 365.173
+  },
+  {
+   "i": 139,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；dy 的 y 亮",
+   "text": "Y at the end says E.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Y",
+     "t0": 365.462,
+     "t1": 365.837
+    },
+    {
+     "w": "at",
+     "t0": 365.852,
+     "t1": 365.946
+    },
+    {
+     "w": "the",
+     "t0": 365.962,
+     "t1": 366.04
+    },
+    {
+     "w": "end",
+     "t0": 366.055,
+     "t1": 366.383
+    },
+    {
+     "w": "says",
+     "t0": 366.399,
+     "t1": 366.712
+    },
+    {
+     "w": "E",
+     "t0": 366.852,
+     "t1": 367.196
+    }
+   ],
+   "t0": 365.623,
+   "t1": 367.364
+  },
+  {
+   "i": 140,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；y 發音按鈕；示範",
+   "clip": "Close_front_unrounded_vowel",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 367.814,
+   "t1": 368.415,
+   "env": [
+    0.266,
+    0.706,
+    0.794,
+    0.73,
+    0.525,
+    0.599,
+    0.835,
+    0.792,
+    0.957,
+    1.0,
+    0.637,
+    0.648,
+    0.596,
+    0.485,
+    0.377,
+    0.223,
+    0.102,
+    0.026,
+    0.001
+   ]
+  },
+  {
+   "i": 141,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；y 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 368.718,
+     "t1": 369.296
+    },
+    {
+     "w": "after",
+     "t0": 369.312,
+     "t1": 369.671
+    },
+    {
+     "w": "me",
+     "t0": 369.687,
+     "t1": 369.983
+    }
+   ],
+   "t0": 368.865,
+   "t1": 370.135
+  },
+  {
+   "i": 142,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；y 發音按鈕；第 1 輪",
+   "clip": "Close_front_unrounded_vowel",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 370.585,
+   "t1": 371.186,
+   "env": [
+    0.266,
+    0.706,
+    0.794,
+    0.73,
+    0.525,
+    0.599,
+    0.835,
+    0.792,
+    0.957,
+    1.0,
+    0.637,
+    0.648,
+    0.596,
+    0.485,
+    0.377,
+    0.223,
+    0.102,
+    0.026,
+    0.001
+   ]
+  },
+  {
+   "i": 143,
+   "sec": "03-english",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；y 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 371.436,
+   "t1": 373.436
+  },
+  {
+   "i": 144,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；y 發音按鈕；第 2 輪",
+   "clip": "Close_front_unrounded_vowel",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 373.886,
+   "t1": 374.487,
+   "env": [
+    0.266,
+    0.706,
+    0.794,
+    0.73,
+    0.525,
+    0.599,
+    0.835,
+    0.792,
+    0.957,
+    1.0,
+    0.637,
+    0.648,
+    0.596,
+    0.485,
+    0.377,
+    0.223,
+    0.102,
+    0.026,
+    0.001
+   ]
+  },
+  {
+   "i": 145,
+   "sec": "03-english",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；y 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 374.737,
+   "t1": 376.737
+  },
+  {
+   "i": 146,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；ex:happy,baby",
+   "text": "Happy. Baby. Study!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Happy",
+     "t0": 377.014,
+     "t1": 377.733
+    },
+    {
+     "w": "Baby",
+     "t0": 378.198,
+     "t1": 378.855
+    },
+    {
+     "w": "Study",
+     "t0": 379.308,
+     "t1": 380.089
+    }
+   ],
+   "t0": 377.187,
+   "t1": 380.26
+  },
+  {
+   "i": 147,
+   "sec": "03-english",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；En 的 E 亮",
+   "text": "In English, the big E sounds like a short I!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "In",
+     "t0": 380.597,
+     "t1": 380.847
+    },
+    {
+     "w": "English",
+     "t0": 380.862,
+     "t1": 381.378
+    },
+    {
+     "w": "the",
+     "t0": 381.597,
+     "t1": 381.737
+    },
+    {
+     "w": "big",
+     "t0": 381.769,
+     "t1": 382.05
+    },
+    {
+     "w": "E",
+     "t0": 382.081,
+     "t1": 382.175
+    },
+    {
+     "w": "sounds",
+     "t0": 382.206,
+     "t1": 382.659
+    },
+    {
+     "w": "like",
+     "t0": 382.69,
+     "t1": 382.894
+    },
+    {
+     "w": "a",
+     "t0": 382.909,
+     "t1": 382.972
+    },
+    {
+     "w": "short",
+     "t0": 382.987,
+     "t1": 383.378
+    },
+    {
+     "w": "I",
+     "t0": 383.409,
+     "t1": 383.737
+    }
+   ],
+   "t0": 380.71,
+   "t1": 383.856
+  },
+  {
+   "i": 148,
+   "sec": "03-english",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；學過的音",
+   "clip": "short-i-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 384.306,
+   "t1": 384.574,
+   "env": [
+    0.005,
+    0.849,
+    1.0,
+    0.605,
+    0.165,
+    0.042,
+    0.006,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "i": 149,
+   "sec": "03-english",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 384.824,
+   "t1": 386.824
+  },
+  {
+   "i": 150,
+   "sec": "03-english",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；lish 的 i 亮",
+   "text": "And the I in lish.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "And",
+     "t0": 387.163,
+     "t1": 387.381
+    },
+    {
+     "w": "the",
+     "t0": 387.413,
+     "t1": 387.553
+    },
+    {
+     "w": "I",
+     "t0": 387.585,
+     "t1": 387.835
+    },
+    {
+     "w": "in",
+     "t0": 387.85,
+     "t1": 388.022
+    },
+    {
+     "w": "lish",
+     "t0": 388.053,
+     "t1": 388.631
+    }
+   ],
+   "t0": 387.274,
+   "t1": 388.705
+  },
+  {
+   "i": 151,
+   "sec": "03-english",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；學過的音",
+   "clip": "short-i-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 389.155,
+   "t1": 389.423,
+   "env": [
+    0.005,
+    0.849,
+    1.0,
+    0.605,
+    0.165,
+    0.042,
+    0.006,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "i": 152,
+   "sec": "03-english",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 389.673,
+   "t1": 391.673
+  },
+  {
+   "i": 153,
+   "sec": "03-english",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；分開再合起",
+   "text": "Eng... lish. English!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Ing",
+     "t0": 392.018,
+     "t1": 393.002
+    },
+    {
+     "w": "glish",
+     "t0": 393.205,
+     "t1": 393.783
+    },
+    {
+     "w": "English",
+     "t0": 394.905,
+     "t1": 395.733
+    }
+   ],
+   "t0": 392.123,
+   "t1": 395.794
+  },
+  {
+   "i": 154,
+   "sec": "03-english",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；第 1 輪",
+   "text": "Repeat after me. Study English.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 396.135,
+     "t1": 396.791
+    },
+    {
+     "w": "after",
+     "t0": 396.822,
+     "t1": 397.275
+    },
+    {
+     "w": "me",
+     "t0": 397.291,
+     "t1": 397.713
+    },
+    {
+     "w": "Study",
+     "t0": 398.803,
+     "t1": 399.475
+    },
+    {
+     "w": "English",
+     "t0": 399.491,
+     "t1": 400.225
+    }
+   ],
+   "t0": 396.244,
+   "t1": 400.305
+  },
+  {
+   "i": 155,
+   "sec": "03-english",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 401.005,
+   "t1": 403.505
+  },
+  {
+   "i": 156,
+   "sec": "03-english",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；第 2 輪",
+   "text": "Study English.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Study",
+     "t0": 403.834,
+     "t1": 404.505
+    },
+    {
+     "w": "English",
+     "t0": 404.521,
+     "t1": 405.255
+    }
+   ],
+   "t0": 403.955,
+   "t1": 405.356
+  },
+  {
+   "i": 157,
+   "sec": "03-english",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 406.056,
+   "t1": 408.556
+  },
+  {
+   "i": 158,
+   "sec": "03-english",
+   "who": "nova",
+   "kind": "zh",
+   "vis": "phrase:english；hi:stu-u:橘；hi:dy-y:紫；hi:En-E:橘；hi:lish-i:橘；「讀英文」；E 大寫閃一下",
+   "text": "study English 就是「讀英文」。English 的 E 要大寫，唸起來像短 i。",
+   "voices": [
+    "zh-TW-HsiaoChenNeural"
+   ],
+   "words": [
+    {
+     "w": "study",
+     "t0": 408.9,
+     "t1": 409.368
+    },
+    {
+     "w": "English",
+     "t0": 409.431,
+     "t1": 409.884
+    },
+    {
+     "w": "就是",
+     "t0": 409.931,
+     "t1": 410.415
+    },
+    {
+     "w": "讀",
+     "t0": 410.759,
+     "t1": 410.9
+    },
+    {
+     "w": "英文",
+     "t0": 410.946,
+     "t1": 411.446
+    },
+    {
+     "w": "English",
+     "t0": 412.615,
+     "t1": 413.053
+    },
+    {
+     "w": "的",
+     "t0": 413.068,
+     "t1": 413.24
+    },
+    {
+     "w": "E",
+     "t0": 413.256,
+     "t1": 413.303
+    },
+    {
+     "w": "要",
+     "t0": 413.334,
+     "t1": 413.537
+    },
+    {
+     "w": "大寫",
+     "t0": 413.553,
+     "t1": 414.209
+    },
+    {
+     "w": "唸",
+     "t0": 414.553,
+     "t1": 414.725
+    },
+    {
+     "w": "起來",
+     "t0": 414.787,
+     "t1": 415.193
+    },
+    {
+     "w": "像",
+     "t0": 415.209,
+     "t1": 415.412
+    },
+    {
+     "w": "短",
+     "t0": 415.49,
+     "t1": 415.678
+    },
+    {
+     "w": "i",
+     "t0": 415.756,
+     "t1": 415.975
+    }
+   ],
+   "t0": 409.006,
+   "t1": 416.11
+  },
+  {
+   "i": 159,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；ur 亮",
+   "text": "Surf the Internet. Look at U and R in surf.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Surf",
+     "t0": 416.994,
+     "t1": 417.541
+    },
+    {
+     "w": "the",
+     "t0": 417.572,
+     "t1": 417.712
+    },
+    {
+     "w": "Internet",
+     "t0": 417.728,
+     "t1": 418.509
+    },
+    {
+     "w": "Look",
+     "t0": 419.6,
+     "t1": 419.959
+    },
+    {
+     "w": "at",
+     "t0": 419.991,
+     "t1": 420.131
+    },
+    {
+     "w": "U",
+     "t0": 420.162,
+     "t1": 420.381
+    },
+    {
+     "w": "and",
+     "t0": 420.397,
+     "t1": 420.553
+    },
+    {
+     "w": "R",
+     "t0": 420.584,
+     "t1": 420.756
+    },
+    {
+     "w": "in",
+     "t0": 420.772,
+     "t1": 420.912
+    },
+    {
+     "w": "surf",
+     "t0": 420.944,
+     "t1": 421.569
+    }
+   ],
+   "t0": 417.11,
+   "t1": 421.625
+  },
+  {
+   "i": 160,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；ur 發音按鈕；示範",
+   "clip": "ref-er-1",
+   "visemes": [
+    "M08_mid"
+   ],
+   "t0": 422.075,
+   "t1": 422.554,
+   "env": [
+    0.001,
+    0.746,
+    0.918,
+    1.0,
+    0.784,
+    0.669,
+    0.592,
+    0.489,
+    0.38,
+    0.169,
+    0.075,
+    0.042,
+    0.029,
+    0.02,
+    0.008
+   ]
+  },
+  {
+   "i": 161,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；ur 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 422.895,
+     "t1": 423.551
+    },
+    {
+     "w": "after",
+     "t0": 423.582,
+     "t1": 424.035
+    },
+    {
+     "w": "me",
+     "t0": 424.051,
+     "t1": 424.473
+    }
+   ],
+   "t0": 423.004,
+   "t1": 424.554
+  },
+  {
+   "i": 162,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；ur 發音按鈕；第 1 輪",
+   "clip": "ref-er-1",
+   "visemes": [
+    "M08_mid"
+   ],
+   "t0": 425.004,
+   "t1": 425.482,
+   "env": [
+    0.001,
+    0.746,
+    0.918,
+    1.0,
+    0.784,
+    0.669,
+    0.592,
+    0.489,
+    0.38,
+    0.169,
+    0.075,
+    0.042,
+    0.029,
+    0.02,
+    0.008
+   ]
+  },
+  {
+   "i": 163,
+   "sec": "03-internet",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；ur 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 425.732,
+   "t1": 427.732
+  },
+  {
+   "i": 164,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；ur 發音按鈕；第 2 輪",
+   "clip": "ref-er-1",
+   "visemes": [
+    "M08_mid"
+   ],
+   "t0": 428.182,
+   "t1": 428.66,
+   "env": [
+    0.001,
+    0.746,
+    0.918,
+    1.0,
+    0.784,
+    0.669,
+    0.592,
+    0.489,
+    0.38,
+    0.169,
+    0.075,
+    0.042,
+    0.029,
+    0.02,
+    0.008
+   ]
+  },
+  {
+   "i": 165,
+   "sec": "03-internet",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；ur 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 428.91,
+   "t1": 430.91
+  },
+  {
+   "i": 166,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；ex:turn,nurse",
+   "text": "Turn. Nurse. Surf!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Turn",
+     "t0": 431.252,
+     "t1": 431.94
+    },
+    {
+     "w": "Nurse",
+     "t0": 433.015,
+     "t1": 433.859
+    },
+    {
+     "w": "Surf",
+     "t0": 434.952,
+     "t1": 435.827
+    }
+   ],
+   "t0": 431.36,
+   "t1": 435.867
+  },
+  {
+   "i": 167,
+   "sec": "03-internet",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；the 的 e 亮",
+   "text": "The comes before Internet. Here, the E says E.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "The",
+     "t0": 436.159,
+     "t1": 436.346
+    },
+    {
+     "w": "comes",
+     "t0": 436.362,
+     "t1": 436.815
+    },
+    {
+     "w": "before",
+     "t0": 436.831,
+     "t1": 437.237
+    },
+    {
+     "w": "Internet",
+     "t0": 437.252,
+     "t1": 437.862
+    },
+    {
+     "w": "Here",
+     "t0": 438.327,
+     "t1": 438.937
+    },
+    {
+     "w": "the",
+     "t0": 439.296,
+     "t1": 439.39
+    },
+    {
+     "w": "E",
+     "t0": 439.437,
+     "t1": 439.577
+    },
+    {
+     "w": "says",
+     "t0": 439.593,
+     "t1": 439.984
+    },
+    {
+     "w": "E",
+     "t0": 440.156,
+     "t1": 440.515
+    }
+   ],
+   "t0": 436.317,
+   "t1": 440.653
+  },
+  {
+   "i": 168,
+   "sec": "03-internet",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；學過的音",
+   "clip": "Close_front_unrounded_vowel",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 441.103,
+   "t1": 441.704,
+   "env": [
+    0.266,
+    0.706,
+    0.794,
+    0.73,
+    0.525,
+    0.599,
+    0.835,
+    0.792,
+    0.957,
+    1.0,
+    0.637,
+    0.648,
+    0.596,
+    0.485,
+    0.377,
+    0.223,
+    0.102,
+    0.026,
+    0.001
+   ]
+  },
+  {
+   "i": 169,
+   "sec": "03-internet",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 441.954,
+   "t1": 443.954
+  },
+  {
+   "i": 170,
+   "sec": "03-internet",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；In 的 I 亮",
+   "text": "The I in In.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "The",
+     "t0": 444.234,
+     "t1": 444.468
+    },
+    {
+     "w": "I",
+     "t0": 444.484,
+     "t1": 444.625
+    },
+    {
+     "w": "in",
+     "t0": 444.64,
+     "t1": 444.75
+    },
+    {
+     "w": "In",
+     "t0": 444.765,
+     "t1": 445.125
+    }
+   ],
+   "t0": 444.404,
+   "t1": 445.272
+  },
+  {
+   "i": 171,
+   "sec": "03-internet",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；學過的音",
+   "clip": "short-i-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 445.722,
+   "t1": 445.989,
+   "env": [
+    0.005,
+    0.849,
+    1.0,
+    0.605,
+    0.165,
+    0.042,
+    0.006,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "i": 172,
+   "sec": "03-internet",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 446.239,
+   "t1": 448.239
+  },
+  {
+   "i": 173,
+   "sec": "03-internet",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；ter 的 er 亮",
+   "text": "E and R in ter. Same as U, R!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "E",
+     "t0": 448.532,
+     "t1": 448.891
+    },
+    {
+     "w": "and",
+     "t0": 448.954,
+     "t1": 449.141
+    },
+    {
+     "w": "R",
+     "t0": 449.172,
+     "t1": 449.297
+    },
+    {
+     "w": "in",
+     "t0": 449.313,
+     "t1": 449.438
+    },
+    {
+     "w": "ter.",
+     "t0": 449.454,
+     "t1": 449.61
+    },
+    {
+     "w": "Same",
+     "t0": 449.625,
+     "t1": 449.922
+    },
+    {
+     "w": "as",
+     "t0": 449.938,
+     "t1": 450.094
+    },
+    {
+     "w": "U",
+     "t0": 450.11,
+     "t1": 450.313
+    },
+    {
+     "w": "R",
+     "t0": 450.344,
+     "t1": 450.86
+    }
+   ],
+   "t0": 448.689,
+   "t1": 451.002
+  },
+  {
+   "i": 174,
+   "sec": "03-internet",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；學過的音",
+   "clip": "ref-er-1",
+   "visemes": [
+    "M08_mid"
+   ],
+   "t0": 451.452,
+   "t1": 451.93,
+   "env": [
+    0.001,
+    0.746,
+    0.918,
+    1.0,
+    0.784,
+    0.669,
+    0.592,
+    0.489,
+    0.38,
+    0.169,
+    0.075,
+    0.042,
+    0.029,
+    0.02,
+    0.008
+   ]
+  },
+  {
+   "i": 175,
+   "sec": "03-internet",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 452.18,
+   "t1": 454.18
+  },
+  {
+   "i": 176,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；net 的 e 亮",
+   "text": "And the E in net.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "And",
+     "t0": 454.535,
+     "t1": 454.785
+    },
+    {
+     "w": "the",
+     "t0": 454.816,
+     "t1": 454.957
+    },
+    {
+     "w": "E",
+     "t0": 454.988,
+     "t1": 455.379
+    },
+    {
+     "w": "in",
+     "t0": 455.394,
+     "t1": 455.597
+    },
+    {
+     "w": "net",
+     "t0": 455.629,
+     "t1": 456.144
+    }
+   ],
+   "t0": 454.63,
+   "t1": 456.215
+  },
+  {
+   "i": 177,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；e 發音按鈕；示範",
+   "clip": "short-e-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 456.665,
+   "t1": 456.961,
+   "env": [
+    0.001,
+    0.941,
+    1.0,
+    0.691,
+    0.294,
+    0.083,
+    0.032,
+    0.015,
+    0.003
+   ]
+  },
+  {
+   "i": 178,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；e 發音按鈕",
+   "text": "Repeat after me.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 457.302,
+     "t1": 457.958
+    },
+    {
+     "w": "after",
+     "t0": 457.989,
+     "t1": 458.442
+    },
+    {
+     "w": "me",
+     "t0": 458.458,
+     "t1": 458.88
+    }
+   ],
+   "t0": 457.411,
+   "t1": 458.961
+  },
+  {
+   "i": 179,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；e 發音按鈕；第 1 輪",
+   "clip": "short-e-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 459.411,
+   "t1": 459.707,
+   "env": [
+    0.001,
+    0.941,
+    1.0,
+    0.691,
+    0.294,
+    0.083,
+    0.032,
+    0.015,
+    0.003
+   ]
+  },
+  {
+   "i": 180,
+   "sec": "03-internet",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；e 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 459.957,
+   "t1": 461.957
+  },
+  {
+   "i": 181,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "sound",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；e 發音按鈕；第 2 輪",
+   "clip": "short-e-1",
+   "visemes": [
+    "M03_E"
+   ],
+   "t0": 462.407,
+   "t1": 462.703,
+   "env": [
+    0.001,
+    0.941,
+    1.0,
+    0.691,
+    0.294,
+    0.083,
+    0.032,
+    0.015,
+    0.003
+   ]
+  },
+  {
+   "i": 182,
+   "sec": "03-internet",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；e 發音按鈕；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 462.953,
+   "t1": 464.953
+  },
+  {
+   "i": 183,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；ex:red,bed",
+   "text": "Red. Bed. Net!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Red",
+     "t0": 465.281,
+     "t1": 465.938
+    },
+    {
+     "w": "Bed",
+     "t0": 467.013,
+     "t1": 467.638
+    },
+    {
+     "w": "Net",
+     "t0": 468.716,
+     "t1": 469.356
+    }
+   ],
+   "t0": 465.403,
+   "t1": 469.447
+  },
+  {
+   "i": 184,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；分開再合起",
+   "text": "In... ter... net. Internet!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "In",
+     "t0": 469.788,
+     "t1": 470.21
+    },
+    {
+     "w": "ter",
+     "t0": 470.476,
+     "t1": 471.007
+    },
+    {
+     "w": "net",
+     "t0": 472.113,
+     "t1": 472.785
+    },
+    {
+     "w": "Internet",
+     "t0": 473.879,
+     "t1": 474.863
+    }
+   ],
+   "t0": 469.897,
+   "t1": 474.938
+  },
+  {
+   "i": 185,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；第 1 輪",
+   "text": "Repeat after me. Surf the Internet.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 475.279,
+     "t1": 475.935
+    },
+    {
+     "w": "after",
+     "t0": 475.966,
+     "t1": 476.419
+    },
+    {
+     "w": "me",
+     "t0": 476.435,
+     "t1": 476.857
+    },
+    {
+     "w": "Surf",
+     "t0": 477.947,
+     "t1": 478.494
+    },
+    {
+     "w": "the",
+     "t0": 478.525,
+     "t1": 478.666
+    },
+    {
+     "w": "Internet",
+     "t0": 478.682,
+     "t1": 479.463
+    }
+   ],
+   "t0": 475.388,
+   "t1": 479.548
+  },
+  {
+   "i": 186,
+   "sec": "03-internet",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 480.248,
+   "t1": 482.748
+  },
+  {
+   "i": 187,
+   "sec": "03-internet",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；第 2 輪",
+   "text": "Surf the Internet.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Surf",
+     "t0": 483.082,
+     "t1": 483.629
+    },
+    {
+     "w": "the",
+     "t0": 483.66,
+     "t1": 483.801
+    },
+    {
+     "w": "Internet",
+     "t0": 483.816,
+     "t1": 484.598
+    }
+   ],
+   "t0": 483.198,
+   "t1": 484.694
+  },
+  {
+   "i": 188,
+   "sec": "03-internet",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 485.394,
+   "t1": 487.894
+  },
+  {
+   "i": 189,
+   "sec": "03-internet",
+   "who": "nova",
+   "kind": "zh",
+   "vis": "phrase:internet；hi:ur:藍；hi:the-e:紫；hi:In-I:橘；hi:ter-er:藍；hi:net-e:橘；「上網」",
+   "text": "surf the Internet 就是「上網」。ur 和 er 唸一樣；the 放在母音前面，常唸成 thee。Internet 的 I 要大寫。",
+   "voices": [
+    "zh-TW-HsiaoChenNeural"
+   ],
+   "words": [
+    {
+     "w": "surf",
+     "t0": 488.245,
+     "t1": 488.604
+    },
+    {
+     "w": "the",
+     "t0": 488.62,
+     "t1": 488.729
+    },
+    {
+     "w": "Internet",
+     "t0": 488.807,
+     "t1": 489.37
+    },
+    {
+     "w": "就是",
+     "t0": 489.432,
+     "t1": 489.901
+    },
+    {
+     "w": "上網",
+     "t0": 490.151,
+     "t1": 490.745
+    },
+    {
+     "w": "ur",
+     "t0": 491.82,
+     "t1": 491.991
+    },
+    {
+     "w": "和",
+     "t0": 492.07,
+     "t1": 492.273
+    },
+    {
+     "w": "er",
+     "t0": 492.32,
+     "t1": 492.585
+    },
+    {
+     "w": "唸",
+     "t0": 492.648,
+     "t1": 492.82
+    },
+    {
+     "w": "一樣",
+     "t0": 492.82,
+     "t1": 493.413
+    },
+    {
+     "w": "the",
+     "t0": 493.71,
+     "t1": 493.835
+    },
+    {
+     "w": "放在",
+     "t0": 493.851,
+     "t1": 494.288
+    },
+    {
+     "w": "母音",
+     "t0": 494.304,
+     "t1": 494.632
+    },
+    {
+     "w": "前面",
+     "t0": 494.71,
+     "t1": 495.366
+    },
+    {
+     "w": "常",
+     "t0": 495.757,
+     "t1": 496.007
+    },
+    {
+     "w": "唸成",
+     "t0": 496.023,
+     "t1": 496.46
+    },
+    {
+     "w": "thee",
+     "t0": 496.538,
+     "t1": 496.726
+    },
+    {
+     "w": "Internet",
+     "t0": 497.866,
+     "t1": 498.382
+    },
+    {
+     "w": "的",
+     "t0": 498.413,
+     "t1": 498.554
+    },
+    {
+     "w": "I",
+     "t0": 498.57,
+     "t1": 498.663
+    },
+    {
+     "w": "要",
+     "t0": 498.679,
+     "t1": 498.866
+    },
+    {
+     "w": "大寫",
+     "t0": 498.898,
+     "t1": 499.46
+    }
+   ],
+   "t0": 488.344,
+   "t1": 499.63
+  },
+  {
+   "i": 190,
+   "sec": "03-tv",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:tv；hi:watch-a:綠；a 亮；jog 小卡",
+   "text": "Watch TV. In watch, the A sounds like the O in jog!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Watch",
+     "t0": 500.473,
+     "t1": 500.942
+    },
+    {
+     "w": "TV",
+     "t0": 500.957,
+     "t1": 501.598
+    },
+    {
+     "w": "In",
+     "t0": 502.064,
+     "t1": 502.361
+    },
+    {
+     "w": "watch",
+     "t0": 502.376,
+     "t1": 502.986
+    },
+    {
+     "w": "the",
+     "t0": 503.189,
+     "t1": 503.329
+    },
+    {
+     "w": "A",
+     "t0": 503.47,
+     "t1": 503.657
+    },
+    {
+     "w": "sounds",
+     "t0": 503.673,
+     "t1": 504.079
+    },
+    {
+     "w": "like",
+     "t0": 504.095,
+     "t1": 504.314
+    },
+    {
+     "w": "the",
+     "t0": 504.329,
+     "t1": 504.486
+    },
+    {
+     "w": "O",
+     "t0": 504.564,
+     "t1": 504.814
+    },
+    {
+     "w": "in",
+     "t0": 504.829,
+     "t1": 504.986
+    },
+    {
+     "w": "jog",
+     "t0": 505.001,
+     "t1": 505.595
+    }
+   ],
+   "t0": 500.63,
+   "t1": 505.733
+  },
+  {
+   "i": 191,
+   "sec": "03-tv",
+   "who": "nova",
+   "kind": "sound",
+   "vis": "phrase:tv；hi:watch-a:綠；學過的音",
+   "clip": "short-o-1",
+   "visemes": [
+    "M02_A"
+   ],
+   "t0": 506.183,
+   "t1": 506.512,
+   "env": [
+    0.002,
+    1.0,
+    0.946,
+    0.65,
+    0.228,
+    0.136,
+    0.073,
+    0.027,
+    0.016,
+    0.004
+   ]
+  },
+  {
+   "i": 192,
+   "sec": "03-tv",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:tv；hi:watch-a:綠；Your turn! 換你唸！",
+   "sec_len": 2.0,
+   "t0": 506.762,
+   "t1": 508.762
+  },
+  {
+   "i": 193,
+   "sec": "03-tv",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:tv；hi:watch-a:綠；TV 兩個大寫字母分開亮",
+   "text": "Watch. T, V. Watch TV!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Watch",
+     "t0": 509.046,
+     "t1": 509.889
+    },
+    {
+     "w": "T",
+     "t0": 510.355,
+     "t1": 510.777
+    },
+    {
+     "w": "V",
+     "t0": 510.808,
+     "t1": 511.199
+    },
+    {
+     "w": "Watch",
+     "t0": 511.449,
+     "t1": 511.792
+    },
+    {
+     "w": "TV",
+     "t0": 511.808,
+     "t1": 512.464
+    }
+   ],
+   "t0": 509.212,
+   "t1": 512.61
+  },
+  {
+   "i": 194,
+   "sec": "03-tv",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:tv；hi:watch-a:綠；第 1 輪",
+   "text": "Repeat after me. Watch TV.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 512.912,
+     "t1": 513.49
+    },
+    {
+     "w": "after",
+     "t0": 513.506,
+     "t1": 513.865
+    },
+    {
+     "w": "me",
+     "t0": 513.881,
+     "t1": 514.178
+    },
+    {
+     "w": "Watch",
+     "t0": 514.643,
+     "t1": 515.112
+    },
+    {
+     "w": "TV",
+     "t0": 515.128,
+     "t1": 515.768
+    }
+   ],
+   "t0": 513.06,
+   "t1": 515.927
+  },
+  {
+   "i": 195,
+   "sec": "03-tv",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:tv；hi:watch-a:綠；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 516.627,
+   "t1": 519.127
+  },
+  {
+   "i": 196,
+   "sec": "03-tv",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:tv；hi:watch-a:綠；第 2 輪",
+   "text": "Watch TV.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Watch",
+     "t0": 519.42,
+     "t1": 519.889
+    },
+    {
+     "w": "TV",
+     "t0": 519.905,
+     "t1": 520.545
+    }
+   ],
+   "t0": 519.577,
+   "t1": 520.714
+  },
+  {
+   "i": 197,
+   "sec": "03-tv",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:tv；hi:watch-a:綠；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 521.414,
+   "t1": 523.914
+  },
+  {
+   "i": 198,
+   "sec": "03-tv",
+   "who": "cosmo",
+   "kind": "zh",
+   "vis": "phrase:tv；hi:watch-a:綠；「看電視」",
+   "text": "watch TV 就是「看電視」。TV 兩個字母都要大寫，一個一個唸。",
+   "voices": [
+    "gemini:Charon"
+   ],
+   "words": [
+    {
+     "w": "・",
+     "t0": 524.364,
+     "t1": 524.664
+    },
+    {
+     "w": "・",
+     "t0": 524.844,
+     "t1": 525.204
+    },
+    {
+     "w": "・",
+     "t0": 525.544,
+     "t1": 526.464
+    },
+    {
+     "w": "・",
+     "t0": 527.264,
+     "t1": 528.764
+    },
+    {
+     "w": "・",
+     "t0": 529.504,
+     "t1": 530.124
+    },
+    {
+     "w": "・",
+     "t0": 530.544,
+     "t1": 530.724
+    }
+   ],
+   "t0": 524.364,
+   "t1": 530.706
+  },
+  {
+   "i": 199,
+   "sec": "03-more",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:camping；phrase:games；phrase:recorder；補充",
+   "text": "Here are three more!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Here",
+     "t0": 531.563,
+     "t1": 531.907
+    },
+    {
+     "w": "are",
+     "t0": 531.938,
+     "t1": 532.063
+    },
+    {
+     "w": "three",
+     "t0": 532.095,
+     "t1": 532.407
+    },
+    {
+     "w": "more",
+     "t0": 532.423,
+     "t1": 533.001
+    }
+   ],
+   "t0": 531.706,
+   "t1": 533.048
+  },
+  {
+   "i": 200,
+   "sec": "03-more",
+   "who": "cosmo",
+   "kind": "zh",
+   "vis": "phrase:camping；phrase:games；phrase:recorder",
+   "text": "再加三個課本以外的活動，聽一聽、跟著唸。",
+   "voices": [
+    "gemini:Charon"
+   ],
+   "words": [
+    {
+     "w": "・",
+     "t0": 533.498,
+     "t1": 535.338
+    },
+    {
+     "w": "・",
+     "t0": 535.478,
+     "t1": 535.758
+    },
+    {
+     "w": "・",
+     "t0": 536.818,
+     "t1": 537.058
+    },
+    {
+     "w": "・",
+     "t0": 537.178,
+     "t1": 537.498
+    },
+    {
+     "w": "・",
+     "t0": 537.938,
+     "t1": 538.378
+    },
+    {
+     "w": "・",
+     "t0": 538.738,
+     "t1": 538.918
+    }
+   ],
+   "t0": 533.498,
+   "t1": 538.909
+  },
+  {
+   "i": 201,
+   "sec": "03-camping",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:camping",
+   "text": "Go camping.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Go",
+     "t0": 539.804,
+     "t1": 540.132
+    },
+    {
+     "w": "camping",
+     "t0": 540.148,
+     "t1": 540.882
+    }
+   ],
+   "t0": 539.909,
+   "t1": 541.012
+  },
+  {
+   "i": 202,
+   "sec": "03-camping",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:camping；第 1 輪",
+   "text": "Repeat after me. Go camping.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 541.353,
+     "t1": 542.009
+    },
+    {
+     "w": "after",
+     "t0": 542.041,
+     "t1": 542.494
+    },
+    {
+     "w": "me",
+     "t0": 542.509,
+     "t1": 542.931
+    },
+    {
+     "w": "Go",
+     "t0": 544.022,
+     "t1": 544.35
+    },
+    {
+     "w": "camping",
+     "t0": 544.366,
+     "t1": 545.1
+    }
+   ],
+   "t0": 541.462,
+   "t1": 545.217
+  },
+  {
+   "i": 203,
+   "sec": "03-camping",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:camping；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 545.917,
+   "t1": 548.417
+  },
+  {
+   "i": 204,
+   "sec": "03-camping",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:camping；第 2 輪",
+   "text": "Go camping.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Go",
+     "t0": 548.762,
+     "t1": 549.09
+    },
+    {
+     "w": "camping",
+     "t0": 549.106,
+     "t1": 549.84
+    }
+   ],
+   "t0": 548.867,
+   "t1": 549.97
+  },
+  {
+   "i": 205,
+   "sec": "03-camping",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:camping；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 550.67,
+   "t1": 553.17
+  },
+  {
+   "i": 206,
+   "sec": "03-camping",
+   "who": "nova",
+   "kind": "zh",
+   "vis": "phrase:camping；「去露營」",
+   "text": "go camping 就是「去露營」。",
+   "voices": [
+    "zh-TW-HsiaoChenNeural"
+   ],
+   "words": [
+    {
+     "w": "go",
+     "t0": 553.515,
+     "t1": 553.672
+    },
+    {
+     "w": "camping",
+     "t0": 553.75,
+     "t1": 554.187
+    },
+    {
+     "w": "就是",
+     "t0": 554.265,
+     "t1": 554.75
+    },
+    {
+     "w": "去",
+     "t0": 555.047,
+     "t1": 555.25
+    },
+    {
+     "w": "露營",
+     "t0": 555.328,
+     "t1": 555.859
+    }
+   ],
+   "t0": 553.62,
+   "t1": 556.16
+  },
+  {
+   "i": 207,
+   "sec": "03-games",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:games",
+   "text": "Play online games.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Play",
+     "t0": 556.995,
+     "t1": 557.386
+    },
+    {
+     "w": "online",
+     "t0": 557.401,
+     "t1": 557.854
+    },
+    {
+     "w": "games",
+     "t0": 557.87,
+     "t1": 558.558
+    }
+   ],
+   "t0": 557.16,
+   "t1": 558.675
+  },
+  {
+   "i": 208,
+   "sec": "03-games",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:games；第 1 輪",
+   "text": "Repeat after me. Play online games.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 558.977,
+     "t1": 559.556
+    },
+    {
+     "w": "after",
+     "t0": 559.571,
+     "t1": 559.931
+    },
+    {
+     "w": "me",
+     "t0": 559.946,
+     "t1": 560.243
+    },
+    {
+     "w": "Play",
+     "t0": 560.709,
+     "t1": 561.099
+    },
+    {
+     "w": "online",
+     "t0": 561.115,
+     "t1": 561.568
+    },
+    {
+     "w": "games",
+     "t0": 561.584,
+     "t1": 562.271
+    }
+   ],
+   "t0": 559.125,
+   "t1": 562.361
+  },
+  {
+   "i": 209,
+   "sec": "03-games",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:games；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 563.061,
+   "t1": 565.561
+  },
+  {
+   "i": 210,
+   "sec": "03-games",
+   "who": "nova",
+   "kind": "say",
+   "vis": "phrase:games；第 2 輪",
+   "text": "Play online games.",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Play",
+     "t0": 565.845,
+     "t1": 566.236
+    },
+    {
+     "w": "online",
+     "t0": 566.252,
+     "t1": 566.705
+    },
+    {
+     "w": "games",
+     "t0": 566.72,
+     "t1": 567.408
+    }
+   ],
+   "t0": 566.011,
+   "t1": 567.525
+  },
+  {
+   "i": 211,
+   "sec": "03-games",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:games；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 568.225,
+   "t1": 570.725
+  },
+  {
+   "i": 212,
+   "sec": "03-games",
+   "who": "cosmo",
+   "kind": "zh",
+   "vis": "phrase:games；「玩線上遊戲」",
+   "text": "play online games 就是「玩線上遊戲」。",
+   "voices": [
+    "gemini:Charon"
+   ],
+   "words": [
+    {
+     "w": "・",
+     "t0": 571.175,
+     "t1": 572.395
+    },
+    {
+     "w": "・",
+     "t0": 572.915,
+     "t1": 573.195
+    },
+    {
+     "w": "・",
+     "t0": 573.415,
+     "t1": 574.755
+    },
+    {
+     "w": "・",
+     "t0": 575.215,
+     "t1": 575.395
+    }
+   ],
+   "t0": 571.175,
+   "t1": 575.377
+  },
+  {
+   "i": 213,
+   "sec": "03-recorder",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:recorder",
+   "text": "Play the recorder.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Play",
+     "t0": 576.265,
+     "t1": 576.609
+    },
+    {
+     "w": "the",
+     "t0": 576.64,
+     "t1": 576.796
+    },
+    {
+     "w": "recorder",
+     "t0": 576.812,
+     "t1": 577.671
+    }
+   ],
+   "t0": 576.377,
+   "t1": 577.693
+  },
+  {
+   "i": 214,
+   "sec": "03-recorder",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:recorder；第 1 輪",
+   "text": "Repeat after me. Play the recorder.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Repeat",
+     "t0": 578.034,
+     "t1": 578.69
+    },
+    {
+     "w": "after",
+     "t0": 578.721,
+     "t1": 579.174
+    },
+    {
+     "w": "me",
+     "t0": 579.19,
+     "t1": 579.612
+    },
+    {
+     "w": "Play",
+     "t0": 580.702,
+     "t1": 581.046
+    },
+    {
+     "w": "the",
+     "t0": 581.077,
+     "t1": 581.234
+    },
+    {
+     "w": "recorder",
+     "t0": 581.249,
+     "t1": 582.109
+    }
+   ],
+   "t0": 578.143,
+   "t1": 582.118
+  },
+  {
+   "i": 215,
+   "sec": "03-recorder",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:recorder；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 582.818,
+   "t1": 585.318
+  },
+  {
+   "i": 216,
+   "sec": "03-recorder",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "phrase:recorder；第 2 輪",
+   "text": "Play the recorder.",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Play",
+     "t0": 585.656,
+     "t1": 586.0
+    },
+    {
+     "w": "the",
+     "t0": 586.031,
+     "t1": 586.187
+    },
+    {
+     "w": "recorder",
+     "t0": 586.203,
+     "t1": 587.062
+    }
+   ],
+   "t0": 585.768,
+   "t1": 587.084
+  },
+  {
+   "i": 217,
+   "sec": "03-recorder",
+   "who": "-",
+   "kind": "turn",
+   "vis": "phrase:recorder；Your turn! 換你唸！",
+   "sec_len": 2.5,
+   "t0": 587.784,
+   "t1": 590.284
+  },
+  {
+   "i": 218,
+   "sec": "03-recorder",
+   "who": "nova",
+   "kind": "zh",
+   "vis": "phrase:recorder；「吹直笛」",
+   "text": "play the recorder 就是「吹直笛」。",
+   "voices": [
+    "zh-TW-HsiaoChenNeural"
+   ],
+   "words": [
+    {
+     "w": "play",
+     "t0": 590.64,
+     "t1": 590.906
+    },
+    {
+     "w": "the",
+     "t0": 590.921,
+     "t1": 591.031
+    },
+    {
+     "w": "recorder",
+     "t0": 591.031,
+     "t1": 591.593
+    },
+    {
+     "w": "就是",
+     "t0": 591.656,
+     "t1": 592.171
+    },
+    {
+     "w": "吹",
+     "t0": 592.499,
+     "t1": 592.718
+    },
+    {
+     "w": "直",
+     "t0": 592.765,
+     "t1": 592.984
+    },
+    {
+     "w": "笛",
+     "t0": 592.999,
+     "t1": 593.406
+    }
+   ],
+   "t0": 590.734,
+   "t1": 593.578
+  },
+  {
+   "i": 219,
+   "sec": "04-review",
+   "who": "nova",
+   "kind": "say",
+   "vis": "all",
+   "text": "Let's say them all together!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Let's",
+     "t0": 594.425,
+     "t1": 594.753
+    },
+    {
+     "w": "say",
+     "t0": 594.769,
+     "t1": 594.925
+    },
+    {
+     "w": "them",
+     "t0": 594.94,
+     "t1": 595.128
+    },
+    {
+     "w": "all",
+     "t0": 595.237,
+     "t1": 595.44
+    },
+    {
+     "w": "together",
+     "t0": 595.456,
+     "t1": 596.097
+    }
+   ],
+   "t0": 594.578,
+   "t1": 596.222
+  },
+  {
+   "i": 220,
+   "sec": "04-review",
+   "who": "relay",
+   "kind": "say",
+   "vis": "all；接力，唸到誰亮誰",
+   "text": "Go jogging, listen to music, play baseball, play basketball, ride a bike, study English, surf the Internet, watch TV, go camping, play online games, play the recorder!",
+   "voices": [
+    "en-US-AvaNeural",
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Go jogging,",
+     "t0": 596.672,
+     "t1": 597.722,
+     "who": "nova"
+    },
+    {
+     "w": "listen to music,",
+     "t0": 598.022,
+     "t1": 599.319,
+     "who": "cosmo"
+    },
+    {
+     "w": "play baseball,",
+     "t0": 599.619,
+     "t1": 600.581,
+     "who": "nova"
+    },
+    {
+     "w": "play basketball,",
+     "t0": 600.881,
+     "t1": 602.139,
+     "who": "cosmo"
+    },
+    {
+     "w": "ride a bike,",
+     "t0": 602.439,
+     "t1": 603.519,
+     "who": "nova"
+    },
+    {
+     "w": "study English,",
+     "t0": 603.819,
+     "t1": 605.14,
+     "who": "cosmo"
+    },
+    {
+     "w": "surf the Internet,",
+     "t0": 605.44,
+     "t1": 606.639,
+     "who": "nova"
+    },
+    {
+     "w": "watch TV,",
+     "t0": 606.939,
+     "t1": 608.193,
+     "who": "cosmo"
+    },
+    {
+     "w": "go camping,",
+     "t0": 608.493,
+     "t1": 609.533,
+     "who": "nova"
+    },
+    {
+     "w": "play online games,",
+     "t0": 609.833,
+     "t1": 611.35,
+     "who": "cosmo"
+    },
+    {
+     "w": "play the recorder!",
+     "t0": 611.65,
+     "t1": 612.815,
+     "who": "nova"
+    }
+   ],
+   "t0": 596.672,
+   "t1": 612.815
+  },
+  {
+   "i": 221,
+   "sec": "05-end",
+   "who": "cosmo",
+   "kind": "zh",
+   "vis": "all",
+   "text": "今天學了 11 種休閒活動和它們的母音。下一支影片，我們要把它們放進句子裡。",
+   "voices": [
+    "gemini:Charon"
+   ],
+   "words": [
+    {
+     "w": "・",
+     "t0": 613.815,
+     "t1": 616.035
+    },
+    {
+     "w": "・",
+     "t0": 616.395,
+     "t1": 616.935
+    },
+    {
+     "w": "・",
+     "t0": 617.055,
+     "t1": 617.255
+    },
+    {
+     "w": "・",
+     "t0": 618.135,
+     "t1": 618.975
+    },
+    {
+     "w": "・",
+     "t0": 619.275,
+     "t1": 619.955
+    },
+    {
+     "w": "・",
+     "t0": 620.135,
+     "t1": 620.615
+    },
+    {
+     "w": "・",
+     "t0": 620.735,
+     "t1": 620.955
+    },
+    {
+     "w": "・",
+     "t0": 621.615,
+     "t1": 621.795
+    }
+   ],
+   "t0": 613.815,
+   "t1": 621.777
+  },
+  {
+   "i": 222,
+   "sec": "05-end",
+   "who": "cosmo",
+   "kind": "say",
+   "vis": "all",
+   "text": "Great job! See you next time!",
+   "voices": [
+    "en-US-GuyNeural"
+   ],
+   "words": [
+    {
+     "w": "Great",
+     "t0": 622.129,
+     "t1": 622.535
+    },
+    {
+     "w": "job",
+     "t0": 622.551,
+     "t1": 623.113
+    },
+    {
+     "w": "See",
+     "t0": 624.22,
+     "t1": 624.563
+    },
+    {
+     "w": "you",
+     "t0": 624.595,
+     "t1": 624.735
+    },
+    {
+     "w": "next",
+     "t0": 624.766,
+     "t1": 625.095
+    },
+    {
+     "w": "time",
+     "t0": 625.126,
+     "t1": 625.563
+    }
+   ],
+   "t0": 622.227,
+   "t1": 625.69
+  },
+  {
+   "i": 223,
+   "sec": "05-end",
+   "who": "nova",
+   "kind": "say",
+   "vis": "兩位老師揮手 P02",
+   "text": "Bye-bye, class!",
+   "voices": [
+    "en-US-AvaNeural"
+   ],
+   "words": [
+    {
+     "w": "Bye-bye",
+     "t0": 625.975,
+     "t1": 626.631
+    },
+    {
+     "w": "class",
+     "t0": 626.662,
+     "t1": 627.334
+    }
+   ],
+   "t0": 626.14,
+   "t1": 627.454
+  }
+ ]
+}

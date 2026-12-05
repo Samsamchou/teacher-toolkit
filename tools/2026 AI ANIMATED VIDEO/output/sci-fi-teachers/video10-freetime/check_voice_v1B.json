@@ -1,0 +1,554 @@
+[
+ {
+  "i": 0,
+  "t0": 0.8,
+  "who": "nova",
+  "text": "Hi, class! I'm Ms. Nova.",
+  "heard": "Hi, class. I'm Ms. Nova.",
+  "ok": true
+ },
+ {
+  "i": 1,
+  "t0": 3.908,
+  "who": "cosmo",
+  "text": "And I'm Mr. Cosmo! Do you remember the free time words?",
+  "heard": "And I'm Mr. Cosmo.  Do you remember the free time words?",
+  "ok": true
+ },
+ {
+  "i": 2,
+  "t0": 9.488,
+  "who": "nova",
+  "text": "Today, let's use them in a sentence!",
+  "heard": "Today, let's use them in a sentence.",
+  "ok": true
+ },
+ {
+  "i": 4,
+  "t0": 20.733,
+  "who": "cosmo",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 5,
+  "t0": 23.294,
+  "who": "nova",
+  "text": "I go jogging in my free time.",
+  "heard": "I go jogging in my free time.",
+  "ok": true
+ },
+ {
+  "i": 8,
+  "t0": 40.583,
+  "who": "cosmo",
+  "text": "Repeat after me. What do you do in your free time?",
+  "heard": "Repeat after me.  What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 10,
+  "t0": 49.503,
+  "who": "nova",
+  "text": "Repeat after me. I go jogging in my free time.",
+  "heard": "Repeat after me.  I go jogging in my free time.",
+  "ok": true
+ },
+ {
+  "i": 12,
+  "t0": 57.509,
+  "who": "nova",
+  "text": "Now, watch and guess. Then say the whole sentence!",
+  "heard": "Now watch and guess. Then say the whole sentence.",
+  "ok": true
+ },
+ {
+  "i": 15,
+  "t0": 83.774,
+  "who": "cosmo",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 17,
+  "t0": 90.036,
+  "who": "nova",
+  "text": "I go jogging in my free time.",
+  "heard": "I go jogging in my free time.",
+  "ok": true
+ },
+ {
+  "i": 19,
+  "t0": 103.048,
+  "who": "nova",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 21,
+  "t0": 108.808,
+  "who": "cosmo",
+  "text": "I listen to music in my free time.",
+  "heard": "I listen to music in my free time.",
+  "ok": true
+ },
+ {
+  "i": 23,
+  "t0": 122.198,
+  "who": "cosmo",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 25,
+  "t0": 128.459,
+  "who": "nova",
+  "text": "I play baseball in my free time.",
+  "heard": "I play baseball in my free time.",
+  "ok": true
+ },
+ {
+  "i": 27,
+  "t0": 141.601,
+  "who": "nova",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 29,
+  "t0": 147.362,
+  "who": "cosmo",
+  "text": "I play basketball in my free time.",
+  "heard": "I played basketball in my free time.",
+  "ok": false
+ },
+ {
+  "i": 31,
+  "t0": 161.672,
+  "who": "cosmo",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 33,
+  "t0": 167.933,
+  "who": "nova",
+  "text": "I ride a bike in my free time.",
+  "heard": "I ride a bike in my free time.",
+  "ok": true
+ },
+ {
+  "i": 35,
+  "t0": 180.925,
+  "who": "nova",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 37,
+  "t0": 186.685,
+  "who": "cosmo",
+  "text": "I study English in my free time.",
+  "heard": "I study English in my free time.",
+  "ok": true
+ },
+ {
+  "i": 39,
+  "t0": 200.018,
+  "who": "cosmo",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 41,
+  "t0": 206.279,
+  "who": "nova",
+  "text": "I surf the Internet in my free time.",
+  "heard": "I surf the internet in my free time.",
+  "ok": true
+ },
+ {
+  "i": 43,
+  "t0": 219.544,
+  "who": "nova",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 45,
+  "t0": 225.304,
+  "who": "cosmo",
+  "text": "I watch TV in my free time.",
+  "heard": "I watch TV in my free time.",
+  "ok": true
+ },
+ {
+  "i": 47,
+  "t0": 239.465,
+  "who": "nova",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 49,
+  "t0": 245.226,
+  "who": "cosmo",
+  "text": "I go camping in my free time.",
+  "heard": "I go camping in my free time.",
+  "ok": true
+ },
+ {
+  "i": 51,
+  "t0": 258.238,
+  "who": "cosmo",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 53,
+  "t0": 264.499,
+  "who": "nova",
+  "text": "I play online games in my free time.",
+  "heard": "I play online games in my free time.",
+  "ok": true
+ },
+ {
+  "i": 55,
+  "t0": 278.919,
+  "who": "nova",
+  "text": "What do you do in your free time?",
+  "heard": "What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 57,
+  "t0": 284.679,
+  "who": "cosmo",
+  "text": "I play the recorder in my free time.",
+  "heard": "I play the recorder in my free time.",
+  "ok": true
+ },
+ {
+  "i": 58,
+  "t0": 288.183,
+  "who": "cosmo",
+  "text": "Game time! Watch the mime. What does he do in his free time?",
+  "heard": "Game time.  Watch the mime.  What does he do in his free time?",
+  "ok": true
+ },
+ {
+  "i": 60,
+  "t0": 310.095,
+  "who": "cosmo",
+  "text": "Number one. Watch!",
+  "heard": "Number One  Watch",
+  "ok": true
+ },
+ {
+  "i": 62,
+  "t0": 319.914,
+  "who": "cosmo",
+  "text": "A, B, C, or D?",
+  "heard": "A, B, C, or D",
+  "ok": true
+ },
+ {
+  "i": 64,
+  "t0": 327.881,
+  "who": "nova",
+  "text": "A! Go jogging!",
+  "heard": "Aye, go jogging!",
+  "ok": false
+ },
+ {
+  "i": 65,
+  "t0": 330.28,
+  "who": "nova",
+  "text": "I go jogging in my free time.",
+  "heard": "I go jogging in my free time.",
+  "ok": true
+ },
+ {
+  "i": 66,
+  "t0": 332.842,
+  "who": "nova",
+  "text": "Repeat after me. I go jogging in my free time.",
+  "heard": "Repeat after me.  I go jogging in my free time.",
+  "ok": true
+ },
+ {
+  "i": 68,
+  "t0": 340.848,
+  "who": "nova",
+  "text": "Number two. Watch!",
+  "heard": "Number 2.  Watch.",
+  "ok": false
+ },
+ {
+  "i": 70,
+  "t0": 350.108,
+  "who": "nova",
+  "text": "A, B, C, or D?",
+  "heard": "A, B, C, or D?",
+  "ok": true
+ },
+ {
+  "i": 72,
+  "t0": 357.892,
+  "who": "cosmo",
+  "text": "B! Play baseball!",
+  "heard": "B. Play baseball.",
+  "ok": true
+ },
+ {
+  "i": 73,
+  "t0": 360.982,
+  "who": "cosmo",
+  "text": "I play baseball in my free time.",
+  "heard": "I play baseball in my free time.",
+  "ok": true
+ },
+ {
+  "i": 74,
+  "t0": 363.586,
+  "who": "cosmo",
+  "text": "Repeat after me. I play baseball in my free time.",
+  "heard": "Repeat after me.  I play baseball in my free time.",
+  "ok": true
+ },
+ {
+  "i": 76,
+  "t0": 372.575,
+  "who": "cosmo",
+  "text": "Number three. Watch!",
+  "heard": "Number 3  Watch",
+  "ok": false
+ },
+ {
+  "i": 78,
+  "t0": 382.521,
+  "who": "cosmo",
+  "text": "A, B, C, or D?",
+  "heard": "A, B, C, or D",
+  "ok": true
+ },
+ {
+  "i": 80,
+  "t0": 390.489,
+  "who": "nova",
+  "text": "C! Play basketball!",
+  "heard": "C. Play basketball.",
+  "ok": true
+ },
+ {
+  "i": 81,
+  "t0": 393.343,
+  "who": "nova",
+  "text": "I play basketball in my free time.",
+  "heard": "I play basketball in my free time.",
+  "ok": true
+ },
+ {
+  "i": 82,
+  "t0": 396.227,
+  "who": "nova",
+  "text": "Repeat after me. I play basketball in my free time.",
+  "heard": "Repeat after me.  I play basketball in my free time.",
+  "ok": true
+ },
+ {
+  "i": 84,
+  "t0": 404.557,
+  "who": "nova",
+  "text": "Number four. Watch!",
+  "heard": "Number 4  Watch",
+  "ok": false
+ },
+ {
+  "i": 86,
+  "t0": 413.912,
+  "who": "nova",
+  "text": "A, B, C, or D?",
+  "heard": "A, B, C, or D?",
+  "ok": true
+ },
+ {
+  "i": 88,
+  "t0": 421.696,
+  "who": "cosmo",
+  "text": "D! Ride a bike!",
+  "heard": "D. Ride a bike.",
+  "ok": true
+ },
+ {
+  "i": 89,
+  "t0": 424.867,
+  "who": "cosmo",
+  "text": "I ride a bike in my free time.",
+  "heard": "I ride a bike in my free time.",
+  "ok": true
+ },
+ {
+  "i": 90,
+  "t0": 427.475,
+  "who": "cosmo",
+  "text": "Repeat after me. I ride a bike in my free time.",
+  "heard": "Repeat after me.  I ride a bike in my free time.",
+  "ok": true
+ },
+ {
+  "i": 92,
+  "t0": 436.448,
+  "who": "cosmo",
+  "text": "Number five. Watch!",
+  "heard": "Number 5.  Watch!",
+  "ok": false
+ },
+ {
+  "i": 94,
+  "t0": 446.437,
+  "who": "cosmo",
+  "text": "A, B, C, or D?",
+  "heard": "A, B, C, or D",
+  "ok": true
+ },
+ {
+  "i": 96,
+  "t0": 454.404,
+  "who": "nova",
+  "text": "A! Go camping!",
+  "heard": "A. Go camping.",
+  "ok": true
+ },
+ {
+  "i": 97,
+  "t0": 456.776,
+  "who": "nova",
+  "text": "I go camping in my free time.",
+  "heard": "I go camping in my free time.",
+  "ok": true
+ },
+ {
+  "i": 98,
+  "t0": 459.209,
+  "who": "nova",
+  "text": "Repeat after me. I go camping in my free time.",
+  "heard": "Repeat after me. I go camping in my free time.",
+  "ok": true
+ },
+ {
+  "i": 100,
+  "t0": 467.117,
+  "who": "nova",
+  "text": "Number six. Watch!",
+  "heard": "Number 6.  Watch",
+  "ok": false
+ },
+ {
+  "i": 102,
+  "t0": 476.576,
+  "who": "nova",
+  "text": "A, B, C, or D?",
+  "heard": "A, B, C, or D?",
+  "ok": true
+ },
+ {
+  "i": 104,
+  "t0": 484.36,
+  "who": "cosmo",
+  "text": "B! Play the recorder!",
+  "heard": "B, play the recorder.",
+  "ok": true
+ },
+ {
+  "i": 105,
+  "t0": 487.698,
+  "who": "cosmo",
+  "text": "I play the recorder in my free time.",
+  "heard": "I play the recorder in my free time.",
+  "ok": true
+ },
+ {
+  "i": 106,
+  "t0": 490.652,
+  "who": "cosmo",
+  "text": "Repeat after me. I play the recorder in my free time.",
+  "heard": "Repeat after me.  I play the recorder in my free time.",
+  "ok": true
+ },
+ {
+  "i": 108,
+  "t0": 500.01,
+  "who": "cosmo",
+  "text": "Number seven. Watch!",
+  "heard": "Number 7  Watch",
+  "ok": false
+ },
+ {
+  "i": 110,
+  "t0": 509.977,
+  "who": "cosmo",
+  "text": "A, B, C, or D?",
+  "heard": "A, B, C, or D",
+  "ok": true
+ },
+ {
+  "i": 112,
+  "t0": 517.944,
+  "who": "nova",
+  "text": "C! Watch TV!",
+  "heard": "See watch TV",
+  "ok": false
+ },
+ {
+  "i": 113,
+  "t0": 520.639,
+  "who": "nova",
+  "text": "I watch TV in my free time.",
+  "heard": "I watch TV in my free time.",
+  "ok": true
+ },
+ {
+  "i": 114,
+  "t0": 523.2,
+  "who": "nova",
+  "text": "Repeat after me. I watch TV in my free time.",
+  "heard": "Repeat after me.  I watch TV in my free time.",
+  "ok": true
+ },
+ {
+  "i": 116,
+  "t0": 531.754,
+  "who": "nova",
+  "text": "Now you! What do you do in your free time?",
+  "heard": "Now you. What do you do in your free time?",
+  "ok": true
+ },
+ {
+  "i": 118,
+  "t0": 540.802,
+  "who": "cosmo",
+  "text": "I play basketball in my free time. What about you?",
+  "heard": "I played basketball in my free time.  What about you?",
+  "ok": false
+ },
+ {
+  "i": 120,
+  "t0": 557.078,
+  "who": "nova",
+  "text": "Bye-bye, class!",
+  "heard": "Bye-bye class.",
+  "ok": true
+ }
+]

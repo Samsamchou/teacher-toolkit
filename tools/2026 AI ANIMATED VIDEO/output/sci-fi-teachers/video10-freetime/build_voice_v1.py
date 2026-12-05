@@ -1,5 +1,5 @@
 """build_voice_v1.py — 影片 10A／10B〈I ___ in my free time.〉的聲音時間軸（從影片 9 複製改寫）。
-- Nova：en-US-AvaNeural／zh-TW-HsiaoChenNeural；Cosmo：en-US-GuyNeural／zh-TW-YunJheNeural；語速都 -20%（0.8 倍）。
+- Nova：en-US-AvaNeural／zh-TW-HsiaoChenNeural；Cosmo：en-US-GuyNeural／Gemini Charon（12/05 起取代雲哲，whisper 自動核對字數）；語速都 -20%（0.8 倍）。
 - 發音按鈕播 phonics-audio/processed/（老師錄音＋Wikimedia Commons，不用 TTS）。
 - clip：剪影猜句動畫的動作段（free-time-guess/renders/final/Qxx，0～act 秒，含原片音效）；
   mime：默劇音效（3D planet/資料/freetime/clues/video_sfx/preview/<key>_mix.wav，6 秒）。
@@ -22,7 +22,12 @@ CLIP = {'jogging': ('Q02_go-jogging', 10), 'music': ('Q05_listen-to-music', 10),
         'games': ('Q08_play-online-games', 10), 'recorder': ('Q11_play-the-recorder', 11)}
 SR = 48000; RATE = '-20%'; GAP = 0.45; SEC_GAP = 1.0; FX_GAIN = 0.55
 VOICE = {('nova', 'say'): 'en-US-AvaNeural', ('nova', 'zh'): 'zh-TW-HsiaoChenNeural',
-         ('cosmo', 'say'): 'en-US-GuyNeural', ('cosmo', 'zh'): 'zh-TW-YunJheNeural'}
+         ('cosmo', 'say'): 'en-US-GuyNeural', ('cosmo', 'zh'): 'gemini:Charon'}   # 12/05 雲哲 edge 連兩天不回應 → 老師選 Gemini Charon
+# Gemini TTS：一般風格說明會被唸出來 → 只能用 AUDIO PROFILE／DIRECTOR'S NOTES／TRANSCRIPT 分段（12/05 試聽三輪踩坑）
+GEM_MODEL = 'gemini-3.8-flash-tts'
+GEM_PROMPT = ("# AUDIO PROFILE: Taiwanese male elementary-school English teacher\n## DIRECTOR'S NOTES\n"
+              "Accent: Taiwan Mandarin (Taiwan Guoyu). Pace: a little slow. Tone: warm and clear. Read ONLY the transcript.\n## TRANSCRIPT\n{TEXT}")
+_gem = {}
 PITCH = {}
 TTS_FIX = {'Lis... ten. Listen!': 'Liss... un. Listen!', 'Mu... sic. Music!': 'Myoo... zick. Music!',
            'Cute. Use. Mu!': 'Cute. Use. Myoo!', 'Cat. Hat. Bas!': 'Cat. Hat. Bass!', 'Sun. Bus. Stu!': 'Sun. Bus. Stuh!',
@@ -40,7 +45,74 @@ def tts_text(t):
     return t
 
 
+def _gem_key():
+    v = os.environ.get('GEMINI_API_KEY')
+    if not v:
+        v = subprocess.run(['powershell', '-NoProfile', '-Command', "[Environment]::GetEnvironmentVariable('GEMINI_API_KEY','User')"],
+                           capture_output=True, text=True).stdout.strip()
+    assert v, 'GEMINI_API_KEY 沒有設定'
+    return v
+
+
+def _units(s):   # 中文字＋英文單字，用來比對 Gemini 有沒有多唸或漏唸
+    import re
+    return re.findall(r'[一-鿿]|[A-Za-z]+', s)
+
+
+def _heard_zh(path):
+    if 'whisper' not in _gem:
+        from faster_whisper import WhisperModel
+        _gem['whisper'] = WhisperModel('small', device='cpu', compute_type='int8')
+    a = decode(path); a16 = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32)
+    segs, _ = _gem['whisper'].transcribe(a16, language='zh', beam_size=5, initial_prompt='以下是台灣國小英語老師說的繁體中文。')
+    return ''.join(x.text for x in segs).strip(), len(a) / SR
+
+
+def gemini_synth(text, name, f):
+    """Gemini TTS 每次結果不同、偶爾多唸語氣詞 → whisper（多語 small）聽寫，字數差太多或長度異常就重做，最多 4 次。"""
+    import io, time, wave
+    from google import genai
+    from google.genai import types
+    if 'client' not in _gem: _gem['client'] = genai.Client(api_key=_gem_key())
+    want = len(_units(text)); best = None; log = HERE / 'segs' / 'gemini_usage.jsonl'
+    for attempt in range(4):
+        for k in range(8):   # preview 模型每分鐘請求數有限 → 429 等一下再試
+            try:
+                time.sleep(_gem.get('wait', 0))
+                resp = _gem['client'].models.generate_content(
+                    model=GEM_MODEL, contents=GEM_PROMPT.format(TEXT=text),
+                    config=types.GenerateContentConfig(response_modalities=['AUDIO'], speech_config=types.SpeechConfig(
+                        voice_config=types.VoiceConfig(prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=name)))))
+                pcm = resp.candidates[0].content.parts[0].inline_data.data; break
+            except Exception as e:
+                if k == 7: raise
+                print('  Gemini 重試', k + 1, str(e)[:120], flush=True); time.sleep(10 + 10 * k)
+        _gem['wait'] = 7
+        um = resp.usage_metadata
+        with open(log, 'a', encoding='utf-8') as fh:
+            fh.write(json.dumps({'text': text, 'voice': name, 'in': um.prompt_token_count, 'out': um.candidates_token_count}, ensure_ascii=False) + '\n')
+        tmp = f.with_suffix('.try.wav')
+        with wave.open(str(tmp), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+        heard, dur = _heard_zh(tmp); got = len(_units(heard))
+        ok = abs(got - want) <= max(2, round(want * 0.15)) and dur <= want * 0.45 + 2.5
+        print(f'  Charon 第{attempt + 1}次 {dur:4.1f}s 字數 {got}/{want} {"OK" if ok else "重做"}  聽到：{heard}', flush=True)
+        score = abs(got - want)
+        if best is None or score < best[0]: best = (score, tmp.read_bytes(), heard)
+        tmp.unlink()
+        if ok: break
+    f.write_bytes(best[1])
+    return heard if ok else best[2]
+
+
 async def synth(text, voice):
+    if voice.startswith('gemini:'):
+        f = HERE / 'segs' / (hashlib.sha1(f'{voice}|{GEM_MODEL}|{GEM_PROMPT}|{text}'.encode()).hexdigest()[:16] + '.wav')
+        j = f.with_suffix('.json')
+        if f.exists() and j.exists(): return f, json.loads(j.read_text(encoding='utf-8'))
+        heard = gemini_synth(text, voice.split(':', 1)[1], f)
+        j.write_text(json.dumps([], ensure_ascii=False), encoding='utf-8')   # Gemini 沒有逐字時間
+        (f.with_suffix('.heard.txt')).write_text(heard, encoding='utf-8')
+        return f, []
     pitch = PITCH.get(voice, '+0Hz')
     f = HERE / 'segs' / (hashlib.sha1(f'{voice}|{RATE}|{text}'.encode() + (pitch.encode() if pitch != '+0Hz' else b'')).hexdigest()[:16] + '.mp3')
     j = f.with_suffix('.json')
@@ -72,6 +144,21 @@ def trim(a):
     return a[s0:s1], s0 / SR
 
 
+def env_words(a, hop=0.02, thr=0.06, min_gap=0.12):
+    """有聲段（20 ms 音量 > 峰值 6%，間隔 < 0.12 秒合併）→ [{'w':'・', t0, t1}]；渲染端遇到非 ASCII 字就依長度輪流張合嘴。"""
+    h = int(hop * SR); env = np.array([np.sqrt((a[k:k + h] ** 2).mean()) for k in range(0, len(a), h)])
+    on = env > thr * (env.max() or 1); runs = []; k = 0
+    while k < len(on):
+        if on[k]:
+            j = k
+            while j < len(on) and on[j]: j += 1
+            if runs and k * hop - runs[-1][1] < min_gap: runs[-1][1] = j * hop
+            else: runs.append([k * hop, j * hop])
+            k = j
+        else: k += 1
+    return [{'w': '・', 't0': round(t0, 3), 't1': round(t1, 3)} for t0, t1 in runs if t1 - t0 >= 0.06]
+
+
 async def speak(who, kind, text):
     if who == 'relay':   # Nova、Cosmo 輪流各唸一個片語，間隔 0.3 秒（老師 11/04：不齊唸）
         toks = [x.strip() for x in text.split(',') if x.strip()]; parts = []; words = []; t = 0.0; voices = []
@@ -83,6 +170,7 @@ async def speak(who, kind, text):
         return np.concatenate(parts[:-1]), words, sorted(set(voices))
     v = VOICE[(who, kind)]; f, words = await synth(tts_text(text), v)
     a, lead = trim(decode(f))
+    if v.startswith('gemini:'): return a * 0.9, env_words(a), [v]   # Gemini 沒有逐字時間 → 用音量切出「有聲段」給嘴型軌道
     return a * 0.9, [{'w': x['w'], 't0': x['t0'] - lead, 't1': x['t1'] - lead} for x in words], [v]
 
 
