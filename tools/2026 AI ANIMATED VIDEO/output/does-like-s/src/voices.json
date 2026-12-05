@@ -1,0 +1,36 @@
+{
+ "note": "edge-tts；一般 0.8 倍（-20%）。Does 問句＋like 小火苗 s 文法片，規格卡 rdq/RDQ-spec-does-like-s-20261205.md（老師 12/05 確認）。主詞只用 He、She、Tina（不教 It）。",
+ "voices": {
+  "ken": {"voice": "en-US-GuyNeural", "rate": "-20%", "pitch": "+18Hz"},
+  "narrator": {"voice": "en-US-JennyNeural", "rate": "-20%", "pitch": "+0Hz"},
+  "shuiling": {"voice": "en-US-AnaNeural", "rate": "-20%", "pitch": "+0Hz"},
+  "zunbo": {"voice": "en-US-AnaNeural", "rate": "-20%", "pitch": "-25Hz"}
+ },
+ "lines": {
+  "v00_ken": ["ken", "I'm Ken. I like lions."],
+  "v00_sl": ["ken", "She's Shuiling. She likes monkeys."],
+  "v00_why": ["narrator", "Like. Likes. Why S?"],
+  "v01_land": ["narrator", "Welcome to Snowman Land!"],
+  "v01_three": ["narrator", "Look! He. She. Tina."],
+  "v01_cold": ["narrator", "Just one person. So lonely! So cold!"],
+  "v02_fire": ["narrator", "Here comes a little fire!"],
+  "v02_warm": ["narrator", "She like... She likes monkeys! Now she is warm."],
+  "v02_he": ["ken", "He likes horses."],
+  "v02_tina": ["ken", "Tina likes zebras."],
+  "v03_many": ["narrator", "I, you, we, they. Many people. So warm!"],
+  "v03_no": ["narrator", "No fire. No S. They like lions."],
+  "v03_snow": ["narrator", "Lions, monkeys, horses, zebras. Many animals! This S is a snowflake S."],
+  "v04_ask": ["narrator", "Now let's ask a question!"],
+  "v04_one": ["narrator", "She is one person. Take the Does sled!"],
+  "v04_first": ["narrator", "Does comes first."],
+  "v04_warm": ["narrator", "Does is warm. Like has no S."],
+  "v04_q": ["ken", "Does she like horses?"],
+  "v05_yes": ["zunbo", "Yes, she does."],
+  "v05_no": ["zunbo", "No, she doesn't. She likes zebras."],
+  "v05_rule": ["narrator", "Yes, does. No, doesn't."],
+  "v06_wrong": ["narrator", "Does she likes horses? Two fires? Too hot!"],
+  "v06_one": ["narrator", "One fire is enough. Does she like horses?"],
+  "v07_sum": ["narrator", "He, she, Tina. He likes lions. Does he like lions? Yes, he does. No, he doesn't."],
+  "v07_go": ["narrator", "Let's go to the stories!"]
+ }
+}
