@@ -75,6 +75,6 @@ async function aiFrame(st) {
 }
 function aiDip(st) { for (const a of AI) for (const e of [a.t0, a.t1]) { const d = Math.abs(st - e); if (d < .15) { ov.fillStyle = `rgba(0,0,0,${(1 - d / .15) * .85})`; ov.fillRect(0, 0, 1920, 1080); } } }
 window.renderFrame = async t => { const st0 = t + S.songStart; await aiFrame(st0); window._r(t); aiDip(st0); };
-window._r = t => { const st = t + S.songStart; window._st = st; window.SHOT_SHIFT = (nosub || nocard) ? null : shotShift; S.frame(t, st); subs(st); if (!nosub && !nocard) drawCards(ov, st, { gray: S.cardGray ? S.cardGray(st) : 0 }); if (S.overlay) S.overlay(ov, t, st); };
+window._r = t => { const st = t + S.songStart; window._st = st; window.SHOT_SHIFT = (nosub || nocard) ? null : shotShift; (window.FANS4 || []).forEach((f, i) => { f.rotation.y = st * Math.PI * 2 / (window.FANSEC ?? 3) + i * .9; });   /* 12/06 老師：教室吊扇慢轉，約 3 秒一圈（只跟全曲秒數走，哪一格都算得出來） */ S.frame(t, st); subs(st); if (!nosub && !nocard) drawCards(ov, st, { gray: S.cardGray ? S.cardGray(st) : 0 }); if (S.overlay) S.overlay(ov, t, st); };
 window.READY = true;
 </script>
