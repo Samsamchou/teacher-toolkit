@@ -17,6 +17,7 @@ EXPR = {
     'sad': "a sad lonely expression: inner ends of the eyebrows tilted up, eyes open looking slightly down with a small glossy tear welling at the lower lids, mouth small, closed and gently downturned",
     'singA': "singing a long 'ah' sound: the mouth open in a medium tall oval showing the upper teeth and the tongue inside, eyes open exactly as in the original, eyebrows relaxed (a calm singing face, not laughing)",
     'singO': "singing an 'oo' sound: lips pushed forward into a small round open circle with a dark inside, eyes open exactly as in the original, eyebrows relaxed",
+    'calm': "a calm, neutral, relaxed resting face (listening or thinking quietly): the mouth closed and relaxed in a short straight neutral line, the corners of the mouth NOT lifted (no smile) and NOT turned down (not sad), cheeks relaxed, eyes open exactly as in the original, eyebrows relaxed",
 }
 HEAD = ("Use your built-in image generation tool to EDIT the attached image. It is a flat, evenly lit front view of a stylized 3D animated-film character's head on a pure white background. "
         "Change ONLY the facial expression to: ")

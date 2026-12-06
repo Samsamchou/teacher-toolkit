@@ -103,12 +103,12 @@ export async function loadRigged(url, height = 1.45) {
   // ── 臉部貼片：眼睛一塊、嘴巴一塊，用「綁定姿勢的模型座標 xy」正面投影到臉上（頭怎麼轉都跟著，因為用的是蒙皮前的座標）。
   //    圖檔由 src/face_patches.py 產生：characters/faces/patch/<代號>-<表情>-eyes.png／-mouth.png（512×512、透明底）。
   let face = null;
-  async function loadFace(dir, code, exprs = ['blink', 'happy', 'sad', 'singA', 'singO']) {
+  async function loadFace(dir, code, exprs = ['blink', 'happy', 'sad', 'singA', 'singO', 'calm']) {
     const rect = await (await fetch(`${dir}/${code}-base.json`)).json();
     const cv = document.createElement('canvas'); cv.width = cv.height = 512; const cx = cv.getContext('2d');
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const imgs = {}; const ld = u => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = u; });
-    const PARTS = { blink: ['eyes'], singA: ['mouth'], singO: ['mouth'] };   // 其他表情眼睛、嘴巴都有
+    const PARTS = { blink: ['eyes'], singA: ['mouth'], singO: ['mouth'], calm: ['mouth'] };   // 其他表情眼睛、嘴巴都有
     for (const e of exprs) for (const part of (PARTS[e] || ['eyes', 'mouth'])) imgs[e + '-' + part] = await ld(`${dir}/patch/${code}-${e}-${part}.png`);
     const U = { uFace: { value: tex }, uFaceRect: { value: new THREE.Vector4(rect.x0, rect.y0, rect.x1, rect.y1) }, uFaceZ: { value: (rect.zmin + rect.zmax) / 2 } };
     inner.traverse(o => {

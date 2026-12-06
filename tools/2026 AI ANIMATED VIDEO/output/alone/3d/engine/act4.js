@@ -4,13 +4,15 @@ import { loadAnim, loadAnimGLB, loadRigged, mouthAt, CAST_H, ANIM_FIX, palmPos }
 import { makeActor, worldTurn, bodyDir, bodyPt, headSide, headDir, gaze, breath, fingers, reach, handTrack, chorus, ramp, selfPen, armsOut, restOnThigh, chest } from './acting.js';
 import { matte } from '../scenes/sets4.js';
 export * from './acting.js';
+import { limbScan } from './limbcheck.js';
+window.ACTORS = window.ACTORS || []; window.limbScan = (th, near) => limbScan(window.ACTORS, th, near);   /* 手臂穿透檢查（scan_limbs.py 用） */
 export { palmPos, mouthAt };
 const V = (x, y, z) => new THREE.Vector3(x, y, z), ROOT = '../../';
 export const BATCH = { a11: 0, b6: 1, a12: 2, silly: 3, a5: 4, b3: 5, b2: 6, a2: 7, a10: 8, a9: 9, a6: 10, a3: 11, a4: 12, a1: 13, b8: 14 };
 export async function loadActor(scene, code, anims = ['idle']) {
   const ch = await loadRigged(`${ROOT}models/${code}.glb`, CAST_H[code] || 1.45); matte(ch.inner, .72); const A = makeActor(ch);
   for (const a of anims) ch.bake(a, a in BATCH ? await loadAnimGLB(`${ROOT}models/anim/batch1-kpt.glb`, BATCH[a]) : await loadAnim(`${ROOT}models/anim/${a}.fbx`), { extra: ANIM_FIX[a] || {} });
-  await ch.loadFace(ROOT + 'characters/faces', code); ch.code = code; A.code = code; scene.add(ch.obj); ch.obj.visible = false; return A;
+  await ch.loadFace(ROOT + 'characters/faces', code); ch.code = code; A.code = code; window.ACTORS.push(A); scene.add(ch.obj); ch.obj.visible = false; return A;
 }
 // 坐姿量測：臀部底、腳底、骨盆 z（角色在原點、面向 +z）
 export function measureSit(A) {

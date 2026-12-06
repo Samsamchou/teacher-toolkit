@@ -40,7 +40,7 @@ export const PROG = {
         c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.fillStyle = '#f1c9a5'; c.beginPath(); c.arc(0, 0, r * .35, 0, 7); c.fill(); c.restore(); };
       const wob = Math.sin(t * 9) * .3 * k; gear(W * .42, H * .54, H * .1, t * 2 + wob, '#8a8a9a'); gear(W * .6, H * .66, H * .08, -t * 2.6 - wob, '#a07a5a');
       for (let i = 0; i < 3; i++) { const p = (t * .6 + i / 3) % 1; c.fillStyle = `rgba(150,150,160,${.6 * (1 - p)})`; c.beginPath(); c.arc(W * (.42 + i * .1), H * (.24 - p * .2), 8 + p * 14, 0, 7); c.fill(); } },
-    (W, H) => { paper(c, W, H); const x = W * .38, top = H * .1, bot = H * .76, v = Math.min(1, k * 1.4);
+    (W, H) => { paper(c, W, H); const x = W * .38, top = H * .1, bot = H * .76, v = Math.min(1, t / 1.0);   /* 12/03：和場景裡的額溫槍同步（卡片出現後 1 秒內升到 38.5） */
       c.fillStyle = '#fff'; c.strokeStyle = '#7a8a9a'; c.lineWidth = 4; c.beginPath(); c.roundRect(x - 14, top, 28, bot - top, 14); c.fill(); c.stroke();
       c.beginPath(); c.arc(x, bot + 14, 24, 0, 7); c.fillStyle = '#e0475a'; c.fill(); c.stroke();
       const lvl = bot - (bot - top) * (.25 + .6 * v); c.fillStyle = '#e0475a'; c.fillRect(x - 7, lvl, 14, bot - lvl + 6);

@@ -19,7 +19,7 @@ BOX_BY = {('B1T', 'eyes'): (.18, .44, .82, .69), ('B1T', 'mouth'): (.30, .70, .7
           ('B3T', 'eyes'): (.25, .40, .68, .55), ('B3T', 'mouth'): (.36, .575, .58, .68), ('B4T', 'eyes'): (.14, .46, .86, .67), ('B4T', 'mouth'): (.28, .74, .72, .89),
           ('B5T', 'eyes'): (.22, .47, .78, .68), ('B5T', 'mouth'): (.34, .69, .62, .81), ('N1T', 'eyes'): (.18, .52, .82, .73), ('N1T', 'mouth'): (.30, .77, .70, .92),
           ('N2T', 'eyes'): (.18, .46, .80, .67), ('N2T', 'mouth'): (.30, .73, .68, .88), ('N3T', 'eyes'): (.18, .49, .82, .69), ('N3T', 'mouth'): (.30, .74, .70, .89),
-          ('ALTT', 'eyes'): (.20, .42, .64, .59), ('ALTT', 'mouth'): (.30, .60, .54, .71),
+          ('ALTT', 'eyes'): (.20, .42, .64, .59), ('ALTT', 'mouth'): (.25, .575, .59, .75),
           ('KPT', 'eyes'): (.14, .50, .86, .745), ('KPT', 'mouth'): (.30, .76, .70, .95),
           ('AT', 'eyes'): (.08, .42, .78, .66), ('AT', 'mouth'): (.24, .655, .60, .84),
           ('MPT', 'eyes'): (.14, .44, .86, .67), ('MPT', 'mouth'): (.30, .69, .70, .93),
@@ -28,8 +28,8 @@ BOX_BY = {('B1T', 'eyes'): (.18, .44, .82, .69), ('B1T', 'mouth'): (.30, .70, .7
           ('TT', 'eyes'): (.18, .40, .82, .68), ('TT', 'mouth'): (.30, .69, .70, .92),
           ('MOT', 'eyes'): (.16, .37, .84, .68), ('MOT', 'mouth'): (.30, .70, .70, .93),
           ('GT', 'eyes'): (.18, .42, .82, .70), ('GT', 'mouth'): (.30, .71, .70, .92)}
-EXPRS = ['blink', 'happy', 'sad', 'singA', 'singO']
-PARTS = {'blink': ['eyes'], 'happy': ['eyes', 'mouth'], 'sad': ['eyes', 'mouth'], 'singA': ['mouth'], 'singO': ['mouth']}
+EXPRS = ['blink', 'happy', 'sad', 'singA', 'singO', 'calm']
+PARTS = {'blink': ['eyes'], 'happy': ['eyes', 'mouth'], 'sad': ['eyes', 'mouth'], 'singA': ['mouth'], 'singO': ['mouth'], 'calm': ['mouth']}
 
 def gray(im, n=256): return np.asarray(im.convert('L').resize((n, n), Image.LANCZOS), dtype=np.float32)
 

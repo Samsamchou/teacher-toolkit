@@ -21,6 +21,9 @@ export async function prop(name, size, axis = 'y', { rough = .78 } = {}) {
   const b = new THREE.Box3().setFromObject(g, true), z = b.getSize(V(0, 0, 0)), k = size / z[axis], m = b.getCenter(V(0, 0, 0)); g.scale.multiplyScalar(k); g.position.set(-m.x * k, -b.min.y * k, -m.z * k);
   const p = new THREE.Group(); p.add(g); p.dim = z.multiplyScalar(k); return p;
 }
+/* 吊扇（R14）：Tripo 模型是斜的（扇葉面朝 −z 偏上約 80 度）→ 把吊座方向轉成 +y，原點放在吊座頂端（放在天花板高度即可） */
+export async function ceilingFan(size) { const p = await prop('R14', size, 'x'), inner = p.children[0], piv = new THREE.Group(); p.remove(inner); piv.add(inner); p.add(piv);
+  piv.quaternion.setFromUnitVectors(V(-.0609, .1666, -.9841).normalize(), V(0, 1, 0)); p.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(piv, true), m = b.getCenter(V(0, 0, 0)); piv.position.set(-m.x, -b.max.y, -m.z); return p; }
 export const put = (parent, o, x, y, z, ry = 0) => { o.position.set(x, y, z); o.rotation.y = ry; parent.add(o); return o; };
 
 // ── 後製：原本的景深、光暈、調色＋環境光遮蔽（角落和接觸處變暗）＋平滑邊緣 ──
@@ -44,8 +47,8 @@ export function makePanels(renderer) {
 }
 
 // ── 貼圖 ──
-const wood = (a, b) => canvasTex(512, 512, (c, w, h) => { c.fillStyle = a; c.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? 'rgba(0,0,0,.05)' : 'rgba(255,255,255,.04)'; c.fillRect(0, i * 64, w, 64); c.fillStyle = b; c.fillRect(0, i * 64, w, 2); c.fillRect((hash(i) * 400) | 0, i * 64, 2, 64); for (let j = 0; j < 14; j++) { c.fillStyle = `rgba(90,60,30,${.03 + .05 * hash(i * 9 + j)})`; c.fillRect(hash(i * 5 + j) * w, i * 64 + hash(j + i) * 60, 60 + 120 * hash(j), 1.5); } } }).tx;
-const wallTex = (base, dot) => { const t = canvasTex(512, 512, (c, w, h) => { c.fillStyle = base; c.fillRect(0, 0, w, h); for (let i = 0; i < 1800; i++) { c.fillStyle = `rgba(${hash(i) > .5 ? '255,255,255' : '0,0,0'},.018)`; c.fillRect(hash(i + 1) * w, hash(i + 2) * h, 3, 3); } c.fillStyle = dot; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const px = x * 128 + (y % 2 ? 64 : 0) + 32, py = y * 128 + 64; c.beginPath(); for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5 - Math.PI / 2, r = k % 2 ? 4 : 9; c.lineTo(px + Math.cos(a) * r, py + Math.sin(a) * r); } c.fill(); } }).tx; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.2, 1.2); return t; };
+export const wood = (a, b) => canvasTex(512, 512, (c, w, h) => { c.fillStyle = a; c.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? 'rgba(0,0,0,.05)' : 'rgba(255,255,255,.04)'; c.fillRect(0, i * 64, w, 64); c.fillStyle = b; c.fillRect(0, i * 64, w, 2); c.fillRect((hash(i) * 400) | 0, i * 64, 2, 64); for (let j = 0; j < 14; j++) { c.fillStyle = `rgba(90,60,30,${.03 + .05 * hash(i * 9 + j)})`; c.fillRect(hash(i * 5 + j) * w, i * 64 + hash(j + i) * 60, 60 + 120 * hash(j), 1.5); } } }).tx;
+export const wallTex = (base, dot) => { const t = canvasTex(512, 512, (c, w, h) => { c.fillStyle = base; c.fillRect(0, 0, w, h); for (let i = 0; i < 1800; i++) { c.fillStyle = `rgba(${hash(i) > .5 ? '255,255,255' : '0,0,0'},.018)`; c.fillRect(hash(i + 1) * w, hash(i + 2) * h, 3, 3); } c.fillStyle = dot; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const px = x * 128 + (y % 2 ? 64 : 0) + 32, py = y * 128 + 64; c.beginPath(); for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5 - Math.PI / 2, r = k % 2 ? 4 : 9; c.lineTo(px + Math.cos(a) * r, py + Math.sin(a) * r); } c.fill(); } }).tx; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.2, 1.2); return t; };
 // 鐘面：hh＝小時（含小數）
 export const clockFace = () => canvasTex(256, 256, (c, w, h, hh = 11) => { c.clearRect(0, 0, w, h); c.fillStyle = '#fffaf0'; c.beginPath(); c.arc(128, 128, 126, 0, 7); c.fill(); c.fillStyle = '#5a4636'; c.font = '700 34px "Comic Relief"'; c.textAlign = 'center'; c.textBaseline = 'middle'; for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6 - Math.PI / 2; c.fillText(i, 128 + Math.cos(a) * 98, 130 + Math.sin(a) * 98); }
   const ha = hh / 12 * Math.PI * 2 - Math.PI / 2, ma = (hh % 1) * Math.PI * 2 - Math.PI / 2; c.lineCap = 'round'; c.strokeStyle = '#3d2f28'; c.lineWidth = 12; c.beginPath(); c.moveTo(128, 128); c.lineTo(128 + Math.cos(ha) * 52, 128 + Math.sin(ha) * 52); c.stroke(); c.lineWidth = 8; c.strokeStyle = '#c8452e'; c.beginPath(); c.moveTo(128, 128); c.lineTo(128 + Math.cos(ma) * 80, 128 + Math.sin(ma) * 80); c.stroke(); });
@@ -61,6 +64,58 @@ export async function phone(h = .155) { const p = await prop('P02', h), g = new 
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(w * .86, h * .9), new THREE.MeshBasicMaterial({ map: s.tx, toneMapped: false })); scr.position.z = p.dim.z / 2 + .0015; g.add(scr); g.screen = s; g.light = new THREE.PointLight('#ffd9a8', 0, 1.6, 2); g.light.position.z = .16; g.add(g.light); g.hw = w / 2; return g; }
 // 額溫槍：螢幕用 canvas。局部：握把往下、槍口朝 −x（量測方向）由使用者轉
 export async function thermometer(h = .17) { const p = await prop('P03', h), g = new THREE.Group(); p.position.y = -h * .45; g.add(p); const s = canvasTex(200, 160, (c, w, hh, v) => { c.fillStyle = '#b7d9c0'; c.fillRect(0, 0, w, hh); c.fillStyle = '#16301c'; c.font = '700 84px "Comic Relief"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(v ? v.toFixed(1) : '', w / 2, hh / 2 + 4); }); g.screen = s; return g; }
+
+// 鉛筆盒：P08 本來是「蓋子打開」的模型 → 依三角形高度切成盒身＋盒蓋，蓋子繞後緣鉸鏈轉。局部：長邊沿 x、底在 y＝0、鉸鏈在 z＝s 那一側。
+// setOpen(k)：0 蓋上、1 模型原本打開的角度。tip()＝蓋子活動邊中點（世界座標，手指掀蓋用）。hh＝蓋上時的半高（拿在手上時用）
+export async function pencilCase(len = .21, tilt = .1) {
+  const p = await prop('P08', len, 'x'); p.updateMatrixWorld(true); const all = [], meshes = [];
+  p.traverse(o => { if (!o.isMesh) return; const ge = o.geometry, pa = ge.attributes.position, M = o.matrixWorld, v = [];
+    for (let i = 0; i < pa.count; i++) v.push(V(pa.getX(i), pa.getY(i), pa.getZ(i)).applyMatrix4(M)); all.push(...v); meshes.push({ o, v }); });
+  const ymax = all.reduce((a, v) => Math.max(a, v.y), -9), hi = all.filter(v => v.y > .75 * ymax), s = Math.sign(hi.reduce((a, v) => a + v.z, 0)) || 1, yb = all.filter(v => v.z * s < 0).reduce((a, v) => Math.max(a, v.y), -9), cut = yb + .015 * (ymax - yb);
+  // 先用高度估鉸鏈的 z；蓋子往後倒的下緣（比切線低）也要算進蓋子，不然蓋上後會留一片立在後面
+  const l1 = all.filter(v => v.y > cut).sort((a, b) => a.y - b.y), hz1 = l1.slice(0, Math.max(1, l1.length * .08 | 0)).reduce((a, v, _, A) => a + v.z / A.length, 0);
+  const base = new THREE.Group(), lidG = new THREE.Group(), lidV = [], baseV = [];
+  for (const { o, v } of meshes) { const ge = o.geometry, ix = ge.index ? ge.index.array : [...Array(v.length).keys()], nm = new THREE.Matrix3().getNormalMatrix(o.matrixWorld), N = ge.attributes.normal, UV = ge.attributes.uv, buf = [[], []];
+    for (let t = 0; t < ix.length; t += 3) { const tri = [ix[t], ix[t + 1], ix[t + 2]], cy = (v[tri[0]].y + v[tri[1]].y + v[tri[2]].y) / 3, cz = (v[tri[0]].z + v[tri[1]].z + v[tri[2]].z) / 3; buf[cy > cut || (cz - hz1) * s > .002 ? 1 : 0].push(tri); }
+    buf.forEach((tris, w) => { if (!tris.length) return; const P = [], Nn = [], U = []; for (const tri of tris) for (const i of tri) { P.push(v[i].x, v[i].y, v[i].z); (w ? lidV : baseV).push(v[i]); if (N) { const n = V(N.getX(i), N.getY(i), N.getZ(i)).applyMatrix3(nm).normalize(); Nn.push(n.x, n.y, n.z); } if (UV) U.push(UV.getX(i), UV.getY(i)); }
+      const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); if (N) g2.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); else g2.computeVertexNormals(); if (UV) g2.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
+      const m = new THREE.Mesh(g2, o.material); m.castShadow = m.receiveShadow = true; (w ? lidG : base).add(m); }); }
+  const ly = lidV.map(v => v.y).sort((a, b) => a - b), lowY = ly[Math.floor(ly.length * .08)], low = lidV.filter(v => v.y <= lowY), hinge = V(0, low.reduce((a, v) => a + v.y, 0) / low.length, low.reduce((a, v) => a + v.z, 0) / low.length);
+  const topY = ly[Math.floor(ly.length * .92)], top = lidV.filter(v => v.y >= topY), tipL = V(0, top.reduce((a, v) => a + v.y, 0) / top.length, top.reduce((a, v) => a + v.z, 0) / top.length).sub(hinge);
+  // 蓋上時貼合盒身：只用「蓋子的邊」（離鉸鏈 1.5 公分以外、最低的一圈）對「盒身上緣」：先補轉角讓邊水平，再往下、前後置中。
+  // Tripo 的蓋子比盒身短約 2 公分 → 蓋子沿高度方向（打開時是直立的）拉長 f 倍，邊才蓋得滿
+  const bz = baseV.reduce((a, v) => [Math.min(a[0], v.z), Math.max(a[1], v.z)], [9, -9]), zc = (bz[0] + bz[1]) / 2, half = (bz[1] - bz[0]) / 2, lidR = lidV.filter(v => v.distanceTo(hinge) > .015);
+  const brim = baseV.filter(v => v.y > yb - .006), bzz = brim.reduce((a, v) => [Math.min(a[0], v.z), Math.max(a[1], v.z)], [9, -9]);
+  const ends = P => { const H = P.filter(v => (v.z - zc) * s > .3 * half), T = P.filter(v => (v.z - zc) * s < -.3 * half), lo = A => A.reduce((a, v) => Math.min(a, v.y), 9), mz = A => A.reduce((a, v) => a + v.z, 0) / A.length; return { yH: lo(H), yT: lo(T), zH: mz(H), zT: mz(T) }; };
+  const fit = f => { const sc = v => V(v.x, hinge.y + f * (v.y - hinge.y), v.z), L = lidR.map(sc), tl = V(tipL.x, f * tipL.y, tipL.z), pts = q => L.map(v => v.clone().sub(hinge).applyQuaternion(q).add(hinge));
+    let q = new THREE.Quaternion().setFromUnitVectors(tl.clone().normalize(), V(0, 0, -s)); for (let it = 0; it < 4; it++) { const e = ends(pts(q)), d = Math.atan2(e.yH - e.yT, Math.abs(e.zH - e.zT)) * (e.zH > e.zT ? 1 : -1); q = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), d).multiply(q); }
+    const SP = pts(q), rimY = SP.reduce((a, v) => Math.min(a, v.y), 9), rz = SP.filter(v => v.y < rimY + .004).reduce((a, v) => [Math.min(a[0], v.z), Math.max(a[1], v.z)], [9, -9]);
+    return { f, q, tl, rz, off: V(0, yb + .001 - rimY, (bzz[0] + bzz[1]) / 2 - (rz[0] + rz[1]) / 2) }; };
+  const F1 = fit(1), F = fit(clamp((bzz[1] - bzz[0]) / Math.max(.01, F1.rz[1] - F1.rz[0]), 1, 1.4)), off = F.off, tipS = F.tl;
+  // 鉸鏈那一側的邊（量測時排除的那 1.5 公分）還是翹一點 → 以活動邊為軸再壓下 tilt 弧度
+  const TP = V(0, yb, s > 0 ? bzz[0] : bzz[1]), R2 = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), tilt * s), qShut = R2.clone().multiply(F.q), pShut = TP.clone().add(hinge.clone().add(off).sub(TP).applyQuaternion(R2));
+  const piv = new THREE.Group(); piv.position.copy(hinge); lidG.scale.y = F.f; lidG.position.set(-hinge.x, -F.f * hinge.y, -hinge.z); piv.add(lidG);
+  const g = new THREE.Group(); g.add(base, piv); const qOpen = new THREE.Quaternion();
+  const setOpen = k => { k = clamp(k, 0, 1); piv.quaternion.copy(qShut).slerp(qOpen, k); piv.position.copy(pShut).lerp(hinge, k); };
+  setOpen(0); g.updateMatrixWorld(true); const bx = new THREE.Box3().setFromObject(g, true), hh = (bx.max.y - bx.min.y) / 2;
+  const mm = x => Math.round(x * 1e4) / 10; g.fit = { s, f: F.f, rimZ1: F1.rz.map(mm), rimZ: F.rz.map(mm), baseRimZ: bzz.map(mm), off: off.toArray().map(mm) };
+  // 穿透檢查用的盒子：盒身（到盒緣）、盒蓋（蓋子中心、沿 tip 方向、厚 lidT）；k＝目前開的程度
+  const lidC = lidV.reduce((a, v) => a.add(V(v.x, hinge.y + F.f * (v.y - hinge.y), v.z)), V(0, 0, 0)).multiplyScalar(1 / lidV.length).sub(hinge), lidT = Math.max(.012, 2 * hh - yb - .004);
+  const boxes = () => { g.updateMatrixWorld(true); const q = g.getWorldQuaternion(new THREE.Quaternion()), X = V(1, 0, 0).applyQuaternion(q), Y = V(0, 1, 0).applyQuaternion(q), Z = V(0, 0, 1).applyQuaternion(q);
+    const baseB = { name: 'case', c: g.localToWorld(V(0, yb / 2, (bz[0] + bz[1]) / 2)), X, up: Y, nz: Z, hw: len / 2 - .003, hh: yb / 2 - .002, th: bz[1] - bz[0] - .006 };
+    const pq = piv.getWorldQuaternion(new THREE.Quaternion()), ld = tipS.clone().normalize().applyQuaternion(pq), lx = V(1, 0, 0).applyQuaternion(pq), ln = lx.clone().cross(ld).normalize();
+    return [baseB, { name: 'lid', c: piv.localToWorld(lidC.clone()), X: lx, up: ld, nz: ln, hw: len / 2 - .003, hh: tipS.length() / 2 - .002, th: lidT }]; };
+  Object.assign(g, { boxes, setOpen, piv, s, yb, hinge, len, dep: p.dim.z, hw: len / 2, hh, th: p.dim.z, tip: () => piv.localToWorld(tipS.clone()) }); return g;
+}
+// 紙條：摺起來的小紙條（放在鉛筆盒裡）＋打開的紙條（拿在手上讀，照片朝 +z，hw/hh/th 給 holdFrame）
+export function noteSheets(lines = ['We miss you,', 'Luke!'], sign = 'Kai, Angela, Mandy') {
+  const tx = canvasTex(600, 420, c => { c.fillStyle = '#fffdf2'; c.fillRect(0, 0, 600, 420); c.strokeStyle = 'rgba(120,150,210,.35)'; c.lineWidth = 3; for (let y = 70; y < 420; y += 56) { c.beginPath(); c.moveTo(24, y); c.lineTo(576, y); c.stroke(); }
+    c.fillStyle = '#e8743a'; c.font = '800 70px "Comic Relief"'; c.textAlign = 'center'; c.fillText(lines[0], 300, 112); c.fillText(lines[1], 300, 192); c.fillStyle = '#3a2a3a'; c.font = '700 40px "Comic Relief"'; c.fillText(sign, 300, 290); c.fillStyle = '#e0475a'; c.font = '70px serif'; c.fillText('♥', 300, 385); }).tx;
+  const sheet = new THREE.Group(), sm = new THREE.Mesh(new THREE.PlaneGeometry(.15, .105), new THREE.MeshStandardMaterial({ map: tx, roughness: .85, side: THREE.DoubleSide })); sheet.add(sm); Object.assign(sheet, { hw: .075, hh: .0525, th: .002 });
+  const ft = canvasTex(128, 96, c => { c.fillStyle = '#fffaf0'; c.fillRect(0, 0, 128, 96); c.strokeStyle = 'rgba(0,0,0,.12)'; c.lineWidth = 3; c.beginPath(); c.moveTo(64, 0); c.lineTo(64, 96); c.stroke(); c.fillStyle = '#e0475a'; c.font = '44px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('♥', 96, 50); }).tx;
+  const folded = new THREE.Mesh(new THREE.BoxGeometry(.062, .006, .046), [std('#fffaf0'), std('#fffaf0'), new THREE.MeshStandardMaterial({ map: ft, roughness: .85 }), std('#f4eee0'), std('#fffaf0'), std('#fffaf0')]); folded.castShadow = true;
+  return { sheet, folded };
+}
 
 // ═════════ 窗外 ═════════
 export function outside(g, { x = 0, z = -8, day = 0 } = {}) {
@@ -110,18 +165,21 @@ export async function kaiRoom4(scene, renderer, { wall = '#7f93bd', star = 'rgba
 
 // ═════════ 教室 v4（白天）═════════ 黑板 z=−4；學生面向 −z；左牆大窗
 export const DESK4 = { h: .66, seat: .38 };
-export async function classroom4(scene, renderer, { board = 'Get well soon, Kai!' } = {}) {
+export async function classroom4(scene, renderer, { board = 'Get well soon, Kai!', boardX = 70, wall = '#f4ead6', lower = '#a8c9b0', floor = '#d6b487', door = false } = {}) {
   const g = new THREE.Group(); scene.add(g); setEnv(renderer, scene, .4);
-  const wm = std('#f4ead6', { roughness: .95 }), low = std('#a8c9b0', { roughness: .9 }), Hh = 3.1, T = .12; const ft = wood('#d6b487', 'rgba(110,80,40,.3)'); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(3, 3);
+  const wm = std(wall, { roughness: .95 }), low = std(lower, { roughness: .9 }), Hh = 3.1, T = .12; const ft = wood(floor, 'rgba(110,80,40,.3)'); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(3, 3);
+  if (door) {   // 右牆前段的門口（打開的門＋走廊暗處）：中心 z＝−3.0，寬 1.0、高 2.1
+    const dk = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 2.1), std('#59606e', { roughness: 1 })); dk.rotation.y = -Math.PI / 2; dk.position.set(4.415, 1.05, -3.0); g.add(dk); const df = std('#8a6a4e', { roughness: .7 });
+    g.add(box(.1, 2.2, .08, df, 4.41, 1.1, -3.54), box(.1, 2.2, .08, df, 4.41, 1.1, -2.46), box(.1, .1, 1.16, df, 4.41, 2.15, -3.0), box(.05, 2.06, .95, std('#c99a6a', { roughness: .7 }), 4.36, 1.03, -1.98)); }
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(9, 10), new THREE.MeshStandardMaterial({ map: ft, roughness: .55 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; g.add(fl);
   g.add(box(9, T, 10, std('#fbf8f0'), 0, Hh + T / 2, 0), box(9, Hh, T, wm, 0, Hh / 2, -4.5), box(9, Hh, T, wm, 0, Hh / 2, 5), box(T, Hh, 10, wm, 4.5, Hh / 2, 0), box(.02, 1, 9.9, low, 4.43, .5, 0), box(8.9, 1, .02, low, 0, .5, 4.93));
   g.add(box(T, .9, 10, wm, -4.5, .45, 0), box(T, .45, 10, wm, -4.5, 2.88, 0)); const fr = std('#e8eef2', { roughness: .5 }); for (let i = 0; i < 5; i++) { g.add(box(T, 1.8, .26, wm, -4.5, 1.78, -4.2 + i * 2.15)); if (i < 4) g.add(box(.05, 1.8, .05, fr, -4.48, 1.78, -3.12 + i * 2.15), box(.05, .05, 1.9, fr, -4.48, 1.78, -3.12 + i * 2.15)); } g.add(box(.3, .05, 10, fr, -4.4, .92, 0));
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(40, 16), new THREE.MeshBasicMaterial({ color: '#aee0ff', fog: false, toneMapped: false })); sky.rotation.y = Math.PI / 2; sky.position.set(-14, 4, 0); sky.userData.noAO = true; g.add(sky);
   for (let i = 0; i < 9; i++) { const t = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + hash(i) * .7, 3), std(['#5f9f55', '#74b565', '#4f8f52'][i % 3])); t.scale.y = 1.15; t.position.set(-8.5 - hash(i + 2) * 3, 1.2 + hash(i + 4) * .8, -6 + i * 1.6); g.add(t); }
-  const bb = canvasTex(1024, 360, c => { c.fillStyle = '#2f5a48'; c.fillRect(0, 0, 1024, 360); for (let i = 0; i < 200; i++) { c.fillStyle = 'rgba(255,255,255,.02)'; c.fillRect(hash(i) * 1024, hash(i + 1) * 360, 90, 5); } c.fillStyle = 'rgba(255,255,255,.92)'; c.font = '700 70px "Comic Relief"'; c.fillText(board, 70, 150); c.fillStyle = 'rgba(255,236,150,.92)'; c.font = '700 50px "Comic Relief"'; c.fillText('★ ★ ★', 76, 250); });
+  const bb = canvasTex(1024, 360, c => { c.fillStyle = '#2f5a48'; c.fillRect(0, 0, 1024, 360); for (let i = 0; i < 200; i++) { c.fillStyle = 'rgba(255,255,255,.02)'; c.fillRect(hash(i) * 1024, hash(i + 1) * 360, 90, 5); } c.fillStyle = 'rgba(255,255,255,.92)'; c.font = '700 70px "Comic Relief"'; c.fillText(board, boardX, 150); c.fillStyle = 'rgba(255,236,150,.92)'; c.font = '700 50px "Comic Relief"'; c.fillText('★ ★ ★', 76, 250); });
   const bd = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.26), new THREE.MeshStandardMaterial({ map: bb.tx, roughness: .95 })); bd.position.set(.2, 1.75, -4.42); g.add(bd, box(3.8, .07, .12, std('#8a6a4e'), .2, 1.08, -4.4), box(3.76, .06, .06, std('#8a6a4e'), .2, 2.41, -4.42));
   const desks = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { const x = -2.4 + c * 1.45, zz = -2 + r * 1.45; const d = put(g, await prop('R10', DESK4.h), x, 0, zz), ch = put(g, await prop('R11', .74), x, 0, zz + .5, 0); ch.rotation.y = Math.PI; desks.push({ x, z: zz, r, c, desk: d, chair: ch }); }
-  put(g, await prop('R12', 2.6, 'x'), .9, 0, 4.55, Math.PI); put(g, await prop('R13', 1.35, 'x'), -2.6, 0, 4.5, Math.PI); for (const [x, zz] of [[-1.5, -.6], [1.7, -.6], [-1.5, 2.4], [1.7, 2.4]]) { const f = put(g, await prop('R14', 1.2, 'x'), x, 2.2, zz); f.userData.fan = true; }
+  put(g, await prop('R12', 2.6, 'x'), .9, 0, 4.55, Math.PI); put(g, await prop('R13', 1.35, 'x'), -2.6, 0, 4.5, Math.PI); for (const [x, zz] of [[-1.5, -.6], [1.7, -.6], [-1.5, 2.4], [1.7, 2.4]]) { const f = put(g, await ceilingFan(1.2), x, Hh, zz); f.userData.fan = true; }   /* 12/05 老師：吊扇擺錯（扇葉直立對著鏡頭）→ 扇葉水平、吊座貼天花板 */
   const clk = put(g, await clock(.5), -2.4, 2.1, -4.41);
   const sun = new THREE.DirectionalLight('#fff0cf', 2.6); sun.position.set(-8, 5.5, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 30 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; sun.shadow.radius = 5; const hemi = new THREE.HemisphereLight('#fff8ec', '#c2a57e', 1.25), front = new THREE.DirectionalLight('#ffffff', .5); front.position.set(2, 3, -4); g.add(sun, sun.target, hemi, front);
   const setTime = k => { sun.color.set('#8fa6f0').lerp(C('#fff0cf'), k); sun.intensity = lerp(.7, 2.6, k); hemi.color.set('#6a7cc0').lerp(C('#fff8ec'), k); hemi.intensity = lerp(.65, 1.25, k); sky.material.color.set('#1a2654').lerp(C('#aee0ff'), k); front.intensity = lerp(.35, .5, k); };

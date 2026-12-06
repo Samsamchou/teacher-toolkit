@@ -57,8 +57,10 @@ function subs(st) {
     return [[s.slice(0, i), false], [s.slice(i, i + key.length), true], [s.slice(i + key.length), false]].filter(p => p[0]); });
   paperStrip(ov, parts, cue[4]);
   // 跳字時間＝那個字在逐字表裡的開始時間 / pop when the word is sung
-  for (const key of KEYS) { const w = cue[3].find(w => w[2].toLowerCase().replace(/[^a-z]/g, '').startsWith(key.toLowerCase().split(' ')[0].replace(/[^a-z]/g, '')));
-    if (w && cue[2].toLowerCase().includes(key.toLowerCase())) popWord(ov, key, (st - w[0] + .1) / 1.5); }
+  // 12/03：同一時間只跳「最新唱到的那個字」（每個出現的位置都算），前一個字立刻讓位，不會疊成亂碼；同一句同一字唱兩次也會各跳一次
+  let pop = null; for (const key of KEYS) { if (!cue[2].toLowerCase().includes(key.toLowerCase())) continue; const k0 = key.toLowerCase().split(' ')[0].replace(/[^a-z]/g, '');
+    for (const w of cue[3]) if (w[2].toLowerCase().replace(/[^a-z]/g, '').startsWith(k0) && w[0] - .1 <= st && (!pop || w[0] > pop.t)) pop = { key, t: w[0] }; }
+  if (pop) popWord(ov, pop.key, (st - pop.t + .1) / 1.5);
 }
 window.DUR = S.dur; window.SONG0 = S.songStart;
 // AI 鏡頭（KIE Seedance）：這段時間用影片畫格取代 3D 畫面，字幕與圖卡照常疊上；換鏡前後 0.15 秒暗一下
