@@ -1,0 +1,42 @@
+[
+ {
+  "animal": "dog",
+  "file": "dog/dog_01.jpg",
+  "title": "File:2014 Black Labrador head (mirror).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3A2014_Black_Labrador_head_%28mirror%29.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Kreuzschnabel",
+  "checked": "2026-12-07"
+ },
+ {
+  "animal": "dog",
+  "file": "dog/dog_02.jpg",
+  "title": "File:Labrador Retriever yellow profile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ALabrador_Retriever_yellow_profile.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "John R.",
+  "checked": "2026-12-07"
+ },
+ {
+  "animal": "dog",
+  "file": "dog/dog_03.jpg",
+  "title": "File:Harmony - Labrador Retriever.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AHarmony_-_Labrador_Retriever.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "NowIsntItTime",
+  "checked": "2026-12-07"
+ },
+ {
+  "animal": "dog",
+  "file": "dog/dog_04.jpg",
+  "title": "File:White Labrador Retriever hybrid.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File%3AWhite_Labrador_Retriever_hybrid.JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Jakec",
+  "checked": "2026-12-07"
+ }
+]
