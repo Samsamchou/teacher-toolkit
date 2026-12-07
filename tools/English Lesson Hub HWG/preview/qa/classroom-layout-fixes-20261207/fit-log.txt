@@ -1,0 +1,29 @@
+01-teacher-legacy-slide-1920.jpg
+01b-teacher-legacy-slide-1366.jpg
+choice-no-picture {"vh":700,"scrollY":0,"submit":{"top":632,"bottom":684},"overlay":null,"stage":null}
+02-student-choice-no-picture-1024x700.jpg
+basketball {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":580,"bottom":644},"stage":{"top":169,"bottom":654}}
+03-student-basketball-1024x700.jpg
+choice-picture {"vh":700,"scrollY":0,"submit":{"top":632,"bottom":684},"overlay":null,"stage":null}
+04-student-choice-picture-1024x700.jpg
+multiselect {"vh":700,"scrollY":0,"submit":{"top":632,"bottom":684},"overlay":null,"stage":null}
+05-student-multiselect-1024x700.jpg
+06-teacher-vowel-reveal-1920.jpg
+06b-student-vowel-reveal-1024x700.jpg
+blank {"vh":700,"scrollY":0,"submit":{"top":632,"bottom":684},"overlay":null,"stage":null}
+07-student-blank-1024x700.jpg
+07b-teacher-blank-reveal-1920.jpg
+08-teacher-dropdown-reveal-1920.jpg
+order {"vh":700,"scrollY":0,"submit":{"top":632,"bottom":684},"overlay":null,"stage":null}
+09-student-order-1024x700.jpg
+09b-teacher-order-reveal-1920.jpg
+plinkoh {"vh":700,"scrollY":200,"submit":null,"overlay":null,"stage":null}
+10-student-plinkoh-1024x700.jpg
+slot {"vh":700,"scrollY":200,"submit":null,"overlay":null,"stage":null}
+11-student-slot-1024x700.jpg
+bowling {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":556,"bottom":618},"stage":{"top":139,"bottom":628}}
+12-student-bowling-1024x700.jpg
+worldpup {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":556,"bottom":618},"stage":{"top":139,"bottom":628}}
+13-student-worldpup-1024x700.jpg
+baseball {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":566,"bottom":618},"stage":{"top":139,"bottom":628}}
+14-student-baseball-1024x700.jpg

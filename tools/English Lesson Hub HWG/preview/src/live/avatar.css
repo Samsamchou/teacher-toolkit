@@ -1,0 +1,51 @@
+/* Student avatars, picker and waiting room (segments 2–3). */
+.lh-avatar { position: relative; display: inline-block; flex: 0 0 auto; width: var(--avatar-size); height: var(--avatar-size); border-radius: 50%; background: var(--avatar-bg, #ddd); box-shadow: inset 0 -6px 0 rgba(0,0,0,.08); overflow: visible; vertical-align: middle; }
+.lh-avatar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 0 0 50% 50%; pointer-events: none; user-select: none; }
+.lh-avatar > img.lh-avatar-acc { inset: auto; left: 50%; height: auto; border-radius: 0; transform: translate(-50%, -50%); }
+.lh-avatar-empty { display: inline-grid; place-items: center; color: #555; font-weight: 700; }
+
+.lh-avatar-picker { display: grid; gap: 8px; justify-items: center; width: 100%; }
+.lh-avatar-picker-preview { display: grid; justify-items: center; gap: 6px; }
+.lh-avatar-picker-name { display: flex; align-items: center; gap: 10px; }
+.lh-avatar-picker-preview strong { font: 700 24px "Comic Relief", "Comic Sans MS", sans-serif; }
+.lh-avatar-dice { border-radius: 999px; padding: 6px 16px; }
+.lh-avatar-tabs { display: flex; gap: 6px; background: rgba(255,255,255,.12); border-radius: 999px; padding: 4px; }
+.lh-lab .lh-avatar-tabs button { border: 0; border-radius: 999px; padding: 8px 20px; background: transparent; color: #fff; font-weight: 700; min-height: 44px; box-shadow: none; }
+.lh-lab .lh-avatar-tabs button[aria-selected="true"] { background: #fde047; color: #2b1d6b; }
+.lh-avatar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 420px; }
+.lh-lab .lh-avatar-grid button { display: grid; justify-items: center; gap: 2px; padding: 4px; border-radius: 16px; border: 4px solid transparent; background: #fff; color: #2b1d6b; font-weight: 700; min-height: 44px; }
+.lh-lab .lh-avatar-grid button[aria-selected="true"] { border-color: #fde047; background: #fff6c2; box-shadow: 0 0 0 3px #7c3aed; }
+.lh-avatar-swatch { width: 56px; height: 56px; border-radius: 50%; border: 3px solid #fff; }
+.lh-avatar-picker-actions { display: flex; gap: 10px; }
+.lh-avatar-picker-actions button { min-height: 44px; min-width: 110px; font-size: 18px; }
+
+.lh-lobby { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; min-height: max(420px, min(calc(100dvh - 230px), 720px)); padding: 12px; }
+.lh-lobby[data-game-ready="false"] { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; }
+.lh-lobby[data-playing="true"] { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.lh-lobby-me { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 16px; border-radius: 24px; background: rgba(255,255,255,.08); }
+.lh-lobby-me h2 { margin: 0; font: 700 34px "Comic Relief", "Comic Sans MS", sans-serif; }
+.lh-lobby-group { margin: 0; font-size: 18px; opacity: .9; overflow-wrap: anywhere; }
+.lh-lobby-edit { border-radius: 999px; padding: 10px 22px; font-size: 18px; min-height: 48px; }
+.lh-lab .lh-lobby-game-card { display: grid; place-content: center; justify-items: center; gap: 8px; border-radius: 24px; border: 3px dashed rgba(255,255,255,.5); background: linear-gradient(160deg, #6d28d9, #1e1065); color: #fff; font-size: 18px; cursor: pointer; box-shadow: 0 8px 0 #12093d; animation: lh-lobby-pop .5s ease-out; }
+.lh-lobby-game-card span { font-size: 64px; }
+.lh-lobby-game-card strong { font-size: 26px; }
+.lh-lobby-game { display: flex; min-height: 0; }
+.lh-lobby-game-inner { display: flex; flex-direction: column; flex: 1; min-height: 0; border-radius: 24px; overflow: hidden; background: #120a3a; color: #fff; }
+.lh-lobby-game-head { display: flex; align-items: center; gap: 12px; padding: 8px 12px; }
+.lh-lobby-game-head span { margin-left: auto; }
+.lh-lab .lh-lobby-game-head button { min-height: 40px; border-radius: 999px; }
+.lh-lobby-game-box { position: relative; flex: 1; min-height: 320px; }
+.lh-lobby-game-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+@keyframes lh-lobby-pop { from { transform: scale(.85); } to { transform: none; } }
+@media (max-width: 700px) {
+  .lh-lobby, .lh-lobby[data-playing="true"] { grid-template-columns: minmax(0, 1fr); }
+  .lh-lobby[data-playing="true"] .lh-lobby-me { display: none; }
+}
+
+/* Teacher lists: avatar beside the group / student IDs. */
+.lh-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.lh-who > span { display: grid; min-width: 0; line-height: 1.2; }
+.lh-who small { opacity: .8; overflow-wrap: anywhere; }
+.lh-lab .lh-stage .lh-stage-lobby-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; justify-content: stretch; }
+.lh-lab .lh-stage .lh-stage-lobby-list li { border-radius: 16px; padding: 6px 10px; text-align: left; animation: lh-lobby-pop .4s ease-out; }
+.lh-stage-lobby-list .lh-who strong { font-size: 18px; }

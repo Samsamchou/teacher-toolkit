@@ -64,7 +64,38 @@ export function mediaElement(asset, id, order = 0) {
 }
 // Reading old slides adapts their presentation without mutating the stored source.
 export function canvasFor(block) {
-  if (block.slideCanvas?.version === CANVAS_VERSION) return clone(block.slideCanvas);
+  if (block.slideCanvas?.version === CANVAS_VERSION) {
+    const saved = clone(block.slideCanvas);
+    // A saved canvas whose legacy pictures were never moved still gets the roomier layout.
+    if (saved.original && untouchedLegacy(saved, legacyCanvas(saved.original))) fillUnderTitle(saved);
+    return saved;
+  }
+  return fillUnderTitle(legacyCanvas(block));
+}
+// Old slides without body text left the area under the title empty and squeezed pictures into
+// the bottom half (y 44–100). Stretch that lower band so pictures use everything below the title.
+const LEGACY_TOP = 44, LEGACY_BOTTOM = 94, FILL_TOP = 19, FILL_BOTTOM = 89;
+function lowerLegacy(canvas) {
+  if (canvas.elements.some(e => e.id === 'legacy-body' || e.id === 'legacy-embed')) return [];
+  const lower = canvas.elements.filter(e => e.id.startsWith('legacy-') && e.id !== 'legacy-title');
+  return lower.length && lower.every(e => e.y >= LEGACY_TOP) ? lower : [];
+}
+function fillUnderTitle(canvas) {
+  // Old pictures ended at 94 %; stop at 89 % so they clear the theme's bottom rule (about 91 %).
+  const k = (FILL_BOTTOM - FILL_TOP) / (LEGACY_BOTTOM - LEGACY_TOP);
+  for (const e of lowerLegacy(canvas)) {
+    if (e.kind === 'audio') { e.y = FILL_TOP + (e.y - LEGACY_TOP) * k; continue; }
+    e.y = FILL_TOP + (e.y - LEGACY_TOP) * k; e.h = Math.min(e.h * k, Math.max(FILL_BOTTOM - e.y, 4));
+  }
+  return canvas;
+}
+function untouchedLegacy(saved, fresh) {
+  const lower = lowerLegacy(saved);
+  if (!lower.length) return false;
+  const geometry = e => e && [e.x, e.y, e.w, e.h].join();
+  return lower.every(e => geometry(e) === geometry(fresh.elements.find(f => f.id === e.id)));
+}
+function legacyCanvas(block) {
   const canvas = newCanvas();
   const original = {};
   for (const key of ['title', 'text', 'font', 'fontSize', 'color', 'bold', 'bullets', 'align', 'lineHeight', 'layout', 'objects', 'media', 'embed', 'syncVideoId']) {

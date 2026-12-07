@@ -1,0 +1,14 @@
+Use your built-in image generation tool to create ONE image: a character design sample sheet for an elementary-school English classroom app with a cute "space academy" theme.
+Show 6 ORIGINAL characters (not based on any existing franchise, brand or game) side by side in one row, evenly spaced, on a plain pure white background, landscape 3:2. There are NO humans and NO aliens and NO star-shaped creatures.
+All 6 use the SAME template so accessories can be layered later: chibi bust (head and shoulders only), front-facing, the same head size and the same shoulder line for every character, eyes looking at the viewer, friendly smile, flat 2D sticker style with a thick dark outline, bright saturated colors, no text, no hats, no glasses, no bows, nothing worn on the head.
+Every character wears the SAME blue-and-white space academy jacket with a small yellow star badge on the chest.
+Every character is gender-neutral: no eyelashes, no make-up, no ribbons, no pink cheeks blush stickers that look like make-up.
+Each character has a clearly different main colour; none of the four creatures is orange or white.
+The 6 characters, left to right:
+1) a friendly white robot with a dark screen face showing a smile,
+2) an orange tabby cat (no helmet),
+3) a baby dinosaur, mint-green with small rounded back spikes on top of the head,
+4) a little octopus, purple, two short tentacles peeking out of the jacket sleeves,
+5) a little dragon, sky-blue, two tiny rounded horns and tiny wings behind the shoulders,
+6) a unicorn foal, soft pink, short pastel rainbow mane and a small golden horn.
+Save the PNG as avatar-sample-v2.png in the current directory. Reply with the saved file path only.

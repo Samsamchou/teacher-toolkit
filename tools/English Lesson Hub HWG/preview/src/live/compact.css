@@ -176,3 +176,21 @@
 .lh-lab button.lh-tone-red { --tone:#e5484d; --tone-bg:#ffe5e5; --tone-ink:#8c1d22; }
 .lh-lab button.lh-tone-indigo { --tone:#6550d8; --tone-bg:#ece8ff; --tone-ink:#36268f; }
 .lh-lab button.lh-tone-slate { --tone:#5b6b84; --tone-bg:#e8ecf3; --tone-ink:#2d3a4f; }
+
+/* 2026-12-07 iPad fit (spec RDQ-spec-classroom-layout-fixes-20261207): text-only stems take only the height they need,
+   and the submit controls sit in a bar pinned to the bottom of the screen so no question needs scrolling to submit. */
+.lh-lab .lh-question-layout:has(> .lh-stem-text-only), .lh-lab .lh-question-layout:has(> .sc-no-pictures) { grid-template-rows: auto minmax(0,1fr); }
+.lh-lab .lh-question-layout > .lh-stem-text-only, .lh-lab .lh-question-layout > .sc-no-pictures { max-height: 32dvh; overflow: auto; }
+.lh-lab[data-live-student="true"] .lh-question-layout:has(+ .lh-live-actions:not(:empty)) { height: calc(100dvh - 292px); min-height: 300px; }
+.lh-lab .lh-live-actions { position: sticky; bottom: 0; z-index: 20; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); margin-top: 8px; background: rgba(18,10,58,.9); backdrop-filter: blur(6px); border-radius: 18px 18px 0 0; box-shadow: 0 -6px 18px rgba(0,0,0,.25); }
+.lh-lab .lh-live-actions:empty { display: none; }
+.lh-lab .lh-live-actions .lh-row { justify-content: center; margin: 0; }
+.lh-lab .lh-live-actions .lh-primary { min-height: 52px; min-width: 200px; font-size: 20px; }
+/* iPad landscape (about 1024×700 after Safari bars): tighter answer card so four choices fit above the pinned submit bar. */
+@media (max-height: 820px) {
+  .lh-lab[data-live-student="true"] .lh-question-layout > .lh-answer { padding: 14px 18px; }
+  .lh-lab[data-live-student="true"] .lh-question-layout .lh-answer-heading { padding-bottom: 8px; margin-bottom: 10px; }
+  .lh-lab[data-live-student="true"] .lh-question-layout .lh-answer-heading strong { padding: 4px 12px; }
+  .lh-lab[data-live-student="true"] .lh-question-layout .lh-options { gap: 10px; }
+  .lh-lab[data-live-student="true"] .lh-question-layout .lh-answer .lh-options button { min-height: 62px; padding: 10px 20px; }
+}

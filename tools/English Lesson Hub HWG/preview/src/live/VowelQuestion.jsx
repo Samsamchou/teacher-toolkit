@@ -266,6 +266,7 @@ export function VowelQuestion({
   onTap,
   disabled = false,
   preview = false,
+  solution = false,
 }) {
   const [localSelected, setLocalSelected] = useState([[], [], []]);
   const [working, setWorking] = useState(false);
@@ -278,15 +279,22 @@ export function VowelQuestion({
       matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   useEffect(() => () => clearTimeout(timer.current), []);
-  const selected = preview
+  // solution: the projector after 公布答案 lights every target letter and letter group.
+  const selected = solution
+    ? block.vowelWords.map((word) => word.targets)
+    : preview
     ? localSelected
     : progress?.selected || [[], [], []];
-  const completedWords = preview
+  const completedWords = solution
+    ? block.vowelWords.map(() => true)
+    : preview
     ? block.vowelWords.map((word, wi) =>
         word.targets.every((i) => selected[wi].includes(i)),
       )
     : progress?.completedWords || [false, false, false];
-  const combos = preview
+  const combos = solution
+    ? block.vowelWords.map((word) => vowelCombos(word))
+    : preview
     ? block.vowelWords.map((word, wi) =>
         vowelCombos(word).filter((group) => group.every((i) => selected[wi].includes(i))),
       )

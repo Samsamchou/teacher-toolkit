@@ -119,7 +119,7 @@ export function liveLabPlugin() {
             } else {
               const room = state.rooms[code];
               let tap = null, feedback = null;
-              if (action === "join") joinRoom(room, uid, payload.studentId);
+              if (action === "join") joinRoom(room, uid, payload.studentId, Date.now(), payload.avatar);
               else if (action === "submit") {
                 const response = submitRoom(room, uid, payload);
                 feedback = responseFeedback(room.deck.blocks.find(b => b.id === response.blockId), response);

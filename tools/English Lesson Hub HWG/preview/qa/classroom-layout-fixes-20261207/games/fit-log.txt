@@ -1,0 +1,36 @@
+basketball {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":580,"bottom":644},"stage":{"top":169,"bottom":654}}
+  buttons: 投籃 1 分 命中率 84% | 投籃 2 分 命中率 56% | 投籃 3 分 命中率 25%
+20-basketball-ready.jpg
+  click: 投籃 1 分 命中率 84%
+basketball-after {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":580,"bottom":644},"stage":{"top":169,"bottom":654}}
+20-basketball-after-click.jpg
+plinkoh {"vh":700,"scrollY":200,"submit":null,"overlay":null,"stage":null}
+  buttons: 1 | 2 | 3 | 4 | 5
+21-plinkoh-ready.jpg
+  click: 1
+plinkoh-after {"vh":700,"scrollY":200,"submit":null,"overlay":null,"stage":null}
+21-plinkoh-after-click.jpg
+slot {"vh":700,"scrollY":200,"submit":null,"overlay":null,"stage":null}
+  buttons: 試聽音效 | 拉霸 SPIN
+22-slot-ready.jpg
+  click: 拉霸 SPIN
+slot-after {"vh":700,"scrollY":200,"submit":null,"overlay":null,"stage":null}
+22-slot-after-click.jpg
+bowling {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":556,"bottom":618},"stage":{"top":139,"bottom":628}}
+  buttons: [x]啟用／重試音效 | 開始球局（使用 1 次機會）
+23-bowling-ready.jpg
+  click: 開始球局（使用 1 次機會）
+bowling-after {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":380,"bottom":492},"stage":{"top":139,"bottom":576}}
+23-bowling-after-click.jpg
+worldpup {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":556,"bottom":618},"stage":{"top":139,"bottom":628}}
+  buttons: [x]啟用／重試音效 | 開始射門回合（使用 1 次機
+24-worldpup-ready.jpg
+  click: 開始射門回合（使用 1 次機會）
+worldpup-after {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":0,"bottom":0},"stage":{"top":139,"bottom":530}}
+24-worldpup-after-click.jpg
+baseball {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":566,"bottom":618},"stage":{"top":139,"bottom":628}}
+  buttons: [x]啟用／重試音效 | 開始打擊（使用 1 次機會）
+25-baseball-ready.jpg
+  click: 開始打擊（使用 1 次機會）
+baseball-after {"vh":700,"scrollY":200,"submit":null,"overlay":{"top":0,"bottom":0},"stage":{"top":139,"bottom":602}}
+25-baseball-after-click.jpg

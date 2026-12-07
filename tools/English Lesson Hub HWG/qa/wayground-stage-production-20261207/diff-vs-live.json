@@ -1,0 +1,4 @@
+{"comparedWith":"qa/3d-slowguard-production-20261205/dist-manifest.tsv (Hosting 06802633ca08a731)","files":301,
+"new":["assets/LiveApp-D_St6mlx.css","assets/LiveApp-DvfllKVv.js","assets/LiveApp-DvfllKVv.js.map","assets/index-CdU7KZKb.js","assets/index-CdU7KZKb.js.map"],
+"removed":["assets/LiveApp-KFvQ3imS.css","assets/LiveApp-cpZX9FOs.js","assets/LiveApp-cpZX9FOs.js.map","assets/index-DZao5rOD.js","assets/index-DZao5rOD.js.map"],
+"sameNameChanged":["assets/domain-DDrVLOy2.js.map","index.html"],"unchanged":294}

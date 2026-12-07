@@ -10,6 +10,7 @@ import {
 } from "./reward-physics.mjs";
 import { api } from "./transport.mjs";
 import "./rewards.css";
+import "./reward-fit.css";
 
 const animals = [
   ["Cat", "cat-dog", 0],
@@ -443,8 +444,11 @@ function LegacyRewardGames({ room, onRoom, call = api, note, doneText, soundOn =
       {soundMessage && <p role="status">{soundMessage}</p>}
       {reward.game === "basketball" && (
         <>
+          {/* Controls sit on the bottom edge of the court so iPads never scroll to shoot. */}
+          <div className="lh-reward-stage">
           {three ? <Basket3DView active={active} animal={animal} reduced={reduced} muted={muted} volume={volume} onShow={(playing) => { if (!playing && latest.current.reward?.pending) { setAnimationDone(true); void finish(latest.current.reward.pending.id); } }} />
             : <Court turn={turn} progress={active ? progress : 1} animal={animal} />}
+          <div className="lh-reward-overlay">
           <label>
             選擇動物{" "}
             <select
@@ -469,6 +473,8 @@ function LegacyRewardGames({ room, onRoom, call = api, note, doneText, soundOn =
                 投籃 {n} 分 <small>命中率 {{ 1: 84, 2: 56, 3: 25 }[n]}%</small>
               </button>
             ))}
+          </div>
+          </div>
           </div>
         </>
       )}

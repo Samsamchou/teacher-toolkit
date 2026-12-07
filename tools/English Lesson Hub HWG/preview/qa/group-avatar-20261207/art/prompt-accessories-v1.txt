@@ -1,0 +1,11 @@
+First open and look at the reference image ./reference-v2.png in the current directory (use your image viewing tool). It shows avatar characters for a children's classroom app in a kawaii flat sticker style with thick dark outlines.
+
+Then use your built-in image generation tool to create ONE image: an accessory sheet in the SAME style, 5 separate accessories in one row, evenly spaced with lots of empty space between them, on a plain pure white background, landscape 3:2, no text, no labels, no characters, no heads, no shadows on the background.
+Each accessory is drawn front-facing, flat, as if it will be placed on top of a reference character's head, sized to fit that head width:
+1) a cute space cadet cap (navy blue with a small yellow star),
+2) a pair of round glasses with thick dark frames and clear lenses (lenses must be empty, only the frame),
+3) a small golden crown with three points and colourful gems,
+4) a pair of over-ear headphones (red ear cups, a band that arcs over the top, the middle under the band is empty),
+5) a big bow (sky blue with white polka dots).
+Every accessory has a thick dark outline and is complete and fully separated from the others (no overlapping).
+Save the PNG as accessories-v1.png in the current directory. Reply with the saved file path only.

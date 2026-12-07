@@ -124,6 +124,9 @@ export default function SportRewards({room,onRoom,call=api,note,soundOn=false}){
   const blocked=busy||progress<1||!reward.eligible||!!error;
   const session=r?.session,active=session?.active;
   const soccerMatch={config:{seed:r?.layout||0},teams:[{id:'you',countryCode:r?.countryCode||country}],history:[],active:{id:turn?.id,teamId:'you',cardId:r?.cardId||'normal',shot:r?.shot},phase:r?.resolved?(progress<1?'flying':'result'):pending?'aim':'ready'};
+  // Start / finish sit on the game picture (bottom edge) so iPads never scroll to play.
+  const turnButtons=<>{!pending&&<button className="lh-primary" disabled={blocked||reward.remaining<=0} onClick={()=>{setZone(1);send('start');}}>開始{game==='bowling'?'球局':game==='baseball'?'打擊':'射門回合'}（使用 1 次機會）</button>}
+    {pending&&r.resolved&&<button className="lh-primary" disabled={blocked} onClick={()=>send('finish')}>完成回合</button>}</>;
   return <section className="lh-reward lh-sports" data-game={game} aria-label="單人課間遊戲">
     <div className="lh-reward-heading"><h2>{game==='bowling'?'Bowling Game':game==='baseball'?'Baseball':'World Pup Soccer'}</h2><strong>回合總分 {reward.score}</strong></div>
     <p role="status">剩餘機會：{reward.remaining} 次{pending?' · 正在完成已扣除的這一次':''}</p>
@@ -132,26 +135,38 @@ export default function SportRewards({room,onRoom,call=api,note,soundOn=false}){
     </div>
     {notice&&<p role="status">{notice}</p>}
     {game==='bowling'?<>
-      <label>選擇球皮 <select value={skin} disabled={!!pending||busy} onChange={e=>setSkin(+e.target.value)}>{BALL_SKINS.map((s,i)=><option value={i} key={s[3]}>{s[0]}</option>)}</select></label>
+      <div className="lh-reward-stage">
       {three?<Bowling3DView turn={turn} r={r} pending={!!pending} skin={skin} zone={zone} setZone={setZone} reduced={reduced} muted={muted} volume={sounds} blocked={blocked} onShow={playing=>{if(!playing)setProgress(1);}}/>
         :<BowlingStage result={r} progress={progress} zone={zone} setZone={setZone} blocked={blocked}/>}
-      {pending&&active&&<><p>第 {active.shotsUsed+1} 球／{2+active.bonusShots} 球 · Power-up：{session.teams[0].powerups} · 剩餘球瓶 {active.remainingPins.length}</p><div className="lh-reward-actions"><button disabled={blocked} onClick={()=>send('roll',{zone})}>ROLL! 投球</button><button disabled={blocked||!session.teams[0].powerups} onClick={()=>send('power')}>★ POWER UP</button></div></>}
+      <div className="lh-reward-overlay">
+        {!pending&&<label>選擇球皮 <select value={skin} disabled={!!pending||busy} onChange={e=>setSkin(+e.target.value)}>{BALL_SKINS.map((s,i)=><option value={i} key={s[3]}>{s[0]}</option>)}</select></label>}
+        {pending&&active&&<div className="lh-reward-actions"><button disabled={blocked} onClick={()=>send('roll',{zone})}>ROLL! 投球</button><button disabled={blocked||!session.teams[0].powerups} onClick={()=>send('power')}>★ POWER UP</button></div>}
+        {turnButtons}
+      </div>
+      </div>
+      {pending&&active&&<p>第 {active.shotsUsed+1} 球／{2+active.bonusShots} 球 · Power-up：{session.teams[0].powerups} · 剩餘球瓶 {active.remainingPins.length}</p>}
       {r?.plan?.cardId&&<div className="lh-sport-card"><BowlingCard type={r.plan.cardId}/></div>}
       <p>每次機會最多兩球，全倒提前完成。★ 標記可取得特殊卡；Extra Shot 增加五球。</p>
     </>:game==='baseball'?<>
+      <div className="lh-reward-stage">
       {three?<Baseball3DView turn={turn} r={r} reduced={reduced} muted={muted} volume={sounds} blocked={blocked} onHit={z=>send('hit',{zone:z})} onShow={playing=>{if(!playing)setProgress(1);}}/>
         :<BaseballField r={r} progress={progress} blocked={blocked} onHit={z=>send('hit',{zone:z})}/>}
+      <div className="lh-reward-overlay">{turnButtons}</div>
+      </div>
       {pending&&!r.resolved&&<p>選擇打擊區 1–7 揮棒；🔥 是強力打擊區。</p>}
       <p>每次機會揮棒一次：球打到外野牆的數字就是分數；HOME RUN 牆飛出去得 8 分，被接殺得 1 分。每次揮棒至少 1 分。</p>
     </>:<>
-      <label>選擇球衣 <select value={country} disabled={!!pending||busy} onChange={e=>setCountry(e.target.value)}>{COUNTRIES.map(c=><option key={c.code} value={c.code}>{c.name||c.code}</option>)}</select></label>
+      <div className="lh-reward-stage">
       {three?<Soccer3DView turn={turn} r={r} countryCode={country} reduced={reduced} muted={muted} volume={sounds} blocked={blocked} onKick={z=>send('kick',{zone:z})} onShow={playing=>{if(!playing)setProgress(1);}}/>
         :<div className="wp-app lh-soccer-stage"><Stadium match={soccerMatch} reduced={reduced} blocked={blocked} onKick={z=>send('kick',{zone:z})}/></div>}
+      <div className="lh-reward-overlay">
+        {!pending&&<label>選擇球衣 <select value={country} disabled={!!pending||busy} onChange={e=>setCountry(e.target.value)}>{COUNTRIES.map(c=><option key={c.code} value={c.code}>{c.name||c.code}</option>)}</select></label>}
+        {turnButtons}
+      </div>
+      </div>
       {r&&<div className="lh-soccer-reveal"><div className="lh-sport-card"><PowerCardArt cardId={r.cardId}/></div><div><strong>{CARDS[r.cardId].name}</strong>{r.cardId==='normal'&&<Dice value={r.ballValue} rolling={progress<1&&!r.shot}/>}<p>{r.cardId==='normal'?`${r.ballValue} 分`:CARDS[r.cardId].description}</p>{pending&&!r.resolved&&<p>選擇球門 1–4 區射門，進球才得分。</p>}{r.shot&&progress===1&&<strong>{r.shot.goal?'GOAL!':'SAVED!'}</strong>}</div></div>}
       <p>每次機會抽卡一次；扣分最低為 0。單人版各回合獨立抽選。</p>
     </>}
-    {!pending&&<button className="lh-primary" disabled={blocked||reward.remaining<=0} onClick={()=>{setZone(1);send('start');}}>開始{game==='bowling'?'球局':game==='baseball'?'打擊':'射門回合'}（使用 1 次機會）</button>}
-    {pending&&r.resolved&&<button className="lh-primary" disabled={blocked} onClick={()=>send('finish')}>完成回合</button>}
     {r&&progress===1&&(game!=='baseball'||r.resolved)&&<p className="lh-reward-result">本次 {r.points>=0?'+':''}{r.points} 分</p>}
     {error&&<div role="alert"><p>{error}</p><button disabled={busy} onClick={()=>send('retry')}>重試原操作（不重複扣次數）</button></div>}
     {!pending&&reward.remaining===0&&<h3>機會已用完，請等待老師下一題。</h3>}

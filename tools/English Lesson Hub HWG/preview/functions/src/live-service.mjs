@@ -145,7 +145,7 @@ export function createLiveService({ db, requireTeacher, now = Date.now }) {
         room.rewards=Object.fromEntries(wallets.docs.map(d=>[d.id,JSON.parse(d.data().json)]));
         return {report:report(room),reportBlocks:room.deck.blocks,meta:reportSummary(room)};
       }
-      if (action === "join") joinRoom(room, uid, payload.studentId, now());
+      if (action === "join") joinRoom(room, uid, payload.studentId, now(), payload.avatar);
       // Check membership before reading private responses.
       snapshot(room, uid, now());
       const query = isTeacher || (room.reveal && room.deck.blocks[room.index].type === 'cloud')

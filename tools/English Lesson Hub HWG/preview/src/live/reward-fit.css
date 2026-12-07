@@ -1,0 +1,64 @@
+/* 2026-12-07 iPad fit for the single-player reward games (spec rdq/RDQ-spec-classroom-layout-fixes-20261207.md, 3C).
+   The game picture and its controls share one stage; choices / shoot / start buttons sit on the picture's bottom edge. */
+.lh-reward .lh-reward-stage { position: relative; }
+.lh-reward .lh-reward-stage > .s3d-view.b3-lane,
+.lh-reward .lh-reward-stage > .lh-reward-court,
+.lh-sports .lh-reward-stage > .lh-bowling-stage,
+.lh-sports .lh-reward-stage > .lh-soccer-stage { margin: 0; }
+.lh-reward .lh-reward-overlay { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 6; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; pointer-events: none; }
+.lh-reward .lh-reward-overlay:empty { display: none; }
+.lh-reward .lh-reward-overlay > * { pointer-events: auto; }
+.lh-reward .lh-reward-overlay label { display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 14px; border-radius: 999px; background: rgba(18, 10, 58, .8); color: #fff; font-weight: 700; box-shadow: 0 4px 12px rgba(0, 0, 0, .35); }
+.lh-reward .lh-reward-overlay select { min-height: 40px; max-width: 220px; }
+.lh-reward .lh-reward-overlay .lh-reward-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0; }
+.lh-reward .lh-reward-overlay button { min-height: 52px; box-shadow: 0 4px 12px rgba(0, 0, 0, .35); }
+.lh-reward[data-game="basketball"] .lh-reward-overlay .lh-reward-actions button { min-width: 150px; padding: 6px 14px; color: #fff7e8; background: rgba(50, 27, 69, .94); }
+.lh-reward[data-game="basketball"] .lh-reward-overlay .lh-reward-actions small { color: #ffe3a3; }
+/* Bowling: once the ball is on the lane, ROLL / POWER UP move to the right edge so the 1–5 lane buttons stay free. */
+.lh-reward[data-game="bowling"] .lh-reward-overlay:has(> .lh-reward-actions) { left: auto; right: 14px; bottom: 84px; flex-direction: column; align-items: stretch; }
+.lh-reward[data-game="bowling"] .lh-reward-overlay > .lh-reward-actions { flex-direction: column; }
+.lh-reward[data-game="bowling"] .lh-reward-overlay > .lh-reward-actions button { min-width: 150px; }
+
+/* Classroom student page: the game opens scrolled to the top of the screen and fills exactly one screen. */
+.lh-live-reward { scroll-margin-top: 6px; }
+.lh-lab[data-live-student="true"] .lh-live-reward > .lh-reward { height: calc(100dvh - 12px); max-width: none; margin: 0; display: flex; flex-direction: column; gap: 6px; overflow: hidden; padding: 10px 14px; box-sizing: border-box; }
+.lh-lab[data-live-student="true"] .lh-live-reward > .lh-reward > * { flex: none; margin-top: 0; margin-bottom: 0; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-heading { padding: 0; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-heading h2 { margin: 0; font-size: 26px; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-heading small { display: none; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-sports-options { margin: 0; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward > p { font-size: 14px; }
+
+/* Shared by the classroom page above and the assignment game page (.as-game-stage; "> .lh-reward-stage" outranks its ">.lh-reward>*{flex:none}"). */
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-stage,
+.as-game-stage .lh-reward > .lh-reward-stage { flex: 1 1 0; min-height: 160px; display: flex; justify-content: center; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-stage > .s3d-view.b3-lane,
+.as-game-stage .lh-reward-stage > .s3d-view.b3-lane { aspect-ratio: auto; max-height: none; height: 100%; width: 100%; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-stage > .lh-reward-court,
+.as-game-stage .lh-reward-stage > .lh-reward-court { height: 100%; width: auto; max-width: 100%; flex: none; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-stage > .lh-bowling-stage,
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-stage > .lh-soccer-stage,
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-stage > .lh-baseball-stage,
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-stage > .lh-baseball-2d,
+.as-game-stage .lh-reward-stage > .lh-bowling-stage,
+.as-game-stage .lh-reward-stage > .lh-soccer-stage,
+.as-game-stage .lh-reward-stage > .lh-baseball-stage,
+.as-game-stage .lh-reward-stage > .lh-baseball-2d { flex: 1 1 0; min-height: 0; margin: 0; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-bowling-stage .bw-lane-stage { height: 100%; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-soccer-stage .wp-stadium { height: 100%; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-plink-stage { flex: 1 1 0; min-height: 0; container-type: size; grid-template-rows: auto minmax(0, 1fr) auto; align-content: start; padding: 2px 10px 4px; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-plink-logo { font-size: 28px; line-height: 1.1; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-plink-board { width: min(100%, 570px, calc((100cqh - 80px) * .896 + 36px)); }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-slot-machine { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-reward-slot-machine > * { margin: 0; }
+
+/* Card reveals (soccer power card and dice) stay small so the field keeps most of the screen. */
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-soccer-reveal, .as-game-stage .lh-soccer-reveal { gap: 12px; margin: 0; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-soccer-reveal .lh-sport-card, .as-game-stage .lh-soccer-reveal .lh-sport-card { width: 64px; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-soccer-reveal > div, .as-game-stage .lh-soccer-reveal > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-soccer-reveal p, .as-game-stage .lh-soccer-reveal p { margin: 0; }
+.lh-lab[data-live-student="true"] .lh-live-reward .lh-soccer-reveal .wp-dice, .as-game-stage .lh-soccer-reveal .wp-dice { width: 44px; height: 44px; margin: 0; }
+
+/* Assignment game page: start / finish buttons moved onto the picture keep the page's yellow game-button look. */
+.as-game-stage .lh-sports .lh-reward-overlay > button.lh-primary { min-height: 52px; font-size: 18px; font-weight: bold; background: #ffd34d; border: 2px solid #b8860b; color: #2b1d6b; border-radius: 12px; }
+.as-game-stage .lh-sports .lh-reward-overlay > button.lh-primary:disabled { opacity: .5; }

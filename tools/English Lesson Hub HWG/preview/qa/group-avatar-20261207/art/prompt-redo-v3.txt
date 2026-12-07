@@ -1,0 +1,10 @@
+First open and look at the reference image ./reference-v2.png in the current directory (use your image viewing tool). It is a sheet of 6 avatar characters for a children's classroom app. The teacher LIKES the white robot, the orange cat and the pink unicorn, but finds the green dinosaur, the purple octopus and the blue dragon ugly.
+
+Then use your built-in image generation tool to create ONE new image: a 3 x 3 grid on a plain pure white background (landscape 3:2), no text, no labels, no numbers.
+- Row 1: three DIFFERENT cute redesigns of a baby dinosaur (mint green or teal).
+- Row 2: three DIFFERENT cute redesigns of a little octopus (purple or lilac).
+- Row 3: three DIFFERENT cute redesigns of a little dragon (sky blue).
+Make them clearly cuter than the reference versions, at the quality level of the reference cat and unicorn: big round head, big shiny eyes with white highlights, small simple snout or mouth, soft rounded shapes, gentle shading, friendly smile, kawaii sticker style with a thick dark outline. Each version in a row must look clearly different (different face shape, eyes, horns/spikes/tentacle style) so the teacher can choose.
+Keep the SAME template as the reference: chibi bust (head and shoulders), front-facing, the SAME blue-and-white space academy jacket with a small yellow star badge, same head size and shoulder line, nothing worn on the head. Gender-neutral: no eyelashes, no make-up, no ribbons. Octopus: no awkward tentacle hands on the jacket; tentacles can curl softly below the head like a collar. Dragon: wings small and tucked behind the shoulders, not covering the jacket.
+All 9 are ORIGINAL characters, not based on any existing franchise, brand or game.
+Save the PNG as avatar-redo-v3.png in the current directory. Reply with the saved file path only.

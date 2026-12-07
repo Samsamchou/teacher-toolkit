@@ -3,7 +3,13 @@ import {AssignmentStudent} from '../assignments/AssignmentStudent.jsx';
 import {SpellEditor,SpellQuestion} from './SpellQuestion.jsx';
 import '../assignments/assignments.css';
 import React, { useEffect, useRef, useState } from "react";
-import { JoinPanel } from './JoinPanel.jsx';
+import { JoinChip, useJoinQr } from './JoinPanel.jsx';
+import { COUNTDOWN_CHOICES, Countdown, ResponsePanel, StageSolution, latestByStudent, useAutoHide, useFullscreen, useStageKeys } from './TeacherStage.jsx';
+import './stage.css';
+import { Avatar, StudentLobby } from './Avatars.jsx';
+import { storedAvatar, groupMembersText } from './avatar-data.mjs';
+// Teacher lists: avatar + 第 n 組 (members) or the single student ID.
+const Who = ({ p, size = 36 }) => <span className="lh-who"><Avatar code={p?.avatar} size={size} /><span><strong>{p?.members?.length > 1 ? `第 ${p.group} 組` : (p?.members?.[0] || p?.studentId)}</strong>{p?.members?.length > 1 && <small>{groupMembersText(p)}</small>}</span></span>;
 import { createSeedLessons } from "../data/lesson-data.js";
 import { TYPES, COURSE_COLORS, newBlock, copy, embedUrl, publicBlock } from "./domain.mjs";
 import { canRetryResponse, requiresMastery } from './mastery.mjs';
@@ -30,6 +36,7 @@ import { TeacherMusic } from './TeacherMusic.jsx';
 import { useStudentFeedbackAudio } from './StudentFeedbackAudio.jsx';
 import { VowelEditor, VowelQuestion } from "./VowelQuestion.jsx";
 import { SentenceQuestion } from './SentenceQuestion.jsx';
+import { QuestionActionTarget, QuestionActions } from './QuestionActions.jsx';
 import { AnswerEditor } from "./AnswerEditor.jsx";
 import { ZoneEditor } from "./ZoneEditor.jsx";
 import { parityBlock, convertBlock, inlineTypes, textLength, publicParity, solutionText } from './parity.mjs';
@@ -162,7 +169,7 @@ function BlockContent({ block, room, onControl, onPlaybackChange }) {
       </div>
       <div className="lh-stem-videos" aria-label="題目影片">{videos.map(a => <div key={a.id} data-annotation-anchor={`media-${a.id}`}><Media asset={a}/></div>)}</div>
     </section>;
-    return <section className="lh-canvas lh-question-stem lh-split-stem" style={{color:block.color,fontSize:block.fontSize}}>
+    return <section className={`lh-canvas lh-question-stem lh-split-stem ${pictures.length ? '' : 'lh-stem-text-only'}`} style={{color:block.color,fontSize:block.fontSize}}>
       {pictures.length > 0 && <div className="lh-stem-pictures">{pictures.map(a => <div key={a.id} data-annotation-anchor={`media-${a.id}`}><Media asset={a} zoom /></div>)}</div>}
       <div className="lh-stem-copy"><h2 data-annotation-anchor="title">{block.title}</h2>
         {block.text && <p data-annotation-anchor="prompt">{block.text}</p>}
@@ -453,9 +460,9 @@ function LegacyQuestion({ block, disabled, onSubmit, reveal, savedAnswer, savedA
         </p>
       )}
       {block.type !== "audio" && (
-        <button className="lh-primary" disabled={lock || (block.type==='multiselect'&&!answer.length)} onClick={submit}>
+        <QuestionActions><button className="lh-primary" disabled={lock || (block.type==='multiselect'&&!answer.length)} onClick={submit}>
           {sent ? "已提交，等待老師" : sending ? "提交中…" : "提交答案"}
-        </button>
+        </button></QuestionActions>
       )}
       {error && (
         <p role="alert" className="lh-error">
@@ -986,6 +993,7 @@ function Editor({ deck, onChange }) {
 }
 function Classroom({ initial, onExit }) {
   const [room, setRoom] = useState(initial),
+    [actionDock, setActionDock] = useState(null),
     [error, setError] = useState(""),
     [annotationDirty, setAnnotationDirty] = useState(false),
     [whiteboard, setWhiteboard] = useState(false),
@@ -995,6 +1003,11 @@ function Classroom({ initial, onExit }) {
     [localVideoPlaying, setLocalVideoPlaying] = useState(false),
     [embeddedVideoPlaying, setEmbeddedVideoPlaying] = useState(false);
   const feedbackAudio = useStudentFeedbackAudio();
+  const stageRef = useRef(null);
+  const [stageView, setStageView] = useState('question'), [sideOpen, setSideOpen] = useState(false), [moreOpen, setMoreOpen] = useState(false);
+  const join = useJoinQr(initial.code, cloudMode);
+  const [fullscreen, toggleFullscreen] = useFullscreen(stageRef, message => setError(message));
+  const toolbarHidden = useAutoHide(!!initial.teacher && fullscreen);
   const current = useRef(initial);
   // Students start downloading a 3D reward game in the background while they answer the first question.
   useEffect(() => { if (student && room?.rewardGame) preload3D(room.rewardGame); }, [room?.rewardGame]);
@@ -1111,9 +1124,50 @@ function Classroom({ initial, onExit }) {
   const active = room.responses.filter((r) => r.blockId === room.block.id && r.openedAt===room.openedAt);
   const myResponse=active.at(-1);
   const showReward=canShowReward(room) && !error && !feedbackAudio.celebrating;
+  // Bring the whole game onto the iPad screen when it opens, so nothing needs scrolling.
+  const rewardBox = useRef(null);
+  useEffect(() => {
+    const box = rewardBox.current;
+    if (!showReward || room.teacher || !box) return undefined;
+    // The 3D games load lazily and grow after the first paint: keep the game at the top until it settles or the student touches the screen.
+    const align = () => box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(align) : null;
+    const stop = () => watch?.disconnect();
+    align(); watch?.observe(box);
+    const timer = setTimeout(stop, 4000);
+    window.addEventListener('pointerdown', stop, { once: true });
+    return () => { clearTimeout(timer); stop(); window.removeEventListener('pointerdown', stop); };
+  }, [showReward, room.teacher]);
   const submitted = new Set(active.map((r) => r.uid)).size;
+  // Wayground-style teacher stage (spec rdq/RDQ-spec-teacher-led-wayground-layout-20261207.md).
+  const latest = latestByStudent(active);
+  const isQuestion = room.block.type !== 'slide';
+  const showSide = room.phase !== 'complete' && (room.phase === 'lobby' || isQuestion || sideOpen);
+  const blockDefaultSeconds = room.teacher && !requiresMastery(room.block) ? (room.block.seconds || 0) : 0;
+  const [openSeconds, setOpenSeconds] = useState(blockDefaultSeconds);
+  useEffect(() => { setOpenSeconds(room.openSeconds ?? blockDefaultSeconds); }, [room.block.id]);
+  const timerChoices = [...new Set([...COUNTDOWN_CHOICES, blockDefaultSeconds, openSeconds])].sort((a, b) => a - b);
+  useEffect(() => { setStageView(room.phase === 'locked' && !room.reveal ? 'responses' : 'question'); }, [room.block.id, room.openedAt, room.phase === 'locked', room.reveal]);
+  useEffect(() => { setMoreOpen(false); }, [room.block.id]);
+  function goNext() {
+    if (busy.current || annotationDirty) return;
+    if (room.phase === 'lobby') return void control('start');
+    if (room.phase === 'complete' || room.index >= room.count - 1) return;
+    void control('move', { index: room.index + 1 });
+  }
+  function goPrevious() {
+    if (busy.current || annotationDirty || ['lobby', 'complete'].includes(room.phase) || room.index === 0) return;
+    void control('move', { index: room.index - 1 });
+  }
+  // One button: reveal to students and show the key on the projector.
+  function showAnswer() {
+    if (room.reveal) { setStageView('question'); return; }
+    void control('reveal');
+  }
+  useStageKeys(room.teacher ? { next: () => { if (!whiteboard) goNext(); }, previous: () => { if (!whiteboard) goPrevious(); }, fullscreen: toggleFullscreen } : {});
   return (
     <>
+      {!room.teacher && <>
       <div className="lh-row lh-classbar" data-phase={room.phase}>
         <strong>{room.title}</strong>
         <span>課間遊戲：{REWARD_GAMES[room.rewardGame]}</span>
@@ -1128,122 +1182,169 @@ function Classroom({ initial, onExit }) {
         </p>
       )}
       {room.wordCloud && <section className="lh-word-cloud" aria-label="文字雲彙整">{room.wordCloud.map(w=><span key={w.text} style={{fontSize:`${20+Math.min(w.count,8)*6}px`}}>{w.text}<small> ×{w.count}</small></span>)}</section>}
+      </>}
       {room.teacher ? (
         <>
-          <div className="lh-control">
-            <JoinPanel code={code} cloudMode={cloudMode} />
-            <fieldset className="lh-row lh-control-actions" disabled={controlBusy||annotationDirty}>
-              <button className="lh-action-start"
-                onClick={() => control("start")}
-                disabled={room.phase !== "lobby"}
-              >
-                開始上課
-              </button>
-              <button className="lh-action-previous"
-                onClick={() => control("move", { index: room.index - 1 })}
-                disabled={room.index === 0 || room.phase === "complete"}
-              >
-                上一頁
-              </button>
-              <button className="lh-action-next"
-                onClick={() => control("move", { index: room.index + 1 })}
-                disabled={
-                  room.index === room.count - 1 || room.phase === "complete"
-                }
-              >
-                下一頁
-              </button>
+          <div className="lh-stage" ref={stageRef} data-phase={room.phase} data-view={stageView} data-block-type={room.block.type} data-side={showSide} data-toolbar-hidden={toolbarHidden}>
+            <header className="lh-stage-top">
+              <JoinChip code={code} join={join} />
+              <div className="lh-stage-title"><strong>{room.title}</strong><small>課間遊戲：{REWARD_GAMES[room.rewardGame]}</small></div>
+              {isQuestion && !['lobby','complete'].includes(room.phase) && <nav className="lh-stage-tabs" aria-label="問題與回應">
+                <button type="button" aria-pressed={stageView==='question'} onClick={()=>setStageView('question')}>💬 問題</button>
+                <button type="button" aria-pressed={stageView==='responses'} onClick={()=>setStageView('responses')}>📊 回應</button>
+              </nav>}
+              <div className="lh-stage-tools">
+                {controlBusy && <span role="status" className="lh-stage-sync">同步中…</span>}
+                {!isQuestion && !['lobby','complete'].includes(room.phase) && <button type="button" className="lh-stage-side-toggle" aria-pressed={sideOpen} onClick={()=>setSideOpen(!sideOpen)} title="顯示參與者">👥 {room.participants.length}</button>}
+                <button type="button" className="lh-stage-exit" onClick={onExit} disabled={annotationDirty||controlBusy}>回備課</button>
+                <button type="button" className="lh-stage-fullscreen" aria-pressed={fullscreen} aria-label={fullscreen ? '結束全螢幕' : '全螢幕播放'} title="全螢幕（F）" onClick={toggleFullscreen}>
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d={fullscreen ? 'M9 3v6H3V7h4V3h2zm6 0h2v4h4v2h-6V3zM3 15h6v6H7v-4H3v-2zm12 0h6v2h-4v4h-2v-6z' : 'M3 3h7v2H5v5H3V3zm11 0h7v7h-2V5h-5V3zM3 14h2v5h5v2H3v-7zm16 0h2v7h-7v-2h5v-5z'}/></svg>
+                </button>
+              </div>
+            </header>
+            {error && <p role="alert" className="lh-error lh-stage-error">{error}</p>}
+            <div className="lh-stage-body lh-live-grid">
+              <main className="lh-stage-main">
+                {room.wordCloud && <section className="lh-word-cloud" aria-label="文字雲彙整">{room.wordCloud.map(w=><span key={w.text} style={{fontSize:`${20+Math.min(w.count,8)*6}px`}}>{w.text}<small> ×{w.count}</small></span>)}</section>}
+                {room.phase === "complete" ? (
+                  <div className="lh-stage-report">
+                    <h2>課堂已結束</h2>
+            <section>
               <button
-                className="lh-primary lh-action-open"
-                onClick={() => control("open")}
-                disabled={
-                  room.block.type === "slide" || room.phase === "complete"
-                }
-              >
-                開放作答
-              </button>
-              <button className="lh-action-lock"
-                onClick={() => control("lock")}
-                disabled={room.phase !== "question"}
-              >
-                鎖題
-              </button>
-              <button className="lh-action-focus"
-                onClick={() =>
-                  control(room.phase === "paused" && !room.focus ? "resume" : "focus", { enabled: !(room.focus || room.phase === "paused") })
-                }
-                disabled={room.phase === "complete"}
-              >
-                {room.focus || room.phase === "paused" ? "回到活動" : "Eyes Up Front"}
-              </button>
-              <button className="lh-action-discussion"
-                onClick={() => control("pause")}
-                disabled={room.phase === "complete" || room.phase === "paused"}
-              >
-                暫停討論
-              </button>
-              <button className="lh-action-reveal"
-                onClick={() => control("reveal")}
-                disabled={room.phase === "complete"}
-              >
-                公布答案
-              </button>
-              <button className="lh-action-ink" aria-pressed={whiteboard} onClick={() => setWhiteboard(!whiteboard)}>
-                白板／標註
-              </button>
-              <button className="lh-action-end"
-                onClick={() => {
-                  if (confirm("結束後學生不能再提交，確定結束？"))
-                    control("end");
+                className="lh-primary"
+                onClick={async () => {
+                  try {
+                    const result=await api('report',code);setRows(result.report);setReportInfo(result);
+                  } catch (e) {
+                    setError(e.message);
+                  }
                 }}
-                disabled={room.phase === "complete"}
               >
-                結束課堂
+                查看課後報告
               </button>
-              {controlBusy && <span role="status">同步中…</span>}
-            </fieldset>
-            <TeacherMusic
-              blockId={room.block.id}
-              blockType={room.block.type}
-              phase={room.phase}
-              videoPlaying={localVideoPlaying || embeddedVideoPlaying}
-            />
-          </div>
-          <div className="lh-live-grid">
-            <main>
+              {rows && (
+                <>
+                  <ReviewReport rows={rows} blocks={reportInfo?.reportBlocks} meta={reportInfo?.meta}/>
+                  <details className="lh-report-legacy"><summary>原始總表與匯出</summary>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>學號</th>
+                        <th>組別</th>
+                        <th>交卷題數</th>
+                        <th>待評</th>
+                        <th>分數</th>
+                        <th>遊戲分數（獨立）</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((r) => (
+                        <tr key={r.studentId}>
+                          <td>{r.studentId}</td>
+                          <td>{r.groupMembers?.length > 1 ? `第 ${r.group} 組` : ''}</td>
+                          <td>{r.submitted}</td>
+                          <td>{r.pending}</td>
+                          <td>
+                            {r.score} / {r.max}
+                          </td>
+                          <td>
+                            {r.gameScore || 0}（{r.gameTurns || 0} 次）
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <button
+                    onClick={() => {
+                      const csv =
+                        "\ufeff學號,組別,同組學號,交卷題數,待評,得分,滿分,遊戲分數,遊玩次數\n" +
+                        rows
+                          .map((r) =>
+                            [
+                              r.studentId,
+                              r.groupMembers?.length > 1 ? r.group : '',
+                              (r.groupMembers || []).join(' '),
+                              r.submitted,
+                              r.pending,
+                              r.score,
+                              r.max,
+                              r.gameScore || 0,
+                              r.gameTurns || 0,
+                            ].join(","),
+                          )
+                          .join("\n");
+                      const url = URL.createObjectURL(
+                        new Blob([csv], { type: "text/csv;charset=utf-8" }),
+                      );
+                      const a = document.createElement("a");
+                      a.href = url;
+                      a.download = `lesson-${code}.csv`;
+                      a.click();
+                      setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    }}
+                  >
+                    下載 CSV
+                  </button>
+                  <button onClick={()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`lesson-${code}-details.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}}>下載逐題評分明細 JSON</button>
+                  <details><summary>逐題作答與評分版本</summary>{rows.map(r=><section key={r.studentId}><h4>{r.studentId}</h4>{r.details?.map(d=><div key={d.blockId}><strong>{TYPES[d.type]} · {d.scoringVersion}</strong><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify({answer:d.answer,grade:d.grade},null,2)}</pre></div>)}</section>)}</details>
+                  </details>
+                </>
+              )}
+            </section>
+                            </div>
+                ) : stageView === 'responses' && isQuestion ? (
+                  <ResponsePanel block={room.block} participants={room.participants} active={active} revealed={room.reveal} onShowAnswer={showAnswer} />
+                ) : (
+                  <div className="lh-stage-frame">
               <AnnotationSurface key={room.block.id} lines={room.annotations||[]} enabled={whiteboard&&room.phase!=='complete'} onSave={saveAnnotations} onDirty={setAnnotationDirty}>
               {room.block.type === "vowel" ? (
-                <VowelQuestion block={room.block} preview disabled />
+                <>{room.reveal && <StageSolution block={room.block} />}<VowelQuestion block={room.block} preview disabled solution={room.reveal} /></>
               ) : (
                 <BlockContent block={room.block} room={room} onControl={control} onPlaybackChange={setEmbeddedVideoPlaying} />
               )}
-              {!['slide','vowel','audio'].includes(room.block.type) && <div className="lh-teacher-preview"><Question key={`${room.block.id}-${room.openedAt}`} block={publicBlock(room.block,room.reveal)} reveal={room.reveal} disabled onSubmit={async()=>{}}/>{room.reveal&&!['choice','multiselect'].includes(room.block.type)&&<p className="lh-review-solution">正確答案：{correctText(room.block)}</p>}</div>}
+              {!['slide','vowel','audio'].includes(room.block.type) && <div className="lh-teacher-preview">{room.reveal&&!['choice','multiselect'].includes(room.block.type)&&<StageSolution block={room.block}/>}<Question key={`${room.block.id}-${room.openedAt}`} block={publicBlock(room.block,room.reveal)} reveal={room.reveal} disabled onSubmit={async()=>{}}/></div>}
               </AnnotationSurface>
-              {room.block.type === "slide" && (
-                <p className="lh-note">教師備註：{room.block.notes || "—"}</p>
-              )}
-            </main>
-            <aside className="lh-dashboard">
-              <h3>
-                參與者 {room.participants.length} · 本題已答 {submitted}
-              </h3>
-              {room.participants.map((p) => (
-                <div className={`lh-row lh-participant status-${answerStatus(room.block,active.find(r=>r.uid===p.uid))}`} key={p.uid}>
-                  <strong>{p.studentId}</strong>
-                  <span>{reviewLabels[answerStatus(room.block,active.find(r=>r.uid===p.uid))]}</span>
-                  <small>{p.online?'在線':'暫未偵測在線'}</small>
-                  <button
-                    onClick={() => control("remove", { uid: p.uid })}
-                    disabled={room.phase === "complete"}
-                  >
-                    解除
-                  </button>
-                </div>
-              ))}
-              <h3>答案彙整</h3>
+                  {room.block.type === "slide" && room.block.notes && (
+                    <p className="lh-note lh-stage-notes">教師備註：{room.block.notes}</p>
+                  )}
+                  </div>
+                )}
+              </main>
+              {showSide && <aside className="lh-dashboard lh-stage-side" aria-label="參與者與作答情形">
+                {room.phase === 'lobby' ? <div className="lh-stage-lobby">
+                  <p className="lh-stage-lobby-step">① 用平板打開</p>
+                  <p className="lh-stage-lobby-url">{join.url}</p>
+                  <p className="lh-stage-lobby-step">② 輸入加入碼</p>
+                  <p className="lh-stage-lobby-code">{code}</p>
+                  {join.shared ? join.qr && <img className="lh-join-qr lh-stage-lobby-qr" src={join.qr} alt={`掃描加入課堂 ${code}`} /> : <p className="lh-note">本機測試課堂不顯示 QR；請用左上角的測試入口。</p>}
+                  <h3>👥 已加入 {room.participants.length}</h3>
+                  <ul className="lh-stage-lobby-list">{room.participants.map(p=><li key={p.uid}><Who p={p} size={60} /></li>)}</ul>
+                </div> : <>
+                  <div className="lh-stage-side-head">
+                    <span>👥 {room.participants.length}</span>
+                    <span>✔ 已提交 {submitted}</span>
+                  </div>
+                  {room.participants.map((p) => (
+                    <div className={`lh-row lh-participant status-${answerStatus(room.block,latest.get(p.uid))}`} key={p.uid}>
+                      <Who p={p} />
+                      <span>{reviewLabels[answerStatus(room.block,latest.get(p.uid))]}</span>
+                      <small>{p.online?'在線':'暫未偵測在線'}</small>
+                      <button
+                        onClick={() => control("remove", { uid: p.uid })}
+                        disabled={room.phase === "complete"}
+                      >
+                        解除
+                      </button>
+                    </div>
+                  ))}
+                  {isQuestion && <div className="lh-stage-side-foot">
+                    <p>回答者：<b>{submitted} / {room.participants.length}</b> 學生</p>
+                    <Countdown deadline={room.deadline} serverNow={room.serverNow} phase={room.phase} />
+                  </div>}
+                  {active.length > 0 && <details className="lh-stage-answers"><summary>答案彙整與人工評分（{active.length}）</summary>
               {active.map((r, i) => (
                 <article key={r.attemptId}>
-                  <strong className="lh-student-id">學號 {room.participants.find(p=>p.uid===r.uid)?.studentId||'已離開的參與者'}</strong>
+                  <strong className="lh-student-id">{(()=>{const p=room.participants.find(p=>p.uid===r.uid);return p?(p.members?.length>1?`第 ${p.group} 組（${groupMembersText(p)}）`:`學號 ${groupMembersText(p)}`):'已離開的參與者';})()}</strong>
                   <p className={`lh-result-badge status-${answerStatus(room.block,r)}`}>{reviewLabels[answerStatus(room.block,r)]}</p>
                   <p>
                     {r.grade.status === "pending"
@@ -1317,98 +1418,107 @@ function Classroom({ initial, onExit }) {
                   )}
                 </article>
               ))}
-            </aside>
-          </div>
-          {room.phase === "complete" && (
-            <section>
-              <button
-                className="lh-primary"
-                onClick={async () => {
-                  try {
-                    const result=await api('report',code);setRows(result.report);setReportInfo(result);
-                  } catch (e) {
-                    setError(e.message);
+                  </details>}
+                </>}
+              </aside>}
+            </div>
+            <footer className="lh-stage-bar">
+              <fieldset className="lh-row lh-control-actions" disabled={controlBusy||annotationDirty}>
+                {isQuestion && <label className="lh-stage-timer" title="開放作答的倒數秒數">⏱
+                  <select aria-label="倒數秒數" value={openSeconds} onChange={e=>setOpenSeconds(Number(e.target.value))} disabled={room.phase === "complete"}>
+                    {timerChoices.map(v=><option key={v} value={v}>{v ? `${v} 秒` : '不限時'}</option>)}
+                  </select>
+                </label>}
+                <button
+                  className="lh-primary lh-action-open"
+                  onClick={() => control("open", { seconds: openSeconds })}
+                  disabled={
+                    room.block.type === "slide" || room.phase === "complete" || room.phase === "lobby"
                   }
-                }}
-              >
-                查看課後報告
-              </button>
-              {rows && (
-                <>
-                  <ReviewReport rows={rows} blocks={reportInfo?.reportBlocks} meta={reportInfo?.meta}/>
-                  <details className="lh-report-legacy"><summary>原始總表與匯出</summary>
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>學號</th>
-                        <th>交卷題數</th>
-                        <th>待評</th>
-                        <th>分數</th>
-                        <th>遊戲分數（獨立）</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {rows.map((r) => (
-                        <tr key={r.studentId}>
-                          <td>{r.studentId}</td>
-                          <td>{r.submitted}</td>
-                          <td>{r.pending}</td>
-                          <td>
-                            {r.score} / {r.max}
-                          </td>
-                          <td>
-                            {r.gameScore || 0}（{r.gameTurns || 0} 次）
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <button
-                    onClick={() => {
-                      const csv =
-                        "\ufeff學號,交卷題數,待評,得分,滿分,遊戲分數,遊玩次數\n" +
-                        rows
-                          .map((r) =>
-                            [
-                              r.studentId,
-                              r.submitted,
-                              r.pending,
-                              r.score,
-                              r.max,
-                              r.gameScore || 0,
-                              r.gameTurns || 0,
-                            ].join(","),
-                          )
-                          .join("\n");
-                      const url = URL.createObjectURL(
-                        new Blob([csv], { type: "text/csv;charset=utf-8" }),
-                      );
-                      const a = document.createElement("a");
-                      a.href = url;
-                      a.download = `lesson-${code}.csv`;
-                      a.click();
-                      setTimeout(() => URL.revokeObjectURL(url), 1000);
-                    }}
+                >
+                  開放作答
+                </button>
+                <button className="lh-action-lock"
+                  onClick={() => control("lock")}
+                  disabled={room.phase !== "question"}
+                >
+                  鎖題
+                </button>
+                <button className="lh-action-reveal"
+                  onClick={showAnswer}
+                  disabled={room.phase === "complete" || room.block.type === "slide"}
+                >
+                  公布答案
+                </button>
+                <button className="lh-action-focus"
+                  onClick={() =>
+                    control(room.phase === "paused" && !room.focus ? "resume" : "focus", { enabled: !(room.focus || room.phase === "paused") })
+                  }
+                  disabled={room.phase === "complete" || room.phase === "lobby"}
+                >
+                  {room.focus || room.phase === "paused" ? "回到活動" : "Eyes Up Front"}
+                </button>
+                <button className="lh-action-ink" aria-pressed={whiteboard} onClick={() => setWhiteboard(!whiteboard)}>
+                  白板／標註
+                </button>
+                <button type="button" className="lh-stage-more-toggle" aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}>更多 ⋯</button>
+              </fieldset>
+              <div className="lh-stage-more" hidden={!moreOpen}>
+                <fieldset className="lh-row lh-control-actions" disabled={controlBusy||annotationDirty}>
+                  <button className="lh-action-start"
+                    onClick={() => { setMoreOpen(false); control("start"); }}
+                    disabled={room.phase !== "lobby"}
                   >
-                    下載 CSV
+                    開始上課
                   </button>
-                  <button onClick={()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`lesson-${code}-details.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}}>下載逐題評分明細 JSON</button>
-                  <details><summary>逐題作答與評分版本</summary>{rows.map(r=><section key={r.studentId}><h4>{r.studentId}</h4>{r.details?.map(d=><div key={d.blockId}><strong>{TYPES[d.type]} · {d.scoringVersion}</strong><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify({answer:d.answer,grade:d.grade},null,2)}</pre></div>)}</section>)}</details>
-                  </details>
-                </>
-              )}
-            </section>
-          )}
+                  <button className="lh-action-discussion"
+                    onClick={() => { setMoreOpen(false); control("pause"); }}
+                    disabled={room.phase === "complete" || room.phase === "paused" || room.phase === "lobby"}
+                  >
+                    暫停討論
+                  </button>
+                  <button className="lh-action-end"
+                    onClick={() => {
+                      if (confirm("結束後學生不能再提交，確定結束？")) { setMoreOpen(false); control("end"); }
+                    }}
+                    disabled={room.phase === "complete"}
+                  >
+                    結束課堂
+                  </button>
+                </fieldset>
+                <TeacherMusic
+                  blockId={room.block.id}
+                  blockType={room.block.type}
+                  phase={room.phase}
+                  videoPlaying={localVideoPlaying || embeddedVideoPlaying}
+                />
+              </div>
+              <div className="lh-stage-nav">
+                <span className="lh-stage-count">投影片 {room.index + 1} / {room.count}</span>
+                <button className="lh-action-previous" aria-label="上一頁" title="上一頁（←）"
+                  onClick={goPrevious}
+                  disabled={controlBusy || annotationDirty || room.index === 0 || room.phase === "complete" || room.phase === "lobby"}
+                >
+                  ◀◀
+                </button>
+                {room.phase === 'lobby'
+                  ? <button className="lh-stage-next lh-action-start-big" onClick={goNext} disabled={controlBusy || annotationDirty}>▶ 開始上課</button>
+                  : <button className="lh-stage-next lh-action-next" title="下一頁（→ 或空白鍵）"
+                      onClick={goNext}
+                      disabled={controlBusy || annotationDirty || room.index === room.count - 1 || room.phase === "complete"}
+                    >
+                      下一頁 ▸▸
+                    </button>}
+              </div>
+            </footer>
+          </div>
         </>
       ) : (
         <main className="lh-student">
           {feedbackAudio.controls}
           <AnnotationSurface key={room.block.id} lines={room.annotations||[]} readOnly>
           {room.phase === "lobby" ? (
-            <div className="lh-wait">
-              <h1>你已加入課堂</h1>
-              <p>請等老師開始。</p>
-            </div>
+            <StudentLobby me={room.me} onAvatar={async avatar => acceptRoom(await api("join", code, { studentId: room.me?.studentId, avatar }))} />
           ) : (room.focus || room.phase === "paused") && room.phase !== "complete" ? (
             <FocusScreen />
           ) : room.phase === "complete" ? (
@@ -1419,11 +1529,13 @@ function Classroom({ initial, onExit }) {
           ) : (
             <>
               {showReward && (
+                <div className="lh-live-reward" ref={rewardBox}>
                 <RewardGames
                   key={`reward-${room.block.id}-${room.openedAt}`}
                   room={room}
                   onRoom={acceptRoom}
                 />
+                </div>
               )}
               {room.responses.some(
                 (r) =>
@@ -1433,7 +1545,7 @@ function Classroom({ initial, onExit }) {
               ) && (
                 <p role="status">等待教師／AI 評分，尚未發放本題遊戲機會。</p>
               )}
-              {!showReward && <div className={["slide","vowel"].includes(room.block.type) ? "" : "lh-question-layout"}>
+              {!showReward && <QuestionActionTarget.Provider value={actionDock}><div className={["slide","vowel"].includes(room.block.type) ? "" : "lh-question-layout"}>
               {(room.block.type !== "vowel" || room.block.questionCanvas) && (
                 <BlockContent block={room.block} room={room} />
               )}
@@ -1493,7 +1605,10 @@ function Classroom({ initial, onExit }) {
                     onSubmit={submitAnswer}
                   />
                 )}
-              </div>}
+              </div>
+              {/* Submit buttons portal here: a bar pinned to the bottom of the iPad screen, so no question needs scrolling to submit. */}
+              {!["slide","vowel","audio"].includes(room.block.type) && <div className="lh-live-actions" ref={setActionDock} aria-label="作答操作" />}
+              </QuestionActionTarget.Provider>}
               <p>
                 {room.phase === "content"
                   ? "等待老師開題"
@@ -1754,7 +1869,7 @@ function LiveStudio() {
           onSubmit={async (e) => {
             e.preventDefault();
             try {
-              setRoom(await api("join", code, { studentId: sid }));
+              setRoom(await api("join", code, { studentId: sid, avatar: storedAvatar() }));
               sessionStorage.setItem("hub-lab-student-room", code);
               setError("");
             } catch (err) {
@@ -1774,14 +1889,16 @@ function LiveStudio() {
             />
           </label>
           <label>
-            五位數學號
+            學號（一人 5 碼；同組請把學號接在一起）
             <input
               inputMode="numeric"
-              maxLength="5"
+              maxLength="20"
+              placeholder="例如 6012960130"
               value={sid}
               onChange={(e) => setSid(e.target.value.replace(/\D/g, ""))}
             />
           </label>
+          {sid.length > 5 && sid.length % 5 === 0 && <p className="lh-note">這一組 {sid.length / 5} 人：{sid.match(/\d{5}/g).join('、')}</p>}
           <button className="lh-primary">加入課堂</button>
           {error && (
             <p role="alert" className="lh-error">

@@ -1,0 +1,11 @@
+First open and look at two reference images in the current directory (use your image viewing tool):
+- ./reference-accessories.png: accessories already used in a children's classroom avatar app (keep the same kawaii flat sticker style, thick dark outline, bright colours, the same line weight and shading as the cap and the crown).
+- ./reference-characters.png: the 6 big-head characters those accessories sit on.
+
+Then use your built-in image generation tool to create ONE image: 3 NEW accessories in one row, evenly spaced with lots of empty space between them, on a plain pure white background, landscape 3:2, no text, no labels, no characters, no heads, no shadows on the background.
+All three sit ON TOP of the head only. They must not cover the face, eyes or ears:
+1) a cone-shaped party hat (purple and yellow stripes, a small pom-pom on the tip), drawn front-facing, upright,
+2) a floating golden halo ring seen slightly from the front (an ellipse, the middle of the ring is empty), with small sparkles,
+3) a small star-shaped hair clip (yellow star with a tiny pink heart in the middle), front-facing.
+Each accessory has a thick dark outline, is complete and fully separated from the others (no overlapping). The halo's empty middle must be plain white background.
+Save the PNG as accessories-v2.png in the current directory. Reply with the saved file path only.

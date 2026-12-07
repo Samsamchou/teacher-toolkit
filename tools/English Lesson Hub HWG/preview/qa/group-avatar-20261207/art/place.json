@@ -1,0 +1,69 @@
+{
+ "cutdir": "C:/Users/User/AppData/Local/Temp/claude/s/334298904759/scratchpad/avatars/cut",
+ "accdir": "C:/Users/User/AppData/Local/Temp/claude/s/334298904759/scratchpad/avatars/acc/cut",
+ "out": "C:/Users/User/AppData/Local/Temp/claude/s/334298904759/scratchpad/avatars/place-check.png",
+ "chars": {
+  "robot": {
+   "top": 25,
+   "eyes": 49,
+   "head": 58
+  },
+  "cat": {
+   "top": 30,
+   "eyes": 52,
+   "head": 56
+  },
+  "unicorn": {
+   "top": 30,
+   "eyes": 54,
+   "head": 50
+  },
+  "v3-1": {
+   "top": 29,
+   "eyes": 52,
+   "head": 52
+  },
+  "v3-4": {
+   "top": 27,
+   "eyes": 49,
+   "head": 56
+  },
+  "v3-7": {
+   "top": 31,
+   "eyes": 50,
+   "head": 48
+  }
+ },
+ "acc": [
+  {
+   "ref": "top",
+   "offset": 11,
+   "originY": 1,
+   "scale": 0.92
+  },
+  {
+   "ref": "eyes",
+   "offset": 0,
+   "originY": 0.5,
+   "scale": 0.82
+  },
+  {
+   "ref": "top",
+   "offset": 5,
+   "originY": 1,
+   "scale": 0.62
+  },
+  {
+   "ref": "eyes",
+   "offset": 17,
+   "originY": 1,
+   "scale": 1.55
+  },
+  {
+   "ref": "top",
+   "offset": 6,
+   "originY": 1,
+   "scale": 0.62
+  }
+ ]
+}

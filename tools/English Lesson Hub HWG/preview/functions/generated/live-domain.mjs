@@ -431,24 +431,52 @@ export function createRoom(deck, code, teacher, now = Date.now()) {
     events: [],
   };
 }
+// Teacher-chosen countdown (seconds) wins; otherwise the block's own limit (never for mastery questions).
+export function questionDeadline(room, now = Date.now()) {
+  const b = room.deck.blocks[room.index];
+  if (!b || !room.openedAt) return null;
+  const seconds = Number.isInteger(room.openSeconds) ? room.openSeconds : (requiresMastery(b) ? 0 : b.seconds || 0);
+  if (!seconds) return null;
+  const pausedNow = room.phase === "paused" && room.resumePhase === "question" && room.pausedAt ? now - room.pausedAt : 0;
+  return room.openedAt + (room.pausedDuration || 0) + pausedNow + seconds * 1000;
+}
+const timeUp = (room, now) => room.phase === "question" && !room.reveal && (questionDeadline(room, now) ?? Infinity) <= now;
 function checkRoom(room, now) {
   if (!room || room.expiresAt < now) fail("加入碼不存在或已到期。");
 }
-export function joinRoom(room, uid, studentId, now = Date.now()) {
+// Group login: one tablet types every member's 5-digit ID back to back (6012960130 = 60129 + 60130).
+export const MAX_GROUP = 4;
+export function parseGroupIds(input) {
+  const text = String(input ?? "").replace(/[\s,，、+]/g, "");
+  if (!/^(\d{5}){1,4}$/.test(text)) // 1–4 people (MAX_GROUP)
+    fail(`請輸入學號：一人 5 碼；同組 2–${MAX_GROUP} 人把學號接在一起（例如 6012960130）。`);
+  const members = text.match(/\d{5}/g);
+  if (new Set(members).size !== members.length) fail("同一組的學號重複了。");
+  return members;
+}
+export const memberIds = (p) => (Array.isArray(p?.members) && p.members.length ? p.members : [p?.studentId]).filter(Boolean);
+// Avatar code: c<character 1-6>-a<accessory 0-5>-b<background 0-3>; 6×6×4 = 144 combinations.
+export const AVATAR_PATTERN = /^c[1-6]-a[0-5]-b[0-3]$/;
+export function joinRoom(room, uid, studentId, now = Date.now(), avatar) {
   checkRoom(room, now);
   if (room.phase === "complete") fail("這堂課已結束。");
-  if (!/^\d{5}$/.test(studentId)) fail("請輸入五位數學號。");
-  if (
-    Object.entries(room.participants).some(
-      ([id, p]) => id !== uid && p.studentId === studentId,
-    )
-  )
-    fail("學號已在課堂中，請由教師解除舊連線後再加入。");
-  if (room.participants[uid] && room.participants[uid].studentId !== studentId)
+  const members = parseGroupIds(studentId);
+  const id = members.join("+");
+  for (const [other, p] of Object.entries(room.participants)) {
+    if (other === uid) continue;
+    const taken = members.find((m) => memberIds(p).includes(m));
+    if (taken) fail(`學號 ${taken} 已在課堂中，請由教師解除舊連線後再加入。`);
+  }
+  if (room.participants[uid] && room.participants[uid].studentId !== id)
     fail("請勿在同一工作階段切換學號。");
   if (!room.participants[uid] && Object.keys(room.participants).length >= 40)
     fail("本堂課人數已滿。");
-  room.participants[uid] ??= { studentId, joinedAt: now };
+  if (avatar !== undefined && avatar !== null && !AVATAR_PATTERN.test(avatar)) fail("頭像代碼無效。");
+  if (!room.participants[uid]) {
+    room.nextGroup = (room.nextGroup || 0) + 1;
+    room.participants[uid] = { studentId: id, members, group: room.nextGroup, joinedAt: now };
+  }
+  if (avatar) room.participants[uid].avatar = avatar;
   room.participants[uid].lastSeen = now;
   return room;
 }
@@ -463,6 +491,8 @@ export function controlRoom(
   if (room.teacher !== teacher) fail("需要本堂課教師權限。");
   if (payload.revision !== room.revision) fail("課堂已更新，請重讀後操作。");
   if (room.phase === "complete" && action !== "grade") fail("這堂課已結束。");
+  // A finished countdown is saved as a normal lock with the next teacher action.
+  if (timeUp(room, now)) room.phase = "locked";
   const b = room.deck.blocks[room.index];
   switch (action) {
     case "focus": {
@@ -504,6 +534,7 @@ export function controlRoom(
       )
         fail("頁碼無效。");
       room.index = payload.index;
+      room.openSeconds = null;
       room.openedAt=room.openedBlocks?.[room.deck.blocks[room.index].id]??Object.values(room.responses).filter(r=>r.blockId===room.deck.blocks[room.index].id).sort((a,b)=>b.openedAt-a.openedAt)[0]?.openedAt??null;
       room.phase = "content";
       room.reveal = false;
@@ -514,6 +545,8 @@ export function controlRoom(
     case "open":
       room.focus = false;
       if (b.type === "slide") fail("教材頁不需要開題。");
+      if (payload.seconds !== undefined && payload.seconds !== null && (!Number.isInteger(payload.seconds) || payload.seconds < 0 || payload.seconds > 3600)) fail("倒數秒數無效。");
+      room.openSeconds = Number.isInteger(payload.seconds) ? payload.seconds : null;
       room.phase = "question";
       room.openedAt = now;
       room.openedBlocks={...(room.openedBlocks||{}),[b.id]:now};
@@ -633,10 +666,7 @@ export function submitRoom(room, uid, input, now = Date.now(), trustedVowel = fa
     input.revision !== room.revision
   )
     fail("老師已關閉或切換題目，請等候下一步。");
-  if (
-    !requiresMastery(b) && b.seconds &&
-    now > room.openedAt + (room.pausedDuration || 0) + b.seconds * 1000
-  )
+  if ((questionDeadline(room, now) ?? Infinity) < now)
     fail("作答時間已結束。");
   if (
     input.answer === undefined ||
@@ -723,7 +753,7 @@ export function tapVowel(room, uid, input, now = Date.now()) {
   const block = room.deck.blocks[room.index];
   if (
     block.type !== "vowel" ||
-    room.phase !== "question" || room.reveal ||
+    room.phase !== "question" || room.reveal || timeUp(room, now) ||
     input.blockId !== block.id ||
     input.revision !== room.revision
   )
@@ -799,7 +829,9 @@ export function snapshot(room, uid, now = Date.now()) {
     code: room.code,
     title: room.deck.title,
     revision: room.revision,
-    phase: room.phase,
+    phase: timeUp(room, now) ? "locked" : room.phase,
+    deadline: questionDeadline(room, now),
+    openSeconds: Number.isInteger(room.openSeconds) ? room.openSeconds : null,
     focus: room.focus === true,
     index: room.index,
     count: room.deck.blocks.length,
@@ -854,6 +886,7 @@ export function snapshot(room, uid, now = Date.now()) {
     teacher,
     wordCloud: room.deck.blocks[room.index].type === 'cloud' && (teacher || room.reveal) ? (()=>{const counts=new Map();for(const r of Object.values(room.responses).filter(r=>r.blockId===room.deck.blocks[room.index].id&&r.openedAt===room.openedAt)){const word=normalize(r.answer);counts.set(word,(counts.get(word)||0)+1);}return [...counts].map(([text,count])=>({text,count})).sort((a,b)=>b.count-a.count);})() : null,
     reward: teacher ? undefined : rewardView(room, uid),
+    me: teacher ? undefined : (({ studentId, members, group, avatar }) => ({ studentId, members: memberIds({ studentId, members }), group: group ?? null, avatar: avatar ?? null }))(room.participants[uid]),
     responses,
     participants: teacher
       ? Object.entries(room.participants).map(([id, p]) => ({
@@ -865,7 +898,7 @@ export function snapshot(room, uid, now = Date.now()) {
   };
 }
 export function report(room) {
-  return Object.entries(room.participants).map(([uid, p]) => {
+  return Object.entries(room.participants).flatMap(([uid, p]) => memberIds(p).map((member) => ({ member, uid, p }))).map(({ member, uid, p }) => {
     const responses = Object.values(room.responses).filter(
       (r) => r.uid === uid,
     );
@@ -876,7 +909,9 @@ export function report(room) {
       (r) => r.grade.status === "graded",
     );
     return {
-      studentId: p.studentId,
+      studentId: member,
+      group: p.group ?? null,
+      groupMembers: memberIds(p),
       details: [...latest.values()].map(r=>({blockId:r.blockId,type:room.deck.blocks.find(b=>b.id===r.blockId)?.type,modelVersion:room.deck.blocks.find(b=>b.id===r.blockId)?.modelVersion || 2,scoringVersion:r.grade.scoringVersion || 'legacy-2',answer:copy(r.answer),grade:copy(r.grade)})),
       gameScore: rewardView(room, uid).score,
       gameTurns: rewardView(room, uid).used,

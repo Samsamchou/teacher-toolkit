@@ -90,12 +90,12 @@ export function rankClassQuestions(rows, blocks) {
   return ranked;
 }
 export function reviewCsv(rows, blocks) {
-  const lines=[['學號','題號','錯題名次','需檢討人數','部分答對人數','全錯人數','題目','全部選項或項目','狀態','學生答案','正解','得分','滿分','逐選項評分明細']];
+  const lines=[['學號','題號','錯題名次','需檢討人數','部分答對人數','全錯人數','題目','全部選項或項目','狀態','學生答案','正解','得分','滿分','逐選項評分明細','組別']];
   for(const item of rankClassQuestions(rows,blocks))for(const row of rows){
     const b=item.block;
     const r=row.details?.find(d=>d.blockId===b.id),status=answerStatus(b,r);
     if(!['partial','wrong'].includes(status))continue;
-    lines.push([row.studentId,item.questionNumber,item.rank,item.errorCount,item.counts.partial,item.counts.wrong,b.title,(b.options||b.items||b.blanks?.flatMap(x=>[...(x.answers||[]),...(x.distractors||[])])||[]).join(' / '),reviewLabels[status],answerText(b,r.answer),b.reviewSolution||'',r.grade.score,r.grade.max,JSON.stringify(r.grade.details||[])]);
+    lines.push([row.studentId,item.questionNumber,item.rank,item.errorCount,item.counts.partial,item.counts.wrong,b.title,(b.options||b.items||b.blanks?.flatMap(x=>[...(x.answers||[]),...(x.distractors||[])])||[]).join(' / '),reviewLabels[status],answerText(b,r.answer),b.reviewSolution||'',r.grade.score,r.grade.max,JSON.stringify(r.grade.details||[]),row.groupMembers?.length>1?row.group:'']);
   }
   return '\ufeff'+lines.map(l=>l.map(csvCell).join(',')).join('\r\n');
 }
