@@ -8,7 +8,14 @@ export const FONT_PRESETS = [
   { label: '大字', teacher: 48, student: 24 },
   { label: '特大', teacher: 64, student: 28 },
   { label: '強調', teacher: 80, student: 32 },
+  { label: '超大', teacher: 96, student: 32 },
+  { label: '巨大', teacher: 120, student: 32 },
 ];
+export const MAX_TEXT_SIZE = 120;
+// Shapes drawn with SVG. points: integer pairs 0–1000 inside the object box.
+export const SHAPE_KINDS = ['triangle', 'circle', 'square', 'line', 'arrow', 'draw', 'cross', 'ring', 'check'];
+const POINT_SHAPES = ['line', 'arrow', 'draw'];
+export const FILLABLE_SHAPES = ['triangle', 'circle', 'square'];
 export const SLIDE_THEMES = [
   { id: 'whiteboard', name: '清爽白板', background: '#ffffff', ink: '#17324d', accent: '#2582bc' },
   { id: 'lavender', name: '柔紫課堂', background: '#ffffff', ink: '#40265a', accent: '#9b369e' },
@@ -23,7 +30,8 @@ export const themeFor = id => SLIDE_THEMES.find(t => t.id === id) || SLIDE_THEME
 export function studentSize(size) {
   return FONT_PRESETS.reduce((best, p) => Math.abs(p.teacher - size) < Math.abs(best.teacher - size) ? p : best).student;
 }
-const teacherSize = size => FONT_PRESETS.reduce((best, p) => Math.abs(p.teacher - size) < Math.abs(best.teacher - size) ? p : best).teacher;
+// Old slides map only to the original four sizes.
+const teacherSize = size => FONT_PRESETS.filter(p => p.teacher <= 80).reduce((best, p) => Math.abs(p.teacher - size) < Math.abs(best.teacher - size) ? p : best).teacher;
 export function plainText(element) {
   return (element.runs || []).map(r => r.text).join('');
 }
@@ -147,7 +155,7 @@ export function restoreOriginal(block) {
 export function slideToQuestion(source, target) {
   const canvas = canvasFor(source);
   // Original notes remain private; only teaching content is copied into the stem.
-  const result = { ...clone(target), title: source.title || '教材練習', media: clone(source.media || []), font: 'comic', fontSize: 24, color: '#17324d', questionCanvas: { version: CANVAS_VERSION, theme: canvas.theme, elements: clone(canvas.elements), mode: 'flow' }, hidden: true, conversionPending: true, conversionSourceId: source.id };
+  const result = { ...clone(target), title: source.title || '教材練習', media: clone(source.media || []), font: 'comic', fontSize: 24, color: '#17324d', questionCanvas: { version: CANVAS_VERSION, theme: canvas.theme, elements: clone(canvas.elements.filter(e => e.kind !== 'shape')), mode: 'flow' }, hidden: true, conversionPending: true, conversionSourceId: source.id };
   if (['choice', 'multiselect'].includes(result.type)) { result.options = Array(result.type === 'multiselect' ? 4 : 3).fill(''); result.answer = []; }
   if (['blank', 'drag', 'dropdown'].includes(result.type)) { result.sentence = '{{b1}}'; result.blanks = [{ id: 'b1', answers: [''], distractors: [] }]; }
   if (result.type === 'order') result.items = ['', '', ''];
@@ -158,22 +166,31 @@ export function slideToQuestion(source, target) {
   if (result.type === 'audio') result.text = canvas.elements.filter(e => e.kind === 'text').map(plainText).join('\n');
   return result;
 }
+const HEX = /^#[\da-f]{6}$/i;
+function validateShape(e, bad) {
+  if (!SHAPE_KINDS.includes(e.shape) || !HEX.test(e.stroke || '') || !Number.isFinite(e.strokeWidth) || e.strokeWidth < 1 || e.strokeWidth > 40) bad('圖形格式無效。');
+  if (e.fill !== undefined && (!FILLABLE_SHAPES.includes(e.shape) || !HEX.test(e.fill))) bad('圖形填滿顏色無效。');
+  if (!POINT_SHAPES.includes(e.shape)) { if (e.points !== undefined) bad('圖形格式無效。'); return; }
+  const count = e.shape === 'draw' ? [2, 2000] : [2, 2];
+  if (!Array.isArray(e.points) || e.points.length < count[0] || e.points.length > count[1] || !e.points.every(p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isInteger(v) && v >= 0 && v <= 1000))) bad('圖形線條座標無效。');
+}
 export function validateCanvas(canvas, media, checkEmbed) {
   const bad = message => { throw new Error(message); };
   if (canvas?.version !== CANVAS_VERSION || !SLIDE_THEMES.some(t => t.id === canvas.theme) || !Array.isArray(canvas.elements) || canvas.elements.length > 60) bad('投影片畫布版本、主題或物件數量無效。');
   const ids = new Set(); let total = 0;
   for (const e of canvas.elements) {
-    if (typeof e.id !== 'string' || !/^[\w-]{1,150}$/.test(e.id) || ids.has(e.id) || !['text', 'image', 'audio', 'video', 'embed'].includes(e.kind)) bad('投影片物件無效或重複。');
+    if (typeof e.id !== 'string' || !/^[\w-]{1,150}$/.test(e.id) || ids.has(e.id) || !['text', 'image', 'audio', 'video', 'embed', 'shape'].includes(e.kind)) bad('投影片物件無效或重複。');
     ids.add(e.id);
     if (![e.x, e.y, e.w, e.h].every(Number.isFinite) || e.x < 0 || e.y < 0 || e.w < 1 || e.h < 1 || e.x + e.w > 100.001 || e.y + e.h > 100.001 || !Number.isFinite(e.z) || e.z < 0 || e.z > 100 || (e.rotation !== undefined && (!Number.isFinite(e.rotation) || Math.abs(e.rotation) > 180))) bad('投影片物件位置超出畫布。');
     if (e.trim !== undefined && e.kind !== 'embed') bad('只有 YouTube 連結可以設定修剪範圍。');
     if (e.kind === 'embed') { if (typeof e.url !== 'string' || e.url.length > 4000) bad('教材連結無效。'); checkEmbed(e.url); validateVideoTrim(e.trim, e.url); }
+    else if (e.kind === 'shape') validateShape(e, bad);
     else if (e.kind !== 'text') { if (!media?.some(a => a.id === e.assetId && a.kind === e.kind)) bad('投影片引用的素材不存在。'); }
     else {
-      if (!Array.isArray(e.runs) || e.runs.length > 1000 || e.size < 12 || e.size > 100 || !Number.isFinite(e.size)) bad('投影片文字格式無效。');
+      if (!Array.isArray(e.runs) || e.runs.length > 1000 || e.size < 12 || e.size > MAX_TEXT_SIZE || !Number.isFinite(e.size)) bad('投影片文字格式無效。');
       if (e.align !== undefined && !['left', 'center', 'right'].includes(e.align)) bad('文字對齊方式無效。');
       for (const run of [{ ...e, text: '' }, ...e.runs]) {
-        if (typeof run.text !== 'string' || (run.color !== undefined && !/^#[\da-f]{6}$/i.test(run.color)) || (run.bold !== undefined && typeof run.bold !== 'boolean') || (run.size !== undefined && (!Number.isFinite(run.size) || run.size < 12 || run.size > 100))) bad('投影片文字樣式無效。');
+        if (typeof run.text !== 'string' || (run.color !== undefined && !/^#[\da-f]{6}$/i.test(run.color)) || (run.bold !== undefined && typeof run.bold !== 'boolean') || (run.size !== undefined && (!Number.isFinite(run.size) || run.size < 12 || run.size > MAX_TEXT_SIZE))) bad('投影片文字樣式無效。');
         total += run.text.length;
       }
     }

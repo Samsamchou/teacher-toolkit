@@ -1,5 +1,10 @@
 # English Lesson Hub V03 — Results 通行碼部署交接
 
+<!-- lesson-hub-canvas-shapes-20261208:handoff -->
+> **2026-12-08 17:31 已正式部署**（老師「確認部署」）：liveV2 `livev2-00030-wax` → `livev2-00031-low`（LIVE_* 與 Secret 不變）、Hosting `3591f012e0dd7eac` → `9381262ea9796516`，讀回 312／312；見 `../rdq/DEPLOYMENT-canvas-shapes-copy-20261208.md`，證據 `../qa/canvas-shapes-production-20261208/`；復原要兩個一起還原；未 commit；正式站編輯器實操＋iPad 手繪待老師。
+> **2026-12-08 晚 投影片編輯器：新增圖形、96／120px 字級、右鍵跨頁／跨課程複製**：規格 `../rdq/RDQ-spec-canvas-shapes-copy-20261208.md`（confirmed，進度在卡片最後）。新物件 `kind: 'shape'`（三角形、圓形、正方形、直線、箭頭、手繪、✗、○、✓；`stroke`／`strokeWidth`／`fill`／`points` 0–1000），驗證在 `slide-canvas.mjs`（已同步 `functions/generated/`）——**部署必須 liveV2＋Hosting 一起上**（只上 Hosting 時存檔會被伺服器擋：字級上限 120、物件種類）。幾何與剪貼簿在 `src/live/canvas-tools.mjs`，SVG 在 `CanvasShapes.jsx`，編輯器 `SlideCanvas.jsx`。剪貼簿存 localStorage `lh-canvas-clipboard-v1`（同一台電腦可跨課程；貼上時把素材紀錄加進目標頁 `media`，伺服器讀素材只看該頁 media，所以學生端讀得到）。Temp `%TEMP%\lesson-hub-shapes-20261208` Node 374／374、functions 10／10、建置成功；截圖 `qa/canvas-shapes-copy-20261208/`。
+<!-- /lesson-hub-canvas-shapes-20261208:handoff -->
+
 <!-- lesson-hub-video-preload-20261208:handoff -->
 > **2026-12-08 15:18 已正式部署：開始上課後影片預先載入**（老師「完成後直接進行部署正式站」）：只 Hosting `6b78d241e45fb35f` → `e9a5dfe10beb8ee5`（15:12）→ `3591f012e0dd7eac`（15:18 標籤加亮），讀回 312／312；Storage 值區加 CORS（只允許 lesson-hub-v03 網站 GET／HEAD，移除：`gcloud storage buckets update gs://hwg7teaching.firebasestorage.app --clear-cors`）；liveV2 不變 `livev2-00030-wax`。見 `../rdq/DEPLOYMENT-video-preload-20261208.md`，規格 `../rdq/RDQ-spec-video-preload-20261208.md`（進度在卡片最後）。未 commit。
 > - 程式：`src/live/video-preload.mjs`（清單／順序／標籤，純函式，`tests/video-preload.test.mjs`）、`video-preloader.js`（背景管理：YouTube 隱藏播放器靜音 2 倍速緩衝前 120 秒、每支上限 90 秒，輪完再補長片，總上限 6 分鐘；本站影片 fetch 整支成 blob＋Range 續傳 3 次；前景影片播放時讓頻寬）、`youtube-api.mjs`；`VideoPlayer.jsx` 用 `useLayoutEffect`＋`Element.moveBefore` 接手已緩衝播放器（**不可 cueVideoById**，會清掉緩衝），離開頁面時移回隱藏停車區；`UploadedVideo.jsx` 影片還沒開始時改用 blob；`LiveApp.jsx` 建立課堂時把影片清單存 sessionStorage（`hub-lab-video-plan:`＋加入碼，因為快照只送目前那頁），老師開始上課後啟動，頂端 `.lh-stage-preload` 標籤；備課 YouTube 欄位與畫布影片對話框加「自己的影片改上傳 MP4」提示。

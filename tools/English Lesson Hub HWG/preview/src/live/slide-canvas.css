@@ -100,3 +100,22 @@
 @media(max-width:500px) { .sc-trim-fields { grid-template-columns:1fr; gap:8px; } .sc-trim-preview iframe { min-height:180px; } }
 @media(max-width:900px) { .sc-editor { padding:10px; } .sc-heading h2 { font-size:20px; } .sc-formatbar { gap:6px; } .sc-font-name { width:100%; border:0; } .sc-toolbar-gap { flex:0; } .sc-theme-picker { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:500px) { .sc-dialog { padding:16px; } .sc-toolbar button { flex:1 1 110px; } .sc-heading { align-items:flex-start; } .sc-heading button { max-width:95px; } .sc-hint { font-size:12px; } }
+/* Shapes, hand drawing and the object right-click menu (2026-12-08). */
+.sc-kind-shape { pointer-events:auto; }
+.sc-shape { display:block; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.sc-object.sc-kind-shape.is-selected { cursor:move; touch-action:none; }
+.lh-lab .sc-editor .sc-endpoint { position:absolute; z-index:120; width:22px; height:22px; min-height:22px; margin:-11px 0 0 -11px; padding:0; border:3px solid #ae48e0; border-radius:50%; background:white; cursor:crosshair; touch-action:none; }
+.sc-draw-layer { position:absolute; inset:0; z-index:400; cursor:crosshair; touch-action:none; background:rgba(174,72,224,.04); }
+.sc-draw-layer svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.sc-check-label { display:flex; align-items:center; gap:6px; }
+.sc-check-label input { width:20px; height:20px; }
+.sc-shape-menu { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; }
+.lh-lab .sc-dialog .sc-shape-menu button { display:flex; flex-direction:column; align-items:center; gap:6px; min-height:96px; font-size:17px; }
+.sc-shape-icon { display:block; width:48px; height:48px; color:#7b3cc3; }
+.sc-shape-icon .sc-shape { overflow:visible; }
+.sc-context-menu { position:fixed; z-index:3000; display:flex; flex-direction:column; min-width:200px; padding:6px; background:white; border:1px solid #d9dced; border-radius:12px; box-shadow:0 10px 36px #151c3540; }
+.lh-lab .sc-editor .sc-context-menu button { justify-content:flex-start; text-align:left; border:0; background:transparent; border-radius:8px; min-height:38px; padding:8px 12px; font-size:16px; color:#17324d; box-shadow:none; }
+.lh-lab .sc-editor .sc-context-menu button:hover:not(:disabled),.lh-lab .sc-editor .sc-context-menu button:focus-visible { background:#f1e4fd; }
+.lh-lab .sc-editor .sc-context-menu button:disabled { opacity:.45; }
+.lh-lab .sc-editor .sc-context-menu .is-danger { color:#c92a2a; }
+.sc-context-menu hr { width:100%; margin:4px 0; border:0; border-top:1px solid #e5e7f0; }

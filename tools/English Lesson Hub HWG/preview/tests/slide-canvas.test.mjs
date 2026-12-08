@@ -27,7 +27,7 @@ test('selection spanning existing runs changes only the covered characters', () 
 test('Chinese, punctuation, newlines and emoji are preserved in rich text', () => { const text='星期一 Monday!\n🚲 go'; const result=formatRuns([{text}],4,10,{bold:true}); assert.equal(result.map(r=>r.text).join(''),text); });
 test('a collapsed or out-of-range selection does not delete content', () => { const runs=[{text:'abc'}]; assert.deepEqual(formatRuns(runs,1,1,{bold:true}),runs); assert.equal(formatRuns(runs,999,1000,{bold:true}).map(r=>r.text).join(''),'abc'); });
 test('adjacent equal formatting is compacted without stripping manual styles', () => { assert.deepEqual(compactRuns([{text:'a',bold:true},{text:'b',bold:true},{text:'c',bold:false}]),[{text:'ab',bold:true},{text:'c',bold:false}]); });
-test('four projection presets map to independent student reading sizes', () => { assert.deepEqual(FONT_PRESETS.map(p=>studentSize(p.teacher)),[22,24,28,32]); assert.equal(studentSize(36),22); });
+test('projection presets map to student reading sizes; 96 and 120 stay at 32', () => { assert.deepEqual(FONT_PRESETS.map(p=>studentSize(p.teacher)),[22,24,28,32,32,32]); assert.equal(studentSize(36),22); });
 test('legacy read adapts title, body, objects, all media and embed without rewriting source', () => {
   const source=legacy(),before=digest(source),canvas=canvasFor(source);
   assert.equal(digest(source),before); assert.equal(canvas.elements.filter(e=>e.kind==='text').map(plainText).join('\n'),'Monday 星期一\nI go to school.\n二水國小\nSelected word');

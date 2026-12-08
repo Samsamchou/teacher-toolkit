@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef } from 'react';
-import { compactRuns, formatRuns, studentSize } from './slide-canvas.mjs';
+import { compactRuns, formatRuns, MAX_TEXT_SIZE, studentSize } from './slide-canvas.mjs';
 
 export function SlideRuns({ element, student = false }) {
   return (element.runs || []).map((run, i) => <span key={i} style={{ color: run.color, fontWeight: run.bold === undefined ? undefined : run.bold ? 700 : 400, fontSize: run.size === undefined ? undefined : student ? studentSize(run.size) : run.size }}>{run.text}</span>);
@@ -35,7 +35,7 @@ function readRuns(root) {
     if (node !== root) {
       const color = hexColor(node.style.color); if (color) next.color = color;
       if (node.style.fontWeight) next.bold = node.style.fontWeight === 'bold' || Number(node.style.fontWeight) >= 600;
-      if (node.style.fontSize) next.size = Math.max(12, Math.min(100, parseFloat(node.style.fontSize)));
+      if (node.style.fontSize) next.size = Math.max(12, Math.min(MAX_TEXT_SIZE, parseFloat(node.style.fontSize)));
       if (['B', 'STRONG'].includes(node.tagName)) next.bold = true;
     }
     for (const child of node.childNodes) walk(child, next);
