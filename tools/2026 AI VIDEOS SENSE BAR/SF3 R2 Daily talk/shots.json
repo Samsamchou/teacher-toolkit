@@ -1,0 +1,290 @@
+{
+ "style": "3D collectible vinyl-figurine animation style, exactly matching the look of the attached Shuiling and Zun-Bo figurine renders: smooth soft-glossy toy materials, gentle subsurface skin, slightly chibi proportions (head about one third of body height), large shiny eyes, rounded simplified shapes, clean high-end 3D animated-film render with soft warm sunlight and soft shadows. 16:9 landscape film frame. Characters keep their mouths gently closed. The image contains no writing of any kind: no letters, no numbers, no words, no logos, no watermark, no speech bubbles.",
+ "chars": {
+  "ken": "Ken (a 10-year-old boy with spiky messy brown hair, big brown eyes, white short-sleeve polo shirt with a navy collar and navy buttons, navy shorts, red sneakers with white soles; no backpack)",
+  "allen": "Allen (a 10-year-old boy the same height as Ken, messy brown hair, amber-brown eyes, navy cap with two gold stripes and a round teal badge, navy short-sleeve zip jacket with gray shoulder panels, teal piping and green-and-gold cuffs over a white T-shirt, dark gray cargo shorts, white socks with teal stripes, navy-green-gold sneakers, small green-and-cream shoulder bag on a navy strap)",
+  "shuiling": "Shuiling (a cute water-spirit girl the same height as the boys: flowing light-blue translucent water-drop-shaped hair curling at the tip, golden rice-ear and leaf hair ornaments with small white flowers, big brown eyes, rosy cheeks, white puffy cloud-like sleeves, green layered skirt patterned like rice paddies with gold trim, a golden bell hanging at her chest, white-and-green boots with flowers)",
+  "zunbo": "Zun-Bo (a small friendly canal robot about shoulder-high to the boys: rounded teal-green and cream body with orange trim, a glowing round headlamp on top of the head, a cream face screen with big teal eyes and a cheerful mouth, round orange-and-teal ear pieces, an orange water-gate steering wheel on his chest, chunky teal-and-cream shoes)"
+ },
+ "char_refs": {
+  "ken": [
+   "../SF3 R1 Daily talk/chars/ken.png",
+   "../SF3 R1 Daily talk/characters/Ken/ken.webp",
+   "chars/allen.png"
+  ],
+  "allen": [
+   "../SF3 R1 Daily talk/chars/allen.png",
+   "../SF3 R1 Daily talk/characters/Shuiling_水鈴/mascot_B_shuiling.png",
+   "../SF3 R1 Daily talk/characters/Zunbo_圳寶/robot_zunbo.png"
+  ],
+  "shuiling": [
+   "../SF3 R1 Daily talk/characters/Shuiling_水鈴/mascot_B_shuiling.png"
+  ],
+  "zunbo": [
+   "../SF3 R1 Daily talk/characters/Zunbo_圳寶/robot_zunbo.png"
+  ]
+ },
+ "char_notes": {
+  "ken": "The first two attached images are 2D anime drawings of Ken: keep his face, spiky hair and outfit recognisable, but convert him into the 3D figurine style. The third attached image (Allen) is the exact style and proportion reference: Ken must have the SAME chibi figurine proportions as Allen — the same big head (about one third of total body height), the same short body and limbs, the same overall height, the same soft-glossy vinyl material and rendering. Do not draw Allen. Do not draw the backpack.",
+  "allen": "The reference is a 2D anime drawing: convert him into the 3D figurine style. Keep the cap, jacket, shorts, socks, sneakers and shoulder bag exactly as in the reference; his hands are empty. The last two attached images (Shuiling and Zun-Bo) are style references only: match their 3D figurine material and proportions, but do not draw them.",
+  "shuiling": "Keep her exactly as in the reference render (already in the target style): same face, water-drop hair, rice-ear ornaments, golden bell, rice-paddy skirt and boots. IMPORTANT: the two views must be clearly different angles. Left = straight front view. Right = a true three-quarter view: her whole body and head turned about 45 degrees toward the left side of the image, so we see the side of her face, one ear area, the side of the water-drop hair curl and the side of the skirt; her nose points left. Do NOT repeat the front view on the right.",
+  "zunbo": "Keep him exactly as in the reference render (already in the target style). No water splashes at his feet."
+ },
+ "masters": {
+  "fields": "A wide establishing view of green rice paddies in rural central Taiwan on a very hot, bright sunny Sunday afternoon: clear deep-blue sky, strong sun high in the sky, faint heat shimmer above the fields, low green hills in the far distance. A narrow concrete farm path runs between the paddies toward a small cozy one-storey house with a red-tiled roof and white walls at the right side of the frame, half shaded by a big leafy tree. A small irrigation canal with clear flowing water runs alongside the path.",
+  "doorway": "The front entrance of the same small cozy one-storey country house: white walls, red-tiled roof edge, a wooden front door painted soft green, two potted plants and a short stone step, a tiled front porch in shade under the roof eaves, bright hot afternoon sunlight on the ground outside. Medium-wide eye-level view of the doorway with room for four small characters standing on the porch.",
+  "tearoom": "Inside the cozy living room of the same country house: a low round wooden tea table in the center with a white teapot, four small teacups and a plate of round cookies; cushions on the floor around the table; a window behind showing green rice paddies in bright afternoon sun; light wooden floor, soft green curtains, a small shelf with potted plants; warm sunlight streaming in. Medium-wide eye-level view with room for four small characters around the table.",
+  "yard": "The sunny backyard of the same country house (the house, visible at the back left, has the same RED clay roof tiles and white walls as the front of the house — never gray tiles): a flat patch of short green grass, a small woven bamboo basket standing on the grass in the middle ground; at the right side a small clear irrigation canal with a little concrete edge and a tiny wooden water gate separates the yard from green rice paddies stretching back to low hills; a big leafy tree casting shade at the left; hot bright blue sky. Medium-wide eye-level view with open space for four small characters to play. The last attached image is the front door of this same house: match its red roof tiles, white walls and soft-green wood trim."
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "scene": "fields",
+   "refs": [],
+   "speaker": "narrator",
+   "line": "Today is Sunday. It's hot.",
+   "mode": "frames",
+   "frame": "Wide establishing shot of the hot sunny rice paddies and the farm path leading to the small red-roofed house; a blazing sun high in the deep-blue sky, visible heat shimmer over the fields. Leave clear empty sky at the upper left for a calendar graphic and empty space at the upper right for a thermometer graphic. Nobody in the frame."
+  },
+  {
+   "id": "S02",
+   "scene": "fields",
+   "refs": [
+    "ken",
+    "allen"
+   ],
+   "speaker": "narrator",
+   "line": "Ken and Allen visit Shuiling.",
+   "mode": "frames",
+   "frame": "Medium-wide shot on the farm path in the hot afternoon sun: Ken and Allen walk side by side along the path toward the small red-roofed house in the background, seen from a three-quarter front angle. Ken wipes sweat from his forehead with the back of his hand; Allen fans his face with his cap brim. Both look a little hot but cheerful. Leave empty sky at the upper left for a clock graphic."
+  },
+  {
+   "id": "S03",
+   "scene": "doorway",
+   "refs": [
+    "ken",
+    "allen"
+   ],
+   "speaker": "ken",
+   "line": "Good afternoon, Shuiling!",
+   "mode": "ingredients",
+   "frame": "Medium shot on the front porch: Ken and Allen stand in front of the closed green door, facing the door at a three-quarter angle toward the camera. Ken raises his right hand in a friendly wave toward the door; Allen stands beside him smiling."
+  },
+  {
+   "id": "S04",
+   "scene": "doorway",
+   "refs": [
+    "shuiling",
+    "zunbo",
+    "ken",
+    "allen"
+   ],
+   "speaker": "shuiling",
+   "line": "Good afternoon. Welcome!",
+   "mode": "ingredients",
+   "frame": "Medium-wide shot of the doorway: the green door is open; Shuiling stands in the doorway with both arms spread open in a warm welcoming gesture, smiling at Ken and Allen, who stand on the porch at the left with their backs three-quarter to the camera. Zun-Bo the robot peeks out from behind Shuiling at the right of the doorway."
+  },
+  {
+   "id": "S05",
+   "scene": "doorway",
+   "refs": [
+    "ken",
+    "shuiling"
+   ],
+   "speaker": "ken",
+   "line": "How are you?",
+   "mode": "ingredients",
+   "frame": "Medium two-shot on the porch: Ken (left) faces Shuiling (right) at a three-quarter angle, leaning slightly forward with a friendly curious smile as if about to ask her something. Shuiling stands in the open doorway smiling back."
+  },
+  {
+   "id": "S06",
+   "scene": "doorway",
+   "refs": [
+    "shuiling",
+    "ken"
+   ],
+   "speaker": "shuiling",
+   "line": "I'm fine.",
+   "mode": "ingredients",
+   "frame": "Medium close-up of Shuiling in the open doorway, facing slightly left toward Ken (only his shoulder visible at the left edge, out of focus). She smiles brightly, hands clasped near the golden bell on her chest."
+  },
+  {
+   "id": "S07",
+   "scene": "doorway",
+   "refs": [
+    "zunbo",
+    "allen"
+   ],
+   "speaker": "zunbo",
+   "line": "How are you?",
+   "mode": "ingredients",
+   "frame": "Medium two-shot on the porch: Zun-Bo the robot (right) leans forward and tilts his head up toward Allen (left), his headlamp glowing softly, looking friendly and curious. Allen looks down at Zun-Bo with a smile."
+  },
+  {
+   "id": "S08",
+   "scene": "doorway",
+   "refs": [
+    "allen",
+    "zunbo"
+   ],
+   "speaker": "allen",
+   "line": "I'm OK.",
+   "mode": "ingredients",
+   "frame": "Medium close-up of Allen on the porch, facing slightly right toward Zun-Bo (only the robot's rounded head and glowing headlamp visible at the lower right edge). Allen smiles with a small relaxed nod."
+  },
+  {
+   "id": "S09",
+   "scene": "tearoom",
+   "refs": [
+    "shuiling",
+    "ken",
+    "allen",
+    "zunbo"
+   ],
+   "speaker": "shuiling",
+   "line": "It's tea time.",
+   "mode": "ingredients",
+   "frame": "Medium-wide shot of the living room: Shuiling walks in from the right carrying the white teapot with both hands toward the low round tea table; Ken and Allen sit on cushions at the table, looking at the cookies with delight; Zun-Bo sits on a cushion beside them. Cups and the plate of round cookies are on the table."
+  },
+  {
+   "id": "S10",
+   "scene": "tearoom",
+   "refs": [
+    "shuiling",
+    "ken",
+    "allen"
+   ],
+   "speaker": "shuiling",
+   "line": "Please help yourself.",
+   "mode": "ingredients",
+   "frame": "Medium shot at the tea table: Shuiling sits on a cushion and gestures with an open palm toward the plate of round cookies, smiling at Ken and Allen. Ken and Allen sit across from her, each about to reach for a cookie (hands not yet touching the plate). Teacups on the table."
+  },
+  {
+   "id": "S11",
+   "scene": "tearoom",
+   "refs": [
+    "zunbo",
+    "ken",
+    "allen",
+    "shuiling"
+   ],
+   "speaker": "zunbo",
+   "line": "Let's play!",
+   "mode": "ingredients",
+   "frame": "Medium-wide shot at the tea table: Zun-Bo the robot stands up excitedly beside the table, holding up a small red cloth beanbag in one hand; Ken, Allen and Shuiling, each holding a half-eaten cookie, turn to look at him with excited smiles."
+  },
+  {
+   "id": "S12",
+   "scene": "yard",
+   "refs": [
+    "allen",
+    "zunbo",
+    "ken",
+    "shuiling"
+   ],
+   "speaker": "",
+   "line": "",
+   "mode": "frames",
+   "frame": "Medium-wide shot on the grass: Allen stands about three meters from the small woven bamboo basket, holding a small square red cloth beanbag (a soft fabric pillow-shaped sack, NOT a ball) in his right hand, arm drawn back, about to toss it underhand toward the basket. Ken, Shuiling and Zun-Bo stand to the side watching. The basket is clearly visible on the grass between Allen and the canal."
+  },
+  {
+   "id": "S13",
+   "scene": "yard",
+   "refs": [
+    "zunbo",
+    "allen"
+   ],
+   "speaker": "zunbo",
+   "line": "Try again.",
+   "mode": "ingredients",
+   "frame": "Medium two-shot on the grass beside the small woven bamboo basket (the basket is empty). Zun-Bo the robot holds out a small square red cloth beanbag (a soft fabric pillow-shaped sack, NOT a ball) toward Allen with one hand, and raises his other hand in a cheering fist; Allen looks slightly disappointed but reaches out to take it. There is exactly ONE beanbag in the whole image, the one in Zun-Bo's hand; nothing lies on the grass."
+  },
+  {
+   "id": "S14",
+   "scene": "yard",
+   "refs": [
+    "allen",
+    "ken",
+    "shuiling",
+    "zunbo"
+   ],
+   "speaker": "",
+   "line": "",
+   "mode": "frames",
+   "frame": "Medium-wide shot on the grass: Allen, determined, stands three meters from the bamboo basket with the red beanbag in his right hand, arm drawn back for a second underhand toss. Ken, Shuiling and Zun-Bo watch hopefully from the side. The basket is empty."
+  },
+  {
+   "id": "S15",
+   "scene": "yard",
+   "refs": [
+    "ken",
+    "shuiling",
+    "allen"
+   ],
+   "speaker": "ken",
+   "line": "Good job!",
+   "mode": "ingredients",
+   "frame": "Medium shot on the grass: the red beanbag is inside the bamboo basket. Ken (center) faces Allen with both hands just about to clap, a big happy grin; Shuiling beside him is bouncing on her toes with joy; Allen at the left beams proudly."
+  },
+  {
+   "id": "S16",
+   "scene": "yard",
+   "refs": [
+    "zunbo"
+   ],
+   "speaker": "zunbo",
+   "line": "Come here!",
+   "mode": "ingredients",
+   "frame": "Medium shot at the edge of the canal: Zun-Bo the robot stands on the concrete edge beside the little wooden water gate, turned toward the camera and the yard, waving one arm in a big beckoning gesture, headlamp shining brightly."
+  },
+  {
+   "id": "S17",
+   "scene": "yard",
+   "refs": [
+    "allen",
+    "ken"
+   ],
+   "speaker": "allen",
+   "line": "Hurry up, Ken!",
+   "mode": "ingredients",
+   "frame": "Medium shot on the grass: Allen (left, nearer the camera) turns back over his shoulder and calls to Ken; Ken (right, further back near the porch) is still munching a cookie, holding another cookie in his hand."
+  },
+  {
+   "id": "S18",
+   "scene": "yard",
+   "refs": [
+    "shuiling",
+    "ken",
+    "allen",
+    "zunbo"
+   ],
+   "speaker": "",
+   "line": "",
+   "mode": "frames",
+   "frame": "Medium-wide shot at the canal: Shuiling stands at the canal edge holding the golden bell on her chest, about to ring it; Allen and Zun-Bo stand beside her looking at the water; Ken runs in from the left side of the frame. The water in the canal is calm. No rainbow yet."
+  },
+  {
+   "id": "S19",
+   "scene": "yard",
+   "refs": [
+    "shuiling",
+    "ken",
+    "allen",
+    "zunbo"
+   ],
+   "speaker": "shuiling",
+   "line": "See you next time!",
+   "mode": "ingredients",
+   "frame": "Medium-wide shot: a bright rainbow arcs over the canal and rice paddies behind the four friends, with sparkling water droplets in the air. Shuiling stands in the center facing the camera, smiling, one hand raised in a goodbye wave; Ken, Allen and Zun-Bo stand beside her looking happily at the rainbow."
+  }
+ ],
+ "master_refs": [
+  "chars/shuiling.png",
+  "chars/zunbo.png"
+ ],
+ "master_extra_refs": {
+  "yard": [
+   "masters/doorway.png"
+  ]
+ }
+}
