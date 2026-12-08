@@ -38,5 +38,75 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "author": "Jakec",
   "checked": "2026-12-07"
+ },
+ {
+  "animal": "cat",
+  "file": "cat/cat_01.jpg",
+  "title": "File:Highlander cat profile (2010) Hugo by TAnthony.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AHighlander_cat_profile_%282010%29_Hugo_by_TAnthony.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "TAnthony",
+  "checked": "2026-12-08"
+ },
+ {
+  "animal": "pig",
+  "file": "pig/pig_01.jpg",
+  "title": "File:Cochon domestique (Sus scrofa domesticus) (2).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACochon_domestique_%28Sus_scrofa_domesticus%29_%282%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Gzen92",
+  "checked": "2026-12-08"
+ },
+ {
+  "animal": "fish",
+  "file": "fish/fish_01.jpg",
+  "title": "File:Carassius auratus auratus (goldfish) 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACarassius_auratus_auratus_%28goldfish%29_1.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "James St. John",
+  "checked": "2026-12-08"
+ },
+ {
+  "animal": "turtle",
+  "file": "turtle/turtle_01.jpg",
+  "title": "File:Spider tortoise (Pyxis arachnoides archnoides) Tsimanampetsotsa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ASpider_tortoise_%28Pyxis_arachnoides_archnoides%29_Tsimanampetsotsa.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Charles J. Sharp",
+  "checked": "2026-12-08"
+ },
+ {
+  "animal": "rabbit",
+  "file": "rabbit/rabbit_01.jpg",
+  "title": "File:European Rabbit 09 05 2025 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AEuropean_Rabbit_09_05_2025_02.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Alexis Lours",
+  "checked": "2026-12-08"
+ },
+ {
+  "animal": "bird",
+  "file": "bird/bird_01.jpg",
+  "title": "File:Erithacus rubecula with cocked head.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AErithacus_rubecula_with_cocked_head.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Francis C. Franklin",
+  "checked": "2026-12-08"
+ },
+ {
+  "animal": "frog",
+  "file": "frog/frog_01.jpg",
+  "title": "File:BennyTrapp Pelophylax shquipericus Montenegro.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3ABennyTrapp_Pelophylax_shquipericus_Montenegro.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Benny Trapp",
+  "checked": "2026-12-08"
  }
 ]

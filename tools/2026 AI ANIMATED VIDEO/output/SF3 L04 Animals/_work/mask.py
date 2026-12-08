@@ -14,7 +14,9 @@ OUT = HERE.parent / "assets" / "masks"
 BG = (172, 226, 236)
 
 
-def hand_mask(img):
+def hand_mask(img, hole_min=None):
+    """hole_min: also treat enclosed white areas larger than this many pixels as background
+    (rabbit eye, frog mouth); None = only border-connected background"""
     a = np.asarray(img.convert("RGB")).astype(np.int16)
     mn = a.min(axis=2)
     mx = a.max(axis=2)
@@ -24,6 +26,10 @@ def hand_mask(img):
     lab, _ = ndimage.label(bgish)
     border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     bg = np.isin(lab, list(border))
+    if hole_min:
+        sizes = ndimage.sum(bgish, lab, range(1, lab.max() + 1))
+        big = [i + 1 for i, v in enumerate(sizes) if v >= hole_min]
+        bg |= np.isin(lab, big)
     hand = ~bg
     hand = ndimage.binary_opening(hand, iterations=2)
     # keep the largest components (hands touching the right edge)
