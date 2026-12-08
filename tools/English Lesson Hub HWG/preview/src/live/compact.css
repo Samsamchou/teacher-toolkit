@@ -194,3 +194,4 @@
   .lh-lab[data-live-student="true"] .lh-question-layout .lh-options { gap: 10px; }
   .lh-lab[data-live-student="true"] .lh-question-layout .lh-answer .lh-options button { min-height: 62px; padding: 10px 20px; }
 }
+.lh-video-tip { display: block; margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: #fff7d6; color: #5a4300; font-size: 13px; line-height: 1.5; }

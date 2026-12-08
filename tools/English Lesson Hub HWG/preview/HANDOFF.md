@@ -1,5 +1,13 @@
 # English Lesson Hub V03 — Results 通行碼部署交接
 
+<!-- lesson-hub-video-preload-20261208:handoff -->
+> **2026-12-08 15:18 已正式部署：開始上課後影片預先載入**（老師「完成後直接進行部署正式站」）：只 Hosting `6b78d241e45fb35f` → `e9a5dfe10beb8ee5`（15:12）→ `3591f012e0dd7eac`（15:18 標籤加亮），讀回 312／312；Storage 值區加 CORS（只允許 lesson-hub-v03 網站 GET／HEAD，移除：`gcloud storage buckets update gs://hwg7teaching.firebasestorage.app --clear-cors`）；liveV2 不變 `livev2-00030-wax`。見 `../rdq/DEPLOYMENT-video-preload-20261208.md`，規格 `../rdq/RDQ-spec-video-preload-20261208.md`（進度在卡片最後）。未 commit。
+> - 程式：`src/live/video-preload.mjs`（清單／順序／標籤，純函式，`tests/video-preload.test.mjs`）、`video-preloader.js`（背景管理：YouTube 隱藏播放器靜音 2 倍速緩衝前 120 秒、每支上限 90 秒，輪完再補長片，總上限 6 分鐘；本站影片 fetch 整支成 blob＋Range 續傳 3 次；前景影片播放時讓頻寬）、`youtube-api.mjs`；`VideoPlayer.jsx` 用 `useLayoutEffect`＋`Element.moveBefore` 接手已緩衝播放器（**不可 cueVideoById**，會清掉緩衝），離開頁面時移回隱藏停車區；`UploadedVideo.jsx` 影片還沒開始時改用 blob；`LiveApp.jsx` 建立課堂時把影片清單存 sessionStorage（`hub-lab-video-plan:`＋加入碼，因為快照只送目前那頁），老師開始上課後啟動，頂端 `.lh-stage-preload` 標籤；備課 YouTube 欄位與畫布影片對話框加「自己的影片改上傳 MP4」提示。
+> - 限制：YouTube 預載只在 Chrome／Edge 133+（moveBefore）；本站影片＞200 MB、總量＞400 MB 或記憶體＜4 GB 不預下載。學生端不預載。
+> - 本機比較（300 kbps 限速代理，`qa/video-preload-20261208/` 的 `proxy.cjs`＋`compare.cjs`，要真實視窗 Chrome＋Playwright `proxy` 選項，無頭會被 YouTube 擋）：YouTube 2.6 秒→0.3 秒、卡 1→0；本站影片卡 4 次 39.6 秒→0。
+> - **待老師**：上傳 Leo's Day 720p（`tools/MIKE ESCPAEROOM/hwg7-u04-world-routines/canva-shohei/kie/clips/lesson-hub-upload/Leo_Day_I-at_v1_720p_hq.mp4`，35.4 MB）當本站同步影片試轉檔；教室 Chrome／Edge 實測。
+<!-- /lesson-hub-video-preload-20261208:handoff -->
+
 <!-- lesson-hub-classroom-layout-20261207:handoff -->
 > **2026-12-07 17:02 已正式部署**（老師「確認部署」）：只 Hosting `410cf2c34aa0fa8b` → `6b78d241e45fb35f`，liveV2 不變 `livev2-00030-wax`，讀回 312／312，見 `../rdq/DEPLOYMENT-classroom-layout-fixes-20261207.md`；第 1 次上傳漏了 `.env.production` 變本機模式約 3 分鐘（16:59–17:02）已重建修正；未 commit；等老師正式站＋iPad 驗收。
 > **2026-12-07 晚 課堂投影／iPad 版面四項修正**：規格 `../rdq/RDQ-spec-classroom-layout-fixes-20261207.md`（confirmed，進度寫在卡片最後）。① 舊投影片沒內文時圖片填滿標題下方（`slide-canvas.mjs`，只改顯示不改存檔）② 沒圖題幹自動高度＋「提交答案」固定畫面底部（`LiveApp.jsx` 的 `lh-live-actions`＋`QuestionActions`、`compact.css`）③ 6 款課間遊戲按鈕疊在遊戲畫面下緣、一頁看完（新 `src/live/reward-fit.css`，`RewardGames.jsx`、`SportRewards.jsx` 加 `lh-reward-stage`／`lh-reward-overlay`；分配遊戲頁共用）④ 公布答案後大螢幕出現「✓ 正確答案」卡，母音題亮出正確字母與組合（`TeacherStage.jsx` 的 `StageSolution`、`VowelQuestion` 新 `solution` 屬性、`stage.css`）。Temp Node 361／361、建置成功；截圖 `qa/classroom-layout-fixes-20261207/`。只部署 Hosting（liveV2 不動）；實體 iPad 未測。建置副本**不可排除 `.env.production`**。

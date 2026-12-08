@@ -2,13 +2,24 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useMediaResource } from './useMediaResource.jsx';
 import { videoPosition } from './video.mjs';
 import { isSyncSeekEvent, shouldSendNativePlaybackEvent, videoCommandStatus } from './uploaded-video-sync.mjs';
+import { preloadedSiteVideo, useVideoPreload } from './video-preloader.js';
 
 // Uses the existing authorized media reader; never publishes a private storage URL.
 export function UploadedVideo({ asset, room, onControl }) {
   const { url, error: resourceError, refresh } = useMediaResource(asset.id);
   const video = useRef(null), latest = useRef(null);
   const pending = useRef(null), commands = useRef(Promise.resolve()), correctedSeek = useRef(null);
-  const [enabled, setEnabled] = useState(false), [ready, setReady] = useState(false);
+  useVideoPreload(); // re-render when the background download finishes
+  const local = preloadedSiteVideo(asset.id); // whole video already on the teacher computer
+  const [enabled, setEnabled] = useState(!!local), [ready, setReady] = useState(false);
+  useEffect(() => { if (local) setEnabled(true); }, [!!local]);
+  // Switch to the local copy only while the video has not started, so playback never jumps.
+  const source = useRef('');
+  const element = video.current, started = !!element && (!element.paused || element.currentTime > 0.5);
+  if (local && source.current !== local && (!source.current || !started)) source.current = local;
+  else if (!local && url) source.current = url;
+  else if (!source.current) source.current = local || url || '';
+  const src = source.current;
   const [error, setError] = useState(''), [seconds, setSeconds] = useState(0);
   latest.current = { room, receivedAt: performance.now() };
 
@@ -71,7 +82,7 @@ export function UploadedVideo({ asset, room, onControl }) {
     sync();
     const timer = setInterval(sync, 1000);
     return () => clearInterval(timer);
-  }, [ready, room?.video?.sequence, room?.phase, url]);
+  }, [ready, room?.video?.sequence, room?.phase, src]);
   function activate() {
     setError('');
     const element = video.current;
@@ -82,7 +93,7 @@ export function UploadedVideo({ asset, room, onControl }) {
   return <section className="lh-video-player" aria-label="本站同步影片">
     <p>{asset.name}</p>
     {!enabled ? <button className="lh-primary" onClick={() => setEnabled(true)}>▶ 準備觀看／載入影片</button> :
-      url ? <video ref={video} src={url} controls={!room || (!!onControl && room.phase === 'content')} playsInline preload="metadata" aria-label="教材影片"
+      src ? <video ref={video} src={src} controls={!room || (!!onControl && room.phase === 'content')} playsInline preload="metadata" aria-label="教材影片"
         onLoadedMetadata={() => setReady(true)} onEmptied={() => setReady(false)}
         onPlay={() => nativePlayback('play')} onPause={() => nativePlayback('pause')} onEnded={() => nativePlayback('pause')} onSeeked={nativeSeeked}
         onError={() => { setReady(false); setError('影片載入失敗，請重試素材。'); }} style={{ width: '100%', maxHeight: '65vh', background: '#000' }} /> : <p role="status">{resourceError || '影片載入中…'}</p>}

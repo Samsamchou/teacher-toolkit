@@ -1,0 +1,33 @@
+{
+  "mode": "before",
+  "kbps": 300,
+  "stay": 240,
+  "watch": 45,
+  "youtube": {
+    "startSec": 2.6,
+    "stalls": 1,
+    "stallSec": 0.7
+  },
+  "site": {
+    "startSec": 0.1,
+    "stalls": 4,
+    "stallSec": 39.6,
+    "position": 44
+  },
+  "log": [
+    "[before] 第 1 頁 0s (沒有預載標籤) null",
+    "[before] 第 1 頁 30s (沒有預載標籤) null",
+    "[before] 第 1 頁 60s (沒有預載標籤) null",
+    "[before] 第 1 頁 90s (沒有預載標籤) null",
+    "[before] 第 1 頁 120s (沒有預載標籤) null",
+    "[before] 第 1 頁 150s (沒有預載標籤) null",
+    "[before] 第 1 頁 180s (沒有預載標籤) null",
+    "[before] 第 1 頁 210s (沒有預載標籤) null",
+    "[before] 翻頁前 (沒有預載標籤)",
+    "[before] 需要按「準備觀看」",
+    "[before] YouTube {\"startSec\":2.6,\"stalls\":1,\"stallSec\":0.7}",
+    "[before] 需要按「準備觀看」",
+    "[before] 本站影片來源 /api/lab-media/07f43e20aec61f55abd29bb2875c2e88729186f4ad637dedbd34f30924d21dad.mp4",
+    "[before] 本站影片 {\"startSec\":0.1,\"stalls\":4,\"stallSec\":39.6,\"position\":44}"
+  ]
+}

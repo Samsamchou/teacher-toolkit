@@ -2,7 +2,7 @@ import {CreateAssignmentDialog,AssignmentDashboard} from '../assignments/Assignm
 import {AssignmentStudent} from '../assignments/AssignmentStudent.jsx';
 import {SpellEditor,SpellQuestion} from './SpellQuestion.jsx';
 import '../assignments/assignments.css';
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { JoinChip, useJoinQr } from './JoinPanel.jsx';
 import { COUNTDOWN_CHOICES, Countdown, ResponsePanel, StageSolution, latestByStudent, useAutoHide, useFullscreen, useStageKeys } from './TeacherStage.jsx';
 import './stage.css';
@@ -45,6 +45,8 @@ import { ParityQuestion } from './ParityQuestion.jsx';
 import { videoSource } from './video.mjs';
 import { VideoPlayer } from './VideoPlayer.jsx';
 import { UploadedVideo } from './UploadedVideo.jsx';
+import { PLAN_STORAGE_PREFIX, videoPreloadPlan, preloadLabel, OWN_VIDEO_HINT } from './video-preload.mjs';
+import { startVideoPreload, stopVideoPreload, useVideoPreload } from './video-preloader.js';
 import { REWARD_GAMES, canShowReward } from "./rewards.mjs";
 import { ImageZoom } from './ImageZoom.jsx';
 import { FocusScreen } from './FocusScreen.jsx';
@@ -837,7 +839,7 @@ function Editor({ deck, onChange }) {
                   <option value="">未選擇；請先用「加入影片」上傳</option>
                   {block.media.filter(m=>m.kind==='video').map(m=><option key={m.id} value={m.id}>{m.name}</option>)}
                 </select>
-                <small>選取後由教師全班控制。切換至上傳影片會清除外部影片連結；不刪除原始素材。舊影片不自動轉換。</small>
+                <small>選取後由教師全班控制。切換至上傳影片會清除外部影片連結；不刪除原始素材。舊影片不自動轉換。開始上課後，老師電腦會先把整支影片下載好。</small>
               </label>}
               {block.type === "slide" && <label className="lh-field-card">
                 教材連結：YouTube／Google Drive 影片／Google Slides／Canva
@@ -846,6 +848,7 @@ function Editor({ deck, onChange }) {
                   onChange={(e) => patch({ embed: e.target.value, ...(videoSource(e.target.value)?{syncVideoId:''}:{}) })}
                   placeholder="貼上完整影片或簡報 HTTPS 連結"
                 />
+                {videoSource(block.embed)?.provider === 'youtube' && <small className="lh-video-tip">💡 {OWN_VIDEO_HINT}</small>}
               </label>}
               {block.type !== "slide" && <h3 className="lh-form-section-title">答案與評量</h3>}
               {block.modelVersion===3 && <ParityEditor block={block} patch={patch}/>}
@@ -1165,6 +1168,16 @@ function Classroom({ initial, onExit }) {
     void control('reveal');
   }
   useStageKeys(room.teacher ? { next: () => { if (!whiteboard) goNext(); }, previous: () => { if (!whiteboard) goPrevious(); }, fullscreen: toggleFullscreen } : {});
+  // After 開始上課 the projector computer loads this lesson's videos in the background (rdq/RDQ-spec-video-preload-20261208.md).
+  const preloadPlan = useMemo(() => {
+    if (!room.teacher) return [];
+    try { return JSON.parse(sessionStorage.getItem(PLAN_STORAGE_PREFIX + code) || '[]'); } catch { return []; }
+  }, [room.teacher, code]);
+  const preloadRunning = room.teacher && preloadPlan.length > 0 && !['lobby', 'complete'].includes(room.phase);
+  useEffect(() => { if (preloadRunning) startVideoPreload(preloadPlan, room.index); else stopVideoPreload(); }, [preloadRunning, preloadPlan, room.index]);
+  useEffect(() => () => stopVideoPreload(), []);
+  const preloadState = useVideoPreload();
+  const preloadText = preloadRunning ? preloadLabel(preloadState.plan, preloadState.statuses) : '';
   return (
     <>
       {!room.teacher && <>
@@ -1194,6 +1207,7 @@ function Classroom({ initial, onExit }) {
                 <button type="button" aria-pressed={stageView==='responses'} onClick={()=>setStageView('responses')}>📊 回應</button>
               </nav>}
               <div className="lh-stage-tools">
+                {preloadText && <span role="status" className="lh-stage-preload" title="開始上課後，老師電腦依頁面順序先載入影片；學生平板不受影響。">{preloadText}</span>}
                 {controlBusy && <span role="status" className="lh-stage-sync">同步中…</span>}
                 {!isQuestion && !['lobby','complete'].includes(room.phase) && <button type="button" className="lh-stage-side-toggle" aria-pressed={sideOpen} onClick={()=>setSideOpen(!sideOpen)} title="顯示參與者">👥 {room.participants.length}</button>}
                 <button type="button" className="lh-stage-exit" onClick={onExit} disabled={annotationDirty||controlBusy}>回備課</button>
@@ -2024,6 +2038,8 @@ function LiveStudio() {
                         "hub-lab-active-room",
                         active.code,
                       );
+                      // The room only sends the current page, so keep this lesson's video list for preloading.
+                      try { sessionStorage.setItem(PLAN_STORAGE_PREFIX + active.code, JSON.stringify(videoPreloadPlan(deck.blocks))); } catch { /* storage full: no preloading */ }
                       setRoom(active);
                       setError("");
                     } catch (e) {

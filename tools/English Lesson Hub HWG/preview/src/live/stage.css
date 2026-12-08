@@ -27,6 +27,7 @@ body:has(.lh-stage) { overflow: hidden; }
 .lh-lab .lh-stage .lh-stage-tabs button[aria-pressed="true"] { color: #fff; border-bottom-color: #fff; }
 .lh-stage-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .lh-stage-sync { color: #ffd66b; font-size: 14px; }
+.lh-lab .lh-stage .lh-stage-tools .lh-stage-preload { color: #fff; font-size: 15px; font-weight: 600; letter-spacing: 0; white-space: nowrap; background: #2b3a55; border: 1px solid #4f6a96; border-radius: 999px; padding: 5px 12px; }
 .lh-lab .lh-stage .lh-stage-tools > button { min-height: 42px; padding: 6px 12px; border-radius: 10px; border: 1px solid #4b4256; background: #1d1925; color: #fff; box-shadow: none; }
 .lh-lab .lh-stage .lh-stage-tools > button[aria-pressed="true"] { background: #3b2a55; }
 .lh-lab .lh-stage .lh-stage-fullscreen { display: grid; place-items: center; width: 44px; padding: 0 !important; }

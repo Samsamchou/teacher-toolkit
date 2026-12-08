@@ -1,0 +1,21 @@
+﻿{
+  "cors_config": [
+    {
+      "maxAgeSeconds": 3600,
+      "method": [
+        "GET",
+        "HEAD"
+      ],
+      "origin": [
+        "https://lesson-hub-v03.web.app",
+        "https://lesson-hub-v03.firebaseapp.com"
+      ],
+      "responseHeader": [
+        "Content-Type",
+        "Content-Length",
+        "Content-Range",
+        "Accept-Ranges"
+      ]
+    }
+  ]
+}

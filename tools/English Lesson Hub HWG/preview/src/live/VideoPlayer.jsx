@@ -1,40 +1,36 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {videoSource,videoPosition,clampVideoPosition,videoClipEnded,videoTime} from './video.mjs';
-let apiPromise;
-function youtubeAPI(){
-  if(window.YT?.Player)return Promise.resolve(window.YT);
-  if(!apiPromise)apiPromise=new Promise((resolve,reject)=>{
-    const previous=window.onYouTubeIframeAPIReady;
-    const timer=setTimeout(()=>{apiPromise=null;reject(new Error('YouTube 載入逾時，請重新載入或外開觀看。'));},15000);
-    window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);previous?.();resolve(window.YT);};
-    const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.onerror=()=>{clearTimeout(timer);apiPromise=null;reject(new Error('無法載入 YouTube。'));};document.head.append(script);
-  });
-  return apiPromise;
-}
+import {youtubeAPI} from './youtube-api.mjs';
+import {adoptWarmPlayer,releaseWarmPlayer,useVideoPreload} from './video-preloader.js';
+import {youtubeKey} from './video-preload.mjs';
 export function VideoPlayer({url,trim,room,onControl,onPlaybackChange,onDuration,autoLoad=false,previewControls=false,previewDisabled=false}) {
   const source=videoSource(url),host=useRef(null),player=useRef(null);
-  const [enabled,setEnabled]=useState(autoLoad),[ready,setReady]=useState(false),[error,setError]=useState(''),[seconds,setSeconds]=useState(trim?.start||0);
+  // A player warmed in the background after 開始上課 (teacher computer only) needs no extra click.
+  const preload=useVideoPreload(),warmKey=source?.provider==='youtube'?youtubeKey(source.id,trim?.start||0):'';
+  const warmed=['ready','partial','loading'].includes(preload.statuses[warmKey]);
+  const [enabled,setEnabled]=useState(autoLoad||warmed),[ready,setReady]=useState(false),[error,setError]=useState(''),[seconds,setSeconds]=useState(trim?.start||0);
   const latest=useRef({}),nativeIntent=useRef(null),duration=useRef(0),clock=useRef({});
   if(clock.current.serverNow!==room?.serverNow)clock.current={serverNow:room?.serverNow,readAt:Date.now()};
   latest.current={room,onControl,onPlaybackChange,onDuration,trim,source};
-  useEffect(()=>{if(autoLoad)setEnabled(true);},[autoLoad]);
+  useEffect(()=>{if(autoLoad||warmed)setEnabled(true);},[autoLoad,warmed]);
+  const adopted=useRef(null);
   useEffect(()=>{setSeconds(trim?.start||0);},[trim?.start]);
   function cue(p) {
     const {source:s,trim:t}=latest.current;
+    // cueVideoById would throw away a warmed buffer: just go back to the clip start.
+    if(adopted.current){p.pauseVideo();p.seekTo(t?.start||0,true);return;}
     p.cueVideoById({videoId:s.id,startSeconds:t?.start||0,...(t?{endSeconds:t.end}:{})});
   }
-  useEffect(()=>{
+  // Layout effect: a warmed player must be parked again before React removes this host.
+  useLayoutEffect(()=>{
     if(!enabled||source?.provider!=='youtube')return;
     let cancelled=false,instance;
-    youtubeAPI().then(YT=>{
-      if(cancelled)return;
-      const mount=document.createElement('div');host.current.append(mount);
-      instance=new YT.Player(mount,{videoId:source.id,host:'https://www.youtube-nocookie.com',width:'100%',height:360,playerVars:{origin:location.origin,playsinline:1,controls:1,autoplay:0,start:trim?.start||0,...(trim?{end:trim.end}:{})},events:{
-        onReady:()=>{player.current=instance;duration.current=0;cue(instance);setReady(true);},
-        onError:e=>setError(`影片無法播放（${e.data}）。請檢查影片限制或使用外開入口。`),
-        onAutoplayBlocked:()=>setError(latest.current.room ? '瀏覽器阻擋播放，請點擊影片內播放鍵，再按「跟上老師」。' : '瀏覽器阻擋播放，請點擊影片內的播放鍵預覽片段。'),
-        onStateChange:e=>{
-          const playing=e.data===YT.PlayerState.PLAYING,{room:r,onControl:control,trim:t}=latest.current;
+    const handlers={
+      onError:e=>setError(`影片無法播放（${e.data}）。請檢查影片限制或使用外開入口。`),
+      onAutoplayBlocked:()=>setError(latest.current.room ? '瀏覽器阻擋播放，請點擊影片內播放鍵，再按「跟上老師」。' : '瀏覽器阻擋播放，請點擊影片內的播放鍵預覽片段。'),
+      onStateChange:e=>{
+          if(import.meta.env.DEV)(window.__lhYouTubeStates||=[]).push([performance.now(),e.data]); // local slow-network checks only
+          const YT=window.YT,playing=e.data===YT.PlayerState.PLAYING,{room:r,onControl:control,trim:t}=latest.current;
           let position=e.data===YT.PlayerState.ENDED&&t?t.end:instance.getCurrentTime();
           if(playing&&t&&(position<t.start-.25||position>=t.end)){position=t.start;instance.seekTo(position,true);}
           latest.current.onPlaybackChange?.(playing);
@@ -43,10 +39,20 @@ export function VideoPlayer({url,trim,room,onControl,onPlaybackChange,onDuration
           if(playing===expected)return;
           nativeIntent.current={playing};
           Promise.resolve(control('video',{blockId:r.block.id,command:playing?'play':'pause',position:clampVideoPosition(position,t)})).catch(e=>{if(!cancelled)setError(e.message);}).finally(()=>{nativeIntent.current=null;});
-        }
+      }
+    };
+    const entry=adoptWarmPlayer(source.id,trim?.start||0,host.current,handlers);
+    if(entry){
+      adopted.current=entry;instance=entry.player;player.current=instance;duration.current=0;setReady(true);
+    } else youtubeAPI().then(YT=>{
+      if(cancelled)return;
+      const mount=document.createElement('div');host.current.append(mount);
+      instance=new YT.Player(mount,{videoId:source.id,host:'https://www.youtube-nocookie.com',width:'100%',height:360,playerVars:{origin:location.origin,playsinline:1,controls:1,autoplay:0,start:trim?.start||0,...(trim?{end:trim.end}:{})},events:{
+        ...handlers,
+        onReady:()=>{player.current=instance;duration.current=0;cue(instance);setReady(true);},
       }});
     }).catch(e=>{if(!cancelled)setError(e.message);});
-    return()=>{cancelled=true;instance?.destroy();player.current=null;setReady(false);};
+    return()=>{cancelled=true;if(adopted.current){releaseWarmPlayer(adopted.current);adopted.current=null;}else instance?.destroy();player.current=null;setReady(false);};
   },[enabled,source?.id,source?.provider]);
   useEffect(()=>()=>latest.current.onPlaybackChange?.(false),[]);
   useEffect(()=>{if(ready){cue(player.current);latest.current.onPlaybackChange?.(false);}},[ready,trim?.start,trim?.end]);
@@ -77,7 +83,7 @@ export function VideoPlayer({url,trim,room,onControl,onPlaybackChange,onDuration
   if(!source)return <p role="alert">影片連結無效。</p>;
   if(source.provider==='drive'&&room)return <section className="lh-note" role="status">Drive 連結不能全班同步。請教師使用「加入影片」上傳檔案，再於「本站同步影片」選單選取；或改用 YouTube。</section>;
   return <section className="lh-video-player">
-    {!enabled?<button className="lh-primary" onClick={()=>setEnabled(true)}>▶ 準備觀看／載入影片</button>:source.provider==='drive'?<><p>Drive 教師預覽；全班同步仍待處理。</p><iframe title="Google Drive 影片預覽" src={source.url} allow="fullscreen" allowFullScreen/></>:<div ref={host}/>}
+    {!enabled?<button className="lh-primary" onClick={()=>setEnabled(true)}>▶ 準備觀看／載入影片</button>:source.provider==='drive'?<><p>Drive 教師預覽；全班同步仍待處理。</p><iframe title="Google Drive 影片預覽" src={source.url} allow="fullscreen" allowFullScreen/></>:<div ref={host} className="lh-video-host"/>}
     {trim&&<p className="lh-video-clip">影片片段 · {videoTime(trim.start)}–{videoTime(trim.end)}（{trim.end-trim.start} 秒）</p>}
     {previewControls&&<div className="lh-row"><button disabled={!ready||previewDisabled} onClick={()=>{setError('');const t=latest.current.trim;player.current.loadVideoById({videoId:source.id,startSeconds:t?.start||0,...(t?{endSeconds:t.end}:{})});}}>▶ 預覽片段</button><button disabled={!ready} onClick={()=>player.current.pauseVideo()}>⏸ 暫停預覽</button></div>}
     {room&&onControl&&source.provider==='youtube'&&<div className="lh-row">

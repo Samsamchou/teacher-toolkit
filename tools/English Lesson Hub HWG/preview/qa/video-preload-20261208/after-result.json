@@ -1,0 +1,31 @@
+{
+  "mode": "after",
+  "kbps": 300,
+  "stay": 240,
+  "watch": 45,
+  "youtube": {
+    "startSec": 0.3,
+    "stalls": 0,
+    "stallSec": 0
+  },
+  "site": {
+    "startSec": 0.1,
+    "stalls": 0,
+    "stallSec": 0,
+    "position": 44.9
+  },
+  "log": [
+    "[after] 第 1 頁 0s 🎬 影片預載 0／2 已就緒 null",
+    "[after] 第 1 頁 30s 🎬 影片預載 0／2 已就緒 null",
+    "[after] 第 1 頁 60s 🎬 影片預載 0／2 已就緒 null",
+    "[after] 第 1 頁 90s 🎬 影片預載 1／2 已就緒 {\"key\":\"site:07f43e20aec61f55abd29bb2875c2e88729186f4ad637dedbd34f30924d21dad.mp4\",\"received\":587707,\"bytes\":3403353,\"retries\":0}",
+    "[after] 第 1 頁 120s 🎬 影片預載 1／2 已就緒 {\"key\":\"site:07f43e20aec61f55abd29bb2875c2e88729186f4ad637dedbd34f30924d21dad.mp4\",\"received\":1647547,\"bytes\":3403353,\"retries\":0}",
+    "[after] 第 1 頁 150s 🎬 影片預載 1／2 已就緒 {\"key\":\"site:07f43e20aec61f55abd29bb2875c2e88729186f4ad637dedbd34f30924d21dad.mp4\",\"received\":2707387,\"bytes\":3403353,\"retries\":0}",
+    "[after] 第 1 頁 180s 🎬 影片預載 2／2 已就緒 {\"key\":\"site:07f43e20aec61f55abd29bb2875c2e88729186f4ad637dedbd34f30924d21dad.mp4\",\"received\":3403353,\"bytes\":3403353,\"retries\":0}",
+    "[after] 第 1 頁 210s 🎬 影片預載 2／2 已就緒 {\"key\":\"site:07f43e20aec61f55abd29bb2875c2e88729186f4ad637dedbd34f30924d21dad.mp4\",\"received\":3403353,\"bytes\":3403353,\"retries\":0}",
+    "[after] 翻頁前 🎬 影片預載 2／2 已就緒",
+    "[after] YouTube {\"startSec\":0.3,\"stalls\":0,\"stallSec\":0}",
+    "[after] 本站影片來源 老師電腦上的完整副本（blob）",
+    "[after] 本站影片 {\"startSec\":0.1,\"stalls\":0,\"stallSec\":0,\"position\":44.9}"
+  ]
+}
