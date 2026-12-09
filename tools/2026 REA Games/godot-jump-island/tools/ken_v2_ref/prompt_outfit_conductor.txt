@@ -1,0 +1,9 @@
+Use your built-in image generation tool to create ONE image. The attached image ken_v2_chibi_front.png is the approved design of our original game hero "Ken" (chibi, about 3.5 heads tall). Redraw the SAME boy: same face, same big brown eyes, same black spiky hair, same friendly closed-mouth smile, same body proportions and same render style. Change ONLY his outfit to a cute "little train conductor" costume:
+- a navy-blue conductor cap with a short black brim and a thin gold band, sitting on top of his spiky hair (hair spikes still visible at the sides and back); NO goggles
+- a navy-blue double-breasted conductor jacket with two rows of small gold buttons, gold trim on the cuffs and a small round gold badge on the chest
+- a small red neckerchief at the collar
+- clean white gloves (full gloves, five separate fingers)
+- navy-blue trousers with a thin gold side stripe, and shiny black shoes
+Pose and framing (very important): single character, full body, straight FRONT view, symmetrical T-pose: both arms stretched straight out horizontally to the sides, both hands OPEN with palms facing down and all five fingers clearly separated (no fists), legs straight and slightly apart with a clear gap between them, feet flat, looking at the camera. Holding nothing. Nothing hangs from the hips or belt (no gadget ball, no bag, no tools). Hat or hair must not touch the arms. Same stylised 3D cartoon render, soft even studio lighting. Plain flat light-grey background, no floor line, no text, no letters, no logos, no extra objects, nothing cropped. Landscape 3:2 image.
+
+Save the PNG as ken_v2_outfit_conductor_front.png in the current directory. Reply with the saved file path only.

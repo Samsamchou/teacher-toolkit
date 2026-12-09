@@ -31,8 +31,18 @@ func setup(p: Vector3, a: Vector3, s: float, color := Color(0.45, 0.85, 0.45)) -
 	mat.albedo_color = color
 	mat.roughness = 0.35
 	body.material_override = mat
+	mat.rim_enabled = true
+	mat.rim = 0.6
+	mat.rim_tint = 0.3
 	body.position.y = H * 0.5
 	add_child(body)
+	# v2（2026-12-09）：亮點、腮紅、嘴巴、頭上小葉子
+	_part(0.2, Vector3(-0.3, 0.42, 0.42), Color(1, 1, 1, 0.85), Vector3(1, 0.7, 0.5))
+	for cx in [-1.0, 1.0]:
+		_part(0.13, Vector3(0.5 * cx, 0.02, 0.6), Color(1.0, 0.55, 0.6), Vector3(1, 0.6, 0.4))
+	_part(0.1, Vector3(0, 0.0, 0.76), Color(0.25, 0.1, 0.15), Vector3(1.4, 0.7, 0.5))
+	_part(0.2, Vector3(0.1, 0.72, 0), color.darkened(0.35), Vector3(1.3, 0.35, 0.7))
+	_part(0.2, Vector3(-0.14, 0.76, 0), color.darkened(0.25), Vector3(1.0, 0.35, 0.6))
 	for sx in [-1.0, 1.0]:
 		var eye := MeshInstance3D.new()
 		var e := SphereMesh.new()
@@ -54,6 +64,25 @@ func setup(p: Vector3, a: Vector3, s: float, color := Color(0.45, 0.85, 0.45)) -
 		pupil.material_override = pm
 		pupil.position = Vector3(0, 0, 0.13)
 		eye.add_child(pupil)
+
+func _part(r: float, pos: Vector3, col: Color, scl: Vector3) -> void:
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = r
+	sm.height = r * 2.0
+	sm.radial_segments = 10
+	sm.rings = 5
+	mi.mesh = sm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = col
+	if col.a < 1.0:
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.roughness = 0.3
+	mi.material_override = m
+	mi.position = pos
+	mi.scale = scl
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	body.add_child(mi)
 
 func _physics_process(dt: float) -> void:
 	if not alive or frozen:

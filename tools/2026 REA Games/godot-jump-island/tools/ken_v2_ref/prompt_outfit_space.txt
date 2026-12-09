@@ -1,0 +1,10 @@
+Use your built-in image generation tool to create ONE image. The attached image ken_v2_chibi_front.png is the approved design of our original game hero "Ken" (chibi, about 3.5 heads tall). Redraw the SAME boy: same face, same big brown eyes, same black spiky hair, same friendly closed-mouth smile, same body proportions and same render style. Change ONLY his outfit to a cute original "space explorer" suit:
+- NO helmet, head fully visible; keep his orange-framed goggles with dark lenses on the forehead
+- a puffy white space suit with bright orange shoulder patches, orange rings at the elbows and knees, and a thin teal trim line
+- a small round teal control dial on the chest (no text, no flag, no logo)
+- a wide grey collar ring around the neck
+- white space gloves with orange cuffs (five separate fingers)
+- chunky white boots with orange soles
+Pose and framing (very important): single character, full body, straight FRONT view, symmetrical T-pose: both arms stretched straight out horizontally to the sides, both hands OPEN with palms facing down and all five fingers clearly separated (no fists), legs straight and slightly apart with a clear gap between them, feet flat, looking at the camera. Holding nothing. Nothing hangs from the hips or belt (no gadget ball, no bag, no tools). Hat or hair must not touch the arms. Same stylised 3D cartoon render, soft even studio lighting. Plain flat light-grey background, no floor line, no text, no letters, no logos, no extra objects, nothing cropped. Landscape 3:2 image.
+
+Save the PNG as ken_v2_outfit_space_front.png in the current directory. Reply with the saved file path only.

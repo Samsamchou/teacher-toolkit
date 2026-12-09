@@ -1,0 +1,7 @@
+Use your built-in image generation tool to EDIT the attached image front.png (a straight front close-up of our original 3D cartoon boy character). Keep EVERYTHING exactly the same and pixel-aligned: same head size and position, same framing, hair, goggles, ears, nose, freckles, skin tone, eye positions, collar, lighting, flat grey background, same painted 3D cartoon style. Change ONLY the facial expression:
+- an 'ouch!' expression: both eyes squeezed tightly shut, drawn as thick dark curved eyelid lines with lashes in the same place and same width as the current eyes (no eyeballs visible, eyelids in his normal skin colour)
+- eyebrows tilted into a worried shape (inner ends raised)
+- small open mouth in a wobbly 'ow' shape showing clenched teeth, in the same place as the current mouth
+Do not move, scale or rotate the head. Do not add effects, sweat drops, tears, stars, text or anything else. Square 1:1 image, same framing.
+
+Save the PNG as face_ouch.png in the current directory. Reply with the saved file path only.

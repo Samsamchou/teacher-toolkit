@@ -1,0 +1,12 @@
+Use your built-in image generation tool to create ONE image. The attached image ken_v2_chibi_front.png is the front view of our original game hero "Ken". Draw the exact BACK view of the SAME character for 3D modelling: same chibi proportions (about 3.5 heads tall), same size and position in the frame, same outfit, colours, materials, render style and lighting.
+
+Seen straight from behind: back of the black spiky hair with the black goggle strap around the head, navy-blue jumpsuit back with bright orange sleeves and thin orange/white trim, black belt, the small round silver gadget ball at HIS left hip (so it appears on the left side of the image), black fingerless gloves, orange-and-white sneakers seen from the heels. No face visible. No backpack, no cape, nothing added.
+
+Pose: the same symmetrical T-pose, both arms straight out horizontally, both hands OPEN with the backs of the hands up and all five fingers clearly separated (no fists), legs straight and slightly apart with a clear gap, feet flat. Plain flat light-grey background, no floor line, no text, nothing cropped. Landscape 3:2 image.
+
+Save the PNG as ken_v2_chibi_back.png in the current directory. Reply with the saved file path only.
+
+Extra corrections (important, a previous attempt got these wrong):
+- The knee pads are on the FRONT of the legs only. From behind, the back of the legs is plain navy fabric with simple seams: NO knee pads visible.
+- The small navy pocket patch is on HIS left upper arm, so from behind it appears on the LEFT side of the image (the same side as the silver ball). His right arm (right side of the image) has no patch.
+- The glowing round chest badge is not visible from behind.

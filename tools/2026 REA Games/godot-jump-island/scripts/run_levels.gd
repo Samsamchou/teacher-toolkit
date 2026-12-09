@@ -86,16 +86,19 @@ static func _station() -> Dictionary:
 	var d := _new("meadow")
 	d["place"] = ["二水火車站", "Ershui Train Station"]
 	d["gate"] = "ticket"                 # 終點：剪票口
+	# v2 試玩版（2026-12-09）：第 2、3 顆星星（聽力題）改成「邊跑邊答」的三層答案台階，每組佔 29 m 平地
+	d["v2"] = true
+	d["railway"] = true
+	d["lanes"] = [1, 2]
+	d["powers"] = ["magnet", "giant", "magnet"]
 	d["landmark"] = {"x": 22.0, "z": -15.0, "h": 13.0, "yaw": 0.0}   # 火車站建築（jump3d/landmarks/station.glb）
 	_ground(d, -10, 40)
 	_coin_row(d, 12, 24)
 	_coin_arc(d, 37, 46)
 	_coin_row(d, 100, 132, 2.2, 3.0)
-	_coin_arc(d, 174, 183)
 	_coin_arc(d, 210, 217, 0.0, 2.0, 4)
 	_coin_arc(d, 219, 226, 0.0, 2.0, 4)
 	_coin_arc(d, 228, 235, 0.0, 2.0, 4)
-	_coin_row(d, 272, 298, 4.2, 3.0)
 	d["signs"].append([Vector3(8, 0, -2.2), "點一下螢幕就跳\nTap to jump!"])
 	_ground(d, 43, 78)                 # 3 m 缺口：點一下
 	_block(d, 52, 2.0, 0.8)            # 矮台階：Ken 會自動跨過去
@@ -105,11 +108,11 @@ static func _station() -> Dictionary:
 	d["signs"].append([Vector3(88, 0, -2.2), "按久一點跳更高\nHold to jump higher!"])
 	_ground(d, 96, 140, 2.2, "tall")   # 高台 2.2 m：要按住跳
 	d["flags"].append(Vector3(120, 2.2, 0))
-	_ground(d, 140, 176)
+	_ground(d, 140, 180)               # v2：答案台階在 146–175，和下一段地面接起來（原本 176–180 的缺口拿掉）
 	# 第 1–10 關各 3 題（排字 1＋聽力 2）：3 顆星星都在路上，Ken 跑過去一定會碰到
 	d["stars"].append(Vector3(28, 1.4, 0))
-	d["stars"].append(Vector3(158, 1.4, 0))
-	d["stars"].append(Vector3(286, 5.6, 0))
+	d["stars"].append(Vector3(146, 1.4, 0))
+	d["stars"].append(Vector3(271, 5.6, 0))
 	_ground(d, 180, 212)               # 4 m 缺口：按住跳
 	d["flags"].append(Vector3(190, 0, 0))
 	# 跳石：6 m 寬、間隔 3 m。點一下（約 5 m）或按住（約 8 m）都會落在石頭上
@@ -124,11 +127,11 @@ static func _station() -> Dictionary:
 	d["goal"] = 332.0
 	# 加分道具（2026-11-07）：寶箱 3 個、水果 3 個；第 1 關不放蝸牛
 	d["qboxes"].append([Vector3(18, 3.2, 0), "coins"])
-	d["qboxes"].append([Vector3(148, 3.2, 0), "guava"])
+	d["qboxes"].append([Vector3(186, 3.2, 0), "guava"])
 	d["qboxes"].append([Vector3(248, 3.2, 0), "coins"])
 	d["fruits"].append([Vector3(122, 2.2 + 4.9, 0), "pomelo"])
 	d["fruits"].append([Vector3(196, 3.0, 0), "guava"])
-	d["fruits"].append([Vector3(280, 4.2 + 4.9, 0), "melon"])
+	d["fruits"].append([Vector3(326, 4.9, 0), "melon"])
 	_decos(d, ["tree", "tree-pine", "flowers", "flowers-tall", "mushrooms", "rocks", "grass", "plant"], -6, 340, 1)
 	return d
 

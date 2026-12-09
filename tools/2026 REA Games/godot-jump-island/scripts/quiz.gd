@@ -179,6 +179,7 @@ func remaining(id: String) -> int:
 
 # ---------- 流程 ----------
 func start(id: String, zh: String) -> void:
+	review = false
 	loc_id = id
 	loc_zh = zh
 	queue = plan[id]
@@ -882,10 +883,11 @@ func _on_check() -> void:
 	else:
 		wrong += 1
 		hint_used = true
-		results[item["id"]] = {"attempts": attempts, "wrong": wrong, "firstTry": false,
-			"hintUsed": true, "quality": 0, "finalCorrect": false}
-		_save_results()
-		Host.report({"type": "item", "id": item["id"], "result": results[item["id"]]})
+		if not review:
+			results[item["id"]] = {"attempts": attempts, "wrong": wrong, "firstTry": false,
+				"hintUsed": true, "quality": 0, "finalCorrect": false}
+			_save_results()
+			Host.report({"type": "item", "id": item["id"], "result": results[item["id"]]})
 		hint_label.text = "提示：" + (item["hint1En"] if wrong == 1 else item["hint2En"])
 		var tw := create_tween()
 		var base := panel.position
@@ -902,12 +904,13 @@ func _on_check() -> void:
 func _on_correct() -> void:
 	solved = true
 	var quality := maxi(1, 5 - attempts)
-	results[item["id"]] = {
-		"attempts": attempts, "wrong": wrong, "firstTry": attempts == 1,
-		"hintUsed": hint_used, "quality": quality, "finalCorrect": true,
-	}
-	_save_results()
-	Host.report({"type": "item", "id": item["id"], "result": results[item["id"]]})
+	if not review:
+		results[item["id"]] = {
+			"attempts": attempts, "wrong": wrong, "firstTry": attempts == 1,
+			"hintUsed": hint_used, "quality": quality, "finalCorrect": true,
+		}
+		_save_results()
+		Host.report({"type": "item", "id": item["id"], "result": results[item["id"]]})
 	hint_label.text = ""
 	check_btn.visible = false
 	reset_btn.visible = false
@@ -1031,6 +1034,34 @@ func _show_summary() -> void:
 		visible = false
 		finished.emit(loc_id, {"total": total, "firstTry": first, "avgQuality": avg}))
 	body.add_child(go)
+
+# ---------- Jump Island v2（2026-12-09）：邊跑邊答、關尾複習 ----------
+var review := false            # 複習模式：只練習，不改成績、不回報
+
+## 這個地點下一題還沒答對的題目（沒有就回傳 {}）
+func next_item(id: String) -> Dictionary:
+	for q in plan.get(id, []):
+		if not results.get(q, {}).get("finalCorrect", false):
+			return items_by_id.get(q, {})
+	return {}
+
+## 不開面板的作答（邊跑邊答）：成績格式和面板作答完全一樣
+func record_external(id: String, ok: bool, n_attempts: int) -> void:
+	var w := n_attempts - (1 if ok else 0)
+	results[id] = {"attempts": n_attempts, "wrong": w, "firstTry": ok and n_attempts == 1,
+		"hintUsed": w > 0, "quality": (maxi(1, 5 - n_attempts) if ok else 0), "finalCorrect": ok}
+	_save_results()
+	Host.report({"type": "item", "id": id, "result": results[id]})
+
+## 關尾複習：把這一關第一次沒答對的題目再練一次（不計分）
+func start_review(ids: Array, zh: String) -> void:
+	review = true
+	loc_id = ""
+	loc_zh = zh
+	queue = ids
+	qi = 0
+	visible = true
+	_show_item()
 
 # ---------- 自動測試用 ----------
 func debug_fill(correct: bool) -> void:

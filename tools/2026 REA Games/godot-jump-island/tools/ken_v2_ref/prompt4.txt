@@ -1,0 +1,3 @@
+Use your built-in image generation tool to EDIT the attached image ken_v2_chibi_back.png. Keep everything exactly the same (character, pose, size, position, colours, lighting, background) but REMOVE the small round silver gadget ball at the hip completely, including its little chain or clip. Where it was, show the plain black belt and plain navy trousers continuing naturally. Change nothing else. Landscape 3:2 image, same framing.
+
+Save the PNG as ken_v2_chibi_back_noball.png in the current directory. Reply with the saved file path only.

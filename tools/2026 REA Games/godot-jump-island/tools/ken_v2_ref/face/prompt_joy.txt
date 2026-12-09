@@ -1,0 +1,6 @@
+Use your built-in image generation tool to EDIT the attached image front.png (a straight front close-up of our original 3D cartoon boy character). Keep EVERYTHING exactly the same and pixel-aligned: same head size and position, same framing, hair, goggles, ears, nose, freckles, skin tone, eye positions, collar, lighting, flat grey background, same painted 3D cartoon style. Change ONLY the facial expression:
+- a big happy open-mouth smile (mouth open in a wide D shape, upper teeth showing as one simple white band, small pink tongue), in the same place as the current mouth
+- eyes stay open in the same place but look extra bright and cheerful, lower eyelids pushed up a little by the smile; eyebrows raised slightly
+Do not move, scale or rotate the head. Do not add effects, sweat drops, tears, stars, text or anything else. Square 1:1 image, same framing.
+
+Save the PNG as face_joy.png in the current directory. Reply with the saved file path only.

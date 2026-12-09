@@ -1,0 +1,7 @@
+Use your built-in image generation tool to create ONE image. The attached image ken_v2_front.png is the approved design of our original game hero "Ken". Redraw the SAME character with the SAME outfit, colours, materials and render style, but in cute chibi game proportions: about 3.5 heads tall, a noticeably bigger head, bigger eyes, shorter body, short sturdy arms and legs, slightly bigger hands and sneakers, so the face reads clearly when the character is small on screen.
+
+Keep every design element: black spiky hair, orange-framed goggles with dark lenses on the forehead, navy-blue zip-up jumpsuit with bright orange sleeves and thin orange/white trim, small round badge on the chest, black belt with silver buckle, small round silver gadget ball at his left hip, black fingerless gloves, orange-and-white sneakers, friendly closed-mouth smile.
+
+Pose and framing (very important): single character, full body, straight FRONT view, symmetrical T-pose: both arms stretched straight out horizontally to the sides, both hands OPEN with palms facing down and all five fingers clearly separated (no fists), legs straight and slightly apart with a clear gap between them, feet flat, looking at the camera. Holding nothing. Hair and goggles must not touch the arms. Stylised 3D cartoon render, soft even studio lighting. Plain flat light-grey background, no floor line, no text, no extra objects, nothing cropped. Landscape 3:2 image.
+
+Save the PNG as ken_v2_chibi_front.png in the current directory. Reply with the saved file path only.

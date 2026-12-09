@@ -153,7 +153,10 @@ func _ready() -> void:
 	quiz.next_text = "Go! 繼續"
 	quiz.turn_done.connect(_on_turn_done)
 	quiz.closed.connect(_on_quiz_closed)
-	quiz.answered.connect(func(ok): sfx("correct" if ok else "wrong"))
+	quiz.answered.connect(func(ok):
+		sfx("correct" if ok else "wrong")
+		face("joy" if ok else "ouch", 1.6))
+	await _outfit_init()
 	if test_mode:
 		var qa := QA.new()
 		qa.game = self
@@ -180,6 +183,8 @@ func _ready() -> void:
 			get_tree().quit()
 		return
 	show_menu()
+	if args.has("outfitsopen"):
+		show_outfits()
 	if args.has("capture"):
 		await get_tree().create_timer(1.0).timeout
 		await RenderingServer.frame_post_draw
@@ -540,6 +545,19 @@ func show_menu() -> void:
 			sfx("click")
 			start_level(n))
 		grid.add_child(b)
+	var ob := Button.new()
+	ob.text = "服裝 Outfits"
+	ob.add_theme_font_size_override("font_size", 24)
+	ob.custom_minimum_size = Vector2(210, 60)
+	ob.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	ob.offset_left = -236
+	ob.offset_right = -26
+	ob.offset_top = 22
+	ob.offset_bottom = 82
+	ob.pressed.connect(func():
+		sfx("click")
+		show_outfits())
+	root.add_child(ob)
 	var help := _label("Ken 自己往前跑：點一下螢幕就跳、按住跳更高、碰到牆再點一下踢牆（電腦按空白鍵或滑鼠）", 20)
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -633,6 +651,7 @@ func start_level(n: int, custom_layout := {}) -> void:
 			var pos: Vector3 = spots[i] if i < spots.size() else spots[spots.size() - 1] + Vector3(0, 2.0 * (i - spots.size() + 1), 0)
 			var done: bool = bool(quiz.results.get(plan[i], {}).get("finalCorrect", false))
 			_add_star(pos, done, false)
+	_v2_setup()
 	state = "play"
 	_set_hud_visible(true)
 	_update_hud()
@@ -854,7 +873,7 @@ func _box(center: Vector3, size: Vector3, kind: String) -> void:
 	body.add_child(cs)
 	var mi := MeshInstance3D.new()
 	var bm := BoxMesh.new()
-	bm.size = size
+	bm.size = size + (Vector3(0, 0, 0.04) if run_mode and kind == "tall" else Vector3.ZERO)   # 高台正面往前一點點，和地面方塊重疊處不會閃爍
 	mi.mesh = bm
 	mi.material_override = _mat(kind, size.y / 2.0)
 	body.add_child(mi)
@@ -949,15 +968,31 @@ func _add_star(pos: Vector3, done: bool, free: bool) -> Dictionary:
 	stars.append(s)
 	return s
 
+const KEN_V2 := "res://assets/models/ken_v2.glb"
+const KEN_V2_ANIMS := "res://assets/models/ken_v2_anims.res"
+
 func _spawn_player() -> void:
 	player = PlayerScript.new()
 	world.add_child(player)
 	var vis := Node3D.new()
 	player.add_child(vis)
 	player.visual = vis
-	var model := _fit_model("res://assets/models/ken_rigged.glb", KEN_H)
+	# v2（2026-12-10）：新 Ken（ken_v2.glb，Tripo 重做）＋轉接好的動作庫；服裝用星星換（見檔尾「服裝」）。
+	# 加 --oldken 或檔案不在時用舊 Ken。
+	var od := outfit_def(outfit)
+	if not _outfit_ready(od):
+		od = outfit_def("default")
+	var use_v2 := not args.has("oldken") and _outfit_ready(od)
+	var model := _fit_model(String(od["glb"]) if use_v2 else "res://assets/models/ken_rigged.glb", KEN_H)
 	vis.add_child(model)
-	player.anim = _find_anim(model)
+	if use_v2:
+		var ap := AnimationPlayer.new()
+		model.get_child(0).add_child(ap)
+		ap.add_animation_library("", load(String(od["anims"])))
+		player.anim = ap
+		_face_setup(model, od)
+	else:
+		player.anim = _find_anim(model)
 	checkpoint = D["spawn"]
 	checkpoint_yaw = D["spawn_yaw"]
 	player.global_position = checkpoint
@@ -1119,8 +1154,9 @@ func _update_cam(dt: float) -> void:
 		cam.fov = 50
 		if cam_zoom > 0.0:   # 過關慶祝：鏡頭拉近 Ken
 			cam_focus = cam_focus.lerp(Vector3(rp.x + 0.5, rp.y + 1.6, 0.0), cam_zoom)
-		cam.global_position = cam_focus + Vector3(0, lerpf(1.8, 2.6, cam_zoom), lerpf(13.0, 6.5, cam_zoom))   # 2026-11-10 拉近：Ken 大一點，看得清楚跳躍動作
-		cam.look_at(cam_focus, Vector3.UP)
+		var look := cam_focus + Vector3(9.5 * cam_wide * cam_lead, 1.6 * cam_wide, 0.0)   # v2：聽題目時鏡頭拉遠，三個門都看得到
+		cam.global_position = look + Vector3(0, lerpf(1.8, 2.6, cam_zoom), lerpf(13.0 + 8.0 * cam_wide, 6.5, cam_zoom))   # 2026-11-10 拉近：Ken 大一點，看得清楚跳躍動作
+		cam.look_at(look, Vector3.UP)
 		cam_snap = false
 		return
 	var p := player.global_position
@@ -1197,6 +1233,11 @@ func _touch_star(s: Dictionary) -> void:
 	if quiz.remaining(String(L["id"])) == 0:
 		_collect_star(s)
 		return
+	if v2:
+		var ln = _lane_for(s)
+		if ln != null:
+			_lane_listen(ln)
+			return
 	active_star = s
 	state = "quiz"
 	_freeze(true)
@@ -1204,6 +1245,9 @@ func _touch_star(s: Dictionary) -> void:
 	quiz.start(String(L["id"]), "第 %d 關 %s" % [L["n"], L["zh"]])
 
 func _on_turn_done(_is_last: bool) -> void:
+	if quiz.review:
+		_review_turn(_is_last)
+		return
 	if active_star == null:
 		return
 	var s: Dictionary = active_star
@@ -1212,6 +1256,12 @@ func _on_turn_done(_is_last: bool) -> void:
 	state = "play"
 	_freeze(false)
 	_update_hud()
+	if v2 and sb.is_empty() and boss == null:
+		var qid := String(quiz.item.get("id", ""))
+		var ft: bool = bool(quiz.results.get(qid, {}).get("firstTry", false))
+		if not ft and not first_miss.has(qid):
+			first_miss.append(qid)
+		_grant_power(ft)
 	if not sb.is_empty():
 		_sb_after_answer()
 	elif boss:
@@ -1227,6 +1277,9 @@ Run to the goal!", 1.8)
 		show_toast("★ %d / %d" % [level_done(String(L["id"])), level_total(String(L["id"]))], 1.4)
 
 func _on_quiz_closed() -> void:
+	if quiz.review:
+		_review_end(false)
+		return
 	if active_star != null:
 		active_star["cool"] = true
 	active_star = null
@@ -1377,6 +1430,8 @@ func _build_run_extras() -> void:
 	for b in D.get("qboxes", []):
 		_add_qbox(b[0], String(b[1]))
 		score_max += 50 if String(b[1]) == "coins" else int(FRUIT_PTS[String(b[1])])
+	if bool(D.get("v2", false)):
+		score_max += level_total(String(L["id"])) * 100   # 每題第一次就答對 +100
 	if D.has("side_boss"):
 		_sb_build()
 	for sn in D.get("snails", []):
@@ -1861,6 +1916,19 @@ func _add_coin(pos: Vector3) -> void:
 	mi.material_override = m
 	mi.position = pos
 	mi.rotation.x = PI / 2.0
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# v2：外圈＋中間亮面，像真的硬幣
+	var inner := MeshInstance3D.new()
+	var im := CylinderMesh.new()
+	im.top_radius = 0.3
+	im.bottom_radius = 0.3
+	im.height = 0.13
+	im.radial_segments = 16
+	inner.mesh = im
+	inner.material_override = _mat_simple(Color(1.0, 0.93, 0.5), 0.75)
+	m.metallic = 0.25
+	inner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.add_child(inner)
 	world.add_child(mi)
 	coins.append(mi)
 
@@ -1941,8 +2009,14 @@ func _add_qbox(pos: Vector3, item: String) -> void:
 	lb.pixel_size = 0.008
 	lb.outline_size = 16
 	lb.outline_modulate = Color(0.45, 0.2, 0.05)
-	lb.position = Vector3(0, 0, 0.62)
+	lb.position = Vector3(0, 0, 0.66)
 	body.add_child(lb)
+	# v2：深色邊框＋四角鉚釘
+	for e in [[Vector3(1.26, 0.14, 1.26), Vector3(0, 0.56, 0)], [Vector3(1.26, 0.14, 1.26), Vector3(0, -0.56, 0)]]:
+		_gbox(body, e[0], e[1], Color(0.72, 0.4, 0.08), 0.5)
+	for cx2 in [-0.44, 0.44]:
+		for cy2 in [-0.36, 0.36]:
+			_gbox(body, Vector3(0.1, 0.1, 0.06), Vector3(cx2, cy2, 0.62), Color(1.0, 0.9, 0.55), 0.3)
 	world.add_child(body)
 	qboxes.append({"node": body, "mesh": mi, "label": lb, "used": false, "item": item, "bottom": pos.y})
 
@@ -2076,10 +2150,13 @@ func _gain(pts: int, at: Vector3, kind: String) -> void:
 	_update_hud()
 
 func _hurt(at: Vector3) -> void:
+	if v2 and _power_block(at):
+		return
 	hurt_t = 1.5
 	bot_hurts += 1
 	score = maxi(0, score - 50)
 	sfx("hurt")
+	face("ouch", 1.3)
 	player.velocity.y = maxf(player.velocity.y, 7.0)
 	_score_pop(at + Vector3(0, 1.4, 0), "−50", Color(1.0, 0.35, 0.3))
 	if red_flash == null or not is_instance_valid(red_flash):
@@ -2381,6 +2458,7 @@ func _firework(at: Vector3, col: Color) -> void:
 	get_tree().create_timer(2.0).timeout.connect(p.queue_free)
 
 func _celebrate(id: String) -> void:
+	face("joy", 8.0)
 	var lid := id
 	music_player.stop()
 	music_now = ""
@@ -2500,6 +2578,8 @@ func _results_screen(id: String, best: int, record: bool) -> void:
 	title.add_theme_constant_override("outline_size", 18)
 	mk.call("過關！ 第 %d 關 %s" % [L["n"], L["zh"]], 34, Color(0.2, 0.4, 0.8))
 	var sc_l: Label = mk.call("分數 0", 64, Color(0.95, 0.45, 0.1))
+	if v2:
+		mk.call(_v2_first_text(), 34, Color(0.15, 0.55, 0.3))
 	var stars_row := HBoxContainer.new()
 	stars_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	stars_row.add_theme_constant_override("separation", 18)
@@ -2568,6 +2648,8 @@ func _results_screen(id: String, best: int, record: bool) -> void:
 		await get_tree().create_timer(0.05).timeout
 	var ratio := float(score) / maxf(1.0, float(score_max))
 	var n_stars := 3 if ratio >= 0.9 else (2 if ratio >= 0.75 else (1 if ratio >= 0.6 else 0))
+	if v2:
+		n_stars = _v2_stars(ratio)
 	for k in 3:
 		await get_tree().create_timer(0.3).timeout
 		if not is_instance_valid(sc_l):
@@ -2722,7 +2804,7 @@ func _pop_text(text: String, col: Color, warm := false) -> void:
 func _burst(at: Vector3, col: Color, n: int, life := 0.6) -> void:
 	var p := CPUParticles3D.new()
 	p.one_shot = true
-	p.amount = n
+	p.amount = maxi(3, n / 2) if quality == 0 else n
 	p.lifetime = life
 	p.explosiveness = 1.0
 	var sm := SphereMesh.new()
@@ -2807,9 +2889,11 @@ func _runbot(dt: float) -> void:
 	if player.on_wall_slide:
 		tap_pressed = true
 		return
+	var p := player.global_position
+	if v2 and _bot_lane(p):
+		return
 	if not player.is_on_floor():
 		return
-	var p := player.global_position
 	# 機器人也去拿道具、跳過蝸牛（確認每關分數上限拿得到）
 	if not sb.is_empty() and not sb["defeated"]:
 		var bx: float = (sb["node"] as Node3D).position.x
@@ -2874,6 +2958,8 @@ func _run_tick(dt: float) -> void:
 			safe_hist.pop_front()
 	_check_coins(p)
 	_check_items(dt, p)
+	if v2:
+		_v2_tick(dt, p)
 	if D.has("arena"):
 		var ar: Array = D["arena"]
 		if run_dir > 0.0 and p.x > float(ar[1]) - 3.0:
@@ -3127,3 +3213,1089 @@ func _level_clear() -> void:
 		get_tree().create_timer(3.2).timeout.connect(func():
 			if state == "clear":
 				show_menu())
+
+# ================================================================================================
+# v2 升級（2026-12-09 RDQ：rdq/RDQ-spec-jump-island-upgrade-ken-props-answer-play-20261209.md）
+# 只有版面有 "v2": true 的關卡才開（試玩版＝第 1 關）：
+#   ① 邊跑邊答：聽力選擇題不開面板，Ken 聽完題目後跑進（或跳上）寫著答案的門
+#   ② 答對給能力：磁鐵／巨大化／護盾；第一次就答對時間加長
+#   ③ 第一次沒答對的題目，終點前再練一次（不改成績）
+#   ④ 星等看「第一次就答對」的題數
+# ================================================================================================
+const LANE_COLS := [Color(1.0, 0.62, 0.11), Color(0.25, 0.65, 1.0), Color(0.65, 0.42, 1.0)]
+const LANE_STEP := 1.5            # 每一層台階高（點一下跳得上去）
+const LANE_RUN := [10.0, 9.0, 9.0]  # 三段跑道長度：地面段、第二層、第三層
+const POWER_ZH := {"magnet": "磁鐵 Magnet", "giant": "巨大化 Giant", "shield": "護盾 Shield"}
+var v2 := false
+var lanes: Array = []
+var lane_now = null
+var lane_player: AudioStreamPlayer = null
+var lane_banner: Label = null
+var relisten_btn: Button = null
+var power_label: Label = null
+var cam_wide := 0.0
+var power_magnet := 0.0
+var power_giant := 0.0
+var power_shield := 0
+var power_n := 0
+var first_miss: Array = []        # 這一關第一次沒答對的題號
+var reviewed := false
+var review_star: Node3D = null
+var aura_magnet: MeshInstance3D = null
+var aura_shield: MeshInstance3D = null
+var giant_model: Node3D = null
+var giant_scale0 := Vector3.ONE
+var bot_lane_wrong := 0
+
+func _v2_setup() -> void:
+	v2 = run_mode and bool(D.get("v2", false))
+	lanes = []
+	lane_now = null
+	cam_wide = 0.0
+	power_magnet = 0.0
+	power_giant = 0.0
+	power_shield = 0
+	power_n = 0
+	first_miss = []
+	reviewed = false
+	review_star = null
+	aura_magnet = null
+	aura_shield = null
+	giant_model = null
+	bot_lane_wrong = 0
+	for n in [lane_banner, relisten_btn, power_label]:
+		if n != null and is_instance_valid(n):
+			n.queue_free()
+	lane_banner = null
+	relisten_btn = null
+	power_label = null
+	_quality_init()
+	if not v2:
+		_quality_apply()
+		return
+	_v2_decor()
+	if lane_player == null:
+		lane_player = AudioStreamPlayer.new()
+		add_child(lane_player)
+	var id: String = L["id"]
+	var plan: Array = quiz.plan.get(id, [])
+	# 這一關以前就答錯過的題目（換裝置續玩）也算進複習
+	for q in plan:
+		var r: Dictionary = quiz.results.get(q, {})
+		if r.get("finalCorrect", false) and not r.get("firstTry", false):
+			first_miss.append(q)
+	for k in D.get("lanes", []):
+		var i := int(k)
+		if i >= plan.size() or i >= stars.size():
+			continue
+		var it: Dictionary = quiz.items_by_id.get(plan[i], {})
+		var opts: Array = it.get("options", [])
+		if it.get("type", "") != "listen" or opts.size() != 3 or stars[i]["done"]:
+			continue
+		var ok := true
+		for o in opts:
+			if str(o.get("text", "")) == "":
+				ok = false
+		if ok:
+			_lane_build(i, it)
+	var root: Control = hud.get_parent()
+	power_label = _label("", 30)
+	power_label.position = Vector2(24, 56)
+	power_label.add_theme_color_override("font_color", Color(1.0, 0.95, 0.5))
+	root.add_child(power_label)
+	relisten_btn = Button.new()
+	relisten_btn.text = "再聽一次 Listen again"
+	relisten_btn.add_theme_font_size_override("font_size", 30)
+	_skin_btn(relisten_btn, Color(0.2, 0.5, 0.9))
+	relisten_btn.anchor_top = 1.0
+	relisten_btn.anchor_bottom = 1.0
+	relisten_btn.offset_left = 24
+	relisten_btn.offset_right = 384
+	relisten_btn.offset_top = -110
+	relisten_btn.offset_bottom = -24
+	relisten_btn.focus_mode = Control.FOCUS_NONE
+	relisten_btn.visible = false
+	relisten_btn.pressed.connect(func():
+		if lane_now != null and lane_player.stream != null:
+			lane_player.play())
+	root.add_child(relisten_btn)
+
+func _lane_for(s: Dictionary):
+	for ln in lanes:
+		if ln["star"] == s and not ln["done"]:
+			return ln
+	return null
+
+## 蓋三層答案台階：地面門（不跳）→ 第二層門（跳一次）→ 第三層門（跳兩次）
+func _lane_build(star_i: int, it: Dictionary) -> void:
+	var s: Dictionary = stars[star_i]
+	var x0: float = (s["node"] as Node3D).position.x
+	var base: float = float(s["base_y"]) - 1.4
+	var walls := [x0 + LANE_RUN[0], x0 + LANE_RUN[0] + LANE_RUN[1], x0 + LANE_RUN[0] + LANE_RUN[1] + LANE_RUN[2]]
+	var x_end: float = walls[2] + 1.0
+	var order := [0, 1, 2]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(String(it["id"])) + (0 if args.has("runbot") else int(Time.get_unix_time_from_system()))
+	for k in range(2, 0, -1):
+		var j := rng.randi() % (k + 1)
+		var tmp = order[k]
+		order[k] = order[j]
+		order[j] = tmp
+	var ln := {"star": s, "item": it, "x0": x0, "base": base, "walls": walls, "end": x_end, "order": order,
+		"state": "idle", "done": false, "tries": 0, "dead": [false, false, false], "blocks": [], "curtains": [], "boards": [], "nodes": []}
+	# 台階
+	for b in 2:
+		var bx0: float = walls[b]
+		var body := StaticBody3D.new()
+		body.position = Vector3((bx0 + x_end) / 2.0, base + LANE_STEP * (b + 0.5), 0)
+		var cs := CollisionShape3D.new()
+		var bs := BoxShape3D.new()
+		bs.size = Vector3(x_end - bx0, LANE_STEP, RunLevels.DEPTH)
+		cs.shape = bs
+		body.add_child(cs)
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = bs.size
+		mi.mesh = bm
+		mi.material_override = _mat("tall", LANE_STEP / 2.0)
+		body.add_child(mi)
+		world.add_child(body)
+		ln["blocks"].append(body)
+	for lane_i in 3:
+		var col: Color = LANE_COLS[lane_i]
+		var fy: float = base + LANE_STEP * lane_i
+		var wx: float = walls[lane_i]
+		# 光門
+		var cur := MeshInstance3D.new()
+		var cb := BoxMesh.new()
+		cb.size = Vector3(0.5, 2.7, RunLevels.DEPTH)
+		cur.mesh = cb
+		var cm := StandardMaterial3D.new()
+		cm.albedo_color = Color(col.r, col.g, col.b, 0.5)
+		cm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		cm.emission_enabled = true
+		cm.emission = col
+		cm.emission_energy_multiplier = 0.3
+		cm.cull_mode = BaseMaterial3D.CULL_DISABLED
+		cur.material_override = cm
+		cur.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		cur.position = Vector3(wx - 0.3, fy + 1.35, 0)
+		world.add_child(cur)
+		ln["curtains"].append(cur)
+		# 答案看板（在後面的牆上，正對鏡頭）
+		var text := str(it["options"][order[lane_i]]["text"])
+		var board := Node3D.new()
+		board.position = Vector3(wx - 4.4, fy + 3.25, -2.3)
+		world.add_child(board)
+		_gbox(board, Vector3(5.6, 2.2, 0.16), Vector3(0, 0, -0.06), col, 0.5)
+		_gbox(board, Vector3(5.1, 1.7, 0.16), Vector3(0, 0, 0.02), Color(1, 1, 0.97), 0.7)
+		_gbox(board, Vector3(0.22, 1.4, 0.16), Vector3(-1.6, -1.75, -0.06), col.darkened(0.25), 0.6)
+		_gbox(board, Vector3(0.22, 1.4, 0.16), Vector3(1.6, -1.75, -0.06), col.darkened(0.25), 0.6)
+		var l3 := Label3D.new()
+		l3.text = text
+		l3.font = font_bold
+		l3.font_size = 160
+		l3.pixel_size = 0.0085 * minf(1.0, 6.0 / maxf(1.0, float(text.length())))
+		l3.modulate = Color(0.12, 0.12, 0.25)
+		l3.outline_size = 0
+		l3.position = Vector3(0, 0, 0.12)
+		board.add_child(l3)
+		ln["boards"].append(board)
+		# 起跳區：地上的顏色條＝「在這裡跳，就會上到這個顏色的那一層」
+		if lane_i < 2:
+			var pad := MeshInstance3D.new()
+			var pb := BoxMesh.new()
+			pb.size = Vector3(3.2, 0.05, RunLevels.DEPTH * 0.9)
+			pad.mesh = pb
+			var pm := StandardMaterial3D.new()
+			var nc: Color = LANE_COLS[lane_i + 1]
+			pm.albedo_color = Color(nc.r, nc.g, nc.b, 0.75)
+			pm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			pm.emission_enabled = true
+			pm.emission = nc
+			pm.emission_energy_multiplier = 0.35
+			pad.material_override = pm
+			pad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			pad.position = Vector3(wx - 2.9, fy + 0.03, 0)
+			world.add_child(pad)
+			ln["nodes"].append(pad)
+	lanes.append(ln)
+
+func _lane_correct_i(ln: Dictionary) -> int:
+	return (ln["order"] as Array).find(int(ln["item"]["answer"]))
+
+func _lane_listen(ln: Dictionary) -> void:
+	if ln["state"] != "idle" or state != "play" or not player.is_on_floor():
+		return
+	ln["state"] = "listening"
+	lane_now = ln
+	state = "listen"
+	_freeze(true)
+	_duck_music(true)
+	if lane_banner == null or not is_instance_valid(lane_banner):
+		lane_banner = _label("", 44)
+		lane_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lane_banner.add_theme_color_override("font_outline_color", Color(0.08, 0.08, 0.2))
+		lane_banner.add_theme_constant_override("outline_size", 16)
+		lane_banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+		lane_banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		lane_banner.position.y = 58
+		lane_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hud.get_parent().add_child(lane_banner)
+	lane_banner.text = "Listen!  聽一聽，跑進正確答案的門"
+	lane_banner.visible = true
+	create_tween().tween_property(self, "cam_wide", 1.0, 0.5).set_trans(Tween.TRANS_SINE)
+	var it: Dictionary = ln["item"]
+	var st = bank.stream(str(it.get("audio", "")))
+	if int(ln["tries"]) > 0 and bank.stream(str(it.get("audioSlow", ""))) != null:
+		st = bank.stream(str(it.get("audioSlow", "")))
+	var dur := 0.5
+	if st != null:
+		lane_player.stream = st
+		if not args.has("runbot") or args.has("lanesound"):
+			lane_player.play()
+			dur = 0.6 + float(st.get_length()) + 0.3
+	sfx("question")
+	await get_tree().create_timer(dur).timeout
+	if lane_now != ln or state != "listen":
+		return
+	ln["state"] = "open"
+	state = "play"
+	_freeze(false)
+	_duck_music(false)
+	lane_banner.visible = false
+	relisten_btn.visible = true
+	_pop_text("GO!", Color(0.5, 1.0, 0.55))
+	create_tween().tween_property(self, "cam_wide", 0.0, 1.4).set_trans(Tween.TRANS_SINE)
+
+func _lane_tick(p: Vector3) -> void:
+	var ln: Dictionary = lane_now
+	if ln["state"] != "open":
+		return
+	var base: float = ln["base"]
+	var walls: Array = ln["walls"]
+	var level := 0 if p.y < base + LANE_STEP - 0.4 else (1 if p.y < base + LANE_STEP * 2.0 - 0.4 else 2)
+	var contact := player.is_on_floor() or player.is_on_wall()
+	if level < 2:
+		if p.x >= float(walls[level]) - 0.8 and contact:
+			_lane_choose(ln, level)
+	elif p.x >= float(walls[2]) - 0.3:
+		_lane_choose(ln, 2)
+
+func _lane_choose(ln: Dictionary, lane_i: int) -> void:
+	ln["tries"] = int(ln["tries"]) + 1
+	var it: Dictionary = ln["item"]
+	var id := String(it["id"])
+	var ok := lane_i == _lane_correct_i(ln)
+	quiz.record_external(id, ok, int(ln["tries"]))
+	relisten_btn.visible = false
+	var at := Vector3(float(ln["walls"][lane_i]) - 0.3, float(ln["base"]) + LANE_STEP * lane_i + 1.4, 0)
+	if args.has("runbot"):
+		print("RUNBOT lane item=%s chose=%d ok=%s tries=%d x=%.1f" % [id, lane_i, ok, int(ln["tries"]), player.global_position.x])
+	if not ok:
+		if not first_miss.has(id):
+			first_miss.append(id)
+		ln["dead"][lane_i] = true
+		sfx("wrong")
+		face("ouch", 1.4)
+		_burst(at, Color(0.6, 0.6, 0.65), 14)
+		var cm: StandardMaterial3D = (ln["curtains"][lane_i] as MeshInstance3D).material_override
+		cm.albedo_color = Color(0.45, 0.45, 0.5, 0.55)
+		cm.emission = Color(0.2, 0.2, 0.25)
+		for c in (ln["boards"][lane_i] as Node3D).get_children():
+			if c is Label3D:
+				c.modulate = Color(0.6, 0.6, 0.65)
+		# 只剩一個門沒試過：讓它發亮
+		var left := (ln["dead"] as Array).count(false)
+		if left == 1:
+			var ci := (ln["dead"] as Array).find(false)
+			var gm: StandardMaterial3D = (ln["curtains"][ci] as MeshInstance3D).material_override
+			gm.emission_energy_multiplier = 2.0
+		_pop_text("Try again!", Color(1.0, 0.75, 0.4))
+		show_toast("再聽一次，換另一個門試試看！\nListen again and try another door.", 2.0)
+		ln["state"] = "idle"
+		lane_now = null
+		_bubble_to(float(ln["x0"]) - 2.5)
+		return
+	# 答對
+	ln["state"] = "done"
+	ln["done"] = true
+	lane_now = null
+	sfx("correct")
+	face("joy", 1.8)
+	_burst(at, LANE_COLS[lane_i], 26, 0.8)
+	_burst(at + Vector3(0, 0.6, 0), Color(1.0, 0.95, 0.4), 20, 0.8)
+	_pop_text(str(it.get("correctEn", "Correct!")), Color(0.55, 1.0, 0.6))
+	# 擋在前面的台階沉下去，Ken 繼續往前跑
+	for b in range(lane_i, 2):
+		var body: StaticBody3D = ln["blocks"][b]
+		for c in body.get_children():
+			if c is CollisionShape3D:
+				c.set_deferred("disabled", true)
+		var tw := create_tween()
+		tw.tween_property(body, "position:y", body.position.y - LANE_STEP * (b + 1) - 0.2, 0.35).set_ease(Tween.EASE_IN)
+		tw.tween_callback(body.queue_free)
+	for k in 3:
+		var cur: MeshInstance3D = ln["curtains"][k]
+		if k >= lane_i:
+			var tc := create_tween()
+			tc.tween_property(cur, "scale", Vector3(1, 0.02, 1), 0.3)
+			tc.tween_callback(cur.queue_free)
+		if k > lane_i:
+			var bd: Node3D = ln["boards"][k]
+			create_tween().tween_property(bd, "position:y", bd.position.y - LANE_STEP * (k - lane_i), 0.35)
+	for n in ln["nodes"]:
+		if is_instance_valid(n):
+			n.queue_free()
+	var bd2: Node3D = ln["boards"][lane_i]
+	var tb := create_tween()
+	tb.tween_property(bd2, "scale", Vector3.ONE * 1.25, 0.15)
+	tb.tween_property(bd2, "scale", Vector3.ONE, 0.2)
+	_collect_star(ln["star"])
+	_update_hud()
+	_grant_power(int(ln["tries"]) == 1)
+	if quiz.remaining(String(L["id"])) == 0:
+		show_toast("題目都答完了！衝向終點！\nRun to the goal!", 1.8)
+
+## 答對給能力：每關照 D["powers"] 的順序輪流；第一次就答對時間加長、另外 +100 分
+func _grant_power(first_try: bool) -> void:
+	if not v2:
+		return
+	var seq: Array = D.get("powers", ["magnet", "giant", "shield"])
+	var kind := String(seq[power_n % seq.size()])
+	power_n += 1
+	sfx("unlock")
+	match kind:
+		"magnet":
+			power_magnet = 14.0 if first_try else 8.0
+		"giant":
+			power_giant = 10.0 if first_try else 6.0
+			_giant(true)
+		"shield":
+			power_shield = 2 if first_try else 1
+	if first_try:
+		_gain(100, player.global_position + Vector3(0, 2.2, 0), "")
+	get_tree().create_timer(0.75).timeout.connect(func():
+		if world != null:
+			_pop_text(("SUPER " if first_try else "") + kind.to_upper() + "!", Color(1.0, 0.9, 0.35)))
+	_burst(player.global_position + Vector3(0, 1.2, 0), Color(1.0, 0.9, 0.35), 24, 0.8)
+	_power_hud()
+
+func _giant(on: bool) -> void:
+	if player == null or player.visual == null or player.visual.get_child_count() == 0:
+		return
+	if giant_model == null:
+		giant_model = player.visual.get_child(0)
+		giant_scale0 = giant_model.scale
+	var tw := create_tween()
+	tw.tween_property(giant_model, "scale", giant_scale0 * (1.6 if on else 1.0), 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _aura(r: float, col: Color, ring: bool) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	if ring:
+		var tm := TorusMesh.new()
+		tm.inner_radius = r - 0.09
+		tm.outer_radius = r + 0.09
+		tm.rings = 24
+		tm.ring_segments = 8
+		mi.mesh = tm
+	else:
+		var sm := SphereMesh.new()
+		sm.radius = r
+		sm.height = r * 2.0
+		sm.radial_segments = 20
+		sm.rings = 10
+		mi.mesh = sm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(col.r, col.g, col.b, 0.8 if ring else 0.28)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.emission_enabled = true
+	m.emission = col
+	m.emission_energy_multiplier = 0.8
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.position.y = 1.1
+	player.add_child(mi)
+	return mi
+
+func _power_hud() -> void:
+	if power_label == null or not is_instance_valid(power_label):
+		return
+	var parts: Array = []
+	if power_magnet > 0.0:
+		parts.append("%s %d" % [POWER_ZH["magnet"], int(ceil(power_magnet))])
+	if power_giant > 0.0:
+		parts.append("%s %d" % [POWER_ZH["giant"], int(ceil(power_giant))])
+	if power_shield > 0:
+		parts.append("%s ×%d" % [POWER_ZH["shield"], power_shield])
+	power_label.text = "　".join(parts)
+
+## 被撞到時先看能力：巨大化不怕撞、護盾擋一次。回傳 true＝這次不扣分
+func _power_block(at: Vector3) -> bool:
+	if power_giant > 0.0:
+		hurt_t = 0.6
+		return true
+	if power_shield > 0:
+		power_shield -= 1
+		hurt_t = 1.5
+		sfx("box")
+		_burst(at + Vector3(0, 1.0, 0), Color(1.0, 0.85, 0.3), 24, 0.7)
+		_pop_text("Shield!", Color(1.0, 0.85, 0.3))
+		player.velocity.y = maxf(player.velocity.y, 7.0)
+		_power_hud()
+		return true
+	return false
+
+func _v2_tick(dt: float, p: Vector3) -> void:
+	if lane_now != null:
+		_lane_tick(p)
+	_decor_tick(dt, p)
+	_quality_tick(dt)
+	var t := Time.get_ticks_msec() / 1000.0
+	var had := power_magnet > 0.0 or power_giant > 0.0
+	# 磁鐵
+	if power_magnet > 0.0:
+		power_magnet = maxf(0.0, power_magnet - dt)
+		if aura_magnet == null or not is_instance_valid(aura_magnet):
+			aura_magnet = _aura(1.5, Color(0.3, 0.75, 1.0), true)
+		aura_magnet.visible = power_magnet > 2.0 or fmod(t, 0.3) < 0.18
+		aura_magnet.rotation = Vector3(PI / 2.0 + sin(t * 3.0) * 0.5, t * 4.0, 0)
+		var c := p + Vector3(0, 1.1, 0)
+		for n in coins:
+			var cn: MeshInstance3D = n
+			if cn.position.distance_to(c) < 7.5:
+				cn.position = cn.position.move_toward(c, 26.0 * dt)
+		for f in fruits:
+			var fn: Node3D = f["node"]
+			if fn.position.distance_to(c) < 7.5:
+				fn.position.x = move_toward(fn.position.x, c.x, 26.0 * dt)
+				f["base_y"] = move_toward(float(f["base_y"]), c.y, 26.0 * dt)
+	elif aura_magnet != null and is_instance_valid(aura_magnet):
+		aura_magnet.visible = false
+	# 巨大化：不怕撞，蝸牛碰到就彈飛 +100
+	if power_giant > 0.0:
+		power_giant = maxf(0.0, power_giant - dt)
+		if fmod(t, 0.25) < dt:
+			_burst(p + Vector3(randf_range(-0.6, 0.6), randf_range(0.6, 2.8), 0), Color(1.0, 0.85, 0.3), 5, 0.4)
+		for i in range(snails.size() - 1, -1, -1):
+			var sn: Dictionary = snails[i]
+			var n2: Node3D = sn["node"]
+			if absf(n2.position.x - p.x) < 1.6 and absf(float(sn["y"]) - p.y) < 2.2:
+				snails.remove_at(i)
+				_gain(100, n2.position, "")
+				sfx("stomp")
+				var tw := create_tween()
+				tw.tween_property(n2, "position", n2.position + Vector3(6, 7, -4), 0.5)
+				tw.parallel().tween_property(n2, "rotation:z", TAU, 0.5)
+				tw.tween_callback(n2.queue_free)
+		if power_giant <= 0.0:
+			_giant(false)
+			sfx("land")
+	# 護盾
+	if power_shield > 0:
+		if aura_shield == null or not is_instance_valid(aura_shield):
+			aura_shield = _aura(1.55, Color(1.0, 0.85, 0.3), false)
+		aura_shield.visible = true
+		aura_shield.scale = Vector3.ONE * (1.0 + sin(t * 4.0) * 0.04)
+	elif aura_shield != null and is_instance_valid(aura_shield):
+		aura_shield.visible = false
+	if had or power_shield > 0 or (power_label != null and power_label.text != ""):
+		_power_hud()
+	# 終點前複習：第一次沒答對的題目再練一次
+	if not first_miss.is_empty() and not reviewed and lane_now == null and sb.is_empty():
+		var gx := float(D.get("goal", 1e9)) - 16.0
+		if review_star == null and quiz.remaining(String(L["id"])) == 0:
+			review_star = Node3D.new()
+			review_star.position = Vector3(gx, _floor_y(gx) + 1.6, 0)
+			world.add_child(review_star)
+			var mi := MeshInstance3D.new()
+			mi.mesh = _star_mesh()
+			var m := StandardMaterial3D.new()
+			m.albedo_color = Color(1.0, 0.5, 0.75)
+			m.emission_enabled = true
+			m.emission = Color(1.0, 0.4, 0.7) * 0.6
+			mi.material_override = m
+			review_star.add_child(mi)
+			var l3 := Label3D.new()
+			l3.text = "Review 複習"
+			l3.font = font_bold
+			l3.font_size = 96
+			l3.pixel_size = 0.008
+			l3.outline_size = 14
+			l3.position = Vector3(0, 1.5, 0)
+			l3.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			review_star.add_child(l3)
+		if review_star != null:
+			review_star.get_child(0).rotation.y = t * 2.0
+			if p.x >= gx - 0.6 and player.is_on_floor():
+				_review_start()
+
+func _floor_y(x: float) -> float:
+	var q := PhysicsRayQueryParameters3D.create(Vector3(x, 30, 0), Vector3(x, -20, 0))
+	if player != null:
+		q.exclude = [player.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	return float(hit["position"].y) if not hit.is_empty() else 0.0
+
+func _review_start() -> void:
+	reviewed = true
+	state = "quiz"
+	_freeze(true)
+	sfx("question")
+	if args.has("runbot"):
+		print("RUNBOT review items=%s" % [first_miss])
+	quiz.start_review(first_miss.duplicate(), "複習 Review")
+
+func _review_turn(is_last: bool) -> void:
+	if not is_last:
+		quiz.resume()
+		return
+	_review_end(true)
+
+func _review_end(all_done: bool) -> void:
+	quiz.review = false
+	quiz.visible = false
+	if review_star != null and is_instance_valid(review_star):
+		var n := review_star
+		var tw := create_tween()
+		tw.tween_property(n, "scale", Vector3.ONE * 0.01, 0.3)
+		tw.tween_callback(n.queue_free)
+	review_star = null
+	if state == "quiz":
+		state = "play"
+		_freeze(false)
+	if all_done:
+		_gain(50 * first_miss.size(), player.global_position + Vector3(0, 2.2, 0), "")
+		show_toast("複習完成！都會了！\nGreat review!", 1.8)
+
+## 星等（v2）：看這一關「第一次就答對」幾題；遊戲分數不到六成少一顆（最少 1 顆）
+func _v2_stars(ratio: float) -> int:
+	var plan: Array = quiz.plan.get(String(L["id"]), [])
+	var total := plan.size()
+	var first := 0
+	for q in plan:
+		if quiz.results.get(q, {}).get("firstTry", false):
+			first += 1
+	var cap := 3 if first >= total else (2 if first * 3 >= total * 2 else 1)
+	return maxi(1, cap - (0 if ratio >= 0.6 else 1))
+
+func _v2_first_text() -> String:
+	var plan: Array = quiz.plan.get(String(L["id"]), [])
+	var first := 0
+	for q in plan:
+		if quiz.results.get(q, {}).get("firstTry", false):
+			first += 1
+	return "一次就答對 First try　%d / %d" % [first, plan.size()]
+
+## 機器人：在答案台階區照目標那一層跑。回傳 true＝這一格由這裡決定要不要跳
+func _bot_lane(p: Vector3) -> bool:
+	for ln in lanes:
+		if ln["done"] or p.x < float(ln["x0"]) - 3.0 or p.x > float(ln["end"]):
+			continue
+		var target := _lane_correct_i(ln)
+		if args.has("lanewrong") and int(ln["tries"]) < int(args.get("lanewrong", "1")):
+			for k in 3:
+				if k != target and not ln["dead"][k]:
+					target = k
+					break
+		var base: float = ln["base"]
+		var level := 0 if p.y < base + LANE_STEP - 0.4 else (1 if p.y < base + LANE_STEP * 2.0 - 0.4 else 2)
+		if level < target and player.is_on_floor():
+			var d: float = float(ln["walls"][level]) - p.x
+			if d > 1.6 and d < 3.0:
+				tap_pressed = true
+				bot_hold = 0.0
+		return true
+	return false
+
+# ---------------------------------------------------------------- v2 場景與道具精緻化（全部用程式做，不增加下載量）
+const SAVE_QUALITY := "user://jump_quality.json"
+var quality := 2                  # 2 電腦、1 平板、0 順暢模式（舊 iPad 自動切換：關陰影、霧、前景草，粒子減半）
+var q_time := 0.0
+var q_frames := 0
+var q_checked := false
+var clouds: Array = []
+var train: Node3D = null
+var decor_root: Node3D = null
+
+func _quality_init() -> void:
+	quality = 1 if is_mobile else 2
+	if args.has("lowq"):
+		quality = 0
+	elif FileAccess.file_exists(SAVE_QUALITY):
+		var v = JSON.parse_string(FileAccess.get_file_as_string(SAVE_QUALITY))
+		if v is Dictionary and int(v.get("q", 2)) == 0:
+			quality = 0
+
+func _quality_apply() -> void:
+	if env_sun != null and is_instance_valid(env_sun):
+		env_sun.shadow_enabled = quality > 0
+	if env_env != null:
+		env_env.fog_enabled = quality > 0 and v2
+	if decor_root != null and is_instance_valid(decor_root):
+		for c in decor_root.get_children():
+			if c.has_meta("hi"):
+				c.visible = quality > 0
+
+## 量前 6 秒的畫面速度：平板平均不到每秒 22 張 → 切到順暢模式並記住（下次直接用）
+func _quality_tick(dt: float) -> void:
+	if q_checked or quality == 0 or not is_mobile or state != "play":
+		return
+	q_time += dt
+	q_frames += 1
+	if q_time >= 6.0:
+		q_checked = true
+		if float(q_frames) / q_time < 22.0:
+			quality = 0
+			_quality_apply()
+			var f := FileAccess.open(SAVE_QUALITY, FileAccess.WRITE)
+			if f:
+				f.store_string(JSON.stringify({"q": 0}))
+			show_toast("已切換成順暢模式\nSmooth mode on", 2.0)
+
+func _dmesh(mesh: Mesh, pos: Vector3, col: Color, scl := Vector3.ONE, unshaded := false, hi := false) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	var m := StandardMaterial3D.new()
+	m.albedo_color = col
+	m.roughness = 0.9
+	if unshaded:
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mi.material_override = m
+	mi.position = pos
+	mi.scale = scl
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if hi:
+		mi.set_meta("hi", true)
+	decor_root.add_child(mi)
+	return mi
+
+func _v2_decor() -> void:
+	clouds = []
+	train = null
+	decor_root = Node3D.new()
+	world.add_child(decor_root)
+	var x0 := -30.0
+	var x1 := float(D.get("goal", 300.0)) + 40.0
+	var mid := (x0 + x1) / 2.0
+	var grass: Color = TH.get("grass", Color(0.38, 0.75, 0.4)) if TH.has("grass") else Color(0.38, 0.75, 0.4)
+	# 後面的草地（原本樹和建築後面是空的，直接看到海）
+	var land := BoxMesh.new()
+	land.size = Vector3(x1 - x0, 5.0, 26.0)
+	var lm := _dmesh(land, Vector3(mid, -2.56, -15.2), grass.darkened(0.12))
+	lm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# 遠山兩層
+	var sph := SphereMesh.new()
+	sph.radius = 1.0
+	sph.height = 2.0
+	sph.radial_segments = 16
+	sph.rings = 8
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261209 + int(L["n"])
+	var hx := x0 - 20.0
+	while hx < x1 + 40.0:
+		_dmesh(sph, Vector3(hx, -2.0, -46.0), grass.darkened(0.22).lerp(Color(0.45, 0.7, 0.85), 0.25), Vector3(rng.randf_range(20, 30), rng.randf_range(9, 14), 10), true)
+		hx += rng.randf_range(26, 38)
+	hx = x0 - 40.0
+	while hx < x1 + 80.0:
+		_dmesh(sph, Vector3(hx, -3.0, -85.0), Color(0.5, 0.68, 0.86), Vector3(rng.randf_range(34, 50), rng.randf_range(16, 26), 12), true)
+		hx += rng.randf_range(40, 60)
+	# 雲（慢慢飄）
+	var cx := x0
+	while cx < x1 + 60.0:
+		var cl := Node3D.new()
+		cl.position = Vector3(cx, rng.randf_range(12, 19), rng.randf_range(-60, -34))
+		cl.set_meta("hi", true)
+		decor_root.add_child(cl)
+		for k in 3:
+			var mi := MeshInstance3D.new()
+			mi.mesh = sph
+			var m := StandardMaterial3D.new()
+			m.albedo_color = Color(1, 1, 1)
+			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			mi.material_override = m
+			mi.position = Vector3((k - 1) * 2.6, (0.5 if k == 1 else 0.0), 0)
+			mi.scale = Vector3(3.0, 1.5, 1.6) * (1.25 if k == 1 else 1.0)
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			cl.add_child(mi)
+		clouds.append(cl)
+		cx += rng.randf_range(22, 34)
+	# 前景小草（貼著路的前緣，矮矮的不擋 Ken）
+	var tops: Array = []
+	for b in D["boxes"]:
+		var c: Vector3 = b[0]
+		var sz: Vector3 = b[1]
+		tops.append([c.x - sz.x / 2.0, c.x + sz.x / 2.0, c.y + sz.y / 2.0])
+	var blade := PrismMesh.new()
+	blade.size = Vector3(0.16, 0.42, 0.05)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = blade
+	var xs: Array = []
+	for tp in tops:
+		var gx: float = float(tp[0]) + 0.4
+		while gx < float(tp[1]) - 0.4:
+			var covered := false   # 上面還有別的方塊（台階壓著）就不長草
+			for t2 in tops:
+				if float(t2[2]) > float(tp[2]) + 0.05 and gx > float(t2[0]) - 0.2 and gx < float(t2[1]) + 0.2:
+					covered = true
+					break
+			if not covered:
+				for k in 3:
+					xs.append(Vector3(gx + rng.randf_range(-0.25, 0.25), float(tp[2]) + 0.2, rng.randf_range(1.55, 1.92)))
+			gx += rng.randf_range(1.2, 3.4)
+	mm.instance_count = xs.size()
+	for i in xs.size():
+		var bs := Basis().rotated(Vector3.FORWARD, rng.randf_range(-0.35, 0.35)).scaled(Vector3(1, rng.randf_range(0.7, 1.3), 1))
+		mm.set_instance_transform(i, Transform3D(bs, xs[i]))
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	var gm := StandardMaterial3D.new()
+	gm.albedo_color = grass.lightened(0.12)
+	gm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mmi.material_override = gm
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mmi.set_meta("hi", true)
+	decor_root.add_child(mmi)
+	# 鐵道與小火車（二水是集集線的起點）
+	if bool(D.get("railway", false)):
+		var tz := -11.2
+		var bal := BoxMesh.new()
+		bal.size = Vector3(x1 - x0, 0.12, 3.0)
+		_dmesh(bal, Vector3(mid, 0.0, tz), Color(0.62, 0.58, 0.52))
+		var rail := BoxMesh.new()
+		rail.size = Vector3(x1 - x0, 0.14, 0.12)
+		for rz in [-0.75, 0.75]:
+			_dmesh(rail, Vector3(mid, 0.17, tz + rz), Color(0.35, 0.36, 0.4))
+		var sl := BoxMesh.new()
+		sl.size = Vector3(0.34, 0.1, 2.3)
+		var smm := MultiMesh.new()
+		smm.transform_format = MultiMesh.TRANSFORM_3D
+		smm.mesh = sl
+		var n_sl := int((x1 - x0) / 1.6)
+		smm.instance_count = n_sl
+		for i in n_sl:
+			smm.set_instance_transform(i, Transform3D(Basis(), Vector3(x0 + i * 1.6, 0.09, tz)))
+		var smi := MultiMeshInstance3D.new()
+		smi.multimesh = smm
+		var sm2 := StandardMaterial3D.new()
+		sm2.albedo_color = Color(0.45, 0.32, 0.22)
+		smi.material_override = sm2
+		smi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		decor_root.add_child(smi)
+		train = Node3D.new()
+		train.position = Vector3(x0, 0.24, tz)
+		decor_root.add_child(train)
+		var cols := [Color(0.9, 0.3, 0.25), Color(0.25, 0.55, 0.9), Color(1.0, 0.78, 0.2)]
+		for k in 3:
+			var car := Node3D.new()
+			car.position.x = -k * 6.4
+			train.add_child(car)
+			_gbox(car, Vector3(5.8, 2.0, 2.2), Vector3(0, 1.5, 0), cols[k], 0.5)
+			_gbox(car, Vector3(5.9, 0.25, 2.3), Vector3(0, 2.62, 0), cols[k].darkened(0.3), 0.5)
+			_gbox(car, Vector3(5.8, 0.3, 2.0), Vector3(0, 0.45, 0), Color(0.2, 0.2, 0.25), 0.6)
+			for w in 4:
+				_gbox(car, Vector3(0.9, 0.8, 0.06), Vector3(-2.1 + w * 1.4, 1.75, 1.12), Color(0.85, 0.95, 1.0), 0.2)
+			var wh := CylinderMesh.new()
+			wh.top_radius = 0.42
+			wh.bottom_radius = 0.42
+			wh.height = 2.4
+			wh.radial_segments = 12
+			for wx in [-1.9, 1.9]:
+				var wm := _gmesh(car, wh, Vector3(wx, 0.42, 0), Color(0.15, 0.15, 0.18))
+				wm.rotation.x = PI / 2.0
+			if k == 0:   # 車頭：駕駛窗＋車燈
+				_gbox(car, Vector3(0.1, 0.9, 1.6), Vector3(2.92, 1.8, 0), Color(0.85, 0.95, 1.0), 0.2)
+				_gbox(car, Vector3(0.12, 0.3, 0.3), Vector3(2.93, 0.95, 0.6), Color(1.0, 0.95, 0.6), 0.2)
+				_gbox(car, Vector3(0.12, 0.3, 0.3), Vector3(2.93, 0.95, -0.6), Color(1.0, 0.95, 0.6), 0.2)
+	# 霧（遠的東西淡一點，有前後層次）
+	if env_env != null:
+		env_env.fog_light_color = (TH["sky"] as Color).lightened(0.45)
+		env_env.fog_density = 0.0012
+		env_env.fog_sky_affect = 0.0
+	_quality_apply()
+
+func _decor_tick(dt: float, p: Vector3) -> void:
+	for cl in clouds:
+		var n: Node3D = cl
+		n.position.x += dt * 0.6
+	if train != null and is_instance_valid(train):
+		train.position.x += dt * 10.5
+		if train.position.x > p.x + 70.0:
+			train.position.x = p.x - 45.0
+	var t := Time.get_ticks_msec() / 1000.0
+	for b in qboxes:
+		if not b["used"]:
+			var lb: Label3D = b["label"]
+			lb.scale = Vector3.ONE * (1.0 + 0.08 * sin(t * 4.0 + (b["node"] as Node3D).position.x))
+
+
+# ---------------------------------------------------------------- 服裝（用星星換，老師 2026-12-09 決定）
+## 星星＝全部關卡已答對的題數（選關畫面上方的 ★）。門檻在 OUTFITS 的 need。
+## 服裝模型不放在主要的 pck：解鎖並選用時才從 outfits/<pck> 下載到 user://，下次直接用。
+const SAVE_OUTFIT := "user://jump_outfit.json"
+const OUTFITS := [
+	{"id": "default", "zh": "探險裝", "en": "Explorer", "need": 0, "pck": "",
+		"glb": "res://assets/models/ken_v2.glb", "face": "res://assets/models/ken_v2_face_", "anims": "res://assets/models/ken_v2_anims.res"},
+	{"id": "conductor", "zh": "小小列車長", "en": "Train Conductor", "need": 10, "pck": "ken_conductor_v2.pck",
+		"glb": "res://assets/outfits/ken_conductor.glb", "face": "res://assets/outfits/ken_conductor_face_", "anims": "res://assets/outfits/ken_conductor_anims.res"},
+	{"id": "space", "zh": "太空探險裝", "en": "Space Explorer", "need": 25, "pck": "ken_space_v2.pck",
+		"glb": "res://assets/outfits/ken_space.glb", "face": "res://assets/outfits/ken_space_face_", "anims": "res://assets/outfits/ken_space_anims.res"},
+]
+var outfit := "default"
+var outfit_layer: CanvasLayer = null
+
+func stars_total() -> int:
+	var n := 0
+	for Lv in Levels.LEVELS:
+		n += level_done(String(Lv["id"]))
+	return n
+
+func outfit_def(id: String) -> Dictionary:
+	for o in OUTFITS:
+		if String(o["id"]) == id:
+			return o
+	return OUTFITS[0]
+
+func outfit_unlocked(o: Dictionary) -> bool:
+	return args.has("unlock") or stars_total() >= int(o["need"])
+
+func _outfit_ready(o: Dictionary) -> bool:
+	return ResourceLoader.exists(String(o["glb"])) and ResourceLoader.exists(String(o["anims"]))
+
+## 把服裝包準備好（已在 res:// 就直接回 true；否則下載／讀本機 pck）
+func _outfit_fetch(o: Dictionary) -> bool:
+	if _outfit_ready(o):
+		return true
+	var pck := String(o["pck"])
+	if pck == "":
+		return false
+	var local := "user://" + pck
+	if not FileAccess.file_exists(local):
+		var bytes := PackedByteArray()
+		if OS.has_feature("web"):
+			var base := String(JavaScriptBridge.eval("location.href.split('?')[0]", true))
+			base = base.substr(0, base.rfind("/") + 1)
+			var req := HTTPRequest.new()
+			add_child(req)
+			if req.request(base + "outfits/" + pck) != OK:
+				req.queue_free()
+				return false
+			var res: Array = await req.request_completed
+			req.queue_free()
+			if int(res[0]) != HTTPRequest.RESULT_SUCCESS or int(res[1]) != 200:
+				return false
+			bytes = res[3]
+		elif args.has("outfits"):
+			var path := String(args["outfits"]).path_join(pck)
+			if FileAccess.file_exists(path):
+				bytes = FileAccess.get_file_as_bytes(path)
+		if bytes.size() < 1000:
+			return false
+		var f := FileAccess.open(local, FileAccess.WRITE)
+		if f == null:
+			return false
+		f.store_buffer(bytes)
+		f.close()
+	if not ProjectSettings.load_resource_pack(local, false):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(local))
+		return false
+	return _outfit_ready(o)
+
+func _outfit_init() -> void:
+	outfit = "default"
+	var want := ""
+	if args.has("outfit"):
+		want = String(args["outfit"])
+	elif FileAccess.file_exists(SAVE_OUTFIT):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_OUTFIT))
+		if typeof(d) == TYPE_DICTIONARY:
+			want = String(d.get("outfit", ""))
+	if want == "" or want == "default":
+		return
+	var o := outfit_def(want)
+	if String(o["id"]) != want or not outfit_unlocked(o):
+		return
+	if await _outfit_fetch(o):
+		outfit = want
+	print("OUTFIT init want=%s use=%s stars=%d" % [want, outfit, stars_total()])
+
+func _outfit_save() -> void:
+	if test_mode:
+		return
+	var f := FileAccess.open(SAVE_OUTFIT, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify({"outfit": outfit}))
+
+func show_outfits() -> void:
+	if outfit_layer:
+		outfit_layer.queue_free()
+	outfit_layer = CanvasLayer.new()
+	outfit_layer.layer = 30
+	add_child(outfit_layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.theme = theme_ui
+	outfit_layer.add_child(root)
+	var bg := ColorRect.new()
+	bg.color = Color(0.16, 0.24, 0.45)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(bg)
+	var box := VBoxContainer.new()
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	box.offset_left = 30
+	box.offset_right = -30
+	box.offset_top = 18
+	box.offset_bottom = -18
+	box.add_theme_constant_override("separation", 12)
+	root.add_child(box)
+	var have := stars_total()
+	var title := _label("Ken 的服裝 Outfits　★ %d" % have, 44)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(title)
+	var tip := _label("答對題目拿星星，星星夠了就能換新衣服", 24)
+	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(tip)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 26)
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(row)
+	var msg := _label("", 26)
+	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for o in OUTFITS:
+		var id := String(o["id"])
+		var open := outfit_unlocked(o)
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(330, 440)
+		b.disabled = not open
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.7, 0.92, 0.6) if id == outfit else (Color(1.0, 0.93, 0.7) if open else Color(0.75, 0.78, 0.85))
+		sb.set_corner_radius_all(20)
+		sb.set_border_width_all(6 if id == outfit else 4)
+		sb.border_color = Color(0.15, 0.5, 0.2) if id == outfit else Color(0.25, 0.3, 0.5)
+		for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+			b.add_theme_stylebox_override(st, sb)
+		var v := VBoxContainer.new()
+		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		v.offset_top = 12
+		v.offset_bottom = -12
+		v.add_theme_constant_override("separation", 4)
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(v)
+		var pic := TextureRect.new()
+		var tp := "res://assets/ui/outfit_%s.png" % id
+		if ResourceLoader.exists(tp):
+			pic.texture = load(tp)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.custom_minimum_size = Vector2(0, 250)
+		pic.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if not open:
+			pic.modulate = Color(0.25, 0.28, 0.4, 1.0)
+		v.add_child(pic)
+		var status := ""
+		if id == outfit:
+			status = "穿著中 Wearing"
+		elif open:
+			status = "點一下換上 Tap to wear"
+		else:
+			status = "還差 %d 顆星 Need ★ %d" % [int(o["need"]) - have, int(o["need"])]
+		for line in [[String(o["zh"]), 28], [String(o["en"]), 22], [status, 22]]:
+			var l := Label.new()
+			l.text = String(line[0])
+			l.add_theme_font_override("font", font_bold)
+			l.add_theme_font_size_override("font_size", int(line[1]))
+			l.add_theme_color_override("font_color", Color(0.15, 0.15, 0.25) if open else Color(0.35, 0.37, 0.45))
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			v.add_child(l)
+		b.pressed.connect(func():
+			sfx("click")
+			if id == outfit:
+				return
+			msg.text = "準備中，請等一下 Loading..."
+			var ok: bool = await _outfit_fetch(o)
+			if not is_instance_valid(msg):
+				return
+			if not ok:
+				msg.text = "下載失敗，請再試一次 Please try again"
+				return
+			outfit = id
+			_outfit_save()
+			show_outfits())
+		row.add_child(b)
+	box.add_child(msg)
+	var back := Button.new()
+	back.text = "回選關 Back"
+	back.add_theme_font_size_override("font_size", 26)
+	back.custom_minimum_size = Vector2(260, 64)
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(func():
+		sfx("click")
+		outfit_layer.queue_free()
+		outfit_layer = null)
+	box.add_child(back)
+
+
+# ---------------------------------------------------------------- 表情（joy／ouch，2026-12-09）
+## 表情是模型畫好的臉部疊圖（tools/ken_v2_ref/face_proj.py 正面投影法），用材質的 detail 層蓋在臉上；
+## 平常放一張全透明小圖（detail 一直開著，切換表情只換貼圖，不會重新編譯著色器）。
+var face_mat: StandardMaterial3D = null
+var face_tex := {}
+var face_seq := 0
+var face_now := ""
+
+func _face_setup(model: Node, od: Dictionary) -> void:
+	face_mat = null
+	face_tex = {}
+	face_now = ""
+	var mi := _first_mesh(model)
+	if mi == null or mi.mesh == null:
+		return
+	var m0 = mi.mesh.surface_get_material(0)
+	if not (m0 is StandardMaterial3D):
+		return
+	for e in ["joy", "ouch"]:
+		var tp: String = String(od.get("face", "")) + String(e) + ".png"
+		if ResourceLoader.exists(tp):
+			face_tex[e] = load(tp)
+	if face_tex.is_empty():
+		return
+	var blank := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+	blank.fill(Color(0, 0, 0, 0))
+	face_tex[""] = ImageTexture.create_from_image(blank)
+	face_mat = (m0 as StandardMaterial3D).duplicate()
+	face_mat.detail_enabled = true
+	face_mat.detail_blend_mode = BaseMaterial3D.BLEND_MODE_MIX
+	face_mat.detail_uv_layer = BaseMaterial3D.DETAIL_UV_1
+	face_mat.detail_albedo = face_tex[""]
+	mi.set_surface_override_material(0, face_mat)
+
+func _first_mesh(n: Node) -> MeshInstance3D:
+	if n is MeshInstance3D:
+		return n
+	for c in n.get_children():
+		var r := _first_mesh(c)
+		if r != null:
+			return r
+	return null
+
+## 換表情 secs 秒後回到平常的臉；name 沒有對應貼圖就不動
+func face(name: String, secs: float) -> void:
+	if face_mat == null or not face_tex.has(name):
+		return
+	face_seq += 1
+	var my := face_seq
+	face_now = name
+	face_mat.detail_albedo = face_tex[name]
+	if args.has("runbot"):
+		print("RUNBOT face %s %.1fs" % [name, secs])
+	if name == "":
+		return
+	await get_tree().create_timer(secs).timeout
+	if my == face_seq and face_mat != null:
+		face_now = ""
+		face_mat.detail_albedo = face_tex[""]
