@@ -1,0 +1,226 @@
+{
+  "_note": "Google Flow video prompts, one per shot. mode ingredients = 影片→素材 (Omni 1.2 Flash, @character voices); frames = 影片→影格 (start frame locked, no character voice). Settings: 720p, x1. Points: 3 per second. Flow allows at most 3 character ingredients; 4-person shots drop one non-speaker (the first-frame image still shows everyone).",
+  "settings": {
+    "door": "Setting: the tiled front porch of Shuiling's small one-storey country house on a hot sunny afternoon: cream stucco walls, terracotta red tile roof, green arched wooden front door, green window frames with cream curtains, brass wall lanterns, potted plants, a short stone step. Keep this exact house; do not change the background.",
+    "tea": "Setting: inside the cozy living room of Shuiling's country house: a low round wooden tea table with four small teacups and a plate of round cookies (no teapot on the table); floor cushions; a window behind showing green rice paddies in bright afternoon sun; light wooden floor, soft green curtains, warm sunlight. Keep this exact room.",
+    "yard": "Setting: the sunny backyard of Shuiling's country house (red clay roof tiles, white walls): short green grass, a small woven bamboo basket on the grass, a small clear irrigation canal with a concrete edge and a tiny wooden water gate, green rice paddies and low hills behind, a big leafy tree, hot bright blue sky. Keep this exact place.",
+    "fields": "Setting: green rice paddies in rural central Taiwan on a very hot, bright sunny Sunday afternoon, a narrow concrete farm path leading to a small red-roofed white house, a small irrigation canal, low green hills, deep-blue sky."
+  },
+  "tail": "3D vinyl-figurine cartoon style, static camera. Soft birdsong and light afternoon ambience. No music, no new people appear, no extra text, no subtitles, no cuts.",
+  "shots": [
+    {
+      "id": "S01",
+      "mode": "frames",
+      "sec": 5,
+      "set": "fields",
+      "ing": [],
+      "action": "The camera slowly pushes in over the hot rice paddies toward the little red-roofed house; heat shimmer rises above the fields, the rice leaves sway gently and the canal water sparkles. A warm, friendly adult female storyteller voice says slowly and clearly in English, off-screen: \"Today is Sunday. It's hot.\" Cicadas buzzing. Nobody appears on screen."
+    },
+    {
+      "id": "S02",
+      "mode": "frames",
+      "sec": 5,
+      "set": "fields",
+      "ing": [],
+      "action": "Ken and Allen walk side by side along the farm path toward the red-roofed house; Ken wipes sweat from his forehead and Allen fans his face with his cap brim. They do not speak. The same warm, friendly adult female storyteller voice says slowly and clearly in English, off-screen: \"Ken and Allen visit Shuiling.\" Footsteps and cicadas."
+    },
+    {
+      "id": "S03",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "door",
+      "ing": [
+        "Ken",
+        "Allen",
+        "S03.png"
+      ],
+      "action": "Medium shot. Ken and Allen stand in front of the closed green door. Ken waves his right hand toward the door and calls out slowly and clearly in English, in his own voice: \"Good afternoon, Shuiling!\" Then he stops talking, closes his mouth and smiles. Allen smiles silently. Only Ken speaks, only these three words."
+    },
+    {
+      "id": "S04",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "door",
+      "ing": [
+        "Shuiling",
+        "Zun-Bo",
+        "Ken",
+        "S04.png"
+      ],
+      "action": "Medium-wide shot. The green door is open. Shuiling stands in the doorway, spreads both arms in a warm welcoming gesture and says slowly and clearly in English, in her own voice: \"Good afternoon. Welcome!\" Then she stops talking and smiles. Zun-Bo peeks out from behind her silently; Ken and Allen listen. Only Shuiling speaks, only these three words."
+    },
+    {
+      "id": "S05",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "door",
+      "ing": [
+        "Ken",
+        "Shuiling",
+        "S05.png"
+      ],
+      "action": "Medium two-shot. Ken (left) leans slightly toward Shuiling with a friendly, curious smile and says slowly and clearly in English, in his own voice: \"How are you?\" Then he stops talking, closes his mouth and smiles while waiting for her answer. Shuiling (right) stands in the open doorway, listens silently with a warm smile and a small nod. Only Ken speaks, only these three words."
+    },
+    {
+      "id": "S06",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "door",
+      "ing": [
+        "Shuiling",
+        "Ken",
+        "S06.png"
+      ],
+      "action": "Medium close-up of Shuiling in the open doorway, facing slightly left toward Ken (only his shoulder visible at the left edge). She smiles brightly, hands clasped near the golden bell on her chest, and says slowly and clearly in English, in her own voice: \"I'm fine.\" Then she stops talking, closes her mouth and keeps smiling. Ken stays silent. Only Shuiling speaks, only these two words."
+    },
+    {
+      "id": "S07",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "door",
+      "ing": [
+        "Zun-Bo",
+        "Allen",
+        "S07.png"
+      ],
+      "action": "Medium two-shot on the porch. Zun-Bo the small robot (right) leans forward, tilts his head up toward Allen (left), his headlamp glowing softly, and asks slowly and clearly in English, in his own robot voice: \"How are you?\" Then he stops talking. Allen looks down at Zun-Bo with a smile and stays silent. Only Zun-Bo speaks, only these three words."
+    },
+    {
+      "id": "S08",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "door",
+      "ing": [
+        "Allen",
+        "Zun-Bo",
+        "S08.png"
+      ],
+      "action": "Medium close-up. Allen, wearing his navy cap, faces slightly right toward Zun-Bo (only Zun-Bo's head and glowing headlamp visible at the lower right). Allen smiles, gives a small relaxed nod and says slowly and clearly in English, in his own voice: \"I'm OK.\" Then he stops talking, closes his mouth and keeps smiling. Zun-Bo stays silent. Only Allen speaks, only these two words."
+    },
+    {
+      "id": "S09",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "tea",
+      "ing": [
+        "Shuiling",
+        "Ken",
+        "Zun-Bo",
+        "S09.png"
+      ],
+      "action": "Medium-wide shot. Shuiling walks in from the right holding the one white teapot with both hands; she keeps holding this same teapot the whole time and does not put it down. She stops beside the low round tea table and says cheerfully, slowly and clearly in English, in her own voice: \"It's tea time.\" Then she stops talking and smiles. There is exactly ONE teapot in the scene, the one in her hands; the table has only the four small teacups and the plate of round cookies. Ken, Allen and Zun-Bo sit on cushions and look at the cookies with delight, silently. Only Shuiling speaks, only these three words."
+    },
+    {
+      "id": "S10",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "tea",
+      "ing": [
+        "Shuiling",
+        "Ken",
+        "Allen",
+        "S10.png"
+      ],
+      "action": "Medium shot at the tea table. Shuiling sits on a cushion, gestures with an open palm toward the plate of round cookies and says warmly, slowly and clearly in English, in her own voice: \"Please help yourself.\" Then she stops talking and smiles. Ken and Allen each happily pick up one cookie, silently. Only Shuiling speaks, only these three words."
+    },
+    {
+      "id": "S11",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "tea",
+      "ing": [
+        "Zun-Bo",
+        "Ken",
+        "Allen",
+        "S11.png"
+      ],
+      "action": "Medium-wide shot at the tea table. Zun-Bo the small robot stands up excitedly beside the table, holds up one small square red cloth beanbag and says happily, slowly and clearly in English, in his own robot voice: \"Let's play!\" Then he stops talking. Ken, Allen and Shuiling, each holding a cookie, turn to him with excited smiles, silently. Only Zun-Bo speaks, only these two words."
+    },
+    {
+      "id": "S12",
+      "mode": "frames",
+      "sec": 5,
+      "set": "yard",
+      "ing": [],
+      "action": "Allen tosses the small square red cloth beanbag underhand toward the woven bamboo basket on the grass. The beanbag travels to the RIGHT across the frame, straight toward the basket, in a short, low arc that stays below Allen's head height and close to the grass; it never flies up into the sky and never flies toward the other characters. It lands softly on the grass just in front of the basket, about one step short, and does not go in. Ken, Shuiling and Zun-Bo stay standing in the background where they are, watch, then make a sympathetic 'oh!' face. Nobody speaks, no spoken dialogue. A soft thud of the beanbag on the grass."
+    },
+    {
+      "id": "S13",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "yard",
+      "ing": [
+        "Zun-Bo",
+        "Allen",
+        "S13.png"
+      ],
+      "action": "Medium two-shot beside the empty bamboo basket. Zun-Bo the small robot holds out the one small square red cloth beanbag to Allen, raises his other hand in a cheering fist and says encouragingly, slowly and clearly in English, in his own robot voice: \"Try again.\" Then he stops talking. Allen takes the beanbag and nods, silently. Only Zun-Bo speaks, only these two words. Exactly one beanbag."
+    },
+    {
+      "id": "S14",
+      "mode": "frames",
+      "sec": 5,
+      "set": "yard",
+      "ing": [],
+      "action": "Allen, determined, tosses the small square red cloth beanbag underhand toward the woven bamboo basket; it flies in a gentle arc and drops right into the basket. Ken, Shuiling and Zun-Bo jump up and cheer with raised arms. Nobody speaks words, only happy cheering sounds. A soft plop as the beanbag lands in the basket."
+    },
+    {
+      "id": "S15",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "yard",
+      "ing": [
+        "Ken",
+        "Shuiling",
+        "Allen",
+        "S15.png"
+      ],
+      "action": "Medium shot. The red beanbag is inside the bamboo basket. Ken (center) claps his hands with a big happy grin and says to Allen, slowly and clearly in English, in his own voice: \"Good job!\" Then he stops talking. Shuiling bounces happily beside him; Allen beams proudly. Only Ken speaks, only these two words."
+    },
+    {
+      "id": "S16",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "yard",
+      "ing": [
+        "Zun-Bo",
+        "S16.png"
+      ],
+      "action": "Medium shot at the canal edge. Zun-Bo the small robot stands on the concrete edge beside the little wooden water gate, faces the yard, waves one arm in a big beckoning gesture, headlamp shining, and calls out happily, slowly and clearly in English, in his own robot voice: \"Come here!\" Then he stops talking. Only Zun-Bo speaks, only these two words. Gentle sound of flowing canal water."
+    },
+    {
+      "id": "S17",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "yard",
+      "ing": [
+        "Allen",
+        "Ken",
+        "S17.png"
+      ],
+      "action": "Medium shot. Allen (left, near the camera) turns back over his shoulder and calls to Ken, slowly and clearly in English, in his own voice: \"Hurry up, Ken!\" Then he stops talking. Ken (right, further back) is still munching a cookie, hears him, and starts jogging toward him, silently. Only Allen speaks, only these three words."
+    },
+    {
+      "id": "S18",
+      "mode": "frames",
+      "sec": 6,
+      "set": "yard",
+      "ing": [],
+      "action": "The video goes from the start image to the end image. Ken runs in and stops beside the others. Shuiling rings the golden bell on her chest: a clear magical chime, and the bell glows. Then a tall, slim, sparkling fountain of water sprays straight up from INSIDE the canal channel at the right and falls back into the canal, exactly as in the end image; the grass and the characters stay completely dry. A bright rainbow appears in the sky. Everyone looks up in wonder. Nobody speaks, no spoken dialogue. Bell chime, splashing water, gentle magical shimmer sound.",
+      "end": "S18_end.png"
+    },
+    {
+      "id": "S19",
+      "mode": "ingredients",
+      "sec": 4,
+      "set": "yard",
+      "ing": [
+        "Shuiling",
+        "Ken",
+        "Zun-Bo",
+        "S19.png"
+      ],
+      "action": "Medium-wide shot. A bright rainbow arcs over the canal and rice paddies behind the four friends, water droplets sparkling. Shuiling stands in the center facing the camera, raises one hand in a goodbye wave and says sweetly, slowly and clearly in English, in her own voice: \"See you next time!\" Then she stops talking and smiles. Ken, Allen and Zun-Bo wave too, silently. Only Shuiling speaks, only these four words."
+    }
+  ]
+}

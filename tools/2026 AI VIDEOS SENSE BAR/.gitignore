@@ -1,6 +1,7 @@
 # Upstream clone (has its own .git; re-clone from GitHub instead of embedding it)
 /shanshiba-workflow-32gvram-64gram/
 /shanshiba-workflow-colab/
+/shanshiba-workflow-pure-flow/
 
 # Pipeline outputs
 out/
@@ -33,3 +34,7 @@ _clips*.txt
 **/h3/*/frames.txt
 **/h3/*/workflow_api.json
 **/h3/*/shot.json
+
+# Card decks / PDFs embed the pictures; keep them on Drive
+*.pptx
+*.pdf

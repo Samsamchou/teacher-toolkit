@@ -1,0 +1,29 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Line,Comic Relief,88,&H0000E6FF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,80,80,130,1
+Style: Narr,Comic Relief,82,&H0000E6FF,&H00F0F0FF,&H00402000,&H64000000,0,1,0,0,100,100,0,0,1,5,2,2,80,80,130,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.76,0:00:04.96,Narr,,0,0,0,,{\k25}{\k60}Today {\k32}is {\k146}Sunday. {\k68}It's {\k26}hot.
+Dialogue: 0,0:00:06.13,0:00:09.84,Narr,,0,0,0,,{\k25}{\k52}Ken {\k26}and {\k38}Allen {\k38}visit {\k62}Shuiling.
+Dialogue: 0,0:00:10.04,0:00:13.31,Line,,0,0,0,,{\1c&H003C8CFF\2c&H003C8CFF}Ken: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k25}{\k50}Good {\k92}afternoon, {\k40}Shuiling!
+Dialogue: 0,0:00:15.39,0:00:17.80,Line,,0,0,0,,{\1c&H00C8A0FF\2c&H00C8A0FF}Shuiling: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k25}{\k24}Good {\k128}afternoon. {\k32}Welcome!
+Dialogue: 0,0:00:18.00,0:00:20.55,Line,,0,0,0,,{\1c&H003C8CFF\2c&H003C8CFF}Ken: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k25}{\k50}How {\k30}are {\k30}you?
+Dialogue: 0,0:00:22.78,0:00:24.85,Line,,0,0,0,,{\1c&H00C8A0FF\2c&H00C8A0FF}Shuiling: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k25}{\k18}I'm {\k44}fine.
+Dialogue: 0,0:00:26.53,0:00:29.14,Line,,0,0,0,,{\1c&H008CE6A0\2c&H008CE6A0}Zun-Bo: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k25}{\k54}How {\k28}are {\k34}you?
+Dialogue: 0,0:00:29.87,0:00:32.38,Line,,0,0,0,,{\1c&H00FFD27A\2c&H00FFD27A}Allen: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k25}{\k60}I'm {\k46}OK.
+Dialogue: 0,0:00:34.43,0:00:37.13,Line,,0,0,0,,{\1c&H00C8A0FF\2c&H00C8A0FF}Shuiling: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k25}{\k72}It's {\k38}tea {\k28}time.
+Dialogue: 0,0:00:37.33,0:00:39.73,Line,,0,0,0,,{\1c&H00C8A0FF\2c&H00C8A0FF}Shuiling: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k0}{\k54}Please {\k32}help {\k34}yourself.
+Dialogue: 0,0:00:42.36,0:00:45.03,Line,,0,0,0,,{\1c&H008CE6A0\2c&H008CE6A0}Zun-Bo: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k25}{\k82}Let's {\k40}play!
+Dialogue: 0,0:00:50.12,0:00:52.23,Line,,0,0,0,,{\1c&H008CE6A0\2c&H008CE6A0}Zun-Bo: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k0}{\k46}Try {\k44}again.
+Dialogue: 0,0:01:00.01,0:01:02.40,Line,,0,0,0,,{\1c&H003C8CFF\2c&H003C8CFF}Ken: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k25}{\k44}Good {\k50}job!
+Dialogue: 0,0:01:03.07,0:01:05.18,Line,,0,0,0,,{\1c&H008CE6A0\2c&H008CE6A0}Zun-Bo: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k25}{\k40}Come {\k26}here!
+Dialogue: 0,0:01:06.83,0:01:09.55,Line,,0,0,0,,{\1c&H00FFD27A\2c&H00FFD27A}Allen: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k24}{\k58}Hurry {\k48}up, {\k22}Ken!
+Dialogue: 0,0:01:17.50,0:01:20.27,Line,,0,0,0,,{\1c&H00C8A0FF\2c&H00C8A0FF}Shuiling: {\1c&H0000E6FF&\2c&H00FFFFFF&}{\k25}{\k50}See {\k16}you {\k24}next {\k42}time!
