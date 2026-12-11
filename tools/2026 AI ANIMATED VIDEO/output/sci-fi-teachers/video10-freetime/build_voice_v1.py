@@ -68,6 +68,27 @@ def _heard_zh(path):
     return ''.join(x.text for x in segs).strip(), len(a) / SR
 
 
+def gemini_pcm(data):
+    """Gemini TTS 的 inline_data 是「完整 WAV 檔」（RIFF 標頭＋PCM＋C2PA／SynthID 尾巴約 0.16 秒），不是裸 PCM。
+    直接當 PCM 再包一層 WAV → 每句開頭一聲爆音、結尾 0.16 秒雜訊（2026-12-11 踩坑）。是 WAV 就只取 data 段的音框。"""
+    import io, wave
+    if data[:4] == b'RIFF':
+        with wave.open(io.BytesIO(data)) as w:
+            assert (w.getnchannels(), w.getsampwidth()) == (1, 2), (w.getnchannels(), w.getsampwidth())
+            return w.readframes(w.getnframes()), w.getframerate()
+    return data, 24000
+
+
+def check_gemini_wav(f):
+    """存檔後與讀快取時都檢查：音框開頭不能還是 RIFF、整個檔不能含 SynthID 文字（＝把整個 WAV 當 PCM 存進來，會爆音）。"""
+    import wave
+    b = pathlib.Path(f).read_bytes()
+    with wave.open(str(f)) as w: head = w.readframes(4)
+    if head[:4] == b'RIFF' or b'SynthID' in b:
+        sys.exit(f'Gemini 片段 {pathlib.Path(f).name} 還包著整個 WAV（RIFF 標頭／SynthID 尾巴）→ 會爆音。'
+                 '只取內層 data 段（或刪掉這個快取檔重做）再跑。')
+
+
 def gemini_synth(text, name, f):
     """Gemini TTS 每次結果不同、偶爾多唸語氣詞 → whisper（多語 small）聽寫，字數差太多或長度異常就重做，最多 4 次。"""
     import io, time, wave
@@ -83,7 +104,7 @@ def gemini_synth(text, name, f):
                     model=GEM_MODEL, contents=GEM_PROMPT.format(TEXT=text),
                     config=types.GenerateContentConfig(response_modalities=['AUDIO'], speech_config=types.SpeechConfig(
                         voice_config=types.VoiceConfig(prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=name)))))
-                pcm = resp.candidates[0].content.parts[0].inline_data.data; break
+                pcm, rate = gemini_pcm(resp.candidates[0].content.parts[0].inline_data.data); break
             except Exception as e:
                 if k == 7: raise
                 print('  Gemini 重試', k + 1, str(e)[:120], flush=True); time.sleep(10 + 10 * k)
@@ -92,7 +113,7 @@ def gemini_synth(text, name, f):
         with open(log, 'a', encoding='utf-8') as fh:
             fh.write(json.dumps({'text': text, 'voice': name, 'in': um.prompt_token_count, 'out': um.candidates_token_count}, ensure_ascii=False) + '\n')
         tmp = f.with_suffix('.try.wav')
-        with wave.open(str(tmp), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+        with wave.open(str(tmp), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
         heard, dur = _heard_zh(tmp); got = len(_units(heard))
         ok = abs(got - want) <= max(2, round(want * 0.15)) and dur <= want * 0.45 + 2.5
         print(f'  Charon 第{attempt + 1}次 {dur:4.1f}s 字數 {got}/{want} {"OK" if ok else "重做"}  聽到：{heard}', flush=True)
@@ -108,8 +129,9 @@ async def synth(text, voice):
     if voice.startswith('gemini:'):
         f = HERE / 'segs' / (hashlib.sha1(f'{voice}|{GEM_MODEL}|{GEM_PROMPT}|{text}'.encode()).hexdigest()[:16] + '.wav')
         j = f.with_suffix('.json')
-        if f.exists() and j.exists(): return f, json.loads(j.read_text(encoding='utf-8'))
+        if f.exists() and j.exists(): check_gemini_wav(f); return f, json.loads(j.read_text(encoding='utf-8'))
         heard = gemini_synth(text, voice.split(':', 1)[1], f)
+        check_gemini_wav(f)
         j.write_text(json.dumps([], ensure_ascii=False), encoding='utf-8')   # Gemini 沒有逐字時間
         (f.with_suffix('.heard.txt')).write_text(heard, encoding='utf-8')
         return f, []
