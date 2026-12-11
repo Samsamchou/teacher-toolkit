@@ -1,0 +1,140 @@
+{
+ "note": "edge-tts；一般 0.8 倍（-20%）。第二集 -s／-es／has，英文稿 英文稿-draft-20261211.md v1（老師 12/11 通過）。聲音沿用第一集。 12/11 講解 v2：加 6 組 I／He／She 對照（p01–p06）、c00 開場。 12/11 v3：I 句改用 student 聲音（Ava +20Hz，老師要求不用 Ken 的聲音）。",
+ "voices": {
+  "ken": {
+   "voice": "en-US-GuyNeural",
+   "rate": "-20%",
+   "pitch": "+18Hz"
+  },
+  "narrator": {
+   "voice": "en-US-JennyNeural",
+   "rate": "-20%",
+   "pitch": "+0Hz"
+  },
+  "mom": {
+   "voice": "en-US-AriaNeural",
+   "rate": "-20%",
+   "pitch": "+0Hz"
+  },
+  "shuiling": {
+   "voice": "en-US-AnaNeural",
+   "rate": "-20%",
+   "pitch": "+0Hz"
+  },
+  "student": {
+   "voice": "en-US-AvaNeural",
+   "rate": "-20%",
+   "pitch": "+20Hz"
+  }
+ },
+ "lines": {
+  "r00_back": [
+   "narrator",
+   "Welcome back to Snowman Land!"
+  ],
+  "r00_fire": [
+   "narrator",
+   "He, she, one name. Three little fires keep them warm."
+  ],
+  "r00_gt": [
+   "narrator",
+   "Get, gets. Take, takes."
+  ],
+  "r00_gd": [
+   "narrator",
+   "Go, goes. Do, does."
+  ],
+  "h01_ken": [
+   "ken",
+   "I'm Ken. I have lunch at twelve."
+  ],
+  "h01_no": [
+   "narrator",
+   "He haves lunch? No, no, no!"
+  ],
+  "h02_magic": [
+   "narrator",
+   "Have is a magic snowman. Have... has!"
+  ],
+  "h02_ex": [
+   "narrator",
+   "He has lunch. She has dinner."
+  ],
+  "h03_many": [
+   "narrator",
+   "I have. You have. We have. They have. No change!"
+  ],
+  "h04_sum": [
+   "narrator",
+   "Get, gets. Take, takes. Go, goes. Do, does. Have, has!"
+  ],
+  "q01_ask": [
+   "narrator",
+   "Now a question. What time does he get up?"
+  ],
+  "q01_look": [
+   "narrator",
+   "Look! Does has the fire. So get has no fire."
+  ],
+  "q01_ans": [
+   "narrator",
+   "He gets up at six thirty. Now gets has the fire!"
+  ],
+  "q01_go": [
+   "narrator",
+   "Let's watch Ken's day!"
+  ],
+  "c00_cmp": [
+   "narrator",
+   "Listen and compare!"
+  ],
+  "p01_i": [
+   "student",
+   "I get up."
+  ],
+  "p01_h": [
+   "narrator",
+   "He gets up."
+  ],
+  "p02_i": [
+   "student",
+   "I take a shower."
+  ],
+  "p02_h": [
+   "narrator",
+   "He takes a shower."
+  ],
+  "p03_i": [
+   "student",
+   "I go to school."
+  ],
+  "p03_h": [
+   "narrator",
+   "He goes to school."
+  ],
+  "p04_i": [
+   "student",
+   "I go home."
+  ],
+  "p04_h": [
+   "narrator",
+   "She goes home."
+  ],
+  "p05_i": [
+   "student",
+   "I do my homework."
+  ],
+  "p05_h": [
+   "narrator",
+   "She does her homework."
+  ],
+  "p06_i": [
+   "student",
+   "I have lunch."
+  ],
+  "p06_h": [
+   "narrator",
+   "He has lunch."
+  ]
+ }
+}
