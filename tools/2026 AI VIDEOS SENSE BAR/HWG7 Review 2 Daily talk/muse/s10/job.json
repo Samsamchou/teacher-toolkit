@@ -1,0 +1,43 @@
+{
+ "id": "b815999b-7d65-4a05-afb5-174a888e75f6",
+ "kind": "video",
+ "mode": "reference",
+ "prompt": "One continuous take, a single unbroken wide shot from a fixed tripod: no cuts, no close-ups, no zoom, no camera movement, the framing stays exactly like this image for all 10 seconds, the whole bench and both characters always visible head to feet. Keep the same soft even lighting as the image. A boy in a blue cap and blue jacket sits on the park bench holding a tablet flat on his left hand; with his right index finger he slowly swipes and taps the screen, then looks up at the small green alien beside him and smiles while saying one short sentence. The small green egg-shaped alien standing on the bench leans in to peek at the tablet, antenna bobbing, eyes wide, then nods happily. Keep both characters exactly as they look; no new people, no text.",
+ "status": "succeeded",
+ "state": "completed",
+ "label": "Done",
+ "account": "Cloud",
+ "error": null,
+ "note": null,
+ "needs_human": false,
+ "created_at": "2026-12-11T01:23:30.577Z",
+ "updated_at": "2026-12-11T01:24:34.895Z",
+ "completed_at": "2026-12-11T01:24:34.895Z",
+ "version": 132,
+ "site": "muse",
+ "operation": "generate",
+ "source_asset_id": null,
+ "chain_id": null,
+ "step": null,
+ "outputs": [
+  {
+   "asset_id": "d1d528c2-e55f-49e1-80d8-9ffeeff15387",
+   "kind": "video",
+   "mime": "video/mp4",
+   "width": 1280,
+   "height": 720,
+   "duration_ms": 10000,
+   "bytes": 1484987,
+   "sha256": "5324871bf2cd500f5512c1f9e3d2f953db7b1584a99c244a1949c28ee1c80a6d",
+   "download_url": "http://127.0.0.1:47821/v1/assets/d1d528c2-e55f-49e1-80d8-9ffeeff15387/content?exp=1796955874&kid=riEavaIA&sig=HO3yAT2ZPiQNiASJCFvOWLJEgHtEZQxBuV5pZAokQ0U",
+   "download_expires_at": "2026-12-11T02:24:34.000Z",
+   "available": true,
+   "conversation_id": "mc_d6b95f4f-6e5c-4c2d-a8b8-59ac229649bd",
+   "filename": null
+  }
+ ],
+ "path": "http",
+ "conversation_id": "mc_d6b95f4f-6e5c-4c2d-a8b8-59ac229649bd",
+ "result": null,
+ "warnings": []
+}

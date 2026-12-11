@@ -74,3 +74,107 @@
   - 指令：`CU=1 PYTHONIOENCODING=utf-8 GPU=A100 python -u scripts/colab_run.py s10a,s10b 64 100`，A100 拿不到就改 G4、L4，最後才考慮 T4。
   - 確認 BENCH 兩人都是 0、TABLET 只剩拇指根擦邊，自己看圖後傳給老師，再提 Flow 試拍（送前報點數）。
 - Colab 今天合計：42.52 → 38.72，共 3.80 單位；已關機、無 active assignment。
+
+## 2026-12-11 Muse4AI 試拍＋RunPod 重渲
+- Blender 渲染改 RunPod（老師：不用 Colab）：`scripts/runpod_run.py s10a,s10b 64 100`（CU=1 出檢查圖）。4090 社群 $0.34/時，沒空機自動改 5090；runpodctl send 傳檔；跑完一定刪機器。當天 6 次共約 US$0.22。
+- S10 重渲通過：BENCH jay 0／zibo 0、平板穿透 0（Zibo 半轉身、碰椅背自動抬手；Jay 手指上托、平板放在手指＋拇指根部最高點）。renders/blender/s10a、s10b（＋_cu／_cu2／_side）。
+- Muse4AI（本機 app，API 127.0.0.1:47821，金鑰 MUSE4AI_KEY，免費方案）：`scripts/muse.py <shot> <prompt.txt> <ref.jpg>`。必須用 reference_ids；10 秒 720p 含聲音；會自己運鏡／跳鏡，提示詞寫「One continuous take, single unbroken wide shot…same lighting」S10 有照做。
+- 選定：S17 = muse/s17/s17_selected.mp4（v3 剪掉 1.75–2.46 s 跳鏡，9.3 s）；S10 = muse/s10/s10_selected.mp4（v2 一鏡到底，Zibo 最後自己坐下）。
+- 待辦：Flow 對照組（約 30–40 點，要老師同意）、Jay 台詞 Flow 配音疊到 S10、Muse vs Flow 並排、3B 決定全片是否改 Muse。
+
+## 2026-12-11 上午：Flow 對照組完成（36 點）
+- Flow 專案「HWG7 Review 2 Daily Talk」（flow.google.com/project/46b1a116-…）。Omni 1.2 Flash、影格模式（開始＋結束＝Blender 靜幀）、720p、6 秒、x1，每支 18 點，共 36 點。
+- 成品：`flow/s17_flow_raw.mp4`、`flow/s10_flow_raw.mp4`（都 1280×720、有音軌）。
+  - S10：影格模式也能開口，Jay 原生說出正確台詞（whisper：1.32–3.86 s「I surf the internet in my free time.」），一鏡到底、Zibo 沒說話。
+  - S17：小朋友從後方跑進來拍照、只有歡呼聲、沒跳鏡；三人轉身幅度很小。
+- 下載踩坑：Flow 的影片網址轉到 googlevideo，用 fetch／curl 抓會被擋（CORS／0 bytes）；改點「下載媒體 → 720p 原始大小」，檔案落在 Downloads 是 `.tmp` 名稱，複製改名成 mp4 即可。
+- Muse S10 的 Jay 自己亂講「Hey! Look at this cool game I found!」（3.00–6.08 s）→ `compare/s10_muse_flowvoice.mp4`：把 Muse 原聲 2.85–6.25 s 靜音，疊 Flow 台詞（1.25–3.95 s、atempo 0.83、從 2.92 s 開始），whisper 驗證只剩正確台詞 3.02–5.88 s。
+- 並排對照：`scripts/compare_muse_flow.py` → `compare/muse_vs_flow_s17_s10.mp4`（38.6 s；每鏡播兩遍，先 Muse 聲音再 Flow 聲音；Flow 6 秒後停在最後一格）。
+- 待老師：看對照片決定 3B（全片改 Muse、續用 Flow、或混用）。
+- **12/11 老師決定 3B＝混用**：有台詞的鏡頭用 Flow 影格模式（Blender 開始＋結束），沒台詞／大動作／人群用 Muse。逐鏡分配與費用見 `分鏡分配_v1.md`（S10 用 Flow 版、S17 用 Muse 版，都已拍好）。等老師確認分配表與點數後開始第一批 S03–S09。
+
+## 2026-12-11 下午：RunPod 第一批靜幀＋Flow 第一批 S03–S09 完成（126 點）
+- RunPod 改良（`scripts/runpod_run.py`）：
+  - 上傳改用 exec 通道 base64 分塊、8 條平行（croc／runpodctl 中繼不穩，常卡在 28%／98%），20 MB 約 44–88 秒。
+  - 下載也是平行 dd＋base64 分塊。
+  - 機器 4 分鐘還沒就緒就刪掉換一台（最多 3 次）。
+  - 一個 Blender 程序渲全部鏡（小鎮只建一次），每鏡約 55 秒；`JPG=1` 出 q95 JPEG。
+  - 包檔只在有 s17／check 時才帶人群道具，包檔 20 MB。
+- 穿透檢查門檻改 1.5 cm 深（3 mm 會把垂手誤判）；Zibo 不做軀幹檢查（蛋形身體，手臂根本來就在身體裡）。
+  另外要看特寫：說話的人有沒有入鏡、臉有沒有背對鏡頭（S05 Zibo 被切、S07 Zibo 背對、S04 Nina 被 Jay 擋都是看圖才發現）。
+- 靜幀：`renders/blender/s03a…s09b.jpg`，總表 `compare/batch1_S03-S09_frames.jpg`（老師看過才送 Flow）。
+- Flow 第一批：提示詞 `flow/prompts_batch1.json`；每鏡影格模式、Omni 1.2 Flash、720p、6 秒、x1、18 點，一次一鏡，共 126 點。
+  - `scripts/flow_collect.py <shot> [秒]`：把 Downloads 最新 .tmp 存成 `flow/<shot>_flow_raw.mp4`，報尺寸／長度／音軌，faster-whisper 聽台詞。
+  - whisper 結果：S03「Hi, I'm Zebo」（Zibo 自創名、辨識拼錯，聽起來對）；S04–S09 台詞全對、只有說話的人開口。
+  - 注意：S05 Zibo 湊近看 Jay 時約 1–2 秒背對鏡頭；S06 最後 2 秒有一聲「Hmm」，組片剪在 4 秒。
+  - 預覽：`compare/batch1_S03-S09_flow_preview.mp4`（42 秒，標鏡號）。
+- Flow 操作技巧：選開始／結束畫面用 evaluate_script 點「開始」→ 選項名稱結尾比對檔名 → 「新增至提示詞」；
+  再用素材縮圖網址比對圖庫順序，確認沒選錯；送出前打開設定面板讀「生成內容會使用 18 點」。
+- 點數：本片 Flow 已用 162／450（試拍 36＋第一批 126）；剩 S11–S16、S18–S20 共 9 鏡＝162 點，預計總計 324。
+- RunPod 今天合計約 US$0.37，機器都已刪。
+- 下一步：等老師看預覽 → 第二批 S11–S16（長椅，沿用 S10 設定）Blender 靜幀 → Flow。
+
+## 2026-12-11 傍晚：S05 重拍＋第二批 S11–S16 首尾幀完成
+
+- Flow：S05 重拍（Zibo 全程臉朝鏡頭）18 點通過 → 本片已用 **180／450 點**，預計總計 342。
+- 第二批 Blender 首尾幀 S11a–S16b 完成（renders/blender/，總表 compare/batch2_S11-S16_frames.jpg；舊版存 renders/blender/b2_v1/）。
+  跑了 3 次 RunPod：v1 檢查出問題、v2 膝上高度量錯（量到胸口）中途停機、v3 全部通過。第二批 RunPod 共約 US$0.28（餘額 3.48→3.20）。
+- scene.py 第二批修正（都有 log 檢查）：
+  - 長椅椅背依 Nina 背部／帽兜實際後緣擺（SEAT back reach），穿椅 0。
+  - 書／筆記本改放膝上（lap_book：只量臀部以上 15 cm 內的大腿皮膚），雙手按書角離紙 2 mm（BOOK hand gap）。舉書（show_book）書在掌上方、露出手腕。
+  - 鉛筆長度依筆尖落在紙面算（PENCIL tip-page）。
+  - S11b Zibo 改左手指 Nina、面向鏡頭；S13a Zibo 面向鏡頭。
+  - S15b Zibo 捏鼻子手太短 → 改往後仰搧風；Jay 手扶大腿會陷腿 → 改彎腰喘氣雙手垂下。
+  - S16b Nina 搧風手移到下巴旁（不遮眼）；鏡頭拉遠、Jay 往後（帽子不切到）。
+- runpod_run.py：上傳逾時多試 8 次並換連線；4090／5090 都租光時輪流等約 8 分鐘。
+- scripts/frames_sheet.py：一鍵做首尾幀總表（Comic Relief 台詞＋msjhbd 標題）。
+- 下一步：老師看總表 → 送 Flow 第二批 6 鏡（108 點，送前再確認）→ 第三批 S18–S20＋Muse S01/S02/S21 → 組裝。
+
+## 2026-12-11 晚：老師問三個動作看不出來 → RDQ 規格卡 confirmed（開機後照做）
+
+- 規格卡：`rdq/RDQ-spec-hwg7r2-three-actions-20261211.md`（1C 道具暗示＋想像畫面、2A Flow 影格、3A 浴簾洗澡、建議①–⑤全採納）。
+- Flow 第二批**還沒送**（0 點），本片累計仍 180／450。12 張 s11a–s16b_720.jpg 已上傳到 Flow 專案；S11–S13 重渲後要重新上傳（檔名相同，選圖時認最新的那張）。
+- 提示詞已寫：`flow/prompts_batch2.json`（長椅 6 鏡；S14 唸 seven o'clock、S16 唸 eight thirty）。
+- 開機後順序：
+  1. scene.py：藍色書封面貼程式字「ENGLISH ABC」（Comic Relief）→ 重渲 S11a–S13b。
+  2. 新做 Blender 場景：Nina 房間書桌（I1 白天讀英文、I2 晚上寫功課）、浴室（I3 Jay 浴簾拉到下巴、浴帽、滿頭泡泡、牆上蓮蓬頭）。
+  3. RunPod 一次渲完（約 US$0.3）→ 自己看特寫 → 總表給老師。
+  4. 先報點數、試拍 I3（18 點）給老師看 → 通過再送長椅 S11–S16（108）＋I1、I2（36）→ 累計 342／450。
+  5. 組裝：想像畫面剪 3–4 秒、淡入淡出、只有音效；I2 角落時鐘 7:00、I3 8:30（程式疊）。
+- 目前沒有背景程式、RunPod 沒有機器在跑。全部未 commit（等老師說收工）。
+
+## 2026-12-11 晚（開機後）：書封 ENGLISH ABC＋想像畫面 I1–I3 首尾幀完成
+
+- scene.py：`label()`（Comic Relief 程式字，字型加進 colab_run.PROPS）；藍書封面 ENGLISH／ABC、內頁 ABC／abc；`surface_book()` 書桌／腿上共用。
+- 新場景（遠離小鎮 x=150／175，有天花板）：`nina_room(night)` 椅子＋書桌依身體量測（CHAIR／DESK 穿透 0）；I1 白天書立在閱讀架、I2 晚上檯燈寫筆記本；
+  I3 浴室：浴簾桿在下巴高度（外套 0 露出），Jay 正面；棒球帽（反戴、帽簷在後）以「傾斜平面以上的頭部面全部透明」藏起，浴帽依頭部截面做（帽緣貼頭、上方鼓 20%）。
+- 踩坑：室內燈 W 數要比照戶外 sun 3.2（v1 300W 全白）；共面重疊方塊在 Cycles 變黑塊；浴帽 v2–v4 太大（用包住棒球帽／帽簷去擬合）→ v5 只用截面；
+  透明面要「全部頂點」在線上才藏（any 會挖洞到眼睛上方）；RunPod exec 8 路上傳撞 429 → 4 路＋錯開重試。
+- 總表 compare/batch2_S11-S16_I1-I3_frames.jpg 已傳老師。RunPod 今晚 US$3.20 → 2.49。Flow 仍 180/450，未送。
+- 下一步：老師看總表 → Flow 試拍 I3（18 點，提示詞加滿頭泡泡、水聲、不說話）→ 通過後 S11–S16（108）＋I1、I2（36）。
+- 12/11 20:52 Flow 試拍 I3（18 點，累計 198/450）：flow/i3_flow_raw.mp4（6.04 秒，水聲＋泡泡聲、無人聲；whisper 的 "Thanks for watching" 是幻聽）。
+  泡沫在 2–5 秒長滿浴帽、閉眼笑、搖頭；結尾回到乾淨浴帽（貼合結束幀）。等老師看。
+- 12/11 21:00–21:12 Flow 第二批 8 鏡（S11–S16、I1、I2，各 18 點＝144，累計 342/450）全部收進 flow/<鏡>_flow_raw.mp4。
+  S11–S14a 首幀用含 ENGLISH ABC 書封的新圖（Flow 檔名 *_eng_720.jpg）。台詞 whisper 全對，**只有 S12 說成「She studies studies English」**（small／base／medium 三模型一致）→ 待老師決定重拍。
+  預覽 compare/batch2_S11-S16_I1-I2_flow_preview.mp4、抽格表 compare/batch2_S11-S16_I1-I2_flow_sheet.jpg。
+  Flow 選圖踩坑：素材清單只列最近 14 張，舊圖要用「搜尋素材資源」；搜尋到唯一一張會自動選取，再點一次會取消→「新增至提示詞」消失；點已放好的首尾幀縮圖會把它清掉。
+  下載踩坑：720p 下載偶爾 1 分鐘後才落地（先 .tmp 後 .mp4），flow_collect 前先等 Downloads 出現新檔。腳本 work/flowjs/setup_<鏡>.js＋gen_dl.js。
+- 12/11 21:2x S12 重拍（18 點，累計 360/450）：台詞正確（medium／base 一致），舊版留 flow/s12_flow_raw_take1.mp4。預覽已換新版。
+  下一步：剪接（I1／I2／I3 3–4 秒＋淡入淡出、時鐘 7:00／8:30、卡拉 OK 字幕上移 56 px、配樂、S06 修 4 秒）；第三批 S18–S20（54 點→414/450）；Muse S01/S02/S21。
+- 12/11 21:30–21:45 第三批改「接 S17 人群」（老師選）：S18 開始幀＝S17 Muse 最後一格（flow/s18a_s17end_720.jpg），只給開始幀。
+  S18 ✅ 台詞「Excuse me! Excuse me!」（到 3.86 s），Jay 抱 Zibo 往右走；帽子變正戴、遠處多小路人。
+  S19 用 S18 最後一格 → 兩次「為保護第三方內容供應商的利益」被擋（退點；換提示詞沒用＝是畫面）；改用 S18 4.0 s 那格（flow/s19a_s18at4_720.jpg，S18 剪到 4.0 s）才成功。
+  S19 台詞對，但 Nina 變牛仔褲、只舉一手、機器人走掉。點數 396/450（S18、S19 各 18）。S20 未送，等老師。
+  預覽 compare/batch3_S17-S19_preview.mp4、抽格 compare/batch3_S18-S19_sheet.jpg。gen_dl.js 已改：失敗卡片會回報 FAILED，不再誤抓舊影片。
+- 12/11 21:50 S20（照 A：開始幀＝S17 最後一格，18 點，累計 414/450）：台詞「Say cheese!」「Cheese!」對、閃光有、Nina 紫褲對，
+  **但 Zibo 1.5 s 起變成單眼綠怪（像大眼仔）**＋多一個淺藍背心男孩 → 等老師決定重拍。預覽 compare/batch3_S17-S20_preview.mp4、compare/batch3_S20_sheet.jpg。
+- 12/11 22:0x S20 重拍（18 點，累計 432/450）：開始幀改 S18 2.2 s（Zibo 正臉，flow/s20a_s18at22_720.jpg）＋提示詞寫明 TWO big eyes → Zibo 全程正確、台詞對、閃光 4.04 s。舊版 flow/s20_flow_raw_take1.mp4（單眼怪，不用）。
+  踩坑：Flow「上傳」選單項目與選幀視窗「上傳媒體」都會叫不出選檔視窗 → 用 JS 把 input[type=file] 顯示出來、加 aria-label，snapshot 拿 uid 直接 upload_file。
+  第三批完成：S18（剪到 4.0 s）、S19、S20。Flow 剩 18 點。下一步：剪接全片；Muse S01/S02/S21。
+
+## 12/11 全片剪接 v1（S01、S02、S21 尚缺）
+- 程式：`scripts/assemble.py`（改自 SF3 R2）。剪接點都寫在檔內 SHOTS（S04 0–5.4、S06 0–4.0、S18 0–4.0、I1／I2 1.0–4.5、I3 1.5–5.0 等）；缺檔的鏡頭自動跳過，Muse 補好 S01／S02／S21 後重跑即可。
+- `python scripts/assemble.py --words` 只重量台詞時間（work/word_times.json）：whisper 先加提示、再不加提示，取字數對得上的那次；第一個字常被拉到 0 秒，改用音量起點校正；S20「Cheese!」whisper 聽不到，手量 3.6–4.5 s。
+- 時鐘：S06 6:30、S08 7:30、S14 7:00、S16 8:30 在說到時間詞時跳出；I2 7:00、I3 8:30 小時鐘。想像畫面加白色暈邊與白色淡入淡出。
+- Review 快播：Let's Review! 卡＋11 句原片段（左上 Review 標籤）。片尾 `ending/config.json`（4 張名單卡＋A New Friend in Ershui）。
+- 輸出 final/HWG7R2_{1080p,720p}_{sub,nosub}.mp4，2:32，−16.1 LUFS，配樂比語音低 18.3 dB。抽格表 compare/HWG7R2_v1_sheet.jpg；12/11 已傳 720p 字幕版給老師，等回饋。

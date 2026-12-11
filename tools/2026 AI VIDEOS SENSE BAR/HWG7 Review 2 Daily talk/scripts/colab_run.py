@@ -18,6 +18,7 @@ PROPS += [MF / "ken_openhand.glb"] + [MF / f"ken_rigged_animated_hero_character_
 PROPS += [MF / "shuiling_softhand.glb"]
 PROPS += [MF / "zunbo_openhand.glb"] + [MF / f"zunbo_rigged_zunbo_rigged_{k}.jpg" for k in ("basecolor", "normal", "rm")]
 PROPS += [ROOT / "models" / f"{n}.glb" for n in ("jay_rigged", "nina_rigged", "zibo_rigged", "spaceship")]
+PROPS += [ROOT.parent / "films" / "poe-the-goat" / "fonts" / "ComicRelief-Bold.ttf"]   # 12/11: book cover / poster text (teacher: Comic Relief)
 WORK = ROOT / "work"; WORK.mkdir(exist_ok=True)
 STATE = WORK / "colab_state.json"; LOG = WORK / "colab_usage.log"
 ENV = dict(os.environ, MSYS_NO_PATHCONV="1", PYTHONIOENCODING="utf-8")
@@ -51,7 +52,7 @@ def ensure_session(state):
         code, out = colab("exec", "-s", SESSION, "-f", "work/_ping.py", timeout=60)
         if "TOKEN" in out or "No active" in out or "not found" in out.lower(): break
     tries = 0
-    while "TOKEN" not in out and tries < 5:
+    while "TOKEN" not in out and tries < int(os.environ.get("TRIES", "5")):
         tries += 1
         print(f"開新的 Colab {os.environ.get('GPU', 'G4')}（第 {tries} 次）…", flush=True)
         print(colab("new", "-s", SESSION, "--gpu", os.environ.get("GPU", "G4"), timeout=900)[1][-200:], flush=True)
