@@ -57,6 +57,10 @@
 - `tools/2026 listen read aloud videos/`：節奏單字朗讀影片（read aloud clips，黑板圖卡＋marin／coral 雙聲線 0.85 倍對拍）。
   2026-11-13 從 Codex 交接到 Claude，之後一律用 skill `rhythm-vocabulary-video`；先讀該資料夾 `CLAUDE.md`。學生作品與影音不入庫。
 
+- `tools/2026 pagamo/`：**二水英語領地爭奪戰（Ershui English Land Battle）**——機制借鏡 PaGamO、美術名稱全原創的二水特色
+  3D 英語答題佔地平台（Three.js＋Firebase，電腦課用）＋教師題庫後台。先讀 `rdq/RDQ-spec-ershui-english-land-20261211.md`、
+  `開發計畫_v1.md`、`研究/研究摘要_PaGamO與二水_20261211.md`。`參考/`（錄影、學校內部資料）與 `書商題庫/` 不入庫。
+
 - `tools/2026 Thanksgiving/`：五六年級感恩節英語活動。參考報告（Markdown＋Google 文件）、
   開場影片（南瓜派小子 Pippy，hybrid-ai-film 的 Colab 流程，進度見 HANDOFF）、
   `thankful-35/` 35 句感謝句程式動畫（網頁播放器＋MP4）、
