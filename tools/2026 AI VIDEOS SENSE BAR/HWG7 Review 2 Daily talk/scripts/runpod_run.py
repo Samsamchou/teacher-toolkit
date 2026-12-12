@@ -251,10 +251,10 @@ def main():
             z.write(ROOT / "scripts" / "scene.py", "src/scene.py")
         tu = time.time(); upload_par(pod, bundle, "/root/hw_bundle.zip")
         print(f"上傳完成（{bundle.stat().st_size / 1e6:.1f} MB，{time.time() - tu:.0f} 秒）", flush=True)
-        for _ in range(90):
+        for _ in range(36):      # 12/12: 慢主機下載 Blender 15 分鐘還沒好（正常約 2.5 分鐘）→ 6 分鐘就放棄，呼叫端重跑會換一台
             if ex(pod, f"ls {R}/blender/blender 2>/dev/null; test -f {R}/setup.done && echo /done; true").count("/") >= 2: break
             time.sleep(10)
-        else: raise SystemExit("Blender 安裝逾時：" + ex(pod, f"tail -5 {R}/setup.log {R}/apt.log"))
+        else: raise SystemExit("Blender 安裝逾時：" + ex(pod, f"tail -q -n 5 {R}/setup.log {R}/apt.log; true"))
         ex(pod, f"cd {R} && rm -rf props src out && mkdir out && python3 -c \"import zipfile; zipfile.ZipFile('/root/hw_bundle.zip').extractall('{R}')\"")
         print(f"Blender 就緒（{time.time() - t0:.0f} 秒）", flush=True)
         envs = " ".join(f"{k}={v}" for k, v in os.environ.items() if k in ("SHIP_ROT", "STATION_ROT", "CU", "JPG"))
@@ -264,7 +264,7 @@ def main():
         seen = 0      # 12/11: 一個 blender 渲全部鏡頭（小鎮只蓋一次），每 15 秒把新的檢查行印出來
         while True:
             done = ex(pod, f"ls {R}/run.done 2>/dev/null; true").strip()
-            lines = ex(pod, f"grep -E '^(FRAME|SHOTDONE|SEAT|TABLET|BENCH|CLEAR|POINT|BOOK|REACH|PENCIL|ZSIT|HEADPT|ROOM|DESK|CHAIR|SHOWER|CAP|LABEL)|Error|Traceback|line [0-9]' {R}/run.log; true").splitlines()
+            lines = ex(pod, f"grep -E '^(FRAME|SHOTDONE|SEAT|TABLET|BENCH|CLEAR|POINT|BOOK|REACH|PENCIL|ZSIT|HEADPT|ROOM|DESK|CHAIR|SHOWER|CAP|LABEL|RICE|DOME|DIR)|Error|Traceback|line [0-9]' {R}/run.log; true").splitlines()
             for ln in lines[seen:]: print(("== " if ln.startswith("SHOTDONE") else "") + ln + (f"  ({time.time() - ts:.0f}s)" if ln.startswith("SHOTDONE") else ""), flush=True)
             seen = len(lines)
             if done: break

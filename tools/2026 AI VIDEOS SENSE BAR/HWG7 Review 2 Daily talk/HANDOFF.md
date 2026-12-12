@@ -178,3 +178,43 @@
 - 時鐘：S06 6:30、S08 7:30、S14 7:00、S16 8:30 在說到時間詞時跳出；I2 7:00、I3 8:30 小時鐘。想像畫面加白色暈邊與白色淡入淡出。
 - Review 快播：Let's Review! 卡＋11 句原片段（左上 Review 標籤）。片尾 `ending/config.json`（4 張名單卡＋A New Friend in Ershui）。
 - 輸出 final/HWG7R2_{1080p,720p}_{sub,nosub}.mp4，2:32，−16.1 LUFS，配樂比語音低 18.3 dB。抽格表 compare/HWG7R2_v1_sheet.jpg；12/11 已傳 720p 字幕版給老師，等回饋。
+
+## 2026-12-12：Muse 補拍 S01、S02、S21（Flow 沒用，仍 432／450）
+- scene.py 新增 scene_s01／s02／s21（稻田、太空船飛行位置、夕陽、Zibo 坐艙罩內；`run_clear` 自動把跑步手臂張開）。RunPod 今天 3 次，首幀 renders/blender/s01a、s02a、s21a.jpg；機器都已刪除。
+  檢查：手臂／前臂穿軀幹 0；手臂對頭仍報 S02 18 點、S21 30 點左右（數字不隨手臂張開而減少，畫面上手臂和頭分開，推測是肩頸交界的皮膚）。
+- Muse 提示詞 muse/<鏡>/prompt.txt。S01：旁白在 5.85–9.2 秒、一次過；S02：一次過，6.5 秒後多出驚呼聲（剪掉）。
+- S21 第一次：Zibo 在畫面上只有 30 px 寬 → Muse 把他換成細脖子大黑眼的灰外星人。第二次：太空船拉近、提示詞寫明蛋形圓臉＋Not a grey alien → Zibo 正確，但 Nina 多出髮箍、車站外觀變了。
+  → 成品＝第二次 0–1.7 秒（裁掉小孩、放慢 80 %，Zibo 說 See you!）接第一次 3.1 秒起（Zibo 已看不見，小孩揮手、飛船飛遠）。
+- `scripts/build_muse.py` 一鍵剪出 muse/<鏡>/<鏡>_selected.mp4；`scripts/whisper_words.py` 量任何片段的字時間＋音量。
+- 踩坑：Muse 對太小的角色會自己換長相 → 首幀裡角色臉至少約 100 px 寬，送出後一定放大檢查臉。
+
+## 2026-12-12：全片 v2（2:43）已傳老師，等回饋
+- 輸出 final/HWG7R2_{1080p,720p}_{sub,nosub}.mp4，−16.0 LUFS、峰值 −1.5、配樂低 17.8 dB；v1 留在 final/v1/。
+- 5 位檢查員分段看＋1 位覆核，找到並用剪接修好：S06 開頭 Zibo 三隻手（改 1.4–4.25 s）、S07 結尾多一隻手（剪到 4.17 s）、S06 時鐘蓋住 Nina 的臉（`clock_at`）、
+  9 句第一個字太早變色（`ONSET` 手量起點）、S20 開頭像倒帶（從 1.75 s 起）、S16 放大 1.15 倍遮跳接（`zoom`）、S17 歡呼聲降 4 dB 並延續到 S18（`db`、`tail`）、
+  S21 艙罩消失前切開、Review 最後一句避開閃光（`rev_end`）、片尾 AI 說明改兩行。
+- 剪接修不掉、留著的：S18／S20 的 Zibo 沒有腮紅和銀靴、S20 金髮女孩換成背心裙子和 Jay 換鞋、S03 太空船艙罩和 S02 不同、I3 浴簾上方露出一點外套領子、
+  S17 人群有 What's that?／Hey! Over here!／Hi! 沒上字幕。
+- 踩坑：剪切點剛好落在某一格時，ffmpeg -ss 四捨五入會少一格 → 一律提早 10 ms。背景指令後面接 echo 會把失敗藏起來，要保留原本的結束碼。
+- 全部未 commit（等老師說收工）。
+
+## 2026-12-12：S10 加想像畫面 I4（Jay 上網看海豚）→ 全片 v3
+- 規格卡 rdq/RDQ-spec-hwg7r2-i4-surf-internet-20261212.md（confirmed）；靜止畫面老師已通過。
+- `scene.py` 新增 `laptop`／`mouse_hand`／`jay_room`／`scene_i4`（i4a、i4b、i4c 三個角度，用 i4b）。穿透檢查：椅子、桌子、筆電 0，手在滑鼠外面；SCREEN 行印出螢幕四角像素。
+- `scripts/i4_base.py` 修 Jay 臉頰灰白塊（Tripo 貼圖本來就有，側臉近景才明顯）→ renders/blender/i4b_fix.jpg；螢幕留白給 Muse。
+- `scripts/i4_screen.py` 畫網頁（搜尋列 dolphins＋Codex 生的 4 張海豚圖 i4/img/）；`scripts/build_i4.py` 取 Muse take 1 的 2.10–5.68 秒，疊「往下捲→點影片→放大播放」＋滾輪、點按聲。
+- 踩坑：Muse 這次鏡頭真的不動（提示詞寫 Locked-off static camera on a tripod＋The laptop does not move at all），所以螢幕可以用固定四角直接貼，不用追蹤。
+- 踩坑：RunPod 遇到慢主機，Blender 15 分鐘還沒裝好 → `runpod_run.py` 改成 6 分鐘就放棄，重跑會換一台。今天 I4 的 RunPod 共約 US$0.2；Flow 0 點（仍 432／450）。
+- 全片 v3 輸出 final/（2:46.75，−16.0 LUFS、峰值 −1.4、配樂低 17.7 dB）；I4 在 50.8–54.4 秒。v2 留在 final/v2/。跟 v2 逐格比對：除了 I4 的 86 格，其他畫面都沒變。12/12 已傳 720p 字幕版給老師，等回饋；未 commit。
+
+## 2026-12-12：S09 走路方向重拍 → 全片 v4
+- 老師指出 v3 的 44–46 秒三個人「倒退走」。原因：`scene_s09` 的角度寫成 −90（面向畫面左邊），人物卻往右移。規格卡 rdq/RDQ-spec-hwg7r2-s09-walk-direction-20261212.md（confirmed）；靜止畫面老師已通過。
+- `scene.py` 重寫 `scene_s09`（Jay－Zibo－Nina 往右走，停在公園入口，Zibo 轉身問 Jay；開始與結束用同一台固定鏡頭），新增 `dir_check`：身體和腳尖跟移動方向夾角太大就停止、不渲染（log `DIR`）。舊圖在 renders/blender/old_s09/。
+- Muse 拍 6 次（免費），用 take 4（muse/s09/prompt_v3.txt，只給開始幀）。take 1 畫風被改成寫實草地＋紫髮、take 2 鏡頭自己拉近、take 3 只走一步、take 5 Jay 走過頭換位置、take 6 停太久。
+- `scripts/build_s09.py`（需要 opencv）取 0.70–7.65 秒：走路 1 倍、停下轉身 1.4 倍、問句 1 倍；Nina 停下後髮尾偏綠 → 跟空背景比對後只把頭髮調回灰黑；腳步聲加大。成品 muse/s09/s09_selected.mp4（6.46 秒）。台詞是 Muse 原聲，音高跟 Zibo 其他鏡頭在同一範圍。
+- S08 剪到 4.0 秒（Jay 往左跑的部分只留一小段）；`ONSET` S09 改 3.72。
+- 全片 v4 在 final/（2:48.4），v3 留在 final/v3/。Flow 0 點（仍 432／450），RunPod 約 US$0.03–0.05。未 commit。
+
+## ✅ 2026-12-12 老師定案：全片 v4
+- 定案檔 `final/HWG7R2_{1080p,720p}_{sub,nosub}.mp4`（2:48.4）。完整流程文件：`../B5_DailyTalk_3D短片_製作流程.md`（總覽 B5 已連結）。
+- 下一部：HWG5 Review 2 Daily Talk，共用 Jay、Nina、Zibo 和場景；Excuse me／Calm down／Say cheese 是否重複到時再定。v4 的程式與文件 12/12 收工時已 commit。

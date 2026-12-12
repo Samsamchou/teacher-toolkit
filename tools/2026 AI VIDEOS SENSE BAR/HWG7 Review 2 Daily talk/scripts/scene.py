@@ -725,16 +725,43 @@ def scene_s08(ph):
     finish(f"s08{ph}", [jay, zibo, nina], (X0, Y0 - 3.9, 1.15), (X0, Y0, 0.8), 32, ((X0 + 0.2, Y0 - 1.6, 1.0), (X0 + 0.55, Y0, 0.9)))
 
 
+def dir_check(rigs, move):
+    """12/12 (teacher: the trio walked backwards in S09): a walking character must FACE the way it moves.
+    Compares the body forward axis AND the nose/toe direction with the move; stops before rendering if wrong."""
+    m = Vector((move[0], move[1], 0)).normalized()
+    for r in rigs:
+        f = axes(r)[0]; toe = r.j("LeftToeBase") + r.j("RightToeBase") - r.j("LeftFoot") - r.j("RightFoot"); toe.z = 0
+        d1, d2 = f.dot(m), toe.normalized().dot(m)
+        log("DIR %s body.move %.2f toes.move %.2f %s" % (r.name, d1, d2, "ok" if min(d1, d2) > 0.8 else "WRONG WAY"))
+        if min(d1, d2) <= 0.8: raise SystemExit(f"Error DIR {r.name} faces away from the walking direction")
+
+
+S09_X = {"a": 5.50, "b": 6.60}                           # Zibo's x: walking at the start, stopped at the park edge (x = 8) at the end
+S09_CAM = ((7.3, -4.0, 1.2), (6.35, 0.4, 0.76), 37)       # a little ahead of them: all three faces show, park on the right
+
+
 def scene_s09(ph):
-    # "What do you do in your free time?" the trio walks right toward the park; Zibo ahead, hopping, turned back to Jay
-    x = 2.5 if ph == "a" else 7.0
-    jp, np_, zp = (x - 0.9, 0.2), (x - 0.1, 0.85), (x + 0.7, 0.45)
-    jay = Rig("jay_rigged.glb", H_KID, (*jp, 0), -90 + 10, "jay"); nina = Rig("nina_rigged.glb", H_KID * 0.98, (*np_, 0), -90, "nina")
-    walk_pose(jay, "Left" if ph == "a" else "Right"); walk_pose(nina, "Right" if ph == "a" else "Left")
-    zibo = Rig("zibo_rigged.glb", H_ZIBO, (*zp, 0), face(zp, jp) * 0.75 + (-90) * 0.25, "zibo")
-    zibo_relaxed(zibo, 0.35 if ph == "b" else 0.15); zibo.ground()
-    if ph == "b": zibo.root.location.z += 0.16; zibo.air = True; bpy.context.view_layer.update()     # mid-hop
-    finish(f"s09{ph}", [jay, zibo, nina], (x, -3.6, 1.2), (x, 0.6, 0.8), 32, ((x + 0.4, -1.3, 0.8), (x + 0.2, 0.4, 0.6)))
+    """"What do you do in your free time?" 12/12 remake (RDQ s09-walk-direction): all three face screen RIGHT and walk right,
+    Jay - Zibo - Nina; b = stopped at the park entrance, Zibo turned back to Jay. One fixed camera for a and b."""
+    cam_, look, lens = S09_CAM
+    x = S09_X[ph]; jp, zp, np_ = (x - 0.86, 0.30), (x, 0.0), (x + 0.84, 0.42); cv = cam_[:2]
+    bench(0.304)
+    if ph == "a":
+        go = lambda p: (p[0] + 5.0, p[1] - 0.8)           # straight to the right, a touch toward the camera so the faces show
+        jay = Rig("jay_rigged.glb", H_KID, (*jp, 0), face(jp, go(jp)), "jay"); nina = Rig("nina_rigged.glb", H_KID * 0.98, (*np_, 0), face(np_, go(np_)), "nina")
+        zibo = Rig("zibo_rigged.glb", H_ZIBO, (*zp, 0), face(zp, go(zp)), "zibo")
+        walk_pose(jay, "Left"); walk_pose(nina, "Right")
+        zibo_relaxed(zibo, 0.12)
+        if "LeftUpLeg" in zibo.PB:
+            zibo.aim("LeftUpLeg", (0.05, -0.40, -0.92)); zibo.aim("RightUpLeg", (-0.05, 0.34, -0.94))
+        zibo.ground(); dir_check([jay, zibo, nina], (S09_X["b"] - S09_X["a"], 0))
+    else:
+        jay = Rig("jay_rigged.glb", H_KID, (*jp, 0), mixang(face(jp, zp), face(jp, cv), 0.30), "jay")
+        nina = Rig("nina_rigged.glb", H_KID * 0.98, (*np_, 0), mixang(face(np_, zp), face(np_, cv), 0.45), "nina")
+        zibo = Rig("zibo_rigged.glb", H_ZIBO, (*zp, 0), mixang(face(zp, jp), face(zp, cv), 0.60), "zibo")
+        relaxed(jay, 0.08); relaxed(nina, 0.06); zibo_relaxed(zibo, 0.12); safe_lean(zibo, "Head", fwd=-6)
+        safe_lean(jay, "Neck", fwd=6); safe_lean(jay, "Head", fwd=8); safe_lean(nina, "Neck", fwd=5); safe_lean(nina, "Head", fwd=7)
+    finish(f"s09{ph}", [jay, zibo, nina], cam_, look, lens, ((x + 0.5, -2.6, 1.0), (x, 0.2, 0.66)))
 
 
 # ======================= batch 2: S11-S16 at the park bench (12/11) =======================
@@ -1432,6 +1459,270 @@ def scene_i3(ph):
     finish(f"i3{ph}", [jay], cam, look, 35, (tuple(hc + Vector((0.08, -0.70, 0.02))), tuple(hc)))
 
 
+# ======================= S01 / S02 / S21: spaceship shots for Muse (12/12, start frames only) =======================
+SHIP0 = ship.matrix_world.copy(); SKY0 = [(e.position, tuple(e.color)) for e in ramp.color_ramp.elements]
+SUN0 = (sun.data.energy, tuple(sun.data.color), sun.rotation_euler.copy())
+
+
+def ship_to(loc, rx=0.0, ry=0.0, rz=0.0):
+    """move the whole ship: bottom-centre to loc, tilted about its own centre (deg)"""
+    c = Vector((SHIP_POS.x, SHIP_POS.y, 0.9))
+    R = Euler((math.radians(rx), math.radians(ry), math.radians(rz))).to_matrix().to_4x4()
+    ship.matrix_world = Matrix.Translation(Vector(loc) + Vector((0, 0, 0.9))) @ R @ Matrix.Translation(-c) @ SHIP0
+    bpy.context.view_layer.update()
+
+
+def reset_ship_sky():
+    ship.matrix_world = SHIP0; seat.hide_render = False; gb.inputs["IOR"].default_value = 1.45
+    for e, (pos, col) in zip(ramp.color_ramp.elements, SKY0): e.position = pos; e.color = col
+    sun.data.energy, sun.data.color, sun.rotation_euler = SUN0[0], SUN0[1], SUN0[2]
+    bpy.context.view_layer.update()
+
+
+def sunset():
+    el = ramp.color_ramp.elements
+    el[0].color = (1.0, 0.46, 0.16, 1); el[1].position = 0.42; el[1].color = (0.30, 0.26, 0.58, 1)
+    sun.data.energy = 3.0; sun.data.color = (1.0, 0.62, 0.34); sun.rotation_euler = Euler((math.radians(72), 0, math.radians(-128)))
+
+
+def rice_fields():
+    """paddies south of the road: earth banks, shallow water, rows of rice tufts (one mesh per field colour)"""
+    import random
+    rnd = random.Random(7); bank = mat("bank", (0.46, 0.40, 0.24), 0.95); water = mat("paddywater", (0.22, 0.34, 0.30), 0.15)
+    box((0, -58, 0.02), (150, 82, 0.04), bank, "banks")
+    greens = [(0.30, 0.56, 0.12), (0.42, 0.62, 0.14), (0.62, 0.62, 0.16), (0.36, 0.60, 0.18)]
+    W_, D_ = 19.0, 13.0; n = 0
+    for ix in range(-3, 4):
+        for iy in range(6):
+            cx, cy = ix * (W_ + 1.4), -24.5 - iy * (D_ + 1.2)
+            box((cx, cy, 0.05), (W_, D_, 0.04), water, "paddy"); V, F = [], []
+            for a in range(int(W_ / 0.42)):
+                for b in range(int(D_ / 0.34)):
+                    x = cx - W_ / 2 + 0.3 + a * 0.42 + rnd.uniform(-.04, .04); y = cy - D_ / 2 + 0.25 + b * 0.34 + rnd.uniform(-.04, .04)
+                    for k in range(5):
+                        t = k * 1.256 + rnd.random(); dx, dy = math.cos(t), math.sin(t); h = rnd.uniform(.42, .62); i = len(V)
+                        V += [(x - dy * .035, y + dx * .035, .06), (x + dy * .035, y - dx * .035, .06), (x + dx * .20, y + dy * .20, h)]; F.append((i, i + 1, i + 2))
+            me = bpy.data.meshes.new("rice"); me.from_pydata(V, [], F); o = bpy.data.objects.new("rice", me); sc.collection.objects.link(o)
+            me.materials.append(mat(f"rice{n}", greens[(ix * 3 + iy * 5) % 4], 0.8)); n += 1
+    log("RICE fields", n)
+
+
+def own_hits(r):
+    """arm vertices inside the character's own head, hand / forearm vertices inside its own torso (same test as clearance)"""
+    V, G, P = skin(r); out = []
+    for keep, who in ((HEADG, lambda g: g.startswith(("Left", "Right")) and ("Arm" in g or "Hand" in g) and "Shoulder" not in g),
+                      (TORSOG, lambda g: g.startswith(("Left", "Right")) and ("ForeArm" in g or "Hand" in g))):
+        polys = [p for p in P if sum(G[i] in keep for i in p) * 2 > len(p)]
+        out.append(n_inside([V[i] for i, g in enumerate(G) if who(g)], BVHTree.FromPolygons(V, polys)))
+    return out
+
+
+def run_clear(r, lead, wave=None, up=20):
+    """run pose looking up; open the arms a little more until nothing touches the head or the body"""
+    run_pose(r, lead, wave); sx = {"Left": 1, "Right": -1}; back = "Right" if lead == "Left" else "Left"
+    best = None
+    for k in range(9):
+        e = 0.07 * k; h = up * (1 - 0.07 * k)
+        for b in ("Neck", "Head"): r.PB[b].rotation_quaternion = (1, 0, 0, 0)
+        safe_lean(r, "Neck", fwd=-h * 0.4); safe_lean(r, "Head", fwd=-h * 0.6)
+        for sd, fwd in ((back, True), (lead, False)):
+            x = sx[sd]
+            if sd == wave:
+                r.aim(f"{sd}Arm", ((0.50 + e) * x, -0.22, 0.80)); r.aim(f"{sd}ForeArm", ((0.22 + e) * x, -0.22, 0.95)); r.aim(f"{sd}Hand", (0.10 * x, -0.2, 0.97), (0, -1, 0))
+            elif fwd:
+                r.aim(f"{sd}Arm", ((0.24 + e) * x, -0.42, -0.86)); r.aim(f"{sd}ForeArm", ((0.05 + e) * x, -0.88, 0.42))
+            else:
+                r.aim(f"{sd}Arm", ((0.24 + e) * x, 0.42, -0.86)); r.aim(f"{sd}ForeArm", ((0.20 + e) * x, -0.05, -0.97))
+        hh = own_hits(r); log(f"REACH {r.name} run arms step {k} head {hh[0]} torso {hh[1]}")
+        if best is None or sum(hh) < best: best = sum(hh)
+        if sum(hh) == 0: break
+    r.ground()
+
+
+def scene_s01(ph):
+    # aerial: the little ship skims over the rice fields toward Ershui station
+    rice_fields()
+    ship_to((-1.5, -53.0, 9.6), rx=-10, ry=8, rz=18)
+    no_metal(); shoot(f"s01{ph}", (5.5, -66.0, 12.2), (-1.0, -20.0, 5.6), 27, 0)
+
+
+def scene_s02(ph):
+    # low angle: the ship comes down over the plaza, Jay and Nina run in from the front and look up (S03 starts from the same spot)
+    jp, np_ = (-7.3, -1.3), (-3.7, -1.1); tgt = (SHIP_POS.x, SHIP_POS.y)
+    ship_to((SHIP_POS.x, SHIP_POS.y + 0.5, 3.3), rx=4, ry=-5)
+    jay = Rig("jay_rigged.glb", H_KID, (*jp, 0), face(jp, tgt), "jay"); nina = Rig("nina_rigged.glb", H_KID * 0.98, (*np_, 0), face(np_, tgt), "nina")
+    run_clear(jay, "Left"); run_clear(nina, "Right")
+    finish(f"s02{ph}", [jay, nina], (-4.9, -6.2, 0.95), (-5.4, 2.6, 2.35), 27, ((-5.5, 2.6, 1.3), (-5.5, -1.2, 0.85)))
+
+
+def scene_s21(ph):
+    # sunset: the ship lifts off, Zibo waves inside the glass dome, Jay and Nina run after it waving (seen from behind, low angle)
+    sunset(); seat.hide_render = True; gb.inputs["IOR"].default_value = 1.03
+    c = dome.matrix_world @ Vector((0, 0, 0)); Rx = (dome.matrix_world @ Vector((0.276, 0, 0)) - c).length; Rz = (dome.matrix_world @ Vector((0, 0, 0.276)) - c).length
+    zibo = Rig("zibo_rigged.glb", 0.80, (c.x, c.y, c.z - 0.29), 0, "zibo"); zibo_relaxed(zibo); zwave(zibo, "Right"); zibo.air = True
+    zibo.aim("LeftArm", (0.92, -0.20, 0.10)); zibo.aim("LeftForeArm", (0.85, -0.40, 0.25))
+    for k in range(20):      # everything above the cockpit floor must stay inside the glass
+        V, G, _ = skin(zibo)
+        r_ = [(math.hypot(v.x - c.x, v.y - c.y) / Rx) ** 2 + ((v.z - c.z) / Rz) ** 2 for v in V if v.z > c.z]; m = math.sqrt(max(r_))
+        if m < 0.95: break
+        zibo.root.location.z -= 0.015
+    log("DOME step", k, "max ratio %.2f" % m, "Rx %.2f Rz %.2f" % (Rx, Rz))
+    M = zibo.root.matrix_world.copy(); zibo.root.parent = ship; zibo.root.matrix_parent_inverse = ship.matrix_world.inverted(); zibo.root.matrix_world = M
+    # 12/12 v3: closer and just off the ground - at 3 m up Zibo was 30 px wide and Muse swapped him for a generic grey alien
+    S = (0.0, 5.0, 1.5); ship_to(S, rx=14, ry=-4)
+    jp, np_ = (-1.35, 1.75), (1.35, 1.85)
+    jay = Rig("jay_rigged.glb", H_KID, (*jp, 0), face(jp, S), "jay"); nina = Rig("nina_rigged.glb", H_KID * 0.98, (*np_, 0), face(np_, S), "nina")
+    run_clear(jay, "Right", wave="Left"); run_clear(nina, "Left", wave="Right")
+    finish(f"s21{ph}", [jay, nina], (0.0, -0.55, 1.55), (0.0, 5.0, 2.65), 27, ((-0.2, 1.6, 2.9), (0.0, 5.0, 2.95)))
+
+
+# ======================= 12/12: imagination insert I4 (Jay surfs the Internet at his desk) =======================
+# RDQ rdq/RDQ-spec-hwg7r2-i4-surf-internet-20261212.md: camera fixed behind his right shoulder, whole laptop screen visible.
+# The web page is put on the screen later by code (scripts/i4_screen.py) -> the SCREEN log line gives the corner pixels.
+I4_CAMS = {"a": (48, 1.42, 0.30, 36), "b": (55, 1.42, 0.28, 36), "c": (50, 1.60, 0.36, 38)}      # degrees off straight-behind, distance, height above screen centre, lens
+
+
+def laptop(RX, cy, top, yaw=12):
+    """open laptop on the desk, screen toward +Y (the user), turned `yaw` deg toward the camera; returns parts and the screen centre / axes / size"""
+    grey = mat("lapgrey", (0.62, 0.65, 0.70), 0.35); dark = mat("lapdark", (0.07, 0.08, 0.10), 0.45); keym = mat("lapkey", (0.16, 0.17, 0.20), 0.5)
+    W, D, TILT = 0.445, 0.28, math.radians(16); parts = []
+    parts.append(box((RX, cy, top + 0.009), (W, D, 0.018), grey, "lapbase"))
+    parts.append(box((RX, cy - 0.035, top + 0.0183), (W - 0.04, 0.15, 0.001), dark, "lapwell"))
+    for r_ in range(4):
+        for c_ in range(12):
+            parts.append(box((RX - 0.185 + c_ * 0.0336, cy - 0.09 + r_ * 0.0365, top + 0.0205), (0.028, 0.030, 0.004), keym, "key"))
+    parts.append(box((RX, cy + 0.090, top + 0.0185), (0.12, 0.07, 0.001), mat("lappad", (0.52, 0.55, 0.60), 0.3), "pad"))
+    n = Vector((0, math.cos(TILT), math.sin(TILT))); upv = Vector((0, -math.sin(TILT), math.cos(TILT))); xv = Vector((-1, 0, 0))
+    hinge = Vector((RX, cy - D / 2 + 0.006, top + 0.020)); LH = 0.295
+    lid = box((0, 0, 0), (W, LH, 0.010), grey, "laplid"); bz = box((0, 0, 0), (W - 0.004, LH - 0.004, 0.001), dark, "lapbezel")
+    SW, SH = 0.420, 0.2625
+    scm = mat("i4screen", (0.93, 0.96, 1.0), 0.6, emit=0.9); ss = box((0, 0, 0), (SW, SH, 0.0006), scm, "lapscreen")
+    for o in (lid, bz, ss):
+        bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.context.view_layer.objects.active = o
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    set_frame(lid, hinge + upv * (LH / 2) - n * 0.005, xv, n); set_frame(bz, hinge + upv * (LH / 2) + n * 0.0005, xv, n)
+    C = hinge + upv * (0.018 + SH / 2) + n * 0.0014; set_frame(ss, C, xv, n)
+    piv = Matrix.Translation((RX, cy, 0)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Translation((-RX, -cy, 0)); bpy.context.view_layer.update()
+    for o in parts + [lid, bz, ss]: o.matrix_world = piv @ o.matrix_world
+    C = piv @ C; R3 = piv.to_3x3(); xv, upv, n = R3 @ xv, R3 @ upv, R3 @ n; bpy.context.view_layer.update()
+    chk = []                                             # unit cube + scale, the form inside_count() expects
+    for o in (lid,): q = empty("lidbox"); q.matrix_world = o.matrix_world @ Matrix.Diagonal((W, LH, 0.010, 1)); chk.append(q)
+    return parts + chk, ss, C, xv, upv, n, SW, SH
+
+
+def mouse_hand(r, sd, M, top):
+    """computer mouse on the desk at M; palm rests on its back, fingers drape over the buttons (no skin inside the shell)"""
+    fw, lf, up = axes(r); s = 1 if sd == "Left" else -1
+    A_, B_, H_ = 0.031, 0.055, 0.027
+    d = (fw * 0.95 - lf * (0.18 * s)).normalized(); side = up.cross(d).normalized()
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20, radius=1.0, location=(0, 0, 0)); m = bpy.context.object; m.name = "mouse"
+    bm_ = bmesh.new(); bm_.from_mesh(m.data); bmesh.ops.delete(bm_, geom=[v for v in bm_.verts if v.co.z < -0.001], context="VERTS"); bm_.to_mesh(m.data); bm_.free()
+    m.scale = (A_, B_, H_); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    m.data.materials.append(mat("mouse", (0.95, 0.96, 0.98), 0.3)); bpy.ops.object.shade_smooth()
+    r.curl(sd, 17, thumb=8); lift = -0.010; f0 = None; hd = r.cdir(d - up * 0.22)
+    P = Vector((M[0], M[1], top))
+    for k in range(40):
+        want = P + up * (H_ + 0.010 + lift)                  # where the palm centre must be
+        r.reach(sd, want - d * 0.06, (0.75 * s, 0.45, -0.45)); r.aim(f"{sd}Hand", hd, r.cdir(-up))
+        c, nrm, y = r.palm(sd); r.reach(sd, r.j(f"{sd}Hand") + (want - c), (0.75 * s, 0.45, -0.45)); r.aim(f"{sd}Hand", hd, r.cdir(-up))
+        c, nrm, y = r.palm(sd); V, G, _ = skin(r); H = [v for v, g in zip(V, G) if g.startswith(f"{sd}Hand") or g == f"{sd}ForeArm"]
+        O = Vector((c.x, c.y, top)) + d * 0.030 + side * (-0.008 * s)
+        f0 = min((((v - O).dot(side) / A_) ** 2 + ((v - O).dot(d) / B_) ** 2 + ((v.z - top) / H_) ** 2) ** 0.5 for v in H if v.z > top - 0.05)
+        low = min(v.z for v in H) - top
+        if f0 >= 1.0 and low >= 0.001: break
+        lift += 0.002
+    Mx = Matrix((side, d, up)).transposed().to_4x4(); Mx.translation = O + up * 0.0005; m.matrix_world = Mx
+    log("BOOK mouse %s lift %.3f shell ratio %.2f (>=1 = outside) lowest skin above desk %.3f fingertips %s" % (r.name, lift, f0, low, " ".join("%.3f" % (r.j(f"{sd}Hand{f}3", True).z - top) for f in ("Index", "Middle", "Ring", "Pinky"))))
+    return m
+
+
+def jay_room():
+    """Jay sits at his desk facing -Y; the desk stands against the -Y wall, the camera is behind him. Furniture fitted to his measured body (as nina_room)"""
+    RX = ROOM_X(); daylight(True)
+    jay = Rig("jay_rigged.glb", H_KID, (RX, 0.0, 0), 0, "jay"); sit_legs(jay, 0.0)
+    front_y = max(jay.j("LeftLeg").y, jay.j("RightLeg").y) + 0.10
+    V, G, _ = skin(jay); hz = jay.j("Hips").z; hx = jay.j("Hips").x
+    body = [(v, g) for v, g in zip(V, G) if not (g.startswith(("Left", "Right")) and ("Arm" in g or "Hand" in g))]
+    reach_back = max(v.y for v, g in body if hz - 0.02 < v.z < hz + 0.55 and abs(v.x - hx) < 0.35)
+    back_y = max(jay.j("Hips").y + 0.13, reach_back - 0.0325 + 0.008); seat_z = seat_bottom(jay, front_y, back_y)
+    wood = mat("chairwood", (0.80, 0.62, 0.42), 0.6); parts = [box((RX, (front_y + back_y) / 2, seat_z - 0.02), (0.44, back_y - front_y, 0.04), wood, "chairseat")]
+    for x in (-0.19, 0.19):
+        for y in (front_y + 0.03, back_y - 0.03): parts.append(box((RX + x, y, (seat_z - 0.04) / 2), (0.035, 0.035, seat_z - 0.04), wood, "chairleg"))
+        parts.append(box((RX + x, back_y + 0.045, seat_z + 0.20), (0.035, 0.022, 0.44), wood, "chairpost"))
+    parts.append(box((RX, back_y + 0.045, seat_z + 0.32), (0.42, 0.030, 0.12), wood, "chairback"))
+    log("CHAIR through:", *inside_count(jay, parts, 0.004))
+    thigh_top = max(v.z for v, g in body if g in ("LeftUpLeg", "RightUpLeg")); top = max(thigh_top + 0.12, seat_z + 0.24)
+    legs = ("LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg", "LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase")
+    belly = min(v.y for v, g in body if seat_z < v.z < top + 0.15 and abs(v.x - hx) < 0.25 and g not in legs)
+    near = belly - 0.06; far = near - 0.60; DX0, DX1 = RX - 0.62, RX + 0.72
+    dm = mat("desk", (0.92, 0.86, 0.74), 0.45); legm = mat("deskleg", (0.55, 0.42, 0.30), 0.5)
+    desk = [box(((DX0 + DX1) / 2, (near + far) / 2, top - 0.015), (DX1 - DX0, near - far, 0.03), dm, "desktop")]
+    for x in (DX0 + 0.04, DX1 - 0.04):
+        for y in (near - 0.03, far + 0.03): desk.append(box((x, y, (top - 0.03) / 2), (0.04, 0.04, top - 0.03), legm, "deskleg"))
+    log("DESK top %.3f thigh %.3f near %.3f belly %.3f through:" % (top, thigh_top, near, belly), *inside_count(jay, desk, 0.004))
+    # room: -Y wall behind the desk, +X side wall behind Jay's head (seen from the camera), open toward +Y
+    wy = far - 0.04; sx = RX + 1.95; wall_m = mat("wall_j", (0.70, 0.84, 0.93), 0.8); wall2 = mat("wall_j2", (0.80, 0.90, 0.96), 0.8)
+    floor_m = tile_mat("woodfloor", (0.72, 0.52, 0.34), (0.66, 0.47, 0.30), 1.2, (0.55, 0.40, 0.26)); D_ = 4.0
+    box((RX, wy + D_ / 2, -0.004), (4.2, D_, 0.008), floor_m, "floor"); box((RX, wy + D_ / 2, 2.65), (4.4, D_, 0.1), wall2, "ceiling")
+    box((RX, wy - 0.05, 1.3), (4.4, 0.1, 2.6), wall_m, "wall_f")
+    for x in (sx + 0.05, RX - 2.05): box((x, wy + D_ / 2, 1.3), (0.1, D_, 2.6), wall2, "wall_s")
+    wx, wz, ww, wh = RX + 1.12, top + 0.22, 0.80, 0.85        # window beside the desk
+    box((wx, wy + 0.010, wz + wh / 2), (ww, 0.01, wh), mat("sky_j", (0.35, 0.66, 0.98), 0.5, emit=0.45), "sky"); frame = mat("frame", (0.97, 0.96, 0.93), 0.5)
+    for dz in (0, wh): box((wx, wy + 0.025, wz + dz), (ww + 0.08, 0.05, 0.05), frame, "wframe")
+    for dx in (-ww / 2, 0, ww / 2): box((wx + dx, wy + 0.025, wz + wh / 2), (0.05, 0.04, wh - 0.002), frame, "wframe")
+    for dx, dz in ((-0.25, 0.55), (0.2, 0.72)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.08, location=(wx + dx * ww, wy + 0.018, wz + dz * wh)); o = bpy.context.object
+        o.scale = (1.6, 0.06, 0.6); o.data.materials.append(mat("cloud", (1, 1, 1), 0.5, emit=0.8))
+    px_, pz_, q_ = RX + 0.06, top + 0.50, 0.78           # picture poster (planet and stars, no text) on the wall between window and laptop, fully in frame
+    box((px_, wy + 0.004, pz_), (0.52 * q_, 0.008, 0.40 * q_), mat("pframe", (0.97, 0.97, 0.95), 0.6), "poster"); box((px_, wy + 0.010, pz_), (0.47 * q_, 0.006, 0.35 * q_), mat("pnight", (0.10, 0.16, 0.42), 0.7), "poster")
+    for dx, dz, rr, cc in ((0.02, -0.01, 0.085, (0.98, 0.62, 0.22)), (-0.16, 0.09, 0.035, (0.45, 0.80, 0.95)), (0.18, 0.11, 0.012, (1, 0.95, 0.6)), (-0.08, -0.12, 0.012, (1, 0.95, 0.6)), (-0.19, -0.07, 0.014, (1, 0.95, 0.6)), (0.19, -0.11, 0.010, (1, 0.95, 0.6)), (-0.05, 0.13, 0.010, (1, 0.95, 0.6))):
+        cyl((px_ + dx * q_, wy + 0.014, pz_ + dz * q_), rr * q_, 0.004, mat("pdot", cc, 0.6), "pdot", rot=(math.radians(90), 0, 0), v=40)
+    box((px_ + 0.02 * q_, wy + 0.018, pz_ - 0.01 * q_), (0.26 * q_, 0.003, 0.018 * q_), mat("pring", (0.98, 0.88, 0.62), 0.6), "pring", rot=(0, math.radians(-18), 0))
+    shelf_m = mat("shelf", (0.70, 0.52, 0.36), 0.6); yc = -0.12          # bookshelf on the side wall
+    for z in (0.02, 0.42, 0.82, 1.22): box((sx - 0.15, yc, z), (0.28, 0.80, 0.03), shelf_m, "shelf")
+    for s_ in (-1, 1): box((sx - 0.15, yc + s_ * 0.40, 0.62), (0.29, 0.03, 1.23), shelf_m, "shelfside")
+    cols = [(0.85, 0.25, 0.25), (0.25, 0.55, 0.85), (0.95, 0.75, 0.20), (0.35, 0.70, 0.40), (0.70, 0.40, 0.80)]
+    for zi, z in enumerate((0.04, 0.44, 0.84)):
+        y = yc - 0.34
+        for k in range(6 + zi % 2):
+            bw = 0.05 + (k % 3) * 0.015; bh = 0.24 + (k * 7 % 5) * 0.022
+            box((sx - 0.16, y + bw / 2, z + 0.015 + bh / 2), (0.20, bw, bh), mat(f"jbk{zi}{k}", cols[(k + zi * 2) % 5], 0.6), "shelfbook"); y += bw + 0.01
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=0.11, location=(sx - 0.16, yc + 0.05, 1.235 + 0.11)); bpy.ops.object.shade_smooth()
+    bpy.context.object.data.materials.append(mat("jball", (0.95, 0.45, 0.15), 0.6))
+    lx, ly = RX + 0.56, far + 0.12; lm = mat("jlamp", (0.95, 0.75, 0.20), 0.4)
+    cyl((lx, ly, top + 0.01), 0.065, 0.02, lm, "lamp"); cyl((lx, ly, top + 0.19), 0.011, 0.36, lm, "lamp")
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.09, radius2=0.035, depth=0.11, location=(lx - 0.05, ly + 0.03, top + 0.38), rotation=(math.radians(20), math.radians(20), 0))
+    bpy.context.object.data.materials.append(lm)
+    area((RX, (far + back_y) / 2, 2.5), (RX, (far + back_y) / 2, 0), 2.5, 26, (1.0, 0.97, 0.92), "ceil")
+    area((RX - 1.2, 1.3, 1.7), (RX, -0.2, 0.9), 1.5, 7, (1.0, 0.96, 0.90), "fill")
+    log("ROOM jay seat %.3f desk %.3f wall %.2f" % (seat_z, top, wy))
+    return jay, parts + desk, seat_z, top, near, far
+
+
+def scene_i4(ph):
+    from bpy_extras.object_utils import world_to_camera_view
+    jay, parts, seat_z, top, near, far = jay_room(); RX = ROOM_X(); fw, lf, up = axes(jay)
+    lap, scr, C, xv, upv, n, SW, SH = laptop(RX + 0.02, near - 0.27, top)
+    mouse_hand(jay, "Right", (RX - 0.34, near - 0.17), top)
+    dummy = empty("handrect", (RX + 0.02, near - 0.11, top)); bpy.context.view_layer.update(); hand_on(jay, "Left", dummy, top, 0.80, 0.18)
+    safe_lean(jay, "Neck", fwd=5); safe_lean(jay, "Head", fwd=4)
+    log("BOOK i4 laptop through:", *inside_count(jay, lap, 0.002)); log("DESK i4 through:", *inside_count(jay, parts, 0.004))
+    th, dist, dz, lens = I4_CAMS[ph]; t = math.radians(th); hc = head_c(jay)
+    cam_loc = C + Vector((-math.sin(t), math.cos(t), 0)) * dist + up * dz; look = hc.lerp(C, 0.54) - up * 0.05
+    mh = jay.j("RightHand")
+    finish(f"i4{ph}", [jay], tuple(cam_loc), tuple(look), lens, (tuple(mh + Vector((-0.45, 0.10, 0.35))), tuple(mh + fw * 0.06)))
+    cam.location = cam_loc; cam.rotation_euler = (look - cam_loc).to_track_quat("-Z", "Y").to_euler(); cd.lens = lens; bpy.context.view_layer.update()
+    px = []
+    for sx_, sy_ in ((-1, 1), (1, 1), (1, -1), (-1, -1)):      # TL TR BR BL as Jay reads it
+        q = world_to_camera_view(sc, cam, C + xv * (sx_ * SW / 2) + upv * (sy_ * SH / 2)); px.append("%.2f,%.2f" % (q.x * 1920, (1 - q.y) * 1080))
+    dg = bpy.context.evaluated_depsgraph_get(); hid = 0
+    for i in range(21):
+        for k in range(13):
+            P = C + xv * ((i / 20 - 0.5) * SW) + upv * ((k / 12 - 0.5) * SH) + n * 0.002; d_ = cam_loc - P
+            hid += bool(sc.ray_cast(dg, P, d_.normalized(), distance=d_.length)[0])
+    log(f"ROOM SCREEN i4{ph} TL TR BR BL", *px, "hidden", hid, "/ 273")
+
+
 def scene_check():
     jay = Rig("jay_rigged.glb", H_KID, (-1.0, 0.0, 0), 0, "jay"); relaxed(jay); jay.ground()
     zibo = Rig("zibo_rigged.glb", H_ZIBO, (0.0, -0.2, 0), 0, "zibo"); zibo_relaxed(zibo); zibo.ground()
@@ -1448,8 +1739,8 @@ def run_shot(shot):
     if shot == "check": scene_check()
     elif shot.startswith("s10"): scene_s10(shot[-1])
     elif shot.startswith("s17"): scene_s17(shot[-1])
-    elif shot[:3] in ("s03", "s04", "s05", "s06", "s07", "s08", "s09", "s11", "s12", "s13", "s14", "s15", "s16"): globals()["scene_" + shot[:3]](shot[-1])
-    elif shot[:2] in ("i1", "i2", "i3"): globals()["scene_" + shot[:2]](shot[-1])
+    elif shot[:3] in ("s01", "s02", "s21", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s11", "s12", "s13", "s14", "s15", "s16"): globals()["scene_" + shot[:3]](shot[-1])
+    elif shot[:2] in ("i1", "i2", "i3", "i4"): globals()["scene_" + shot[:2]](shot[-1])
     else: raise SystemExit("unknown shot " + shot)
 
 
@@ -1457,6 +1748,6 @@ BASE = set(bpy.data.objects)
 for shot in SHOTS:
     run_shot(shot)
     for o in [o for o in bpy.data.objects if o not in BASE]: bpy.data.objects.remove(o, do_unlink=True)
-    daylight(True)      # I2 / I3 are night shots
+    reset_ship_sky(); daylight(True)      # I2 / I3 are night shots
     bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
     log("SHOTDONE", shot)

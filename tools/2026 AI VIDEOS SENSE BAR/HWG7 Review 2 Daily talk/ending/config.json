@@ -6,8 +6,8 @@
  "out": "ending.mp4",
  "cards": [
   {"image": "frames/c1.png", "tools": [["Google Flow（Omni 1.2 Flash）", "影片與英文配音"], ["Tripo AI", "角色 3D 模型"]]},
-  {"image": "frames/c2.png", "tools": [["Blender（RunPod 雲端渲染）", "場景與首尾幀"], ["Muse AI", "人群鏡頭"]]},
+  {"image": "frames/c2.png", "tools": [["Blender（RunPod 雲端渲染）", "場景與首尾幀"], ["Muse AI", "太空船與人群鏡頭"]]},
   {"image": "frames/c3.png", "tools": [["MiniMax-Music3", "配樂（沿用 SF3 主題曲）"], ["faster-whisper", "校對與字幕對時"]]},
-  {"image": "frames/c4.png", "tools": [["本片畫面、配音與配樂皆由 AI 生成", ""]]}
+  {"image": "frames/c4.png", "tools": [["本片畫面、配音與配樂", ""], ["皆由 AI 生成", ""]]}
  ]
 }

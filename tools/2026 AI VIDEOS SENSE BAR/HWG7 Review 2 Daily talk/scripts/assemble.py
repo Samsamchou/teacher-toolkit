@@ -3,8 +3,8 @@
   python scripts/assemble.py --words    -> only (re)measure word times (work/word_times.json)
 Pieces
 - Main film: Flow clips (voices + ambience baked in) and the Muse crowd shot S17, trimmed per SHOTS (in/out seconds).
-  S01 / S02 / S21 (Muse, not shot yet) are skipped while their files are missing.
-- Imagination inserts I1-I3: 3.5 s, dreamy white vignette, 0.4 s fade from / to white, clip SFX only.
+  S01 / S02 / S21 (Muse) come from scripts/build_muse.py; a shot whose file is missing is skipped.
+- Imagination inserts I1-I4: 3.5 s, dreamy white vignette, 0.4 s fade from / to white, clip SFX only.
 - Clocks (code-drawn, Comic Relief): S06 6:30, S08 7:30, S14 7:00, S16 8:30 pop in on the time word; I2 7:00, I3 8:30 in the corner.
 - Review: "Let's Review!" card, then the 11 target lines replayed back to back (speech span of each clip) with a "Review" tag.
 - Ending: ending/ending.mp4 (AI-tool credits + title, render_ending_fit.py).
@@ -33,15 +33,16 @@ F = lambda s: str(FILM / s)
 # id, source, in, out, lines [(speaker, text, (win_a, win_b) or None)], extra
 SHOTS = [
     dict(id="S01", src=F("muse/s01/s01_selected.mp4"), a=0, b=None, lines=[("narrator", "One afternoon, a spaceship comes to Ershui.", None)]),
-    dict(id="S02", src=F("muse/s02/s02_selected.mp4"), a=0, b=None, lines=[]),
+    dict(id="S02", src=F("muse/s02/s02_selected.mp4"), a=7 / 24, b=None, lines=[]),
     dict(id="S03", src=F("flow/s03_flow_raw.mp4"), a=0, b=None, lines=[("zibo", "Hi! I'm Zibo!", None)]),
     dict(id="S04", src=F("flow/s04_flow_raw.mp4"), a=0, b=5.4, lines=[("jay", "Hi! I'm Jay. This is Nina.", None)]),
     dict(id="S05", src=F("flow/s05_flow_raw.mp4"), a=0, b=None, lines=[("zibo", "You look tired. What time do you get up?", None)]),
-    dict(id="S06", src=F("flow/s06_flow_raw.mp4"), a=0, b=4.0, lines=[("jay", "I get up at six thirty.", (0, 4.0))], clock=("6:30", "six")),
-    dict(id="S07", src=F("flow/s07_flow_raw.mp4"), a=0, b=5.0, lines=[("zibo", "What time does he go to school?", None)]),
-    dict(id="S08", src=F("flow/s08_flow_raw.mp4"), a=0, b=4.6, lines=[("nina", "He goes to school at seven thirty.", None)], clock=("7:30", "seven")),
-    dict(id="S09", src=F("flow/s09_flow_raw.mp4"), a=0, b=5.0, lines=[("zibo", "What do you do in your free time?", None)]),
-    dict(id="S10", src=F("flow/s10_flow_raw.mp4"), a=0, b=5.2, lines=[("jay", "I surf the Internet in my free time.", None)]),
+    dict(id="S06", src=F("flow/s06_flow_raw.mp4"), a=1.4, b=4.25, lines=[("jay", "I get up at six thirty.", (0, 4.0))], clock=("6:30", "six"), clock_at=(1035, 178)),  # 0-1.4 s: Zibo has three arms; clock between Jay and Nina
+    dict(id="S07", src=F("flow/s07_flow_raw.mp4"), a=0, b=4.17, lines=[("zibo", "What time does he go to school?", None)]),  # 4.2 s on: extra arm
+    dict(id="S08", src=F("flow/s08_flow_raw.mp4"), a=0, b=4.0, lines=[("nina", "He goes to school at seven thirty.", None)], clock=("7:30", "seven"), sub_end=3.98),
+    dict(id="S09", src=F("muse/s09/s09_selected.mp4"), a=0, b=None, lines=[("zibo", "What do you do in your free time?", None)]),  # 12/12 remake: they walk the way they face (scripts/build_s09.py)
+    dict(id="S10", src=F("flow/s10_flow_raw.mp4"), a=0.95, b=5.2, lines=[("jay", "I surf the Internet in my free time.", None)]),
+    dict(id="I4", src=F("muse/i4/i4_selected.mp4"), a=0.0, b=3.58, lines=[], insert=True),      # 12/12 v3: Jay surfs the Internet (dolphins), scripts/build_i4.py
     dict(id="S11", src=F("flow/s11_flow_raw.mp4"), a=0, b=4.6, lines=[("zibo", "What does she do in her free time?", None)]),
     dict(id="S12", src=F("flow/s12_flow_raw.mp4"), a=0, b=4.8, lines=[("jay", "She studies English in her free time.", None)]),
     dict(id="I1", src=F("flow/i1_flow_raw.mp4"), a=1.0, b=4.5, lines=[], insert=True),
@@ -49,14 +50,17 @@ SHOTS = [
     dict(id="S14", src=F("flow/s14_flow_raw.mp4"), a=0, b=4.6, lines=[("nina", "I do my homework at seven o'clock.", None)], clock=("7:00", "seven")),
     dict(id="I2", src=F("flow/i2_flow_raw.mp4"), a=1.0, b=4.5, lines=[], insert=True, clock=("7:00", None)),
     dict(id="S15", src=F("flow/s15_flow_raw.mp4"), a=0, b=5.2, lines=[("zibo", "What time does he take a shower?", None)]),
-    dict(id="S16", src=F("flow/s16_flow_raw.mp4"), a=0, b=4.8, lines=[("nina", "He takes a shower at eight thirty.", None)], clock=("8:30", "eight")),
+    dict(id="S16", src=F("flow/s16_flow_raw.mp4"), a=0, b=4.8, lines=[("nina", "He takes a shower at eight thirty.", None)], clock=("8:30", "eight"), zoom=(1.15, 0.485, 0.565)),  # punch-in hides the jump cut from S15
     dict(id="I3", src=F("flow/i3_flow_raw.mp4"), a=1.5, b=5.0, lines=[], insert=True, clock=("8:30", None)),
-    dict(id="S17", src=F("muse/s17/s17_selected.mp4"), a=0, b=None, lines=[]),
+    dict(id="S17", src=F("muse/s17/s17_selected.mp4"), a=0, b=None, lines=[], db=-4, tail=0.65),  # cheer 4 dB down, rings out under S18
     dict(id="S18", src=F("flow/s18_flow_raw.mp4"), a=0, b=4.0, lines=[("jay", "Excuse me! Excuse me!", None)]),
     dict(id="S19", src=F("flow/s19_flow_raw.mp4"), a=0, b=4.2, lines=[("nina", "Calm down!", None)]),
-    dict(id="S20", src=F("flow/s20_flow_raw.mp4"), a=0, b=None, lines=[("nina", "Say cheese!", (0, 3.55)), ("all", "Cheese!", (3.55, 6.1))], fix={1: (3.6, 4.5)}),
-    dict(id="S21", src=F("muse/s21/s21_selected.mp4"), a=0, b=None, lines=[("zibo", "See you!", None)]),
+    dict(id="S20", src=F("flow/s20_flow_raw.mp4"), a=1.75, b=None, lines=[("nina", "Say cheese!", (0, 3.55)), ("all", "Cheese!", (3.55, 6.1))], fix={1: (3.6, 4.5)}, rev_end=3.45),  # before 1.75 s: looks like a rewind of S18; rev_end: before the flash
+    dict(id="S21", src=F("muse/s21/s21_selected.mp4"), a=0, b=None, lines=[("zibo", "See you!", None)], sub_end=40 / 24),
 ]
+# measured voice start of the first word (50 ms energy, source seconds): whisper starts it 0.2-0.8 s early
+ONSET = {"S05": 1.71, "S06": 1.66, "S07": 2.25, "S08": 1.29, "S09": 3.72, "S10": 1.75, "S11": 1.30, "S13": 2.90, "S15": 2.73,
+         "S16": 1.43, "S18": 1.94, "S19": 2.67, "S20": 2.54}
 # the 11 review lines: (shot, line index, text override, window)
 REVIEW = [("S05", 0, "What time do you get up?", (3.4, 6.1)), ("S06", 0, None, None), ("S09", 0, None, None), ("S10", 0, None, None),
           ("S11", 0, None, None), ("S12", 0, None, None), ("S15", 0, None, None), ("S16", 0, None, None),
@@ -170,6 +174,14 @@ if "--words" in sys.argv or not WT_FILE.exists():
 else:
     WT = json.loads(WT_FILE.read_text(encoding="utf-8"))
 
+for sid, t_on in ONSET.items():
+    w = WT[sid][0]["words"]
+    n_late = next(i for i, x in enumerate(w) if x["s"] > t_on + 0.12 * max(i, 1))        # first word that can keep its time
+    for i in range(n_late):
+        w[i]["s"] = round(t_on + (w[n_late]["s"] - t_on) * i / n_late, 2)
+    for i in range(n_late):
+        w[i]["e"] = w[i + 1]["s"]
+
 # ---------------- overlays ----------------
 INK, RED, WHITE, GOLD = (40, 48, 70, 255), (226, 72, 62, 255), (255, 255, 255, 255), (255, 196, 40, 255)
 FN = {k: ImageFont.truetype(FONT_B, k) for k in (40, 56, 64, 150)}
@@ -191,7 +203,7 @@ def shadowed(L, draw_fn):
     L.alpha_composite(blk, (6, 8)); draw_fn(ImageDraw.Draw(L))
 
 
-def clock_layer(t, tm, t0, small=False):
+def clock_layer(t, tm, t0, small=False, at=None):
     """Analog clock top-right; hands sweep from 12:00 to the time; digital label pops after the sweep."""
     L = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     if t < t0:
@@ -199,7 +211,7 @@ def clock_layer(t, tm, t0, small=False):
     hh_t, mm_t = map(int, tm.split(":"))
     s = pop((t - t0) / 0.35)
     R = 92 if small else 118
-    cx, cy, r = W - 60 - R, 60 + R, R * s
+    cx, cy = at or (W - 60 - R, 60 + R); r = R * s
     sw = ease((t - t0 - 0.25) / 0.9)
     tot = (hh_t % 12) * 60 + mm_t                      # minutes after 12:00
     cur = sw * tot
@@ -267,10 +279,10 @@ def render_seg(name, src, a, d, frame_fn=None):
         return out
     vf = f"fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1"
     if frame_fn is None:
-        run("ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-i", src, "-an", "-vf", vf + ",format=yuv420p",
+        run("ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", f"{max(a - 0.01, 0):.3f}", "-i", src, "-an", "-vf", vf + ",format=yuv420p",
             "-frames:v", n, "-c:v", "libx264", "-preset", "medium", "-crf", "17", out)
     else:
-        dec = subprocess.Popen(["ffmpeg", "-nostdin", "-loglevel", "error", "-ss", f"{a:.3f}", "-i", src, "-an", "-vf", vf,
+        dec = subprocess.Popen(["ffmpeg", "-nostdin", "-loglevel", "error", "-ss", f"{max(a - 0.01, 0):.3f}", "-i", src, "-an", "-vf", vf,
                                 "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         enc = subprocess.Popen(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                                 "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", str(out)],
@@ -286,6 +298,13 @@ def render_seg(name, src, a, d, frame_fn=None):
         dec.stdout.close(); dec.wait(); enc.stdin.close(); enc.wait()
     assert nframes(out) == n, (name, nframes(out), n)
     return out
+
+
+def punch(img, z):
+    """Static punch-in: (scale, centre x, centre y) as fractions of the frame."""
+    k, fx, fy = z; w, h = W / k, H / k
+    x0 = min(max(fx * W - w / 2, 0), W - w); y0 = min(max(fy * H - h / 2, 0), H - h)
+    return img.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h))
 
 
 def word_time(shot, word):
@@ -313,8 +332,8 @@ for k, s in enumerate(SHOTS):
     elif ck:
         t0 = word_time(s["id"], ck[1]) - a - 0.35
 
-        def fn(img, tt, ck=ck, t0=t0):
-            im = img.convert("RGBA"); im.alpha_composite(clock_layer(tt, ck[0], t0)); return im.convert("RGB")
+        def fn(img, tt, ck=ck, t0=t0, at=s.get("clock_at"), z=s.get("zoom")):
+            im = (punch(img, z) if z else img).convert("RGBA"); im.alpha_composite(clock_layer(tt, ck[0], t0, at=at)); return im.convert("RGB")
     v = render_seg(f"{k:02d}_{s['id']}", s["src"], a, d, fn)
     segs.append(dict(id=s["id"], start=t, dur=d, file=v, src=s["src"], a=a, shot=s,
                      lines=[dict(speaker=L["speaker"], text=L["text"], words=[dict(w=w["w"], s=w["s"] - a, e=w["e"] - a) for w in L["words"]])
@@ -355,9 +374,9 @@ for j, (sid, li, text, win) in enumerate(REVIEW):
     if text:
         script = text.split(); ws = ws[-len(script):]
         ws = [dict(w=x, s=w["s"], e=w["e"]) for x, w in zip(script, ws)]
-    a = max(0.0, g["a"] + ws[0]["s"] - 0.3); b = min(g["a"] + g["dur"], g["a"] + ws[-1]["e"] + 0.45)
+    a = max(g["a"], g["a"] + ws[0]["s"] - 0.3); b = min(g["a"] + g["dur"], g["a"] + ws[-1]["e"] + 0.45, g["shot"].get("rev_end", 99))
     d = int((b - a) * FPS) / FPS
-    v = render_seg(f"R{j + 1:02d}_{sid}", g["src"], a, d, lambda img, tt: review_tag(img.convert("RGBA")).convert("RGB"))
+    v = render_seg(f"R{j + 1:02d}_{sid}", g["src"], a, d, lambda img, tt, z=g["shot"].get("zoom"): review_tag((punch(img, z) if z else img).convert("RGBA")).convert("RGB"))
     rev_segs.append(dict(id=f"R{j + 1:02d}_{sid}", start=t, dur=d, file=v, src=g["src"], a=a,
                          lines=[dict(speaker=L["speaker"], text=text or L["text"],
                                      words=[dict(w=w["w"], s=w["s"] + g["a"] - a, e=w["e"] + g["a"] - a) for w in ws])]))
@@ -392,7 +411,11 @@ g_med = float(np.median([gains[k] for k in gains if not k.startswith("R")]))
 for g, x in zip(allsegs, auds):
     if x is None:
         continue
-    x = x * gains.get(g["id"], g_med)
+    sh = g.get("shot", {}); x = x * gains.get(g["id"], g_med) * 10 ** (sh.get("db", 0) / 20)
+    if sh.get("tail"):                               # crowd rings out: last bit mirrored and faded under the next shot
+        m = int(sh["tail"] * SR); q = int(0.12 * SR)  # the clip's last ~0.1 s is silent: start the mirror before it
+        e = int(round((g["start"] + g["dur"]) * SR)) - q; y = x[len(x) - q - m:len(x) - q][::-1] * np.linspace(1, 0, m) ** 1.5
+        y[:int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR)); track[e:e + m] += y
     fd = int((0.4 if g.get("shot", {}).get("insert") else 0.02) * SR)
     x[:fd] *= np.linspace(0, 1, fd); x[-fd:] *= np.linspace(1, 0, fd)
     a0 = int(round(g["start"] * SR)); track[a0:a0 + len(x)] += x[: N - a0]
@@ -457,6 +480,7 @@ for g in allsegs:
         st0 = g["start"]
         a = max(st0, st0 + w[0]["s"] - 0.25)
         b = min(st0 + w[-1]["e"] + 1.2, st0 + g["dur"]); b = max(b, st0 + w[-1]["e"] + 0.4)
+        b = min(b, st0 + g.get("shot", {}).get("sub_end", 99))
         ev.append([a, b, L, st0])
 ev.sort(key=lambda e: e[0])
 for j in range(len(ev) - 1):
