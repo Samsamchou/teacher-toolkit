@@ -8,3 +8,23 @@ dist/
 .firebase/
 .env
 .env.*
+# 階段 0 程式
+*.log
+__pycache__/
+app/functions/.env
+# 題庫含答案：repo 是公開的，學生可能看到，先不入庫（等老師決定）
+app/functions/data/questions.js
+app/docs/題目審查表.md
+
+# 課本大綱截圖（翰林教材），repo 公開，不入庫
+HWG 5-8 大綱/
+
+# 道具圖原始大圖（可用 美術/gen_items.py 重生），遊戲用的小圖在 app/site/public/items/
+美術/道具圖/
+美術/效果小圖示/
+
+# 樣張用的圖和音檔（教材圖，不公開）
+app/site/samples-media/
+
+# 截圖：有教材圖、題目答案，檔案也大，不公開（只留在 G 槽）
+截圖/

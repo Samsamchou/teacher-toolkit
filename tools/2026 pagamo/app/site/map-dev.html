@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 29 8.5v15L16 31 3 23.5V8.5z' fill='%230f3d44'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='%23ffc83a'/%3E%3C/svg%3E"><title>地圖引擎試驗頁</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#cfe6ee;font:16px "Comic Relief","Microsoft JhengHei",sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+#p{position:fixed;left:10px;top:10px;background:#fffaeaee;border-radius:12px;padding:8px 12px;max-width:330px}#p button{font:inherit;margin:2px;padding:4px 8px}#s{font:13px monospace;white-space:pre-wrap}body.bare #p{display:none}</style></head>
+<body><canvas id="c" tabindex="-1"></canvas><div id="p"><b>地圖試驗頁（假資料，不連資料庫）</b><div id="s"></div><div id="i">點格子看看</div>
+<button data-a="in">＋</button><button data-a="out">－</button><button data-a="all">看全圖</button><button data-a="me">回到我家</button><button data-a="cap">占領</button><button data-a="hit">攻擊</button><button data-a="lose">顯示晶片重設 2 秒</button>
+<select id="q"><option>auto<option>high<option>low</select><select id="av"><option>ken<option>zunbo<option>shuiling</select></div>
+<script type="module">
+import { createMap } from "/src/map/index.js";
+import { SPAWNS, LANDMARKS, TILES, ownable } from "@shared/world.js";
+import { key, parseKey, neighbors } from "@shared/hex.js";
+const P = new URLSearchParams(location.search), $ = (s) => document.querySelector(s); if (P.has("bare")) document.body.classList.add("bare");
+const n = Number(P.get("n") ?? 30), me = `stu_115_501${String(P.get("seat") ?? 2).padStart(2, "0")}`, players = new Map(), tiles = new Map(), av = ["ken", "zunbo", "shuiling"];
+let seed = 5; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+for (let s = 1; s <= n; s++) { const uid = `stu_115_501${String(s).padStart(2, "0")}`, h = SPAWNS[s]; players.set(uid, { sid: `501${String(s).padStart(2, "0")}`, seat: s, avatar: av[s % 3], energy: 200, energyAt: 0, tiles: 7, home: h });
+  for (const [q, r] of [[h.q, h.r], ...neighbors(h.q, h.r)]) tiles.set(key(q, r), { q, r, owner: uid, seat: s, level: 1 + Math.floor(rnd() * 1.4), hits: {} }); }
+for (let i = 0; i < Number(P.get("grow") ?? 130); i++) { const ks = [...tiles.keys()]; if (!ks.length) break; const k = ks[Math.floor(rnd() * ks.length)], t = tiles.get(k), [q, r] = neighbors(t.q, t.r)[Math.floor(rnd() * 6)]; if (ownable(q, r) && !tiles.has(key(q, r))) tiles.set(key(q, r), { q, r, owner: t.owner, seat: t.seat, level: 1 + Math.floor(rnd() * 5), hits: {} }); }
+const map = createMap($("#c"), { quality: P.get("quality") ?? "auto", onReady: () => { window.MAP_READY = true; }, onProgress: (v) => { window.MAP_PROGRESS = v; } });
+map.setMe(me); map.setPlayers(players); map.setTiles(tiles); map.setAvatar(P.get("av") ?? "ken"); let sel = null;
+map.onTileClick((q, r, i) => { sel = [q, r]; map.setSelected(q, r); $("#i").textContent = `${q},${r} ${i.type} ${i.landmark ? i.landmark.zh + "：" + i.landmark.factZh : i.owner ? i.seat + "號 Lv" + i.level : i.ownable ? "空地" : "不能占領"}${i.adjacent ? "（可以挑戰）" : ""}`; if (i.ownable) map.moveAvatarTo(q, r); window.LAST_CLICK = { q, r, i }; });
+map.onTileHover((q, r) => { window.LAST_HOVER = q === null ? null : [q, r]; });
+const act = { in: map.zoomIn, out: map.zoomOut, all: map.resetView, me: () => map.focus(players.get(me).home.q, players.get(me).home.r), cap() { if (!sel) return; const [q, r] = sel; if (!ownable(q, r)) return; tiles.set(key(q, r), { q, r, owner: me, seat: players.get(me).seat, level: 1 }); map.setTiles(tiles); map.playCapture(q, r); }, hit() { if (sel) map.playHit(...sel, 0.67); }, lose() { const e = map.debug.renderer.getContext().getExtension("WEBGL_lose_context"); e.loseContext(); setTimeout(() => e.restoreContext(), 2000); } };
+document.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => { act[b.dataset.a](); b.blur(); })); $("#q").onchange = (e) => map.setQuality(e.target.value); $("#av").onchange = (e) => map.setAvatar(e.target.value);
+setInterval(() => { const s = map.getStats(); $("#s").textContent = `${s.fps} fps ${s.avgMs} ms｜draw ${s.drawCalls}｜tri ${s.triangles}｜${s.quality}\n${s.renderer}`; }, 500);
+Object.assign(window, { map, act, players, tiles, LANDMARKS, SPAWNS, TILES, key, parseKey });
+</script></body></html>

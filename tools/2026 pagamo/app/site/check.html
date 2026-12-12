@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>電腦檢查｜二水英語領地爭奪戰</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 29 8.5v15L16 31 3 23.5V8.5z' fill='%230f3d44'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='%23ffc83a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/common/base.css" />
+  <link rel="stylesheet" href="/src/check/check.css" />
+</head>
+<body>
+  <div id="app"><p id="old" class="boot">檢查頁載入中…</p></div>
+  <noscript><p class="boot">請開啟 JavaScript，才能檢查這台電腦。</p></noscript>
+  <script>
+    // 太舊的瀏覽器跑不動下面的模組，所以這段用最舊的寫法
+    setTimeout(function () {
+      var el = document.getElementById("old");
+      if (el) el.innerHTML = "✘ 檢查頁打不開。<br>可能是瀏覽器太舊，或網路擋住了。請更新 Google Chrome，再重新整理這一頁。";
+    }, 12000);
+  </script>
+  <script type="module" src="/src/check/main.js"></script>
+</body>
+</html>

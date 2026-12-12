@@ -1,0 +1,11 @@
+node_modules/
+site/dist/
+*-debug.log
+.firebase/
+__pycache__/
+# 老師信箱放在 functions/.env，不可以公開
+.env
+.env.*
+# 這兩個檔案有全部的答案。GitHub repo 是公開的，老師決定公開以前先不要進 Git
+functions/data/questions.js
+docs/題目審查表.md

@@ -1,0 +1,5 @@
+rules_version = '2';
+// 題目的圖片和音檔只由 Cloud Functions 寫入；學生用題目裡的網址（帶權杖）讀取，不能列出或上傳。
+service firebase.storage {
+  match /b/{bucket}/o { match /{path=**} { allow read, write: if false; } }
+}

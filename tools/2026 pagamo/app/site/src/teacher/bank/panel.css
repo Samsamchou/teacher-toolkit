@@ -1,0 +1,38 @@
+/* 由 student.css 抽出：老師預覽用的學生面板 */
+.question { position: absolute; right: 0; top: 0; bottom: 0; border-radius: 18px 0 0 18px; width: min(54vw, 860px); display: flex; flex-direction: column; overflow: hidden; outline: none; animation: slide .28s ease-out; }
+.q-head { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--mist); flex: none; white-space: nowrap; } .q-head .btn { margin-left: auto; }
+.mode { padding: 2px 12px; border-radius: 8px; font-weight: 700; font-size: 20px; color: #fff; background: #125f80; } .mode.attack { background: #a83a2c; } .mode.train { background: #1f7d45; } .lv { font-weight: 700; }
+.q-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 22px 10px; display: flex; flex-direction: column; gap: 12px; }
+.lead { color: var(--ink-2); font-size: 22px; } .prompt { font-size: 30px; font-weight: 700; line-height: 1.35; white-space: pre-line; }
+.passage { font-size: 26px; line-height: 1.45; padding: 12px 16px; border-radius: 12px; background: #fff8df; white-space: pre-line; }
+.opts { display: grid; gap: 12px; margin-top: 4px; }
+.opt { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 14px; text-align: left; font-size: 27px; line-height: 1.25; border: 3px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; }
+.opt kbd { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--mist); font-size: 24px; font-weight: 700; line-height: 40px; text-align: center; } .opt span { flex: 1; } .opt em { font: 700 18px var(--font); white-space: nowrap; }
+.opt:hover:not(:disabled) { border-color: #7fb5c9; } .opt[aria-checked="true"] { border-color: var(--canal); background: #e4f3fa; box-shadow: 0 0 0 3px rgb(28 127 168 / .28); } .opt[aria-checked="true"] kbd { background: var(--canal); color: #fff; }
+.opt:disabled { cursor: default; color: var(--ink); } .opt.right { border-color: var(--good); background: var(--good-bg); box-shadow: none; } .opt.right kbd { background: var(--good); color: #fff; } .opt.wrong { border-color: var(--bad); background: var(--bad-bg); box-shadow: none; } .opt.wrong kbd { background: var(--bad); color: #fff; } .opt.dim { opacity: .62; }
+.q-foot { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 18px 16px; } .q-foot .tip { flex: 1; } .left { font-weight: 700; white-space: nowrap; } .left.soon { color: var(--bad); }
+.question > .note { margin: 0 18px; flex: none; }
+.result { padding: 12px 16px; border-radius: 14px; display: grid; gap: 4px; animation: pop .3s ease-out; } @keyframes pop { from { transform: scale(.94); opacity: 0; } }
+.result.good { background: var(--good-bg); box-shadow: inset 0 0 0 3px #8fcf9f; } .result.bad { background: var(--warn-bg); box-shadow: inset 0 0 0 3px #e9c766; }
+.r-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; } .r-title b { font-size: 26px; } .gain { margin-left: auto; font-weight: 700; color: var(--good); }
+.question.done .tip { font-size: 18px; }
+.q-body.answered { position: relative; overflow: hidden; gap: 8px; padding: 10px 18px 6px; }
+.q-body.answered .result { flex: none; padding: 6px 14px; } .q-body.answered .r-title { align-items: center; }
+.passage.mini { font-size: 20px; line-height: 1.4; padding: 6px 12px; max-height: 26vh; overflow: auto; }
+.question:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .q-body.answered { gap: 6px; padding-top: 8px; } .question:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .explain { gap: 6px; }
+.question:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .full-en { font-size: 26px; } .question:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .full-zh { font-size: 20px; } .question:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .full { padding: 6px 14px 8px; }
+.question:is([data-fit="2"], [data-fit="3"]) .full-en { font-size: 24px; } .question:is([data-fit="2"], [data-fit="3"]) :is(.why li, .more, .tipbox, .q-again) { font-size: 18px; line-height: 1.38; } .question:is([data-fit="2"], [data-fit="3"]) .why .w-opt { font-size: 19px; }
+.question:is([data-fit="2"], [data-fit="3"]) .r-title span:not(.gain, .gains, .keep) { display: none; } .question:is([data-fit="2"], [data-fit="3"]) .why li { padding-block: 2px; } .question:is([data-fit="2"], [data-fit="3"]) .full .tag { display: none; }
+.question.nudge { animation: nudge .42s ease-in-out; } @keyframes nudge { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-4px); } 90% { transform: translateX(2px); } }
+.question[data-fit="1"] .opts, .question[data-fit="2"] .opts, .question[data-fit="3"] .opts, .question[data-fit="4"] .opts { grid-template-columns: 1fr 1fr; gap: 8px; }
+.question:not([data-fit="0"]) .opt { font-size: 24px; min-height: 54px; padding: 5px 10px; gap: 10px; }
+.question:is([data-fit="2"], [data-fit="3"], [data-fit="4"]) :is(.prompt, .passage) { font-size: 24px; line-height: 1.35; }
+.question:is([data-fit="2"], [data-fit="3"], [data-fit="4"]) .q-body { padding: 10px 18px 4px; gap: 8px; } .question:is([data-fit="2"], [data-fit="3"], [data-fit="4"]) .passage { padding: 8px 12px; }
+.question:is([data-fit="3"], [data-fit="4"]) .lead { display: none; } .question:is([data-fit="3"], [data-fit="4"]) .q-foot { padding: 6px 14px 10px; } .question:is([data-fit="3"], [data-fit="4"]) .result { padding: 8px 12px; gap: 2px; } .question:is([data-fit="3"], [data-fit="4"]) .result p { line-height: 1.35; }
+  .question { width: min(54vw, 1080px); } .question[data-fit] .q-body { padding: 24px 32px 14px; gap: 18px; } .mode { font-size: 24px; }
+  .question[data-fit="0"] .lead { font-size: 26px; } .question[data-fit="0"] .prompt { font-size: 38px; } .question[data-fit="0"] .passage { font-size: 32px; } .question[data-fit="0"] .opt { font-size: 33px; min-height: 80px; } .question.done[data-fit="0"] .opt { font-size: 29px; min-height: 64px; } .opt kbd { width: 48px; height: 48px; line-height: 48px; font-size: 28px; }
+  .r-title b { font-size: 32px; } .title-screen { grid-template-columns: minmax(0, 1fr) 520px; } .login label { font-size: 26px; } .field { font-size: 32px; min-height: 68px; } .pwrow .eye { top: 9px; }
+  .q-body.answered { padding: 16px 28px 8px; gap: 12px; } .explain { gap: 12px; } .q-again, .passage.mini { font-size: 24px; }
+  .question[data-fit="0"] .full-en { font-size: 40px; } .question[data-fit="0"] .full-zh { font-size: 27px; } .question[data-fit="0"] .full { padding: 12px 22px 16px; }
+  .question[data-fit="0"] .why li { font-size: 23px; padding: 7px 16px 7px 50px; } .question[data-fit="0"] .why .w-opt { font-size: 26px; } .question[data-fit="0"] .why .mark { left: 17px; top: 7px; } .question[data-fit="0"] :is(.tipbox, .more) { font-size: 24px; } .question[data-fit="0"] .tipbox { padding: 10px 18px; }
+  .question:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .full-en { font-size: 32px; } .question:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) :is(.why li, .more, .tipbox, .full-zh) { font-size: 21px; } .hero { width: 280px; } .hero small { font-size: 20px; }

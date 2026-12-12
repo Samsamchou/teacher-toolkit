@@ -1,0 +1,23 @@
+rules_version = '2';
+// 所有寫入都由 Cloud Functions 執行；前端只有學生能讀自己班的地圖。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function inClass(c) {
+      return request.auth != null
+        && request.auth.token.get('role', '') == 'student'
+        && request.auth.token.get('cls', '') == c;
+    }
+    // 老師重設密碼後 sv 會加 1，舊的登入就讀不到（規則可以查 accounts，前端不行）
+    function liveSession(c) {
+      let a = get(/databases/$(database)/documents/accounts/$(c.split('_')[0] + '_' + request.auth.token.sid)).data;
+      return a.sv == request.auth.token.sv && a.mustChange == false;
+    }
+    match /classes/{c} {
+      allow read: if inClass(c) && liveSession(c);
+      match /players/{uid} { allow read: if inClass(c) && liveSession(c); }
+      match /tiles/{t} { allow read: if inClass(c) && liveSession(c); }
+    }
+    // 背包、正在作答的題目、作答紀錄、帳號：前端一律讀不到（連自己的也要透過 functions）
+    match /{document=**} { allow read, write: if false; }
+  }
+}

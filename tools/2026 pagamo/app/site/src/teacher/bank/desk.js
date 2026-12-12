@@ -1,0 +1,68 @@
+// 老師後台的「題庫」和「指派任務」：把畫面（list、editor、assign）接上後端
+import { call } from "../../common/api.js";
+import { h } from "../dom.js";
+import { editor, newQuestion } from "./editor.js";
+import { bankList } from "./list.js";
+import { assignView } from "./assign.js";
+import { createRec, toBase64 } from "../../student/rec.js";
+
+const MAX = 10 * 1024 * 1024, SIDE = 1600;
+const oops = (text) => Object.assign(new Error(text), { code: "file" });
+
+/** 圖片縮到最長邊 1600，學生載入才快；透明背景改成白色 */
+export async function shrink(file) {
+  let bmp; try { bmp = await createImageBitmap(file); } catch { throw oops("這張圖打不開，請換成 PNG、JPG 或 WebP。"); }
+  const k = Math.min(1, SIDE / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
+  return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(oops("這張圖沒辦法縮小，請換一張。"))), "image/webp", 0.86));
+}
+const seconds = (file) => new Promise((ok, no) => { const a = new Audio(), u = URL.createObjectURL(file); a.preload = "metadata"; a.onloadedmetadata = () => { URL.revokeObjectURL(u); ok(a.duration); }; a.onerror = () => { URL.revokeObjectURL(u); no(oops("這個音檔打不開，請換成 MP3、WAV、M4A 或 OGG。")); }; a.src = u; });
+
+/** run(按鈕, 動作)＝main.js 的錯誤處理；ask＝確認視窗；refresh＝重畫整頁 */
+export function createDesk({ run, ask, toast, refresh }) {
+  let list = null, cur = null, view = null, loading = null;
+  const st = { book: "HWG5", unit: "", type: "", state: "", find: "" };
+  const load = () => (loading ??= run(null, () => call("teacherBank", {}, { timeout: 60000 })).then((r) => { loading = null; if (r) { list = r.questions; view = null; } return !!r; }));
+  const put = (q) => { const i = list.findIndex((x) => x.id === q.id), old = list[i]; const next = { ...q, answered: old?.answered ?? 0, right: old?.right ?? 0 }; if (i < 0) list.unshift(next); else list[i] = next; };
+  const pack = (q) => ({ ...(q.id ? { id: q.id } : {}), q, tried: q.tried === true });
+
+  const api = {
+    rec: createRec(),
+    upload: (file) => run(null, async () => {
+      if (file.size > MAX) throw oops("檔案太大了，最大 10 MB。");
+      let blob = file;
+      if (file.type.startsWith("image/")) blob = await shrink(file); else if ((await seconds(file)) > 61) throw oops("音檔太長了，最長 60 秒。");
+      const { url } = await call("teacherUpload", { data: await toBase64(blob) }, { timeout: 120000 }); return { url };
+    }),
+    speak: ({ text, voice }) => run(null, async () => { const { url } = await call("teacherSpeak", { text, voice }, { timeout: 60000 }); return { url }; }),
+    judge: (clip, sentence) => run(null, async () => call("teacherJudge", { audio: await toBase64(clip.blob), mime: clip.mime, sentence }, { timeout: 60000 })),
+    async save(q) { const r = await run(null, () => call("teacherQuestionSave", pack(q))); if (!r) return false; q.id = r.question.id; put(r.question); toast(r.question.changed ? "改好的內容存起來了。學生看到的還是舊的，按「發布修改」才會換。" : "草稿存好了。"); return true; },
+    async publish(q) { const r = await run(null, () => call("teacherQuestionPublish", pack(q))); if (!r) return; put(r.question); cur = null; view = null; toast("發布了！有開放這個單元的班級，現在就抽得到。"); refresh(); },
+  };
+  const open = (q) => { cur = editor({ q: { ...newQuestion(q.type), ...structuredClone(q) }, api, onClose: async () => { if (await leave()) refresh(); } }); view = null; refresh(); };
+  /** 有還沒存的內容時先問一聲；可以離開就回傳 true */
+  async function leave() {
+    if (cur?.dirty() && !(await ask({ title: "還沒有存檔", ok: "不存，離開", danger: true, body: h("p", {}, "剛才改的內容還沒有存。離開以後就不見了。") }))) return false;
+    cur?.stop(); cur = null; view = null; return true;
+  }
+  addEventListener("beforeunload", (e) => { if (cur?.dirty()) e.preventDefault(); });
+
+  const wait = () => h("section.card", { "aria-busy": "true" }, h("p.muted", {}, "讀取題庫中…"));
+  const again = () => h("section.card", {}, h("p", {}, "題庫讀不到。"), h("button.btn.primary", { type: "button", onclick: () => { load().then(refresh); refresh(); } }, "再試一次"));
+  const need = () => (loading ? wait() : again());
+  function bankView() {
+    if (cur) return cur.el;
+    if (!list) return need();
+    const state = async (q) => { const r = await run(null, () => call("teacherQuestionState", { id: q.id, off: q.status !== "off" })); if (!r) return; put(r.question); toast(r.question.status === "off" ? "停用了，學生抽不到這一題。紀錄都還在。" : "恢復了。"); view = null; refresh(); };
+    view ??= bankList({ list, st, onOpen: open, onNew: () => open(newQuestion("choice", { book: st.book, unit: st.unit || (/^G/.test(st.book) ? "ALL" : "") })), onState: state,
+      onCopy: ({ id, answered, right, changed, ...q }) => { open({ ...q, status: "draft", tried: false }); toast("複製好了，改完要存檔或發布。"); } }).el;
+    return view;
+  }
+  function assign(detail, onSaved) {
+    if (!list) return need();
+    const count = (b, u, t) => list.reduce((n, q) => n + (q.status === "live" && q.book === b && q.unit === u && (!t || q.type === t) ? 1 : 0), 0);
+    return assignView({ cls: detail.cls, now: { units: detail.units ?? [], typesOff: detail.typesOff ?? [] }, count, onSave: async (v) => { const r = await run(null, () => call("teacherAssign", { cls: detail.cls, ...v })); if (r) { toast(r.units.length ? `${detail.cls} 班的任務開放了，學生下一題就會抽到。` : `${detail.cls} 班現在會抽到這個年級的全部題目。`); onSaved(r); } } }).el;
+  }
+  return { load, leave, bankView, assign, reset() { cur?.stop(); cur = list = view = null; } };
+}
