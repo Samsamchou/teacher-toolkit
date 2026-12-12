@@ -7,7 +7,7 @@ const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'nu
 export function TeacherPortal() {
   const [signedIn,setSignedIn]=useState(false),[pin,setPin]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('')
   const [day,setDay]=useState(today),[loadedDay,setLoadedDay]=useState(''),[selected,setSelected]=useState(''),[artworks,setArtworks]=useState<Artwork[]>([]),[cursor,setCursor]=useState<string|null>(null)
-  const [releaseId,setReleaseId]=useState(''),[notice,setNotice]=useState(''),[legacyCode,setLegacyCode]=useState(''),[legacyCursor,setLegacyCursor]=useState<string|null>(null)
+  const [notice,setNotice]=useState(''),[legacyCode,setLegacyCode]=useState(''),[legacyCursor,setLegacyCursor]=useState<string|null>(null)
   const [recordings,setRecordings]=useState<Recording[]>([]),[clip,setClip]=useState('')
   const runLock=useRef(false), recoveryIds=useRef<Record<string,string>>({})
   useEffect(()=>{portal('session').then(()=>setSignedIn(true)).catch(()=>{})},[])
@@ -86,8 +86,7 @@ export function TeacherPortal() {
         {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
         {clip&&<audio controls src={clip} aria-label="學生錄音"/>}
       </details>
-      <details><summary>換裝置／解除學號綁定</summary><label>學號<input inputMode="numeric" value={releaseId} onChange={e=>setReleaseId(e.target.value)}/></label>
-        <button disabled={busy||!releaseId} onClick={()=>{if(window.confirm('解除此學號的裝置綁定？成績與圖片會保留。'))void run(async()=>{await portal('release',{studentId:releaseId});setReleaseId('');setNotice('已解除綁定。')})}}>解除綁定</button></details>
+      <p>同一個學號可以在任何平板登入，進度會自動接續，不需要再解除綁定。</p>
       <details><summary>舊版班級代碼紀錄</summary><label>舊班級代碼<input value={legacyCode} onChange={e=>{setLegacyCode(e.target.value.toUpperCase());setLegacyCursor(null)}}/></label>
         <button disabled={busy} onClick={()=>void run(async()=>{const x=await portal<{records:Recording[];cursor:string|null}>('legacyRecords',{classCode:legacyCode});setRecordings(x.records);setLegacyCursor(x.cursor);setNotice('舊紀錄已載入「錄音與教學練習分數」。')})}>查詢舊紀錄</button>
         {legacyCursor&&<button disabled={busy} onClick={()=>void run(async()=>{const x=await portal<{records:Recording[];cursor:string|null}>('legacyRecords',{classCode:legacyCode,cursor:legacyCursor});setRecordings(old=>[...old,...x.records]);setLegacyCursor(x.cursor)})}>更多舊紀錄</button>}

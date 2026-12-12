@@ -2,7 +2,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { callCloud, studentLogin } from '../services/firebase'
 import { normalizeRecording, base64Audio } from '../utils/recording'
-import { ASSET, MAP_POS, TRIPS, WORLD_CLOCK, charSrc, questionParts, shuffled, tripData, type Hero, type Station, type Trip, type Variant } from './content'
+import { ASSET, MAP_POS, TRIPS, WORLD_CLOCK, cardCode, charSrc, questionParts, shuffled, tripData, type Hero, type Station, type Trip, type Variant } from './content'
+import { StudentBadge, StudentCheck, startPupil } from '../components/StudentCheck'
 import './routines.css'
 
 // Which trip this page is (I version or he/she version): paths, voice lines, videos, game settings, cloud calls.
@@ -78,7 +79,7 @@ function Login({ onStart, hero, onHero }: { onStart: (studentId: string) => Prom
   </main>
 }
 
-function WorldMap({ progress, current, onOpen, travelling, openAll, hero, onEnding, onGrammar }: { progress: Progress; current: Station | null; onOpen: (s: Station) => void; travelling: { from: Station; to: Station } | null; openAll: boolean; hero: Hero; onEnding: () => void; onGrammar: () => void }) {
+function WorldMap({ studentId, onSwitch, progress, current, onOpen, travelling, openAll, hero, onEnding, onGrammar }: { studentId: string; onSwitch: () => void; progress: Progress; current: Station | null; onOpen: (s: Station) => void; travelling: { from: Station; to: Station } | null; openAll: boolean; hero: Hero; onEnding: () => void; onGrammar: () => void }) {
   const trip = useTrip(), STATIONS = trip.stations
   const [clock, setClock] = useState(false)
   const done = STATIONS.filter(s => progress[s.id]?.gameDone).length
@@ -91,6 +92,7 @@ function WorldMap({ progress, current, onOpen, travelling, openAll, hero, onEndi
   return <main className="wr-map-page">
     <header className="wr-topbar">
       <strong>🌍 World Routines Trip</strong>
+      <StudentBadge studentId={studentId} onSwitch={onSwitch} />
       <span className="wr-stamps" aria-label={`${done} of 10 stamps`}>{STATIONS.map(s => <i key={s.id} className={progress[s.id]?.gameDone ? 'on' : ''} />)}</span>
       {trip.grammar && <button className="wr-chip" onClick={onGrammar}>📘 -s / -es / -ies</button>}
       <button className="wr-chip" onClick={() => setClock(x => !x)}>🕐 World Clock</button>
@@ -242,6 +244,9 @@ function StationFlow({ station, state, remaining, onUpdate, onExit, hero }: { st
   // When this pupil first entered the station on this device (kept across reloads until the stamp), for the teacher's 'minutes' column.
   const startKey = `${trip.store}-start-${station.id}`
   useEffect(() => { if (!state?.gameDone && !store.get(startKey)) store.set(startKey, String(Date.now())) }, [startKey, state?.gameDone])
+  // Highest hint opened at this station (0-2), kept across reloads until the stamp, for the teacher's 💡 column (teacher 11/25).
+  const hintKey = `${trip.store}-hints-${station.id}`
+  const openHint = (s: 'hint1' | 'hint2') => { setStage(s); const n = s === 'hint1' ? 1 : 2; if (!state?.gameDone && n > Number(store.get(hintKey) || 0)) store.set(hintKey, String(n)) }
   const [heard, setHeard] = useState(false), [asking, setAsking] = useState(false)
   const ask = async () => { if (asking) return; setAsking(true); await play(`${trip.audio}/${station.id}-q.mp3`); setAsking(false); setHeard(true) }
   const lines = useMemo(() => [station.spoken, ...station.extended], [station])
@@ -254,9 +259,9 @@ function StationFlow({ station, state, remaining, onUpdate, onExit, hero }: { st
   }, [lines, station.id, trip.audio])
   const finishGame = useCallback(async (stars: number, score: number) => {
     setSaving(true); setError('')
-    try { const t0 = Number(store.get(startKey)), minutes = t0 > 0 ? Math.round((Date.now() - t0) / 6000) / 10 : undefined; const r = await callCloud<{ stations: Progress }>('routinesGameDone', tripData(trip, { station: station.id, stars, score, minutes })); store.set(startKey, ''); onUpdate(r.stations); setStep('stamp') }
+    try { const t0 = Number(store.get(startKey)), minutes = t0 > 0 ? Math.round((Date.now() - t0) / 6000) / 10 : undefined, hints = Number(store.get(hintKey) || 0); const r = await callCloud<{ stations: Progress }>('routinesGameDone', tripData(trip, { station: station.id, stars, score, minutes, hints })); store.set(startKey, ''); store.set(hintKey, ''); onUpdate(r.stations); setStep('stamp') }
     catch (e) { setError(message(e)) } finally { setSaving(false) }
-  }, [station.id, onUpdate, startKey, trip])
+  }, [station.id, onUpdate, startKey, hintKey, trip])
   useEffect(() => {
     if (step !== 'game') return
     const listen = (e: MessageEvent) => {
@@ -270,7 +275,7 @@ function StationFlow({ station, state, remaining, onUpdate, onExit, hero }: { st
     // A missing file is answered with the site's own index.html (status 200), so look for the game's script instead.
     fetch(`${ASSET}/games/${station.game}/index.js`, { method: 'HEAD' }).then(r => { if (!r.ok || !(r.headers.get('content-type') ?? '').includes('javascript')) setGameMissing(true) }).catch(() => setGameMissing(true))
   }, [step, station.game])
-  const cardUrl = (s: string) => `${ASSET}/cards.html?type=${station.puzzle}&ans=${station.code}&stage=${s}`
+  const cardUrl = (s: string) => `${ASSET}/cards.html?type=${station.puzzle}&c=${cardCode(station.code)}&stage=${s}`
   return <main className="wr-station">
     <header className="wr-topbar"><button className="wr-chip" onClick={onExit}>← Map 地圖</button><strong>{station.order}. {station.country}</strong>
       <span className="wr-steps">{(['meet', 'puzzle', 'answer', 'reveal', 'video', 'game', 'stamp'] as Step[]).map(s => <i key={s} className={s === step ? 'on' : ''} />)}</span></header>
@@ -289,9 +294,8 @@ function StationFlow({ station, state, remaining, onUpdate, onExit, hero }: { st
     {step === 'puzzle' && <section className="wr-puzzle">
       <iframe title="Number puzzle" src={cardUrl(stage)} />
       <div className="wr-row">
-        <button className="wr-chip" disabled={stage !== 'puzzle'} onClick={() => setStage('hint1')}>💡 Hint 1</button>
-        <button className="wr-chip" disabled={stage !== 'hint1'} onClick={() => setStage('hint2')}>💡 Hint 2</button>
-        <button className="wr-chip" disabled={stage !== 'hint2'} onClick={() => setStage('answer')}>👀 Answer 看答案</button>
+        <button className="wr-chip" disabled={stage !== 'puzzle'} onClick={() => openHint('hint1')}>💡 Hint 1</button>
+        <button className="wr-chip" disabled={stage !== 'hint1'} onClick={() => openHint('hint2')}>💡 Hint 2</button>
         <button className="wr-big" onClick={() => setStep('answer')}>I got it! 我解出來了 →</button>
       </div>
     </section>}
@@ -356,7 +360,7 @@ function MapClip({ name, src, canSkip, onDone, onFail }: { name: string; src?: s
 
 export default function RoutinesApp({ variant = 'i' }: { variant?: Variant }) {
   const trip = TRIPS[variant], STATIONS = trip.stations
-  const [phase, setPhase] = useState<'login' | 'map' | 'station'>('login')
+  const [phase, setPhase] = useState<'login' | 'check' | 'map' | 'station'>('login'), [studentId, setStudentId] = useState('')
   const [progress, setProgress] = useState<Progress>({}), [remaining, setRemaining] = useState(30)
   const [station, setStation] = useState<Station | null>(null), [travelling, setTravelling] = useState<{ from: Station; to: Station } | null>(null)
   const [hero, setHeroState] = useState<Hero>(() => store.get('wr-hero') === 'boy' ? 'boy' : 'girl')
@@ -369,7 +373,9 @@ export default function RoutinesApp({ variant = 'i' }: { variant?: Variant }) {
   const openAll = useMemo(() => new URLSearchParams(window.location.search).get('open') === 'all', [])
   const current = STATIONS.find(s => !progress[s.id]?.gameDone) ?? null
   async function load() { const r = await callCloud<{ stations: Progress; remaining: number }>('routinesState', tripData(trip)); setProgress(r.stations); setRemaining(r.remaining) }
-  async function start(studentId: string) { await studentLogin(); await callCloud('joinStudent', { studentId }); await load(); setPhase('map'); if (!clipSeen(trip, 'opening')) setClip({ name: 'opening', then: afterOpening }); else afterOpening() }
+  async function start(studentId: string) { await studentLogin(); await callCloud('joinStudent', { studentId }); await load(); setStudentId(studentId); setPhase('check') }
+  function begin() { startPupil(studentId); setPhase('map'); if (!clipSeen(trip, 'opening')) setClip({ name: 'opening', then: afterOpening }); else afterOpening() }
+  function switchPupil() { setStudentId(''); setProgress({}); setRemaining(30); setStation(null); setPhase('login') }
   function open(next: Station) {
     const index = STATIONS.indexOf(next), from = STATIONS[Math.max(0, index - 1)]
     if (progress[next.id]?.gameDone || next.transport === 'home') { setStation(next); setPhase('station'); return }
@@ -382,8 +388,9 @@ export default function RoutinesApp({ variant = 'i' }: { variant?: Variant }) {
   let page
   if (clip) page = <MapClip key={clip.name} name={clip.name} src={clip.src} canSkip={clip.canSkip} onDone={() => { const c = clip; setClip(null); c.then() }} onFail={() => { const c = clip; setClip(null); (c.fail ?? c.then)() }} />
   else if (phase === 'login') page = <Login onStart={start} hero={hero} onHero={setHero} />
+  else if (phase === 'check') page = <StudentCheck studentId={studentId} done={STATIONS.filter(s => progress[s.id]?.gameDone).length} total={STATIONS.length} onYes={begin} onNo={switchPupil} />
   else if (phase === 'station' && station) page = <StationFlow key={station.id} station={station} state={progress[station.id]} remaining={remaining} hero={hero}
     onUpdate={setProgress} onExit={() => { setPhase('map'); void load().catch(() => {}); if (allDone(progress) && !clipSeen(trip, 'ending')) playEnding() }} />
-  else page = <WorldMap progress={progress} current={current} onOpen={open} travelling={travelling} openAll={openAll} hero={hero} onEnding={playEnding} onGrammar={playGrammar} />
+  else page = <WorldMap studentId={studentId} onSwitch={switchPupil} progress={progress} current={current} onOpen={open} travelling={travelling} openAll={openAll} hero={hero} onEnding={playEnding} onGrammar={playGrammar} />
   return <TripContext.Provider value={trip}>{page}</TripContext.Provider>
 }

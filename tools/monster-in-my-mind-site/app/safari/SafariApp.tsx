@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { callCloud, studentLogin } from '../services/firebase'
 import { normalizeRecording, base64Audio } from '../utils/recording'
 import { ASSET as WR, MAP_POS, charSrc, type Hero } from '../routines/content'
+import { StudentBadge, StudentCheck, startPupil } from '../components/StudentCheck'
 import '../routines/routines.css'
 import './safari.css'
 
@@ -324,19 +325,21 @@ export default function SafariApp() {
   const [hero, setHeroState] = useState<Hero>(() => store.get('sc-hero') === 'boy' ? 'boy' : 'girl')
   const setHero = (h: Hero) => { setHeroState(h); store.set('sc-hero', h) }
   const [stations, setStations] = useState<Station[] | null>(null), [progress, setProgress] = useState<Progress>({}), [remaining, setRemaining] = useState(30)
-  const [open, setOpen] = useState<Station | null>(null)
+  const [open, setOpen] = useState<Station | null>(null), [studentId, setStudentId] = useState(''), [checked, setChecked] = useState(false)
   async function load() {
     const r = await callCloud<{ stations: Station[]; progress: Progress; remaining: number }>(fn('safariState'))
     setStations(r.stations); setProgress(r.progress); setRemaining(r.remaining)
   }
-  async function start(studentId: string) { await studentLogin(); await callCloud('joinStudent', { studentId }); await load() }
+  async function start(studentId: string) { await studentLogin(); await callCloud('joinStudent', { studentId }); await load(); setStudentId(studentId) }
+  function switchPupil() { setStations(null); setProgress({}); setRemaining(30); setStudentId(''); setChecked(false) }
   if (!stations) return <Login hero={hero} onHero={setHero} onStart={start} />
+  const ready = stations.filter(s => !s.comingSoon), done = ready.filter(s => progress[s.id]?.stamp).length
+  if (!checked) return <StudentCheck studentId={studentId} done={done} total={ready.length} onYes={() => { startPupil(studentId); setChecked(true) }} onNo={switchPupil} />
   if (open) return <StationFlow key={open.id} station={open} state={progress[open.id]} hero={hero} remaining={remaining} onRemaining={setRemaining}
     onUpdate={s => setProgress(p => ({ ...p, [open.id]: s }))} onExit={() => { setOpen(null); void load().catch(() => {}) }} />
-  const ready = stations.filter(s => !s.comingSoon), done = ready.filter(s => progress[s.id]?.stamp).length
   const current = ready.find(s => !progress[s.id]?.stamp)
   return <main className="wr-map-page">
-    <div className="wr-topbar"><strong>Safari Count{V2 ? ' 2' : ''} 🦓</strong><span aria-label={`${done} of ${stations.length} stamps`}>{done} / {stations.length} 🐾</span></div>
+    <div className="wr-topbar"><strong>Safari Count{V2 ? ' 2' : ''} 🦓</strong><StudentBadge studentId={studentId} onSwitch={switchPupil} /><span aria-label={`${done} of ${stations.length} stamps`}>{done} / {stations.length} 🐾</span></div>
     <div className="wr-map"><img className="wr-map-img" src={`${WR}/art/world_map.jpg`} alt="World map" />
       {stations.map(s => { const [x, y] = MAP_POS[s.id], stamped = Boolean(progress[s.id]?.stamp)
         return <button key={s.id} className={`wr-pin${stamped ? ' done' : ''}${s.id === current?.id ? ' current' : ''}`}

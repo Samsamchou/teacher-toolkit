@@ -10,6 +10,11 @@ export interface Station {
   name?: string; pronoun?: string
 }
 export const STATIONS = bank.stations as Station[]
+// Puzzle-card URL carries a scrambled code instead of ans=0730 (teacher 11/25, RDQ remove-answer-button ①): stops pupils reading
+// the answer off the address; public/world-routines/cards.html undoes it. Not real secrecy, only casual hiding.
+const CARD_KEY = [0x2b, 0x4e, 0x71, 0x13]
+export const cardCode = (code: string) => btoa(String.fromCharCode(...[...code].map((ch, i) => ch.charCodeAt(0) ^ CARD_KEY[i % 4])))
+  .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 export const ASSET = '/world-routines'
 export type Hero = 'girl' | 'boy'
 

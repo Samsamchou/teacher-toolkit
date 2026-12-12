@@ -567,3 +567,16 @@ Tripo：老師 11/19 說已儲值（分批），新餘額還沒讀，下一批�
 - 待老師：正式站親手刪測試學號 50199（Safari 501 班）驗收；iPad 長按實機未試。
 
 - ✅ 2026-12-01 Wayground 課前示範版 6 站（50 張）老師定案，未發布、未 commit。看 `wayground-demo/HANDOFF.md`。
+
+## 2026-12-12 同一學號可在不同平板登入、接續進度（✅ 12/12 16:38 已上正式站；未 commit）
+- 規格卡 `rdq/RDQ-spec-world-routines-cross-device-progress-20261212.md`（confirmed：1A 登入後「這是你嗎？」、2A 五個活動一起修、①地圖顯示學號、②換人登入鈕）。
+- 原因：進度本來就用學號存（`routines_progress/<studentKey>`），解除綁定不會刪；擋人的是 `joinStudent`＋`member()` 的 `monster_seats` 一學號一裝置鎖（匿名登入只活在同一分頁，同一台關分頁也會被擋）。
+- 雲端：新檔 `functions/student-session.mjs`（`joinStudentId`、`readMember`）；`index.mjs`、`portal.mjs` 改用它；`monster_seats` 仍寫入「最近一次登入」，只為部署過程與回復舊版相容；舊班級代碼（joinClass）的鎖不變。`routines.mjs` 口說分數改成只留高分。Firestore 規則不變。
+- 前端：新元件 `app/components/StudentCheck.tsx`＋`student-check.css`；RoutinesApp、SafariApp、MonsterApp 共用；`startPupil()` 換人時清掉平板上的開始時間與提示數（`wr|wrhs|sc|sc2-start|hints-*`）。`/teacher` 的「解除學號綁定」換成一行說明（伺服器 `release` 動作還在）。
+- 驗證：函式測試 59/59、整站測試 67/67（先 build 再跑）、瀏覽器測試 8/8；雙平板實測 `web/qa_two_tablets/`（正式函式碼＋Firestore 模擬器，AI 評分是假的）五個活動全過。用法：`emu-preview.ts` 放 C 槽副本的 `functions/`、另兩檔放根目錄，`firebase emulators:exec --project demo-ttf --only firestore "npx vite --config vite.emu.config.ts --mode preview"`，再 `node walk.mjs <輸出資料夾>`；**部署前一定要移走這三個檔**。
+- 部署前比對：改動前原始碼重建＝線上 `index-lD97_TGa.js`（逐位元組相同）；線上 monsterPortal／safari2State 原始碼＝改動前本機。新建置 `index-DidJZFFA.js`。
+- 要部署（C:\Temp\ttf-site-build，`--account u9431818@gmail.com`，函式和 hosting 分兩個指令）：joinStudent、practiceStatus、scoreMonsterReading、routinesState、routinesAnswer、scoreRoutineSpeaking、routinesGameDone、safari×6、safari2×6、monsterPortal，共 20 個函式；再 hosting。不部署 Firestore 規則。
+- ✅ 部署（老師 12/12 說「可以，部署」）：20 個函式 16:38 全部成功；hosting 單獨部署，線上 `index-DidJZFFA.js`。讀回：83 檔逐位元組相同、14 個頁面 200、4 個函式線上原始碼＝本機、未登入呼叫回 401、無錯誤紀錄。正式站沒有用學號登入。
+- **待老師驗收**：兩台 iPad 用同一學號（建議測試學號 60199）登入 → 第二台看到已完成站數；真的 AI 口說評分一次。
+- ✅ 老師 12/12 在正式站實測：第二台登入「有接上」進度。AI 口說評分的結果老師沒有另外回報。未 commit（等老師說收工）。
+- 12/12 收工：提交登入相關程式；`app/MonsterApp.tsx`、`functions/portal.mjs`、`functions/package.json`、`tests/browser/` 混有更早的未提交內容，這次的修改留在 G 槽未入庫。

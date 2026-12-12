@@ -29,11 +29,13 @@ export function createRoutines({db, bucket, Timestamp, HttpsError, member, safeI
     return Math.max(0, SPEAK_DAILY_LIMIT - (quota?.used ?? 0))
   }
   const identityFields = m => ({studentKey: m.studentKey, studentId: m.studentId ?? null, classId: m.classId ?? null})
-  async function markAnswered(v, m, station, extra) {
+  async function markAnswered(v, m, station, score = null) {
     const ref = progressRef(v, m.studentKey)
     await db.runTransaction(async tx => {
       const doc = await tx.get(ref), stations = {...(doc.data()?.stations ?? {})}
-      stations[station.id] = {...(stations[station.id] ?? {}), mode: station.mode, answeredAt: stations[station.id]?.answeredAt ?? Date.now(), ...extra}
+      stations[station.id] = {...(stations[station.id] ?? {}), mode: station.mode, answeredAt: stations[station.id]?.answeredAt ?? Date.now(),
+        // Two tablets can pass the same station: keep the better score (RDQ 2026-12-12).
+        ...(score === null ? {} : {score: Math.max(stations[station.id]?.score ?? 0, score)})}
       tx.set(ref, {...identityFields(m), stations, updatedAt: Date.now(), expiresAt: Timestamp.fromDate(expiryDate())})
     })
   }
@@ -49,7 +51,7 @@ export function createRoutines({db, bucket, Timestamp, HttpsError, member, safeI
     const station = safeInput(() => stationFor(data.station, v))
     const check = safeInput(() => checkDragAnswer(station, data.slots, data.code))
     const passed = check.slotsCorrect && check.codeCorrect
-    if (passed) await markAnswered(v, m, station, {})
+    if (passed) await markAnswered(v, m, station)
     return {...check, passed, sentence: passed ? station.spoken : null}
   }
 
@@ -91,7 +93,7 @@ export function createRoutines({db, bucket, Timestamp, HttpsError, member, safeI
         transcript: result.transcript, saidTime: result.said_time, accuracy: result.accuracy, fluency: result.fluency, completeness: result.completeness,
         total_score: result.total_score, feedback: result.feedback, timeCorrect, passed, day, createdAt: Date.now(), expiresAt: Timestamp.fromDate(expiresAt)})
     }
-    if (passed) await markAnswered(v, m, station, {score: result.total_score})
+    if (passed) await markAnswered(v, m, station, result.total_score)
     return {transcript: result.transcript, accuracy: result.accuracy, fluency: result.fluency, completeness: result.completeness, total_score: result.total_score,
       feedback: result.feedback, timeCorrect, passed, remaining: await remaining(m.studentKey), sentence: passed ? station.spoken : null}
   }

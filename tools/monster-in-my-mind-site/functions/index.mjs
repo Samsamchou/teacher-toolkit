@@ -9,6 +9,7 @@ import {getAuth} from 'firebase-admin/auth'
 import {getAppCheck} from 'firebase-admin/app-check'
 import {createPortal} from './portal.mjs'
 import {studentIdentity} from './portal-core.mjs'
+import {readMember,joinStudentId} from './student-session.mjs'
 import {GoogleGenAI} from '@google/genai'
 import {DAILY_LIMIT,TEACHER_EMAIL,hash,attemptKey,isPassingScore,taipeiDay,expiryDate,identity,sentenceFor,validateProfile,validateAudio,reserveQuota,finishQuota,scoringPrompt} from './core.mjs'
 import {requestAssessment,diagnostic} from './assessment-provider.mjs'
@@ -33,25 +34,15 @@ function uid(req){if(!req.auth)throw new HttpsError('unauthenticated','請先加
 function teacher(){throw new HttpsError('permission-denied','請使用新版六碼教師後台。')}
 function safeInput(fn){try{return fn()}catch(e){throw new HttpsError('invalid-argument',e.message)}}
 async function member(req){
-  const userId=uid(req),doc=await db.doc('monster_members/'+userId).get()
-  if(!doc.exists)throw new HttpsError('failed-precondition','請先加入班級。')
-  const data=doc.data(),binding=await db.doc('monster_seats/'+data.studentKey).get()
-  if(binding.data()?.uid!==userId)throw new HttpsError('permission-denied','裝置綁定已變更，請重新加入。')
-  return {...data,uid:userId}
+  const {member:data,locked}=await readMember(db,uid(req))
+  if(locked)throw new HttpsError('permission-denied','裝置綁定已變更，請重新加入。')
+  if(!data)throw new HttpsError('failed-precondition','請先加入班級。')
+  return data
 }
 const quotaRef=(student,text,day)=>db.doc('monster_quotas/'+hash(student+':'+day+':'+text))
 export const joinStudent=onCall(config,async req=>{
-  const userId=uid(req),id=safeInput(()=>studentIdentity(req.data?.studentId))
-  await db.runTransaction(async tx=>{
-    const memberRef=db.doc('monster_members/'+userId), bindingRef=db.doc('monster_seats/'+id.studentKey)
-    const [previous,binding]=await Promise.all([tx.get(memberRef),tx.get(bindingRef)])
-    if(binding.exists && binding.data().uid!==userId)throw new HttpsError('already-exists','此學號已綁定另一工作階段，請老師解除綁定。')
-    if(previous.exists && previous.data().studentKey!==id.studentKey) {
-      const oldRef=db.doc('monster_seats/'+previous.data().studentKey),old=await tx.get(oldRef)
-      if(old.data()?.uid===userId)tx.delete(oldRef)
-    }
-    tx.set(bindingRef,{...id,uid:userId});tx.set(memberRef,id)
-  })
+  const userId=uid(req);safeInput(()=>studentIdentity(req.data?.studentId))
+  const id=await joinStudentId(db,userId,req.data.studentId)
   return {joined:true,classId:id.classId}
 })
 export const teacherSession=onCall(config,req=>{teacher(req);return {email:TEACHER_EMAIL}})
