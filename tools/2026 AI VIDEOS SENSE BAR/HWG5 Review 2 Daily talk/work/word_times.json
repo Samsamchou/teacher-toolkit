@@ -1,0 +1,418 @@
+{
+ "S02": [
+  {
+   "speaker": "zibo",
+   "text": "Where are you going?",
+   "words": [
+    {
+     "w": "Where",
+     "s": 2.49,
+     "e": 2.64
+    },
+    {
+     "w": "are",
+     "s": 2.64,
+     "e": 2.78
+    },
+    {
+     "w": "you",
+     "s": 2.78,
+     "e": 2.9
+    },
+    {
+     "w": "going?",
+     "s": 2.9,
+     "e": 3.3
+    }
+   ]
+  }
+ ],
+ "S03": [
+  {
+   "speaker": "jay",
+   "text": "I'm going to the library.",
+   "words": [
+    {
+     "w": "I'm",
+     "s": 2.0,
+     "e": 2.22
+    },
+    {
+     "w": "going",
+     "s": 2.22,
+     "e": 2.4
+    },
+    {
+     "w": "to",
+     "s": 2.4,
+     "e": 2.62
+    },
+    {
+     "w": "the",
+     "s": 2.62,
+     "e": 2.8
+    },
+    {
+     "w": "library.",
+     "s": 2.8,
+     "e": 3.28
+    }
+   ]
+  }
+ ],
+ "S04": [
+  {
+   "speaker": "nina",
+   "text": "We're going to the supermarket.",
+   "words": [
+    {
+     "w": "We're",
+     "s": 2.5,
+     "e": 2.74
+    },
+    {
+     "w": "going",
+     "s": 2.74,
+     "e": 2.92
+    },
+    {
+     "w": "to",
+     "s": 2.92,
+     "e": 3.14
+    },
+    {
+     "w": "the",
+     "s": 3.14,
+     "e": 3.3
+    },
+    {
+     "w": "supermarket.",
+     "s": 3.3,
+     "e": 3.84
+    }
+   ]
+  }
+ ],
+ "S05": [
+  {
+   "speaker": "zibo",
+   "text": "How many monkeys are there?",
+   "words": [
+    {
+     "w": "How",
+     "s": 1.59,
+     "e": 1.74
+    },
+    {
+     "w": "many",
+     "s": 1.74,
+     "e": 2.02
+    },
+    {
+     "w": "monkeys",
+     "s": 2.02,
+     "e": 2.46
+    },
+    {
+     "w": "are",
+     "s": 2.46,
+     "e": 2.8
+    },
+    {
+     "w": "there?",
+     "s": 2.8,
+     "e": 3.18
+    }
+   ]
+  }
+ ],
+ "S06": [
+  {
+   "speaker": "nina",
+   "text": "There are five monkeys.",
+   "words": [
+    {
+     "w": "There",
+     "s": 3.3,
+     "e": 3.5
+    },
+    {
+     "w": "are",
+     "s": 3.5,
+     "e": 3.72
+    },
+    {
+     "w": "five",
+     "s": 3.72,
+     "e": 4.28
+    },
+    {
+     "w": "monkeys.",
+     "s": 4.28,
+     "e": 4.86
+    }
+   ]
+  }
+ ],
+ "S07": [
+  {
+   "speaker": "nina",
+   "text": "Excuse me.",
+   "words": [
+    {
+     "w": "Excuse",
+     "s": 1.1,
+     "e": 1.64
+    },
+    {
+     "w": "me.",
+     "s": 1.64,
+     "e": 2.16
+    }
+   ]
+  }
+ ],
+ "S08": [
+  {
+   "speaker": "jay",
+   "text": "There's one lion.",
+   "words": [
+    {
+     "w": "There's",
+     "s": 1.5,
+     "e": 1.86
+    },
+    {
+     "w": "one",
+     "s": 1.86,
+     "e": 2.12
+    },
+    {
+     "w": "lion.",
+     "s": 2.12,
+     "e": 2.58
+    }
+   ]
+  }
+ ],
+ "S09": [
+  {
+   "speaker": "jay",
+   "text": "Calm down.",
+   "words": [
+    {
+     "w": "Calm",
+     "s": 0.5,
+     "e": 2.16
+    },
+    {
+     "w": "down.",
+     "s": 2.16,
+     "e": 2.66
+    }
+   ]
+  }
+ ],
+ "S10": [
+  {
+   "speaker": "zibo",
+   "text": "Where's the park?",
+   "words": [
+    {
+     "w": "Where's",
+     "s": 2.7,
+     "e": 3.04
+    },
+    {
+     "w": "the",
+     "s": 3.04,
+     "e": 3.18
+    },
+    {
+     "w": "park?",
+     "s": 3.18,
+     "e": 3.5
+    }
+   ]
+  }
+ ],
+ "S11": [
+  {
+   "speaker": "nina",
+   "text": "It's on Blue Street.",
+   "words": [
+    {
+     "w": "It's",
+     "s": 1.5,
+     "e": 1.74
+    },
+    {
+     "w": "on",
+     "s": 1.74,
+     "e": 1.92
+    },
+    {
+     "w": "Blue",
+     "s": 1.92,
+     "e": 2.16
+    },
+    {
+     "w": "Street.",
+     "s": 2.16,
+     "e": 2.54
+    }
+   ]
+  }
+ ],
+ "S12": [
+  {
+   "speaker": "zibo",
+   "text": "Does he like horses?",
+   "words": [
+    {
+     "w": "Does",
+     "s": 0.72,
+     "e": 1.28
+    },
+    {
+     "w": "he",
+     "s": 1.28,
+     "e": 1.48
+    },
+    {
+     "w": "like",
+     "s": 1.48,
+     "e": 1.72
+    },
+    {
+     "w": "horses?",
+     "s": 1.72,
+     "e": 2.2
+    }
+   ]
+  },
+  {
+   "speaker": "nina",
+   "text": "Yes, he does.",
+   "words": [
+    {
+     "w": "Yes,",
+     "s": 3.1,
+     "e": 3.26
+    },
+    {
+     "w": "he",
+     "s": 3.42,
+     "e": 3.58
+    },
+    {
+     "w": "does.",
+     "s": 3.58,
+     "e": 3.9
+    }
+   ]
+  }
+ ],
+ "S13": [
+  {
+   "speaker": "zibo",
+   "text": "Does she like lions?",
+   "words": [
+    {
+     "w": "Does",
+     "s": 2.09,
+     "e": 2.24
+    },
+    {
+     "w": "she",
+     "s": 2.24,
+     "e": 2.5
+    },
+    {
+     "w": "like",
+     "s": 2.5,
+     "e": 2.78
+    },
+    {
+     "w": "lions?",
+     "s": 2.78,
+     "e": 3.4
+    }
+   ]
+  }
+ ],
+ "S14": [
+  {
+   "speaker": "jay",
+   "text": "No, she doesn't. She likes koalas.",
+   "words": [
+    {
+     "w": "No,",
+     "s": 1.3,
+     "e": 1.56
+    },
+    {
+     "w": "she",
+     "s": 1.7,
+     "e": 1.82
+    },
+    {
+     "w": "doesn't.",
+     "s": 1.82,
+     "e": 2.36
+    },
+    {
+     "w": "She",
+     "s": 2.88,
+     "e": 3.06
+    },
+    {
+     "w": "likes",
+     "s": 3.06,
+     "e": 3.32
+    },
+    {
+     "w": "koalas.",
+     "s": 3.32,
+     "e": 4.02
+    }
+   ]
+  }
+ ],
+ "S15": [
+  {
+   "speaker": "nina",
+   "text": "Say cheese!",
+   "words": [
+    {
+     "w": "Say",
+     "s": 1.4,
+     "e": 1.56
+    },
+    {
+     "w": "cheese!",
+     "s": 1.56,
+     "e": 1.96
+    }
+   ]
+  }
+ ],
+ "S16": [
+  {
+   "speaker": "jay",
+   "text": "Take care!",
+   "words": [
+    {
+     "w": "Take",
+     "s": 1.27,
+     "e": 1.42
+    },
+    {
+     "w": "care!",
+     "s": 1.42,
+     "e": 1.82
+    }
+   ]
+  }
+ ]
+}

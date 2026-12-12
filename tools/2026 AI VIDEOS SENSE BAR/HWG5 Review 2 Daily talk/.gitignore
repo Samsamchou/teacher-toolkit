@@ -1,0 +1,5 @@
+# 工作暫存；word_times.json 是 assemble.py 要用的台詞時間
+work/*
+!work/word_times.json
+# Muse 工作紀錄含本機簽章網址
+muse/*/job.json

@@ -38,3 +38,6 @@ _clips*.txt
 # Card decks / PDFs embed the pictures; keep them on Drive
 *.pptx
 *.pdf
+
+# 3D 模型（Tripo，單檔 5–60 MB）不入庫
+HWG5 Review 2 Daily talk/models/
