@@ -10,7 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, r"G:\我的雲端硬碟\teacher-toolkit\tools\2026 AI VIDEOS SENSE BAR\kie")
 
-MODEL, BUDGET = "bytedance/seedance-2-mini", 0          # 0＝老師還沒同意報價，不能拍
+MODEL = "bytedance/seedance-2-mini"
+BUDGET = {"480p": 160, "720p": 263}   # 老師 12/12 同意：480p 7 鏡各 1 次＋晚餐重拍 1 次（159.6 點）；720p 起床／午餐／功課／上學／回家／洗澡各 1 次（262.4 點）。其他重拍或晚餐 720p 要再問老師
+ALLOWED = {"480p": {"dinner"}, "720p": set("getup lunch homework school home shower".split())}
+RATE = {"480p": 3.8, "720p": 8.2}                       # 點／秒（第一集實際單價）
 OUT = ROOT / "renders" / "kie"; OUT.mkdir(parents=True, exist_ok=True); LEDGER = OUT / "ledger.json"
 WORK = Path(r"C:\Users\User\whatif-verbs-work\kie")
 STYLE = ("Flat 2D paper cutout puppet animation exactly like the opening frame: thick dark-brown outlines, flat colours. Keep every character's face, hair, clothes, colours and the background exactly as in the opening frame. "
@@ -22,18 +25,19 @@ SHOTS = dict(
         "Ken is asleep in bed in the warm morning sunlight. For the first second he sleeps. Then he slowly opens his eyes, pushes himself up with both hands and SITS UP in bed, "
         "his legs staying under the light-blue blanket, back upright. Sitting up, he raises BOTH arms straight up above his head with open hands and stretches, while he gives one big yawn "
         "with his mouth open and eyes squeezed shut, then lowers his arms and smiles. He never gets out of bed, never stands up, never puts on the goggles; the goggles stay on the bedside table.")),
-    school=dict(dur=6, prompt=(
-        "Ken and Shuiling walk to school together side by side toward the viewer at a slight angle, at a relaxed steady walking pace, the whole time. Natural walking: bodies upright, "
-        "opposite arm and leg move together, arms swing gently beside the body, feet land under the body; both backpacks stay on both shoulders. They keep a small gap and never overlap or touch. "
-        "After about two seconds Shuiling turns her head to Ken and smiles, and Ken smiles back. They never stop, never run, never wave. The camera slowly moves back in front of them at the same speed, "
-        "so they stay the same size in the middle of the frame while the houses and trees slide past on both sides; the school stays in the distance behind them.")),
+    school=dict(dur=6, prompt=(   # 12/12 新首幀：學校在右前方，兩人往校門走（舊首幀學校在背後，像放學）
+        "Ken and Shuiling walk to school together toward the RIGHT, toward the open school gate ahead of them, at a relaxed steady walking pace the whole time. Natural walking: bodies upright, "
+        "opposite arm and leg move together, arms stay close to the body and swing only gently beside the thighs, feet land under the body; both backpacks stay on both shoulders. "
+        "Ken is always on the left and Shuiling a little ahead on the right, with a small gap; they never overlap or touch. After about two seconds they look at each other and smile, then look ahead to the school again. "
+        "They keep moving closer to the school gate and never turn around, never stop, never run, never wave. The camera moves slowly sideways to the right with them, so the school gate and the school building "
+        "stay visible on the right side of the frame from the first frame to the last frame.")),
     lunch=dict(dur=5, prompt=LOCK + (
         "Ken sits at his school desk and eats his lunch. His LEFT hand keeps holding the side of the stainless-steel lunch box steady. His RIGHT hand keeps the same correct chopstick grip as in the opening frame "
         "(upper chopstick held like a pencil, both tips level): he brings the small bite of rice into his mouth, closes his mouth and chews happily with his cheeks moving, then lowers the chopsticks into the "
         "lunch box and picks up another small bite of rice. The chopsticks stay in his right hand the whole time, the two chopsticks never cross, never become one stick and never point at his face. "
         "The lunch box stays on the desk. He keeps sitting upright and smiling.")),
     home=dict(dur=5, prompt=(
-        "Ken walks home toward the right away from the school gate at a relaxed walking pace, in the warm late-afternoon light. Natural walking: body upright, opposite arm and leg move together, feet land under the body. "
+        "Ken walks home toward the right away from the school gate at a relaxed walking pace, in bright clear afternoon daylight with a blue sky (it is four o'clock, not evening; the sky stays blue the whole time). Natural walking: body upright, opposite arm and leg move together, feet land under the body. "
         "His LEFT hand keeps holding the left backpack strap. For the first three seconds he looks back toward the school gate and waves goodbye with his RIGHT hand raised at shoulder height, "
         "palm open toward the gate, swinging the open hand from side to side two or three times; then he lowers his right arm, turns his head forward and keeps walking with a happy smile. "
         "The camera follows him slowly sideways so he stays in the left-middle of the frame; the school gate slowly moves to the left but stays visible for the first three seconds. He never runs and never stops.")),
@@ -46,7 +50,7 @@ SHOTS = dict(
     dinner=dict(dur=5, prompt=LOCK + (
         "The family eats dinner together at the table under the warm lamp. Ken keeps holding his rice bowl near his chin with his LEFT hand and uses the chopsticks in his RIGHT hand (upper chopstick held like a pencil) "
         "to push a little rice into his mouth, then chews happily. Dad uses his chopsticks to pick up a green vegetable from the shared dish and puts it into Ken's rice bowl; Ken looks at Dad and smiles. "
-        "Mom smiles, nods and takes a small bite of rice from her own bowl. Everyone stays seated behind the table the whole time; nobody stands up, nobody's hands cross in front of another person's face, "
+        "Mom keeps holding her rice bowl in one hand and her chopsticks in the other hand the whole time; she smiles, nods and eats a small bite of rice with her chopsticks. The tablecloth stays still and nothing under the table is ever visible. Everyone stays seated behind the table the whole time; nobody stands up, nobody's hands cross in front of another person's face, "
         "and no dishes appear or disappear.")),
     shower=dict(dur=5, prompt=LOCK + (
         "Only Ken's head is visible above the light-blue shower curtain the whole time; the curtain never opens and never moves down, and his neck, shoulders, arms and body are never visible. "
@@ -60,15 +64,17 @@ def ledger(): return json.loads(LEDGER.read_text(encoding="utf-8")) if LEDGER.ex
 
 def main(shot, res):
     import kie                                           # 只有真的要拍時才載入
-    S = SHOTS[shot]; spent = sum(r.get("credits") or 0 for r in ledger())
-    if spent >= BUDGET: sys.exit(f"已花 {spent} 點，上限 {BUDGET}（0＝老師還沒同意報價，不能拍）")
+    S = SHOTS[shot]; spent = sum(r.get("credits") or 0 for r in ledger() if r["res"] == res)
+    est = S["dur"] * RATE[res]
+    if shot not in ALLOWED[res]: sys.exit(f"{shot} {res} 老師還沒同意，不能拍")
+    if spent + est > BUDGET[res]: sys.exit(f"{res} 已花 {spent:.1f} 點＋這鏡約 {est:.1f} 點會超過上限 {BUDGET[res]}，不能拍")
     WORK.mkdir(parents=True, exist_ok=True)
     n = len(list(OUT.glob(f"{shot}_{res}_*.mp4"))) + 1
     small = WORK / ("ep2_" + shot + ".jpg")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(ROOT / "assets" / "firstframes" / f"ff_{shot}.png"), "-vf",
                     "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720", "-q:v", "2", str(small)], check=True)
     inp = {"prompt": STYLE + " " + S["prompt"], "resolution": res, "aspect_ratio": "16:9", "duration": S["dur"], "web_search": False, "generate_audio": False,
-           "first_frame_url": kie.upload(small, upload_path="verbs-ep2", file_name=shot + ".jpg")}
+           "first_frame_url": kie.upload(small, upload_path="verbs-ep2", file_name=f"{shot}_{res}_{n}.jpg")}
     t0 = time.time(); tid = kie.create(MODEL, inp); d = kie.wait(tid)
     rec = dict(shot=shot, res=res, take=n, taskId=tid, state=d["state"], credits=d.get("creditsConsumed"), secs=round(time.time() - t0), fail=d.get("failMsg") or "")
     if d["state"] == "success":
