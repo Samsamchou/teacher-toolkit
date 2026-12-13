@@ -19,6 +19,21 @@ R._wrap = lambda v: {"arrayValue": {"values": [wrap0(x) for x in v]}} if isinsta
 only = lambda *t: R.patch(f"classes/{CLS}", {"typesOff": [x for x in TYPES if x not in t]})
 
 
+
+def put_blank(page, root, i, w, typing=False):
+    """填充的第 i 格打字：單字、片語是一格一個字母（點第一格再打字，空白鍵跳下一個字），句子是一個輸入框"""
+    box = page.locator(root + " .gapbox").nth(i)
+    if box.locator(".lb").count():
+        for c in box.locator(".lb").all():
+            c.fill("")
+        box.locator(".lb").first.click()
+        page.keyboard.type(w.strip())
+    elif typing:
+        box.locator("input").click()
+        page.keyboard.type(w)
+    else:
+        box.locator("input").fill(w)
+
 class Bank(Run):
     def fits(self, p, name, pick=".q-body"):
         """整頁不用捲；作答區放得下"""
@@ -166,16 +181,21 @@ class Bank(Run):
         self.explain(t, "How many pandas are there? There is one panda.", "有幾隻貓熊？有一隻貓熊。", "只有一隻，所以用 There is one panda。")
         def fill():
             for i, w in enumerate(["pandas", "is", "panda"]):
-                t.locator(".question.trial .gap").nth(i).fill(w)
+                put_blank(t, ".question.trial", i, w)
         self.publish(t, "fill", fill)
 
-        # 6 拼字：字母卡自動拆
+        # 6 拼字：一張卡一個字母，自動配多餘的字母
         self.new(t, "拼字")
         self.up(t, t.locator(".f > .drop"), "elephant.jpg")
         t.locator(".f > .drop.has").wait_for()
         self.f(t, "單字", "elephant")
+        # 新題目預設 Spell the word（一張卡一個字母）：自動配 4 個容易搞混的多餘字母（這種要有發音才能發布，線上小考的測試會測）
+        extra = t.locator("label.f", has_text="多餘的字母").locator("input").input_value().split(" / ")
+        self.ok(len(extra) == 4 and all(len(x) == 1 for x in extra), f"拼字：自動配好 4 個多餘的字母 {extra}")
+        # 改成音節卡：自動拆
+        t.get_by_role("radio", name="音節卡（一張卡幾個字母）").click()
         tiles = t.locator("label.f", has_text="字母卡").locator("input").input_value().split(" / ")
-        self.ok("".join(tiles) == "elephant" and len(tiles) > 2, f"拼字：字母卡自動拆好 {tiles}")
+        self.ok("".join(tiles) == "elephant" and len(tiles) > 2, f"拼字：音節卡自動拆好 {tiles}")
         self.explain(t, "elephant", "大象", "ph 唸 /f/。")
         self.publish(t, "spell", lambda: t.keyboard.type("elephant", delay=40))
 
@@ -248,6 +268,12 @@ class Bank(Run):
         a.wait_for_timeout(2000)
         pend = lambda: doc(f"pending/{uid('50102')}")
         energy = lambda: player("50102")["energy"]
+        # 線上小考的題目也在 HWG5 Unit 4：這個測驗只要抽到老師剛剛做的題目，先把小考題停用
+        quiz = ROOT / "functions" / "data" / "papers.js"
+        if quiz.exists():
+            for qid in sorted(set(re.findall(r'"(hwg5u4a_\w+)"', quiz.read_text(encoding="utf-8")))):
+                R.patch(f"questions/{qid}", {"status": "off"})
+            R.patch("config/bank", {"v": 99999})
 
         # 填充最高：一題 75 點，直接佔領空地
         only("fill")
@@ -256,8 +282,7 @@ class Bank(Run):
         self.fits(a, "填充")
         self.ok("扣 75 點" in a.locator(".q-head").inner_text(), "填充題上面寫「扣 75 點」")
         for i, w in enumerate(["PANDAS", " is ", "panda"]):
-            a.locator(".question .gap").nth(i).click()
-            a.keyboard.type(w)
+            put_blank(a, ".question", i, w, typing=True)
         a.keyboard.press("Enter")
         self.ok(a.evaluate("()=>[...document.querySelectorAll('.question .gap')].every(i=>i.scrollWidth<=i.clientWidth+1)"), "填充：打大寫也看得到整個字")
         self.ok(self.result(a) == "佔領成功！", "填充：只用鍵盤作答，大小寫和空白不計較，一題就佔領")
@@ -268,9 +293,9 @@ class Bank(Run):
         # 答錯：標出哪一格錯
         self.begin(a)
         for i, w in enumerate(["pandas", "are", "panda"]):
-            a.locator(".question .gap").nth(i).fill(w)
+            put_blank(a, ".question", i, w)
         a.locator(".question .submit").click()
-        self.ok(self.result(a) == "差一點！" and a.locator(".question .gap.wrong").count() == 1 and "第 2 格" in a.locator(".question .why.gaps").inner_text(), "填充答錯：標出第 2 格，寫出正確答案")
+        self.ok(self.result(a) == "差一點！" and a.locator(".question .gapbox:has(.wrong)").count() == 1 and "第 2 格" in a.locator(".question .why.gaps").inner_text(), "填充答錯：標出第 2 格，寫出正確答案")
         self.shot(a, "stu-fill-wrong")
         a.locator(".got-it:not([disabled])").click()
 
@@ -350,7 +375,7 @@ class Bank(Run):
             if pend()["x"]["type"] == "speak":
                 break
             for i, w in enumerate(["pandas", "is", "panda"]):
-                a.locator(".question .gap").nth(i).fill(w)
+                put_blank(a, ".question", i, w)
             a.locator(".question .submit").click()
             self.result(a)
         self.ok(pend()["x"]["type"] == "speak", "又抽到口說題")
@@ -361,7 +386,7 @@ class Bank(Run):
         self.shot(a, "stu-nomic")
         self.ok("找不到麥克風" in a.locator(".question .mic-msg").inner_text(), "麥克風拔掉：說明找不到麥克風，可以再試或換一題")
         a.locator(".question").get_by_role("button", name="換一題").click()
-        a.locator(".question .gap").first.wait_for()
+        a.locator(".question .gapbox").first.wait_for()
         self.shot(a, "stu-swapped")
         self.ok(pend()["x"]["type"] == "fill" and energy() == e0 and doc(f"speak/{uid('50102')}")["broken"] == 1, f"麥克風拔掉：自動換成填充題，能量沒有變（{e0}）")
         a.keyboard.press("Escape")

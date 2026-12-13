@@ -17,6 +17,8 @@ export const Q = {
   fill: { ...base, type: "fill", prompt: "Look at the picture and write.", image: m("h5u4-14", "竹林裡有一隻貓熊"), text: "A: How many [pandas] are there?\nB: There [is] one [panda].",
     fullEn: "How many pandas are there? There is one panda.", fullZh: "有幾隻貓熊？有一隻貓熊。", explainZh: "問數量用複數 pandas；只有一隻，所以回答 There is one panda。", source: "單元圖 Infographic 14 改寫", status: "draft", tried: false },
   spell: { ...base, type: "spell", prompt: "Look and spell the word.", image: m("elephant", "一隻大象"), word: "elephant", tiles: ["el", "e", "ph", "an", "t"], fullEn: "elephant", fullZh: "大象", explainZh: "ph 唸 /f/。", source: "核心單字", answered: 18, right: 11 },
+  letters: { ...base, type: "spell", mode: "letters", cat: "word", prompt: "Listen, look, and spell the word.", image: m("u4/koala", "無尾熊"), audio: { how: "file", text: "koala", url: `${S}u4/koala.mp3` }, word: "koala", extra: ["c", "u", "r", "e"], fullEn: "koala", fullZh: "無尾熊", explainZh: "koala 開頭的 k 音寫 k，不是 c；中間是 oa，最後是 la。", source: "HWG5 課本 p. 58 A" },
+  phrase: { ...base, book: "HWG7", unit: "U3", type: "spell", mode: "letters", cat: "word", prompt: "Listen, look, and spell the word.", image: m("u4/watch-tv", "看電視"), audio: { how: "file", text: "watch TV", url: `${S}u4/watch-tv.mp3` }, word: "watch TV", extra: ["d", "j", "Q", "V"], fullEn: "watch TV", fullZh: "看電視", explainZh: "TV 兩個字母都要大寫。", source: "老師的截圖" },
   speak: { ...base, type: "speak", prompt: "Read it aloud.", sentence: "How many koalas are there?", image: m("koalas", "三隻無尾熊"), fullEn: "How many koalas are there?", fullZh: "有幾隻無尾熊？", explainZh: "koalas 的 s 唸 /z/。", source: "核心句型", status: "off" },
 };
 Object.entries(Q).forEach(([k, q]) => { q.id = k; });

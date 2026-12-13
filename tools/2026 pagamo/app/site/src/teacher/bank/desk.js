@@ -4,6 +4,8 @@ import { h } from "../dom.js";
 import { editor, newQuestion } from "./editor.js";
 import { bankList } from "./list.js";
 import { assignView } from "./assign.js";
+import { papersView, testAssignView, reportView, rewardText } from "./papers.js";
+import { testView, resultView } from "../../student/test/test.js";
 import { createRec, toBase64 } from "../../student/rec.js";
 
 const MAX = 10 * 1024 * 1024, SIDE = 1600;
@@ -21,7 +23,9 @@ const seconds = (file) => new Promise((ok, no) => { const a = new Audio(), u = U
 
 /** run(按鈕, 動作)＝main.js 的錯誤處理；ask＝確認視窗；refresh＝重畫整頁 */
 export function createDesk({ run, ask, toast, refresh }) {
-  let list = null, cur = null, view = null, loading = null;
+  let list = null, cur = null, view = null, loading = null, papers = null, paperLoad = null, report = null, sheet = null;
+  /** 線上小考的考卷（測驗題庫、派考都用） */
+  const loadPapers = () => (paperLoad ??= run(null, () => call("teacherPapers", {}, { timeout: 60000 })).then((r) => { paperLoad = null; if (r) { papers = r.papers; view = null; } return !!r; }));
   const st = { book: "HWG5", unit: "", type: "", state: "", find: "" };
   const load = () => (loading ??= run(null, () => call("teacherBank", {}, { timeout: 60000 })).then((r) => { loading = null; if (r) { list = r.questions; view = null; } return !!r; }));
   const put = (q) => { const i = list.findIndex((x) => x.id === q.id), old = list[i]; const next = { ...q, answered: old?.answered ?? 0, right: old?.right ?? 0 }; if (i < 0) list.unshift(next); else list[i] = next; };
@@ -55,14 +59,38 @@ export function createDesk({ run, ask, toast, refresh }) {
     if (cur) return cur.el;
     if (!list) return need();
     const state = async (q) => { const r = await run(null, () => call("teacherQuestionState", { id: q.id, off: q.status !== "off" })); if (!r) return; put(r.question); toast(r.question.status === "off" ? "停用了，學生抽不到這一題。紀錄都還在。" : "恢復了。"); view = null; refresh(); };
-    view ??= bankList({ list, st, onOpen: open, onNew: () => open(newQuestion("choice", { book: st.book, unit: st.unit || (/^G/.test(st.book) ? "ALL" : "") })), onState: state,
+    view ??= bankList({ list, st, papers: () => { if (papers) return papersView({ papers, onTry: tryPaper }).el; if (!paperLoad) loadPapers().then(refresh); return h("p.muted", {}, "讀取考卷中…"); }, onOpen: open, onNew: () => open(newQuestion("choice", { book: st.book, unit: st.unit || (/^G/.test(st.book) ? "ALL" : "") })), onState: state,
       onCopy: ({ id, answered, right, changed, ...q }) => { open({ ...q, status: "draft", tried: false }); toast("複製好了，改完要存檔或發布。"); } }).el;
     return view;
   }
+  /** 老師試考：整個畫面變成試卷，不記分 */
+  async function tryPaper(p, btn) {
+    const paper = await run(btn, () => call("testStart", { paperId: p.id }, { timeout: 30000 }));
+    if (!paper) return;
+    const close = () => { sheet?.stop(); sheet?.el.remove(); sheet = null; document.body.classList.remove("testing"); refresh(); };
+    const t = testView(paper, { note: "老師試考：交卷後看得到分數和詳解，但不會記到任何班級。", onError: (e) => toast(e.message, true),
+      onDone: (r) => { t.el.remove(); const v = resultView(r, { onBack: close, backText: "回到後台" }); sheet = { el: v.el, stop() {} }; document.body.append(v.el); } });
+    sheet = t; document.body.classList.add("testing"); document.body.append(t.el);
+  }
+  /** 指派任務裡的「線上小考」：派考設定，或某一份考卷的成績報表 */
+  function testsOf(detail) {
+    if (!papers) { if (!paperLoad) loadPapers().then(refresh); return h("section.card", { "aria-busy": "true" }, h("p.muted", {}, "讀取線上小考…")); }
+    if (report?.cls === detail.cls) return reportView(report.data, { onBack: () => { report = null; refresh(); } }).el;
+    return testAssignView({ cls: detail.cls, papers,
+      onSave: async (p, v, btn) => {
+        const r = await run(btn, () => call("teacherTestAssign", { cls: detail.cls, paperId: p.id, ...v }));
+        if (!r) return;
+        const c = p.classes.find((x) => x.cls === detail.cls), row = { cls: detail.cls, on: r.on, minutes: r.minutes, maxTries: r.maxTries, reward: r.reward };
+        if (c) Object.assign(c, row); else p.classes.push(row);
+        toast(r.on ? `${detail.cls} 班可以考「${p.title}」了（${r.minutes} 分鐘，${r.maxTries ? `可以考 ${r.maxTries} 次` : "不限次數"}，第一次交卷送${rewardText(r.reward)}）。` : `${detail.cls} 班的「${p.title}」關閉了，成績都還在。`);
+        refresh();
+      },
+      onReport: async (p, btn) => { const d = await run(btn, () => call("teacherTestReport", { cls: detail.cls, paperId: p.id }, { timeout: 120000 })); if (d) { report = { cls: detail.cls, data: d }; refresh(); } } }).el;
+  }
   function assign(detail, onSaved) {
     if (!list) return need();
-    const count = (b, u, t) => list.reduce((n, q) => n + (q.status === "live" && q.book === b && q.unit === u && (!t || q.type === t) ? 1 : 0), 0);
-    return assignView({ cls: detail.cls, now: { units: detail.units ?? [], typesOff: detail.typesOff ?? [] }, count, onSave: async (v) => { const r = await run(null, () => call("teacherAssign", { cls: detail.cls, ...v })); if (r) { toast(r.units.length ? `${detail.cls} 班的任務開放了，學生下一題就會抽到。` : `${detail.cls} 班現在會抽到這個年級的全部題目。`); onSaved(r); } } }).el;
+    const count = (b, u, t, c) => list.reduce((n, q) => n + (q.status === "live" && q.book === b && q.unit === u && (!t || q.type === t) && (!c || q.cat === c) ? 1 : 0), 0);
+    return h("div.assign-page", {}, testsOf(detail), assignView({ cls: detail.cls, now: { units: detail.units ?? [], typesOff: detail.typesOff ?? [], cats: detail.cats ?? {} }, count, onSave: async (v) => { const r = await run(null, () => call("teacherAssign", { cls: detail.cls, ...v })); if (r) { toast(r.units.length ? `${detail.cls} 班的任務開放了，學生下一題就會抽到。` : `${detail.cls} 班現在會抽到這個年級的全部題目。`); onSaved(r); } } }).el);
   }
-  return { load, leave, bankView, assign, reset() { cur?.stop(); cur = list = view = null; } };
+  return { load, leave, bankView, assign, reset() { cur?.stop(); sheet?.stop(); sheet?.el.remove(); sheet = null; cur = list = view = papers = report = null; } };
 }

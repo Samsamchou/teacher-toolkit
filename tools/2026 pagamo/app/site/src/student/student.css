@@ -44,6 +44,7 @@ body.live .title-screen { background: radial-gradient(ellipse 58% 60% at 14% 12%
 .login label { font-size: 22px; font-weight: 700; } .login small { font-weight: 400; color: var(--ink-2); font-size: 18px; }
 .login .btn.big { margin-top: 8px; } .login .tip { text-align: center; }
 .login #sid { letter-spacing: .12em; }
+.login .teacher-link { justify-self: end; margin-top: -4px; font-size: 16px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; } .login .teacher-link:hover { color: var(--canal); }
 .pwrow { position: relative; } .pwrow .field { padding-right: 96px; } .pwrow .eye { position: absolute; right: 8px; top: 6px; }
 .center-screen { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: rgb(15 61 68 / .5); overflow: auto; }
 

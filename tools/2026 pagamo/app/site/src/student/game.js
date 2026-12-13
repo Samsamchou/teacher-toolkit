@@ -10,9 +10,10 @@ import { openQuestion, hpBar } from "./question.js";
 import { canRecord } from "./rec.js";
 import { avatarView, NAMES } from "./avatar.js";
 import { PORTRAIT } from "./scene.js";
-import { play, duck } from "./sound.js";
+import { play, duck, music } from "./sound.js";
 import { celebrate, clearCelebration } from "./celebrate.js";
 import { createMistakes } from "./mistakes.js";
+import { testView, resultView, testList } from "./test/test.js";
 import { TILES, ownable } from "@shared/world.js";
 import { ITEMS } from "@shared/items.js";
 import { createItems } from "./items/index.js";
@@ -139,7 +140,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
     if (home) { map.moveAvatarTo(home.q, home.r); avatarAt = [home.q, home.r]; map.focus(home.q, home.r, { instant: true }); }
     paintHud(); tickClock();
     if (p && !p.answered) openHelp(true);
-    book.load(); items.load(); // 錯題本的數字、背包
+    book.load(); items.load(); loadTests(); // 錯題本的數字、背包、老師派的小考
   }
   function chooseAvatar(first) {
     const back = () => { if (first) { app.replaceChildren(loading); paintLoad(mapState); } else app.replaceChildren(hud); };
@@ -164,6 +165,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
     h("div.zoom", {}, h("button.btn", { type: "button", "aria-label": "放大", title: "放大", onclick: () => zoom(1) }, "＋"), h("button.btn", { type: "button", "aria-label": "縮小", title: "縮小", onclick: () => zoom(-1) }, "－")),
     h("nav.tools", { "aria-label": "工具" },
       tool("幫我找一格", findOne, ".primary"), tool("回到我的家", goHome),
+      $.test = h("button.btn.tool.test-btn", { type: "button", hidden: true, onclick: () => openTests() }, "小考", $.testN = h("span.badge.num", { hidden: true }, "0")),
       $.book = h("button.btn.tool.book-btn", { type: "button", onclick: openBook }, "錯題本", $.bookN = h("span.badge.num", { hidden: true }, "0")), tool("說明", () => openHelp()), $.quality = tool("", nextQuality), tool("登出", askLogout)),
     $.pop = h("div.pop", {}), $.q = h("div.q-slot", {}), $.fx = h("div.fx", { "aria-hidden": "true" }), $.modal = h("div.modal", { hidden: true }),
     $.pick = h("div.pickbar", { role: "status", hidden: true, "data-safe": "" }), $.prize = h("div.prize", { role: "dialog", "aria-modal": "true", hidden: true }));
@@ -186,6 +188,52 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
     if (question || starting) return;
     openModal(...book.view(closeModal)); $.modal.firstChild.classList.add("book");
   }
+  /* ---------- 線上小考：不扣能量、不佔地；試卷蓋住整個畫面 ---------- */
+  let tests = [], testing = null;
+  const loadTests = () => call("myTests").then((r) => { tests = r.tests; paintTests(); return true; }, (e) => { if (!dead) fatal(e); return false; });
+  function paintTests() {
+    const n = tests.filter((t) => t.active || !t.tries).length;
+    $.test.hidden = !tests.length; $.testN.textContent = n; $.testN.hidden = !n;
+    $.test.setAttribute("aria-label", n ? `小考，有 ${n} 份還沒考` : "小考");
+  }
+  async function openTests() {
+    if (question || starting || testing) return;
+    if (!(await loadTests()) || dead) return;
+    openModal(...testList(tests, { onClose: closeModal, onStart: (t) => (t.active ? beginTest(t) : askTest(t)), onResult: (id) => showOld(id) }));
+    $.modal.firstChild.classList.add("tests");
+  }
+  function askTest(t) {
+    openModal(h("h2", {}, `開始「${t.title}」？`),
+      h("ul.rules", {}, h("li", {}, `共 ${t.count} 題，時間 ${t.minutes} 分鐘。按「開始」以後時間就會一直算，中途離開也一樣。`), h("li", {}, "可以跳題、回頭改；每一題都會自動存檔。"),
+        h("li", {}, "時間到會自動交卷。不扣能量，也不會佔地。"), t.tries > 0 && h("li", {}, "成績算你考最高的那一次。")),
+      h("div.row.mid", {}, h("button.btn.big", { type: "button", onclick: () => openTests() }, "等一下再考"), h("button.btn.primary.big", { type: "button", onclick: () => beginTest(t) }, "開始")));
+  }
+  async function beginTest(t) {
+    closeModal(); toast("正在拿試卷…", { ms: 2500 });
+    let paper; try { paper = await call("testStart", { testId: t.id }, { timeout: 30000 }); } catch (e) { if (!fatal(e)) toast(e.message, { kind: "bad" }); return; }
+    if (dead) return;
+    closeCard(); map?.setPaused?.(true); document.body.classList.add("testing"); music(false); // 考試時整段不放配樂，聽力題才聽得清楚
+    testing = testView(paper, { sound: play, onDone: showResult, onError: (e) => { if (!fatal(e)) toast(e.message, { kind: "bad" }); } });
+    app.replaceChildren(testing.el);
+  }
+  function showResult(r) {
+    testing = { stop() {} };
+    const t = tests.find((x) => x.title === r.title), left = t && (t.triesLeft == null || t.triesLeft - 1 > 0);
+    app.replaceChildren(resultView(r, { onBack: leaveTest, onAgain: left ? () => { leaveTest(); openTests(); } : null }).el);
+    book.reload(); items.load();
+  }
+  async function showOld(id) {
+    closeModal();
+    let r; try { r = await call("testResult", { runId: id }); } catch (e) { if (!fatal(e)) toast(e.message, { kind: "bad" }); return; }
+    if (dead) return;
+    closeCard(); map?.setPaused?.(true); document.body.classList.add("testing"); music(false); testing = { stop() {} }; // 看舊成績也不放配樂
+    app.replaceChildren(resultView(r, { onBack: leaveTest }).el);
+  }
+  function leaveTest() {
+    testing?.stop(); testing = null; document.body.classList.remove("testing"); map?.setPaused?.(false); music(true);
+    app.replaceChildren(hud); loadTests();
+  }
+
   let rankOpen = true;
   function paintHud() {
     const p = me();
@@ -356,7 +404,8 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
     document.documentElement.style.setProperty("--qw", `${w || 0}px`); // 聲音按鈕讓到面板左邊
   }
   function showQuestion(info, data, swapped = false) {
-    document.body.classList.add("asking"); duck(true); clearCelebration($.fx); map.stopEffects?.(); // 按 Enter 繼續＝跳過還沒播完的慶祝
+    const qq = data?.question ?? {}, hearing = qq.type === "listen" || qq.type === "speak" || !!qq.audio; // 要聽聲音的題目：配樂降到沒有聲音
+    document.body.classList.add("asking"); duck(hearing ? "quiet" : true); clearCelebration($.fx); map.stopEffects?.(); // 按 Enter 繼續＝跳過還沒播完的慶祝
     map.setSelected(info.q, info.r); map.focus(info.q, info.r);
     map.moveAvatarTo(info.q, info.r); avatarAt = [info.q, info.r];
     const again = (back) => start(describe(state, info.q, info.r, serverNow()), back);
@@ -434,12 +483,12 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
   on(mapBox, "pointermove", (e) => { if (down && e.buttons && card && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 40) closeCard(); }, { capture: true });
   on(mapBox, "pointerup", (e) => { pointer = [e.clientX, e.clientY]; }, { capture: true });
   on(window, "keydown", (e) => {
-    if (e.key !== "Escape" || question) return;
+    if (e.key !== "Escape" || question || testing) return;
     if (picking) stopPick(); else if (!$.modal.hidden) closeModal(); else if (card) closeCard();
   });
   // 鍵盤 I：打開、關閉道具
   on(window, "keydown", (e) => {
-    if (e.code !== "KeyI" || e.repeat || e.ctrlKey || e.altKey || e.metaKey || question || !app.contains(hud) || items.busy || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
+    if (e.code !== "KeyI" || e.repeat || e.ctrlKey || e.altKey || e.metaKey || question || testing || !app.contains(hud) || items.busy || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
     e.preventDefault(); if (items.panelOpen()) closeModal(); else items.open();
   });
   on(window, "resize", () => { map?.resize(); if (question) shiftMap(); else refreshCard(); });
@@ -449,7 +498,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
 
   function stop() {
     if (dead) return;
-    dead = true; listen.abort(); clearTimeout(clockTimer); clearTimeout(rejoin); stopWatch?.(); stopMap?.(); question?.close(); stopPick(); items.stop(); cover.disconnect(); map?.setPaused?.(false);
+    dead = true; testing?.stop(); testing = null; document.body.classList.remove("testing"); listen.abort(); clearTimeout(clockTimer); clearTimeout(rejoin); stopWatch?.(); stopMap?.(); question?.close(); stopPick(); items.stop(); cover.disconnect(); map?.setPaused?.(false);
     document.body.classList.remove("asking", "playing"); mapBox.style.transform = ""; duck(false); clearCelebration($.fx); map?.stopEffects?.();
     document.documentElement.style.removeProperty("--qw");
     map?.setSelected(null); map?.setMe(null); map?.setTiles(new Map()); map?.setPlayers(new Map()); map?.setPass(null); map?.setAvatar(null);

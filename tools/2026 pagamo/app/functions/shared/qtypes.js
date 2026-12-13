@@ -16,6 +16,15 @@ export const gradeOf = (b) => BOOKS.find(([k]) => k === b)?.[2] ?? Number(/^G(\d
 export const UNITS = [["SU", "Starter"], ["U1", "Unit 1"], ["U2", "Unit 2"], ["R1", "Review 1"], ["U3", "Unit 3"], ["U4", "Unit 4"], ["R2", "Review 2"]];
 export const unitsOf = (book) => (/^HWG/.test(book) ? UNITS : /^G\d$/.test(book) ? [["ALL", "全部"]] : []);
 export const unitName = (u) => (u === "ALL" ? "" : UNITS.find(([k]) => k === u)?.[1] ?? u);
+// 學習內容：和題型分開的另一種分類，每一題都要有一個（老師 2026-12-13 指定這 5 類）
+export const CATS = {
+  word: { zh: "單元單字", hint: "看圖、聽音認識和拼出單字" },
+  phonics: { zh: "發音例字・韻文", hint: "phonics 例字和韻文句子" },
+  pattern: { zh: "句型", hint: "主要句型的問和答" },
+  reading: { zh: "閱讀", hint: "短文和圖表" },
+  story: { zh: "課文句子", hint: "Story Time 的句子和 Daily Talk" },
+};
+export const LETTERS_MAX = 15, CARDS_MAX = 18; // Spell the word 的單字最多幾個字母；字母卡（含多餘的）最多 18 張，1366×768 剛好放得下
 export const MARK_LIMIT = 12; // 一題最多幾張字卡
 export const SPEAK_BROKEN = 3, SPEAK_SCHOOL_DAILY = 600; // 麥克風壞掉一天最多換幾題；全校一天最多評幾次
 export const SPEAK_PASS = 85, SPEAK_DAILY = 20, SPEAK_SECONDS = 10;
@@ -33,6 +42,14 @@ export function parseBlanks(text) {
   }));
   return { lines, answers };
 }
+/** 單字、片語的填充：一格一個字母（watch TV → [5, 2]）。要每個正確答案的字數、長度都一樣，句子太長或有標點就照舊用一個輸入框 */
+export function letterSizes(alts) {
+  const ok = (a) => /^[A-Za-z]+( [A-Za-z]+){0,3}$/.test(a), size = (a) => a.split(" ").map((w) => w.length);
+  if (!alts?.length || !alts.every(ok)) return null;
+  const first = size(alts[0]);
+  if (first.reduce((n, x) => n + x, 0) > 24 || !alts.every((a) => size(a).join() === first.join())) return null;
+  return first;
+}
 const pieces = (s) => String(s ?? "").split("/").map(clean).filter(Boolean);
 /** 排序題的字卡："How many / lions / are / there?" */
 export const parseOrder = pieces;
@@ -42,8 +59,12 @@ function shuffled(n, rnd) {
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+/** Spell the word：一個字母一格；空格和標點直接印出來，不用點 */
+const lettersOf = (word) => [...clean(word)].filter((c) => /[A-Za-z]/.test(c));
+export const isLetters = (q) => q.type === "spell" && q.mode === "letters";
 /** 所有卡片（含多餘的）和每一格的正解 */
 function cardsOf(q) {
+  if (isLetters(q)) { const l = lettersOf(q.word); return { cards: [...l, ...(q.extra ?? [])].map((t) => ({ text: t })), need: l.map((t) => [t]), also: [] }; }
   if (q.type === "spell") return { cards: q.tiles.map((t) => ({ text: t })), need: q.tiles.map((t) => [t]), also: [] };
   if (q.mode === "order") { const p = parseOrder(q.order); return { cards: p.map((t) => ({ text: t })), need: p.map((t) => [t]), also: (q.also ?? []).map((s) => parseOrder(s)) }; }
   if (q.mode === "match") return { cards: [...q.pairs.map((p) => p.text), ...(q.extra ?? [])].map((t) => ({ text: t })), need: q.pairs.map((p) => [p.text]), also: [] };
@@ -58,12 +79,13 @@ export function toPublic(q, rnd = Math.random, fixed = null) {
     const order = fixed ?? shuffled(q.options.length, rnd);
     return { pub: { ...pub, options: order.map((i) => (q.options[i].image ? { text: q.options[i].text ?? "", image: q.options[i].image } : q.options[i].text)) }, order };
   }
-  if (q.type === "fill") return { pub: { ...pub, lines: parseBlanks(q.text).lines }, order: [] };
+  if (q.type === "fill") { const { lines, answers } = parseBlanks(q.text); return { pub: { ...pub, lines: lines.map((l) => l.map((x) => (typeof x === "string" ? x : { ...x, ...(letterSizes(answers[x.blank]) ? { size: letterSizes(answers[x.blank]) } : {}) }))) }, order: [] }; }
   if (q.type === "speak") return { pub: { ...pub, sentence: q.sentence }, order: [] };
   const { cards, need } = cardsOf(q); let order = fixed ?? shuffled(cards.length, rnd);
   // 洗完剛好就是正確順序時再轉一格，不要一打開就排好了
   if (!fixed && cards.length > 1 && need.every((a, i) => a.includes(cards[order[i]].text))) order = [...order.slice(1), order[0]];
   pub.cards = order.map((i) => cards[i].text); pub.slots = need.length;
+  if (isLetters(q)) { pub.mode = "letters"; pub.shape = clean(q.word).replace(/[A-Za-z]/g, "_"); } // 例如 watch TV → "_____ __"
   if (q.type === "drag") { pub.mode = q.mode; if (q.mode === "blank") pub.lines = parseBlanks(q.text).lines; if (q.mode === "match") pub.pictures = q.pairs.map((p) => p.image); }
   return { pub, order };
 }
@@ -92,10 +114,20 @@ export function grade(q, order, answer) {
 /** 正確答案寫成一句話（解說用） */
 export function answerText(q) {
   if (q.type === "choice" || q.type === "listen") return q.options[q.answer]?.text || q.options[q.answer]?.image?.alt || "";
-  if (q.type === "spell") return q.tiles.join(""); if (q.type === "speak") return q.sentence;
+  if (q.type === "spell") return isLetters(q) ? clean(q.word) : q.tiles.join(""); if (q.type === "speak") return q.sentence;
   if (q.type === "drag" && q.mode === "order") return parseOrder(q.order).join(" ").replace(/ ([?.!,])/g, "$1");
   if (q.type === "drag" && q.mode === "match") return q.pairs.map((p) => p.text).join("、");
   return parseBlanks(q.text).answers.map((a) => a[0]).join("、");
+}
+// 容易搞混的字母：讀音像（k/c、s/z、j/g）、長得像（b/d/p/q、m/n），母音互換
+const MIX = { a: "eiou", b: "dpgh", c: "kseo", d: "btpq", e: "aiuy", f: "vtph", g: "jqyd", h: "nkbm", i: "eyaj", j: "giyd", k: "cgxq", l: "rtih", m: "nwru", n: "mruh", o: "uaec", p: "bqdt", q: "kpgc", r: "lnwv", s: "zcxe", t: "dfpl", u: "oaev", v: "wfbu", w: "vumr", x: "ksze", y: "iegj", z: "sxcj" };
+/** 自動配 4 個多餘的字母：不會和單字裡的字母重複；全大寫的字（TV）配大寫 */
+export function mixLetters(word, n = 4) {
+  const l = lettersOf(word), has = new Set(l.map((c) => c.toLowerCase())), out = [];
+  // 輪流從每個字母挑最像的，從後面的字母開始（字尾最容易拼錯）
+  for (let k = 0; k < 4 && out.length < n; k++) for (const c of [...l].reverse()) { const x = MIX[c.toLowerCase()]?.[k]; if (x && out.length < n && !has.has(x) && !out.includes(x)) out.push(x); }
+  const upper = l.filter((c) => c !== c.toLowerCase()).length; // 有大寫字母時，多餘的也放大寫，才不會一看就知道
+  return out.map((c, i) => (i < Math.ceil((upper / Math.max(1, l.length)) * n) ? c.toUpperCase() : c));
 }
 /** 單字拆成字母卡：最多 5 張、不重複、少於 5 個字母就一個字母一張 */
 export function splitTiles(word) {
@@ -110,7 +142,7 @@ export function splitTiles(word) {
 /** 發布前檢查：還缺什麼（回傳中文清單，空的代表可以試答） */
 export function problems(q) {
   const out = [], no = (c, t) => { if (c) out.push(t); };
-  no(!q.book || !q.unit, "還沒選冊次和單元"); no(!clean(q.prompt) && q.type !== "speak", "還沒寫題目說明");
+  no(!q.book || !q.unit, "還沒選冊次和單元"); no(/^HWG/.test(q.book) && !Object.hasOwn(CATS, q.cat ?? ""), "還沒選學習內容"); no(!clean(q.prompt) && q.type !== "speak", "還沒寫題目說明");
   if (q.type === "choice" || q.type === "listen") {
     const o = q.options ?? []; no(o.length < 2, "至少要 2 個選項"); no(o.some((x) => !clean(x.text) && !x.image), "有選項是空的");
     no(new Set(o.map((x) => clean(x.text) || x.image?.url)).size !== o.length, "有兩個選項一樣"); no(!(q.answer >= 0 && q.answer < o.length), "還沒勾正確答案"); no(q.type === "listen" && !q.audio?.url, "聽力題還沒有音檔");
@@ -118,7 +150,8 @@ export function problems(q) {
   if (q.type === "fill" || (q.type === "drag" && q.mode === "blank")) { const { answers } = parseBlanks(q.text); no(!answers.length, "句子裡還沒有用 [ ] 框出答案"); no(answers.some((a) => !a.length), "有空格沒寫答案"); }
   if (q.type === "drag" && q.mode === "order") no(parseOrder(q.order).length < 3, "排句子至少要 3 張字卡");
   if (q.type === "drag" && q.mode === "match") { const p = q.pairs ?? []; no(p.length < 2, "至少要 2 組圖片和單字"); no(p.some((x) => !x.image || !clean(x.text)), "有一組缺圖片或單字"); no(new Set(p.map((x) => clean(x.text))).size !== p.length, "有兩組單字一樣"); }
-  if (q.type === "spell") { const t = q.tiles ?? []; no(t.length < 2, "還沒寫要拼的單字"); no(t.join("") !== clean(q.word), "字母卡合起來和單字不一樣"); no(new Set(t).size !== t.length && clean(q.word).length > 5, "有兩張字母卡一樣"); }
+  if (isLetters(q)) { const l = lettersOf(q.word), x = q.extra ?? []; no(l.length < 2, "還沒寫要拼的單字"); no(l.length > LETTERS_MAX, `單字太長了，最多 ${LETTERS_MAX} 個字母`); no(x.length > 4 || x.some((c) => !/^[A-Za-z]$/.test(c)), "多餘的字母最多 4 個，一格一個字母"); no(l.length + x.length > CARDS_MAX, `字母卡太多了（${l.length + x.length} 張），單字加多餘的字母最多 ${CARDS_MAX} 張`); no(!q.audio?.url, "Spell the word 要有單字的發音"); no(!q.image, "Spell the word 要有圖片"); }
+  else if (q.type === "spell") { const t = q.tiles ?? []; no(t.length < 2, "還沒寫要拼的單字"); no(t.join("") !== clean(q.word), "字母卡合起來和單字不一樣"); no(new Set(t).size !== t.length && clean(q.word).length > 5, "有兩張字母卡一樣"); }
   if (q.type === "speak") no(!clean(q.sentence), "還沒寫要唸的句子");
   no(!clean(q.fullEn) || !clean(q.fullZh), "還沒寫完整英文句子和中文意思"); no(!clean(q.explainZh), "還沒寫中文解說");
   return out;

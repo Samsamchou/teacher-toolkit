@@ -6,7 +6,7 @@ import { teacherOf, needCls, isObj } from "./guard.js";
 import { cleanQuestion } from "./bank.js";
 import { okAudio } from "./speakApi.js";
 import { classDocId } from "../shared/rules.js";
-import { TYPES, BOOKS, unitsOf, problems } from "../shared/qtypes.js";
+import { TYPES, BOOKS, CATS, unitsOf, problems } from "../shared/qtypes.js";
 
 const ID = /^[A-Za-z0-9_-]{3,40}$/;
 const UNIT_KEYS = new Set(BOOKS.flatMap(([b]) => unitsOf(b).map(([u]) => `${b}-${u}`)));
@@ -65,7 +65,13 @@ export function bankApi(ctx) {
     const { units, typesOff } = isObj(d) ? d : {};
     if (!Array.isArray(units) || units.length > UNIT_KEYS.size || !units.every((u) => UNIT_KEYS.has(u))) throw fail("bad-units");
     if (!Array.isArray(typesOff) || !typesOff.every((k) => typeof k === "string" && Object.hasOwn(TYPES, k)) || new Set(typesOff).size >= Object.keys(TYPES).length) throw fail("bad-format");
-    const r = db.doc(`classes/${classDocId(await ctx.year(), needCls(d.cls))}`), v = { units: [...new Set(units)], typesOff: [...new Set(typesOff)] };
+    // 每個單元開哪幾類學習內容：沒寫或全開＝不限
+    const raw = isObj(d.cats) ? d.cats : {}, cats = {};
+    for (const [k, l] of Object.entries(raw)) {
+      if (!units.includes(k) || !Array.isArray(l) || !l.every((c) => typeof c === "string" && Object.hasOwn(CATS, c))) throw fail("bad-format");
+      const set = [...new Set(l)]; if (set.length && set.length < Object.keys(CATS).length) cats[k] = set;
+    }
+    const r = db.doc(`classes/${classDocId(await ctx.year(), needCls(d.cls))}`), v = { units: [...new Set(units)], typesOff: [...new Set(typesOff)], cats };
     return ctx.tx(async (t) => { if (!(await t.get(r)).exists) throw fail("no-class"); t.update(r, v); return v; });
   }
 

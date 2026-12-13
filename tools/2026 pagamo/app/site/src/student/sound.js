@@ -213,7 +213,7 @@ function syncMusic() {
     if (want && !S.src) {
       const src = ac.createBufferSource(); src.buffer = S.song; src.loop = true; src.connect(S.out.music);
       S.out.music.gain.cancelScheduledValues(ac.currentTime); S.out.music.gain.setValueAtTime(0.0001, ac.currentTime);
-      S.out.music.gain.setTargetAtTime(MUSIC * (S.ducked ? DUCK : 1), ac.currentTime, 0.4); src.start(); S.src = src;
+      S.out.music.gain.setTargetAtTime(MUSIC * level(), ac.currentTime, 0.4); src.start(); S.src = src;
     } else if (!want && S.src && (S.mode !== "all" || !S.wantMusic)) {
       const src = S.src; S.src = null; S.out.music.gain.cancelScheduledValues(ac.currentTime); S.out.music.gain.setTargetAtTime(0, ac.currentTime, 0.08);
       src.stop(ac.currentTime + 0.4);
@@ -232,11 +232,13 @@ export function play(name) {
   } catch { /* 略過 */ }
 }
 /** 出題面板打開時把音樂壓小聲 */
+/** 出題時把配樂壓小：true＝壓到 30%；"quiet"＝聽力、有錄音的題目，配樂降到沒有聲音（音樂不停，關掉題目再慢慢回來） */
 export function duck(on) {
-  S.ducked = !!on;
-  try { if (S.ac && S.src) S.out.music.gain.setTargetAtTime(MUSIC * (on ? DUCK : 1), S.ac.currentTime, 0.25); } catch { /* 略過 */ }
+  S.ducked = on === "quiet" ? "quiet" : !!on;
+  try { if (S.ac && S.src) S.out.music.gain.setTargetAtTime(MUSIC * level(), S.ac.currentTime, 0.25); } catch { /* 略過 */ }
 }
 /** 要不要放背景音樂（還要音量設定是「全開」才會真的播） */
+const level = () => (S.ducked === "quiet" ? 0.0001 : S.ducked ? DUCK : 1);
 export function music(on) { S.wantMusic = !!on; syncMusic(); }
 export const getMode = () => S.mode;
 export function setMode(m) {

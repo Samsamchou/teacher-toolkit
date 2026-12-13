@@ -11,7 +11,9 @@ import { ITEMS, setItems } from "../../functions/shared/items.js";
 if (!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_HOST) throw new Error("只能在本機模擬器執行");
 initializeApp({ projectId: "demo-ershui-land" });
 const db = getFirestore(), auth = getAuth(), CLS = "501", DAY = 86400000;
-const svc = createService({ db, auth, world, seed: QUESTIONS, teacherEmails: "teacher@example.com" });
+// 線上小考（不入庫的 data/papers.js）：有就一起放進題庫，並派給 501 班
+const { PAPERS = [] } = existsSync(new URL("../../functions/data/papers.js", import.meta.url)) ? await import("../../functions/data/papers.js") : {};
+const svc = createService({ db, auth, world, seed: QUESTIONS, papers: PAPERS, teacherEmails: "teacher@example.com" });
 const T = { uid: "teacher", token: { email: "teacher@example.com", email_verified: true, firebase: { sign_in_provider: "google.com" } } };
 const claims = (r) => { const c = JSON.parse(Buffer.from(r.token.split(".")[1], "base64url")); return { uid: c.uid, token: c.claims }; };
 
@@ -63,5 +65,6 @@ const pl = (n) => db.doc(`classes/115_${CLS}/players/${uid(n)}`);
 await pl(21).update({ energy: 120 }); await pl(22).update({ hat: "strawhat" }); await pl(23).update({ blessUntil: now + 2 * 3600000 });
 const mine = await col.where("owner", "==", uid(22)).limit(4).get(); for (const d of mine.docs) await d.ref.update({ shieldUntil: now + DAY });
 const hit = await col.where("owner", "==", uid(21)).limit(2).get(); for (const d of hit.docs) await d.ref.update({ hits: { [uid(24)]: 50 } });
+for (const p of PAPERS) await svc.teacherTestAssign({ cls: CLS, paperId: p.id, on: true, minutes: p.minutes, maxTries: 3, reward: { kind: "envelope", coins: 20, qty: 2 } }, T);
 console.log("測試資料好了：501 班 1–28 號，首次登入開放 2 小時。道具試玩用 50121（密碼 eses1234）。");
 process.exit(0);

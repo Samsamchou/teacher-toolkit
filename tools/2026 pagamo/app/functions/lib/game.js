@@ -100,7 +100,7 @@ export function gameApi(ctx) {
       // 重新整理網頁：同一塊地、還沒過期 → 同一題，不再扣能量
       const same = isLive(old, now) && old.q === q && old.r === r ? old.x ?? all.get(old.questionId) : null;
       if (same) return questionReply(me, old, tile, energyNow(p, now), same);
-      const pool = poolOf(live, { grade: Number(me.sid[0]), units: cls.get("units"), typesOff: cls.get("typesOff"), speakOk: mic && canSpeak(sSnap.data(), now, school) });
+      const pool = poolOf(live, { grade: Number(me.sid[0]), units: cls.get("units"), typesOff: cls.get("typesOff"), cats: cls.get("cats"), speakOk: mic && canSpeak(sSnap.data(), now, school) });
       if (!pool.length) throw fail("no-question");
 
       const bag = loadBag(bSnap.data(), me), off = cls.get("itemsOff") === true; // 道具關閉時：準備好的道具、火車票都先不算，也不消耗

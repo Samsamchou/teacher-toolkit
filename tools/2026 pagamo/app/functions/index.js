@@ -10,6 +10,7 @@ import { storageMedia } from "./lib/media.js";
 import { googleVoice } from "./lib/voice.js";
 import * as world from "./shared/world.js";
 import { QUESTIONS } from "./data/questions.js";
+import { PAPERS } from "./data/papers.js";
 
 // 老師信箱（逗號分隔）放在 functions/.env，不進 Git
 const TEACHER_EMAILS = defineString("TEACHER_EMAILS");
@@ -24,7 +25,7 @@ const { MEDIA_BUCKET, VOICE_ON, SPEAK_MODEL = "gemini-3.5-flash", LAND_LOCAL_VOI
 const media = MEDIA_BUCKET ? storageMedia({ bucket: getStorage().bucket(MEDIA_BUCKET), ...(local && { host: `http://${local}` }) }) : null;
 const fake = (name) => async (x) => (await import(LAND_LOCAL_VOICE))[name](x); // 本機試玩：tests/local/win-voice.mjs
 const voice = LAND_LOCAL_VOICE ? { speak: fake("speak"), judge: fake("judge") } : VOICE_ON === "true" ? googleVoice({ project: GCLOUD_PROJECT, model: SPEAK_MODEL, log: logger }) : {};
-const api = createService({ db: getFirestore(), auth: getAuth(), world, seed: QUESTIONS, voice, media, teacherEmails: () => TEACHER_EMAILS.value(), log: logger });
+const api = createService({ db: getFirestore(), auth: getAuth(), world, seed: QUESTIONS, papers: PAPERS, voice, media, teacherEmails: () => TEACHER_EMAILS.value(), log: logger });
 // 每次回應（成功或錯誤）都附上伺服器時間 now：教室電腦的時鐘常常不準，倒數要靠它
 const on = (name, opt = {}) => onCall({ enforceAppCheck: ENFORCE_APP_CHECK, ...opt }, async (req) => {
   try { return { ...(await api[name](req.data, req.auth, { ip: clientIp(req.rawRequest) })), now: Date.now() }; }
@@ -62,4 +63,12 @@ export const teacherAssign = on("teacherAssign");
 export const teacherUpload = on("teacherUpload");
 export const teacherJudge = on("teacherJudge");
 export const teacherSpeak = on("teacherSpeak");
+export const myTests = on("myTests");
+export const testStart = on("testStart");
+export const testSave = on("testSave");
+export const testSubmit = on("testSubmit", { timeoutSeconds: 120 });
+export const testResult = on("testResult");
+export const teacherPapers = on("teacherPapers");
+export const teacherTestAssign = on("teacherTestAssign");
+export const teacherTestReport = on("teacherTestReport", { timeoutSeconds: 120 });
 export const teacherResetMap = on("teacherResetMap", { timeoutSeconds: 300 });

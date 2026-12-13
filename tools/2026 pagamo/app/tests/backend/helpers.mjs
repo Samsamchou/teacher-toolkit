@@ -5,6 +5,11 @@ import * as world from "../../functions/shared/world.js";
 import { QUESTIONS } from "../../functions/data/questions.js";
 import { key, neighbors, distance } from "../../functions/shared/hex.js";
 import { classOf, seatOf } from "../../functions/shared/rules.js";
+import { needOf } from "../../functions/shared/qtypes.js";
+import { existsSync } from "node:fs";
+// 線上小考的題目也會出現在地圖上（12/13 起六年級也有考卷），測試要認得
+const { PAPERS = [] } = existsSync(new URL("../../functions/data/papers.js", import.meta.url)) ? await import("../../functions/data/papers.js") : {};
+const ALL = [...QUESTIONS, ...PAPERS.flatMap((p) => p.questions)];
 
 // 沒有模擬器就拒絕執行，避免碰到真正的專案
 for (const v of ["FIRESTORE_EMULATOR_HOST", "FIREBASE_AUTH_EMULATOR_HOST"]) if (!process.env[v]) throw new Error(`${v} 未設定，測試只能在模擬器內執行`);
@@ -51,6 +56,17 @@ export async function student(sid, pw = "eses1234") {
 export function choiceFor(question, right = true) {
   const x = QUESTIONS.find((y) => y.id === question.id), good = question.options.indexOf(x.options[x.answer[0]]);
   return right ? good : (good + 1) % question.options.length;
+}
+/** 任何題型都給出正確答案：回傳 submitAnswer 要帶的欄位（選擇題 { choice }，其他 { answer }） */
+export function rightFor(question) {
+  const x = ALL.find((y) => y.id === question.id);
+  if (question.options) {
+    const t = Array.isArray(x.answer) ? x.options[x.answer[0]] : x.options[x.answer], txt = (o) => (typeof o === "string" ? o : o.text);
+    return { choice: question.options.findIndex((o) => txt(o) === txt(t)) };
+  }
+  if (x.type === "fill") return { answer: needOf(x) };
+  const used = new Set();
+  return { answer: needOf(x).map((t) => { const i = question.cards.findIndex((c, k) => c === t && !used.has(k)); used.add(i); return i; }) };
 }
 export async function answer(me, q, r, right = true) {
   const s = await me.call("startQuestion", { q, r });

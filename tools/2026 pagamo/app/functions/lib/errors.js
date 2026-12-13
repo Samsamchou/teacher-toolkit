@@ -60,6 +60,13 @@ const TABLE = {
   "not-teacher": ["permission-denied", "這個 Google 帳號不是老師帳號。"],
   "no-class": ["not-found", "還沒有這個班級，請先建立帳號。"],
   "need-confirm": ["failed-precondition", "請輸入班級代號來確認重設地圖。"],
+  // 線上小考
+  "no-paper": ["not-found", "找不到這份考卷，請告訴老師。"],
+  "test-closed": ["failed-precondition", "這份小考還沒開放，或已經關閉了。"],
+  "test-no-tries": ["failed-precondition", "這份小考的次數用完了。"],
+  "no-run": ["not-found", "找不到這份試卷，請重新整理。"],
+  "test-done": ["failed-precondition", "這份試卷已經交出去了。"],
+  "test-time-up": ["failed-precondition", "時間到了，試卷已經自動交出去。"],
   "internal": ["internal", "系統出了一點問題，請再試一次。"],
 };
 

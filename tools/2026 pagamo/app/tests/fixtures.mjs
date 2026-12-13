@@ -1,5 +1,5 @@
 // 測試用的假題目：每種題型一題（拖放 3 種），單元 HWG5 U4
-const base = { book: "HWG5", unit: "U4", prompt: "Look and answer.", explainZh: "中文解說祕密", tipZh: "訣竅祕密", fullZh: "中文意思祕密" };
+const base = { book: "HWG5", unit: "U4", cat: "pattern", prompt: "Look and answer.", explainZh: "中文解說祕密", tipZh: "訣竅祕密", fullZh: "中文意思祕密" };
 export const FX = {
   choice: { ...base, type: "choice", options: [{ text: "a lion", why: "原因祕密" }, { text: "two lions" }, { text: "three lions", why: "原因祕密" }], answer: 1, fullEn: "There are two lions." },
   listen: { ...base, type: "listen", audio: { how: "tts", text: "How many koalas?", voice: "Leda", url: "" }, options: [{ text: "koala" }, { text: "panda", why: "原因祕密" }], answer: 0, fullEn: "How many koalas are there?" },

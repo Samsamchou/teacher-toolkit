@@ -63,5 +63,7 @@ export function createMistakes({ onChange, fatal }) {
     return [h("header.book-head", {}, h("h2", {}, "錯題本 ", h("span", { lang: "en" }, "My Mistakes")), sum),
       body, h("div.row.between.book-foot", {}, h("span.muted.small", {}, "按題目可以打開或收起來。只是複習，不用能量。"), h("button.btn.primary.big", { type: "button", onclick: onClose }, "關閉"))];
   }
-  return { load, note, view, count, get state() { return state; }, list };
+  /** 交卷以後：後端多了很多筆作答紀錄，整本重新讀 */
+  const reload = () => { if (state === "loading") return waiting; items.clear(); state = "idle"; return load(); };
+  return { load, reload, note, view, count, get state() { return state; }, list };
 }

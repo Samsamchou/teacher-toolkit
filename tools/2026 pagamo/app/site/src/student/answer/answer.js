@@ -3,9 +3,9 @@ import { h } from "../ui.js";
 import { SPEAK_SECONDS } from "@shared/qtypes.js";
 import { makeCards } from "./cards.js";
 
-const HINT = { choice: "按鍵盤 1–4 選答案，Enter 送出", listen: "空白鍵再聽一次，按 1–4 選答案", fill: "用鍵盤打字，Tab 換下一格", spell: "點字母卡、拖過去，或直接用鍵盤打字", speak: "按「開始錄音」，大聲唸出句子",
+const HINT = { choice: "按鍵盤 1–4 選答案，Enter 送出", listen: "空白鍵再聽一次，按 1–4 選答案", fill: "用鍵盤打字，Tab 換下一格", spell: "點字母卡、拖過去，或直接用鍵盤打字", letters: "聽單字，照順序點字母；點錯再點一下就收回", speak: "按「開始錄音」，大聲唸出句子",
   blank: "把字卡拖到空格，也可以點一下字卡", order: "點字卡排成句子，排錯再點一下就收回", match: "把單字拖到圖片旁邊的格子" };
-export const hintOf = (q) => HINT[q.type === "drag" ? q.mode : q.type];
+export const hintOf = (q) => HINT[q.type === "drag" || q.mode === "letters" ? q.mode : q.type];
 
 /** 圖片：點一下放大看 */
 export function picture(img, cls = "q-pic") {
@@ -25,14 +25,14 @@ export function player(url, { big = true, label = "播放" } = {}) {
   for (const e of ["play", "pause", "ended"]) a.addEventListener(e, () => { if (e === "ended") { n++; bar.style.width = "0"; } paint(); });
   a.addEventListener("error", () => { text.textContent = "音檔讀不到，請再按一次"; });
   function toggle() { if (!a.paused) { a.pause(); a.currentTime = 0; return; } a.currentTime = 0; a.play().catch(() => {}); }
-  return { el: btn, toggle, stop: () => a.pause() };
+  return { el: btn, toggle, play: () => a.play().catch(() => {}), stop: () => a.pause() };
 }
 
 /**
  * q＝toPublic().pub；onChange()＝作答有變動；onEnter()＝在輸入框按 Enter；sound(名稱)
  * 回傳 { top, el, ready(), value(), key(事件) → 有沒有用到, lock(開關), focus(), stop() }
  */
-export function answerView(q, { onChange = () => {}, onEnter = () => {}, sound = () => {}, rec = null, onGiveUp = null } = {}) {
+export function answerView(q, { onChange = () => {}, onEnter = () => {}, sound = () => {}, rec = null, onGiveUp = null, autoplay = true } = {}) {
   const aud = q.audio ? player(q.audio.url, { label: "播放音檔" }) : null;
   const top = [aud?.el, q.image && picture(q.image)].filter(Boolean);
   const base = { top, stop: () => aud?.stop(), focus() {}, lock() {}, key: () => false };
@@ -55,14 +55,41 @@ export function answerView(q, { onChange = () => {}, onEnter = () => {}, sound =
   }
 
   if (q.type === "fill") {
-    const boxes = [];
+    // 每一格：單字和片語是一格一個字母（watch TV → □□□□□ □□），句子才用一個長輸入框
+    const blanks = [], cells = [], many = q.lines.flat().filter((y) => y.blank != null).length > 1;
+    const enter = (e) => { if (e.key !== "Enter" || e.isComposing) return false; e.preventDefault(); e.stopPropagation(); const next = blanks.find((b) => !b.full()); next ? next.focus() : onEnter(); return true; };
+    const go = (i) => { const c = cells[Math.max(0, Math.min(cells.length - 1, i))]; c?.focus({ preventScroll: true }); c?.select?.(); };
+    function letterBlank(x) {
+      const words = x.size.map((n, w) => Array.from({ length: n }, (_, k) => {
+        const c = h("input.lb", { type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: false, maxlength: "2", lang: "en", "aria-label": `第 ${x.blank + 1} 格，第 ${w + 1} 個字的第 ${k + 1} 個字母`,
+          oninput: () => { const v = [...c.value].filter((ch) => /[A-Za-z]/.test(ch)).pop() ?? ""; c.value = v; onChange(); if (v) go(cells.indexOf(c) + 1); },
+          onkeydown: (e) => {
+            if (enter(e)) return;
+            const i = cells.indexOf(c);
+            if (e.key === "Backspace" && !c.value) { e.preventDefault(); const p = cells[i - 1]; if (p) { p.value = ""; go(i - 1); onChange(); } }
+            else if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); } else if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
+            else if (e.key === " ") { e.preventDefault(); if (c.dataset.first && !c.value) return; const nx = cells.findIndex((d, j) => j > i && d.dataset.first); if (nx >= 0) go(nx); } // 空白鍵＝跳到下一個字（已經在字的開頭就不動）
+          },
+          onpaste: (e) => { e.preventDefault(); const t = [...(e.clipboardData?.getData("text") ?? "")].filter((ch) => /[A-Za-z]/.test(ch)); let i = cells.indexOf(c); for (const ch of t) { if (!cells[i]) break; cells[i++].value = ch; } go(i); onChange(); } });
+        if (k === 0) c.dataset.first = "1";
+        cells.push(c); return c;
+      }));
+      const all = words.flat(), get = () => (all.every((c) => !c.value) ? "" : words.map((w) => w.map((c) => c.value || "_").join("")).join(" "));
+      blanks.push({ get, full: () => all.every((c) => c.value), set: (v) => { const t = [...String(v ?? "").replace(/ /g, "")]; all.forEach((c, i) => { c.value = /[A-Za-z]/.test(t[i] ?? "") ? t[i] : ""; }); },
+        lock: (v) => all.forEach((c) => { c.disabled = v; }), mark: (ok) => all.forEach((c) => c.classList.add(ok ? "right" : "wrong")), focus: () => all.find((c) => !c.value)?.focus() ?? all[0].focus() });
+      return h("span.gapbox.letters-gap", { "aria-label": `第 ${x.blank + 1} 格，${x.size.length > 1 ? `${x.size.length} 個字` : `${x.size[0]} 個字母`}` }, many && h("small", {}, `(${x.blank + 1})`), words.map((w) => h("span.lw", {}, w)));
+    }
     const el = h("div.lines", {}, q.lines.map((line) => h("p.line", { lang: "en" }, line.map((x) => {
       if (typeof x === "string") return x;
+      if (Array.isArray(x.size) && x.size.length) return letterBlank(x);
       const i = h("input.gap", { type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: false, maxlength: "40", "aria-label": `第 ${x.blank + 1} 格`, lang: "en",
-        oninput: () => { i.style.width = `${Math.max(5, [...i.value].reduce((n, c) => n + (/[A-Zmw]/.test(c) ? 1.45 : 1), 1.5))}ch`; onChange(); }, onkeydown: (e) => { if (e.key !== "Enter" || e.isComposing) return; e.preventDefault(); e.stopPropagation(); const next = boxes.find((b) => !b.value.trim()); next ? next.focus() : onEnter(); } });
-      boxes.push(i); return h("span.gapbox", {}, q.lines.flat().filter((y) => y.blank != null).length > 1 && h("small", {}, `(${x.blank + 1})`), i);
+        oninput: () => { i.style.width = `${Math.max(5, [...i.value].reduce((n, c) => n + (/[A-Zmw]/.test(c) ? 1.45 : 1), 1.5))}ch`; onChange(); }, onkeydown: enter });
+      cells.push(i);
+      blanks.push({ get: () => i.value.trim(), full: () => !!i.value.trim(), set: (v) => { i.value = v ?? ""; i.dispatchEvent(new Event("input")); }, lock: (v) => { i.disabled = v; }, mark: (ok) => i.classList.add(ok ? "right" : "wrong"), focus: () => i.focus() });
+      return h("span.gapbox", {}, many && h("small", {}, `(${x.blank + 1})`), i);
     }))));
-    return { ...base, el, ready: () => boxes.length > 0 && boxes.every((b) => b.value.trim()), value: () => boxes.map((b) => b.value.trim()), lock: (v) => boxes.forEach((b) => { b.disabled = v; }), mark: (parts) => boxes.forEach((b, i) => b.classList.add(parts[i] ? "right" : "wrong")), focus: () => boxes[0]?.focus({ preventScroll: true }), key: replay };
+    return { ...base, el, ready: () => blanks.length > 0 && blanks.every((b) => b.full()), value: () => blanks.map((b) => b.get()), set: (a) => blanks.forEach((b, i) => b.set(a?.[i])),
+      lock: (v) => blanks.forEach((b) => b.lock(v)), mark: (parts) => blanks.forEach((b, i) => b.mark(parts[i])), focus: () => blanks[0]?.focus(), key: replay };
   }
 
   if (q.type === "speak") {
@@ -92,5 +119,6 @@ export function answerView(q, { onChange = () => {}, onEnter = () => {}, sound =
       key(e) { if (e.code !== "Space" || /INPUT|BUTTON/.test(document.activeElement?.tagName)) return false; if (state === "rec") stop(); else if (state === "idle") start(); else return false; return true; } };
   }
   const c = makeCards(q, { onChange, sound });
+  if (c.letters && aud && autoplay) setTimeout(() => c.el.isConnected && aud.play(), 350); // Spell the word：一打開先唸一次
   return { ...base, ...c, key: (e) => replay(e) || c.key(e) };
 }

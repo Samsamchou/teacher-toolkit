@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { db, PROJECT, choiceFor, freeNextTo, checkCounters, allTiles } from "./helpers.mjs";
+import { db, PROJECT, rightFor, freeNextTo, checkCounters, allTiles } from "./helpers.mjs";
 
 let FN = `http://127.0.0.1:5101/${PROJECT}/asia-east1`;
 const AUTH = `http://${process.env.FIREBASE_AUTH_EMULATOR_HOST}/identitytoolkit.googleapis.com/v1/accounts`;
@@ -77,7 +77,7 @@ test("HTTP：答題一輪，回應不含答案", async () => {
   const id = (await custom(token)).idToken, me = { uid: "stu_115_60102", cls: "115_601" };
   const [q, r] = await freeNextTo(me), s = await call("startQuestion", { q, r }, id);
   assert.ok(!/answer|explain/i.test(Object.keys(s).concat(Object.keys(s.question)).join()));
-  const w = await call("submitAnswer", { attemptId: s.attemptId, choice: choiceFor(s.question) }, id);
+  const w = await call("submitAnswer", { attemptId: s.attemptId, ...rightFor(s.question) }, id);
   assert.equal(w.correct, true); assert.equal(w.tile.hp, 50);
   await rejects(call("startQuestion", { q: -50, r: 0 }, id), "bad-format");
 });
@@ -140,13 +140,14 @@ test("HTTP：25 人同時登入、進場、答題（單一程序，像正式的 
   await call("teacherCreateAccounts", { cls: "603", seats }, teacher); await call("teacherFirstLogin", { cls: "603", minutes: 30 }, teacher);
   const t0 = performance.now();
   const all = await Promise.all(seats.map((s) => join(`603${String(s).padStart(2, "0")}`, `eses2${100 + s}`)));
-  const t1 = performance.now(), took = [];
+  const t1 = performance.now(), took = []; let caught = 0;
   await Promise.all(all.map(async (m) => {
     const [q, r] = await freeNextTo(m), a = performance.now();
-    const s = await call("startQuestion", { q, r }, m.id), w = await call("submitAnswer", { attemptId: s.attemptId, choice: choiceFor(s.question) }, m.id);
-    took.push(performance.now() - a); assert.equal(w.correct, true);
+    const s = await call("startQuestion", { q, r }, m.id), w = await call("submitAnswer", { attemptId: s.attemptId, ...rightFor(s.question) }, m.id);
+    took.push(performance.now() - a); assert.equal(w.correct, true); if (w.captured) caught++;
   }));
-  assert.equal((await allTiles("115_603")).filter((x) => x.owner).length, 175); await checkCounters("115_603");
+  // 一般題答對只打掉一半；小考的拼字、拖放等高分題可能一次就佔下來（12/13 起六年級地圖也有考卷題）
+  assert.equal((await allTiles("115_603")).filter((x) => x.owner).length, 175 + caught); await checkCounters("115_603");
   took.sort((x, y) => x - y);
   console.log(`# HTTP 25 人：登入＋改密碼＋進場 ${Math.round(t1 - t0)} ms；出題＋送答 中位 ${Math.round(took[12])} ms、最慢 ${Math.round(took[24])} ms`);
 });

@@ -91,7 +91,8 @@ export function loginView({ onSession, onMustChange, notice, sid: preset = "" })
     h("label", { htmlFor: "sid" }, "學號 ", h("small", { lang: "en" }, "Student ID")), sid,
     h("label", { htmlFor: "pw" }, "密碼 ", h("small", { lang: "en" }, "Password")), h("div.pwrow", {}, pw, eye),
     hint, capsNote, msg, freed, go,
-    h("p.muted.tip", {}, "第一次登入請用預設密碼"));
+    h("p.muted.tip", {}, "第一次登入請用預設密碼"),
+    h("a.teacher-link", { href: "/teacher.html", tabIndex: -1 }, "老師登入"));  // 學生按 Tab 不會跳到這裡
   queueMicrotask(() => { (preset ? pw : sid).focus(); paintLock(); });
   return h("section.title-screen", {}, wordmark(), form);
 }

@@ -15,6 +15,8 @@ app/functions/.env
 # 題庫含答案：repo 是公開的，學生可能看到，先不入庫（等老師決定）
 app/functions/data/questions.js
 app/docs/題目審查表.md
+app/functions/data/papers.js
+app/site/public/qmedia/
 
 # 課本大綱截圖（翰林教材），repo 公開，不入庫
 HWG 5-8 大綱/
@@ -28,3 +30,6 @@ app/site/samples-media/
 
 # 截圖：有教材圖、題目答案，檔案也大，不公開（只留在 G 槽）
 截圖/
+
+# 還沒公開的題目草稿（有答案和教材圖），不入庫
+題目草稿/

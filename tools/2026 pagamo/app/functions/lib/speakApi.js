@@ -32,7 +32,7 @@ export function speakApi(ctx, { finish }) {
       const d = pend.data();
       if (!pSnap.exists) throw fail("not-entered");
       if (d?.attemptId !== attemptId || d.x?.type !== "speak") throw fail("no-attempt");
-      const pool = poolOf(live, { grade: Number(me.sid[0]), units: cls.get("units"), typesOff: cls.get("typesOff"), speakOk: false });
+      const pool = poolOf(live, { grade: Number(me.sid[0]), units: cls.get("units"), typesOff: cls.get("typesOff"), cats: cls.get("cats"), speakOk: false });
       if (!pool.length) throw fail("no-question");
       const tile = (await t.get(tileRef(me, d.q, d.r))).data() ?? blank(d.q, d.r);
       const next = { ...d, ...newQuestion(d.recent ?? [], now, pool), judging: 0 };

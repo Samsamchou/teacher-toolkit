@@ -76,7 +76,7 @@ export function itemApi(ctx) {
       return { removed };
     }
     if (item === "monkeycard") {
-      const pool = poolOf(bank.live, { grade: Number(me.sid[0]), units: cls.get("units"), typesOff: cls.get("typesOff"), speakOk: false, not: d.questionId });
+      const pool = poolOf(bank.live, { grade: Number(me.sid[0]), units: cls.get("units"), typesOff: cls.get("typesOff"), cats: cls.get("cats"), speakOk: false, not: d.questionId });
       if (!pool.length) throw fail("cant-help");
       const tile = (await t.get(tileRef(me, d.q, d.r))).data() ?? blank(d.q, d.r);
       // 同一塊地、同樣已付的能量，只換題目；舊的 attemptId 從此失效
