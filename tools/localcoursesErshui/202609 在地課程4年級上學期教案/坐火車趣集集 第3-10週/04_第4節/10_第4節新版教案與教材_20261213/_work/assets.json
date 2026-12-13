@@ -1,0 +1,78 @@
+{
+ "p_xiaochen": {
+  "source": "kids_window.png 裁小晨（第 3 節定案圖）",
+  "sha256": "59c70f394b70fa7dc523e6a659ad456e4ea94a85f12352396573fd509e1d7a5a"
+ },
+ "p_xiaozhe": {
+  "source": "kids_window.png 裁小哲（第 3 節定案圖）",
+  "sha256": "2b5d967fdb5e67d0a4a8de1c2b6f007eb5ebdf790354c02d5f426b2cdd1c262d"
+ },
+ "p_mom": {
+  "source": "共用視覺資產 男孩家族四種姿勢 05_母親_介紹.png",
+  "sha256": "978468559fe9de7c5b5787369f70468cdec444c9680ee1754b9235eec82145e7"
+ },
+ "p_boy": {
+  "source": "第 3 節 assets/c_boy.png（已核准男孩）",
+  "sha256": "e771540ecc57a83978b8129a2391b9b493d165127d858fa9ac1e01fb3438c311"
+ },
+ "sc_studentid": {
+  "source": "網站截圖 01-step1-empty.png 裁 ['input', 'start']（record_site.py，本機 QA 模式）",
+  "sha256": "99631f90f2a27c9002e73672715debee947324f42aae844b84e9248b1b6e7474"
+ },
+ "sc_prize": {
+  "source": "程式繪製",
+  "sha256": "393d6e2a16adf9b01f114e5032d1b96679ab3b4e61b4116541a4526aa03c26b2"
+ },
+ "sc_check": {
+  "source": "程式繪製＋kids_window.png 裁小晨、小哲頭像",
+  "sha256": "315ffad028acc3852b7995ba0cfbb3b0438a8c2957671dd085de6053e3527f12"
+ },
+ "sc_idform": {
+  "source": "程式繪製",
+  "sha256": "3e7eb9ba251331b2e7b7c8b69aa1da181c37ebe4952afaccf470a2c1c8bc249e"
+ },
+ "sc_practice": {
+  "source": "網站練習車票截圖＋程式字",
+  "sha256": "6bd6e226b13f06a5c431f1f9248720f6de07522e16d742bf76cd225e82b8d949"
+ },
+ "sc_card": {
+  "source": "程式繪製",
+  "sha256": "f9f9ecc856a33b2932465265d54d0d722bfb643e0e631b032b3288838cb5af1e"
+ },
+ "sc_link": {
+  "source": "程式繪製",
+  "sha256": "ba53070f0399e586ef71f13e57c582a1b47afbfb885fdb09651e4576e839b354"
+ },
+ "sc_photo": {
+  "source": "程式繪製＋網站練習車票截圖",
+  "sha256": "752ed99a7e6c36da554c8cfd82fa20c6f62aa56c87fc6746827bfd812d3de560"
+ },
+ "st1": {
+  "source": "網站截圖 01-step1-empty.png 裁 ['input', 'start']（record_site.py，本機 QA 模式）",
+  "sha256": "99631f90f2a27c9002e73672715debee947324f42aae844b84e9248b1b6e7474"
+ },
+ "st2": {
+  "source": "網站截圖 05-step2-ready.png 裁 ['sat', 'start', 'query']（record_site.py，本機 QA 模式）",
+  "sha256": "ea749a588d4f1723c6a40ec2fedd506f9ac144657137c708869da89bced4d735"
+ },
+ "st3": {
+  "source": "網站截圖 07-step3-che.png 裁 ['origin', 'che', 'confirm']（record_site.py，本機 QA 模式）",
+  "sha256": "e21df0bc9f7583035dbb9d2bfe4903708651a9b00a2a4f6ceac6966917da9884"
+ },
+ "st4": {
+  "source": "網站截圖 09-step4-2707.png 裁 ['t2707', 'pick']（record_site.py，本機 QA 模式）",
+  "sha256": "bb3b992f75c12033581373f652603688480c8db2ef3722e92a320b821a0c61ce"
+ },
+ "st5": {
+  "source": "網站截圖 11-step5-checked.png 裁 ['checks', 'done']（record_site.py，本機 QA 模式）",
+  "sha256": "838c383363047f402972636c4b0c034f6166b068027546fce167dbbde1b826dd"
+ },
+ "st6": {
+  "source": "網站截圖 12-step6-ticket.png 裁 ['ticket']（record_site.py，本機 QA 模式）",
+  "sha256": "86645ec1500c513523cf42e76ef00a80ecff751f3d11e0c2b6e63b09e11d33bc"
+ },
+ "st7": {
+  "source": "網站截圖 13-step7-before.png 裁 ['score', 'finish']（record_site.py，本機 QA 模式）",
+  "sha256": "edaae5543977266e79a486109c4134f6c99b8971b1f4ae334a4cbf12c94a60b9"
+ }
+}

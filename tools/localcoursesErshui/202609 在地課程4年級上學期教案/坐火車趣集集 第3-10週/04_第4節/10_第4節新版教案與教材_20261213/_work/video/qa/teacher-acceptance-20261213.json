@@ -1,0 +1,83 @@
+{
+ "project": "坐火車趣集集 第4節教學影片（網站訂票）",
+ "status": "accepted",
+ "accepted_by": "teacher",
+ "accepted_at": "2026-12-13",
+ "teacher_words": "定為正式版",
+ "version": "v1（試片 12/13 通過；段落開頭改硬切，分段影片第一格不疊上一段）",
+ "duration_s": 183.532,
+ "units": 42,
+ "sections": [
+  {
+   "key": "s1",
+   "label": "今天的任務與兩人分工",
+   "t0": 0.0,
+   "t1": 46.503
+  },
+  {
+   "key": "s2",
+   "label": "網站訂票七步驟",
+   "t0": 46.503,
+   "t1": 144.494
+  },
+  {
+   "key": "s3",
+   "label": "交換與遇到問題怎麼辦",
+   "t0": 144.494,
+   "t1": 183.527
+  }
+ ],
+ "voices": {
+  "F": "zh-TW-HsiaoChenNeural",
+  "M": "zh-TW-YunJheNeural"
+ },
+ "qa": {
+  "units_with_frame": "42/42",
+  "box_check_warnings": 0,
+  "spec": "1920x1080 30fps, 1 audio stream, full decode ok",
+  "contact_sheet": "_work/video/qa/units-contact-坐火車趣集集_第4節影片_完整版_1080p.jpg"
+ },
+ "site_footage": "hwg8-u01-listen-and-speak 本機原始碼 ?qa=1 模式截圖（不寫入 Firebase；錄前比對本機＝正式站）",
+ "files": [
+  {
+   "file": "02_影片/坐火車趣集集_第4節影片_分段1_今天的任務與兩人分工_1080p.mp4",
+   "bytes": 8713130,
+   "sha256": "9a45c4c8cf71e65dc97d64dd1fc7114c888bdd481f27ee365e098d5df510e9f6"
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第4節影片_分段1_今天的任務與兩人分工_720p.mp4",
+   "bytes": 4148392,
+   "sha256": "9781ad21e63692d6ce74c4bb3c2dba374529c68b9b839b91270e6ca394c31978"
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第4節影片_分段2_網站訂票七步驟_1080p.mp4",
+   "bytes": 14141919,
+   "sha256": "26a92eda54fc41e5fe10cf442bc665404c3eae688fe015cb2634b7e0269d9462"
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第4節影片_分段2_網站訂票七步驟_720p.mp4",
+   "bytes": 7415847,
+   "sha256": "dfca185921b7b0b7a567fb48ceef0e267239ba81d307a8f664bd66108e0fc963"
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第4節影片_分段3_交換與遇到問題怎麼辦_1080p.mp4",
+   "bytes": 6744690,
+   "sha256": "c81c6026f37c12bd5faaa31817cb3d0fd2a18572476455450edabffb59f73fd3"
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第4節影片_分段3_交換與遇到問題怎麼辦_720p.mp4",
+   "bytes": 3571030,
+   "sha256": "2a748d85c25beedbc5a615ba2429b81b0b992044065722109df1a14b071578ca"
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第4節影片_完整版_1080p.mp4",
+   "bytes": 29734704,
+   "sha256": "fa0b7f1470cc5e74df576540a9ee48dfb9b37145c9c247d20ad2c79eb29c620f"
+  },
+  {
+   "file": "02_影片/坐火車趣集集_第4節影片_完整版_720p.mp4",
+   "bytes": 15330642,
+   "sha256": "4d786260c211c434586c767b6a64ddc5d2118c325f102e6cf9568a3ca2d092ee"
+  }
+ ]
+}
