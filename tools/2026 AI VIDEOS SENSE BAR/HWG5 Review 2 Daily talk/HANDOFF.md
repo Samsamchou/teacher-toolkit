@@ -39,3 +39,15 @@
 - **12/12 收工：老師明天看 v1**（看 `final/HWG5R2_720p_sub.mp4`，或 1080p）。程式與文件已 commit；影片、圖片、模型只在 G 槽。
 - 已告訴老師的小地方：S01 車站門口暗處有很淡的多餘招牌字、Zibo 最後多了銀色護腕；S13 句子後 Nina 兩聲輕輕的「嗯嗯」。
 - 下一步：老師看 v1 → 照回饋修改（Flow 剩 80 點，重拍前先報點數）→ 定案 → 更新 B5 流程文件與總覽的案例 → 問老師要不要整理成 skill。
+
+## 2026-12-13：v1 回饋 → 全片 v2（✅ 老師 12/13 定案）
+- 回饋：字幕擋到人和動物（S05、S06）；五年級沒看過 HWG7 R2，要把「外星人降臨」放進來。規格卡 `rdq/RDQ-spec-hwg5r2-v2-subtitle-arrival-20261213.md`（confirmed，1A 2A 3A＋建議全採納）。
+- **字幕條版**：字幕版畫面縮到 84%（1618×910）放上方、兩側補模糊暗化畫面、下方 170 px 深色字幕條，字幕置中、太長自動縮字（`assemble.py` 的 `BAND`、`at_band`）。無字幕版滿版。
+- **開頭**：A01–A04 直接用 HWG7 R2 的 S01–S04（路徑 `H7(...)`，台詞時間從 HWG7 `work/word_times.json` 複製）→ A05 艙門打開、動物跑走（Muse）→ A06 Zibo "Oh no! My animals!"（Flow 18 點）→ 原本的 S02 起。
+  - A05：`scene_o01`／`scene_o02` 在 `scene.py`（`open_hatch()` 沿船身貼深色門洞＋斜坡、`startled`、`hands_on_head`＝雙手舉在臉旁）。Muse 拍 4 次（免費）：take1/2 艙門裡一直冒出新猴子 → 門口和斜坡淨空重渲；take3 Nina 變馬尾／辮子 → 提示詞寫死短髮；take4 可用，Zibo 約 4 秒後也往左走 → **剪在 3.75 秒**（`muse/o01/o01_selected.mp4`）。
+  - A06：`flow/o02_flow_raw.mp4` 一次成功（無尾熊騎在猴子背上跑走、天線球微亮，已告訴老師）。
+- **S13**：Nina 兩聲「嗯嗯」換成環境聲（`HUSH`）。
+- 成品 `final/HWG5R2_{1080p,720p}_{sub,nosub}.mp4`（3:07.2，−16 LUFS），v1 在 `final/v1/`。`timeline.json` 對外部路徑改用 relpath。
+- 花費：Flow 累計 288／350；RunPod 12/13 約 US$0.10（機器已刪）；Muse 0。
+- 同時：HWG7 R2 用 `HWG7 Review 2 Daily talk/scripts/band_resub.py` 重壓成字幕條版（v4 原字幕版在該片 `final/v4/`）。踩坑寫進 `tools/動畫共用踩坑規則.md` 30.46–30.48、B5 流程文件步驟 5、10。
+- 程式與文件未 commit（等收工）。

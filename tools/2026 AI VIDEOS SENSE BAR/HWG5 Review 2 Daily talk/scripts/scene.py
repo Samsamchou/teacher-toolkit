@@ -459,6 +459,124 @@ def scene_s17(ph):
     finally: finish, sunset = f0, s0
 
 
+# ======================= v2 (12/13): the arrival - hatch opens, the animals run out; "Oh no! My animals!" =======================
+DOOR = (SHIP_POS.x, 0.97, 0.37, 0.34)        # round door on the ship's front: centre x, centre z, half width, half height (measured on s01a)
+
+
+def ship_tree():
+    V, P = [], []
+    for o in so:
+        if o.type != "MESH": continue
+        M = o.matrix_world; b = len(V)
+        V += [M @ v.co for v in o.data.vertices]; P += [[b + i for i in p.vertices] for p in o.data.polygons]
+    return BVHTree.FromPolygons(V, P)
+
+
+def open_hatch():
+    """the round door is open: a dark hole laid on the hull (follows its curve) + the door folded down as a ramp to the ground.
+    returns ramp_z(y): height of the ramp's top surface at y (None off the ramp)"""
+    bpy.context.view_layer.update(); B = ship_tree(); cx, cz, rx, rz = DOOR
+
+    def hy(x, z):
+        h = B.ray_cast(Vector((x, SHIP_POS.y - 4, z)), Vector((0, 1, 0)), 8); return h[0].y if h[0] else None
+    log("SHIP hatch profile z:y", " ".join("%.2f:%s" % (z, ("%.3f" % hy(cx, z)) if hy(cx, z) else "-") for z in [0.40 + 0.05 * k for k in range(22)]))
+    log("SHIP hatch width x:y", " ".join("%.2f:%s" % (x, ("%.3f" % hy(x, cz)) if hy(x, cz) else "-") for x in [cx - 0.6 + 0.1 * k for k in range(13)]))
+
+    def disc(name, t0, t1, m, off):
+        NA, NR = 64, 12; verts, faces = [], []
+        for i in range(NR + 1):
+            t = t0 + (t1 - t0) * i / NR
+            for a in range(NA):
+                g = 2 * math.pi * a / NA; x = cx + rx * t * math.cos(g); z = cz + rz * t * math.sin(g); y = hy(x, z)
+                verts.append((x, (y if y is not None else SHIP_POS.y - 1.45) - off, z))
+        for i in range(NR):
+            for a in range(NA): faces.append((i * NA + a, i * NA + (a + 1) % NA, (i + 1) * NA + (a + 1) % NA, (i + 1) * NA + a))
+        me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); me.materials.append(m); return o
+    hole = mat("hatch_dark", (0.008, 0.014, 0.018), 1.0); hb_ = hole.node_tree.nodes["Principled BSDF"]
+    if "Specular IOR Level" in hb_.inputs: hb_.inputs["Specular IOR Level"].default_value = 0.0     # 12/13 t1: the hole mirrored the sky (looked like glass)
+    disc("hatch_hole", 0.002, 0.90, hole, 0.025)                                                    # 6 mm let the old door seam poke through
+    disc("hatch_lip", 0.90, 1.0, mat("hatch_lip", (0.22, 0.25, 0.26), 0.5), 0.022)
+    zb = cz - rz * 0.90; yb = hy(cx, zb) - 0.02; ye = yb - 0.80; L = math.hypot(yb - ye, zb); ang = math.atan2(zb, yb - ye); w = 2 * rx * 0.86; T = 0.05
+    green = mat("ramp_g", (0.36, 0.60, 0.47), 0.5); silver = mat("ramp_s", (0.72, 0.74, 0.76), 0.35); dark = mat("ramp_d", (0.20, 0.30, 0.26), 0.6)
+    nrm = Vector((0, -math.sin(ang), math.cos(ang)))          # up out of the ramp's top
+    mid = Vector((cx, (yb + ye) / 2, zb / 2)) - nrm * (T / 2)
+    box(tuple(mid), (w, L, T), green, "ramp", (ang, 0, 0))
+    for s in (-1, 1): box(tuple(mid + Vector((s * w / 2, 0, 0)) + nrm * 0.02), (0.04, L, T + 0.04), silver, "ramp_rail", (ang, 0, 0))
+    for t in (0.2, 0.4, 0.6, 0.8): box((cx, ye + (yb - ye) * t + nrm.y * 0.006, zb * t + nrm.z * 0.006), (w * 0.84, 0.035, 0.012), dark, "ramp_step", (ang, 0, 0))
+    cyl((cx, yb, zb), 0.035, w + 0.02, silver, "ramp_hinge", (0, math.pi / 2, 0))
+    log(f"SHIP ramp top ({cx:.2f},{yb:.3f},{zb:.3f}) foot y {ye:.3f} slope {math.degrees(ang):.1f} deg width {w:.2f}")
+    return lambda y: zb * (y - ye) / (yb - ye) if ye <= y <= yb else None
+
+
+def on_ramp(r, rz_):
+    """stand a (grounded) rig on the sloping ramp: the lowest toe touches the ramp surface"""
+    bpy.context.view_layer.update()
+    toes = [r.j(f"{sd}ToeBase") for sd in ("Left", "Right")]; lift = max((rz_(t.y) or 0.0) - (t.z - r.rest_toe) for t in toes)
+    r.root.location.z += max(0.0, lift) + 0.01; r.air = True; bpy.context.view_layer.update()
+
+
+def startled(r):
+    """kid jumps back: both hands up in front of the chest, palms out, leaning back; arms open until nothing touches head / body"""
+    for k in range(6):                       # 12/13 t1: hands at chin height touched the hair/cap (13-16 hits) -> lower and wider each step
+        e = 0.07 * k
+        for sd, s in SXS:
+            r.aim(f"{sd}Arm", ((0.50 + e) * s, -0.30, -0.81)); r.aim(f"{sd}ForeArm", ((0.30 + e) * s, -0.62, 0.72 - 0.05 * k))
+            r.aim(f"{sd}Hand", ((0.15 + e) * s, -0.30, 0.94), (0, -1, 0)); r.curl(sd, 6, thumb=4)
+        hh = own_hits(r); log(f"REACH {r.name} startled step {k} head {hh[0]} torso {hh[1]}")
+        if sum(hh) == 0: break
+    safe_lean(r, "Spine1", fwd=-5); safe_lean(r, "Neck", fwd=-4); safe_lean(r, "Head", fwd=-6)
+
+
+def hands_on_head(z, look=None):
+    """Zibo (egg body = head, short arms): "Oh no!" - both open hands up beside his face, palms toward it.
+    12/13 t1/t2: his short arms cannot reach the top or the sides of the egg (miss 0.3, arms sink in) -> same pose both sides, opened until clear"""
+    for k in range(8):
+        e = 0.05 * k
+        for sd, s in SXS:
+            z.aim(f"{sd}Arm", ((0.80 + e) * s, -0.28, 0.32)); z.aim(f"{sd}ForeArm", ((0.12 + e) * s, -0.38, 0.92))
+            z.aim(f"{sd}Hand", ((0.02 + e * 0.5) * s, -0.25, 0.97), (-s, -0.25, 0)); z.curl(sd, 10, thumb=5)
+        hh = own_hits(z); log(f"REACH zibo oh-no step {k} head-hits {hh[0]}")
+        if hh[0] == 0: break
+    if look: safe_lean(z, "Head", twist=look)
+
+
+CAM["o01"] = ((-4.6, -6.2, 1.50), (-4.9, 2.0, 1.00), 29)
+
+
+def scene_o01(ph):
+    # the hatch drops open and the animals pour out; Zibo, Jay and Nina jump back (Muse start frame)
+    c = CAM["o01"][0]; rz_ = open_hatch(); door = (DOOR[0], SHIP_POS.y - 1.6)
+    z = kid("zibo", (-4.35, 2.0), toward((-4.35, 2.0), c, door, 0.25)); both_up(z); safe_lean(z, "Head", fwd=-6)
+    j = kid("jay", (-3.35, 1.45), toward((-3.35, 1.45), c, door, 0.6)); startled(j)
+    n = kid("nina", (-2.55, 1.95), toward((-2.55, 1.95), c, door, 0.6)); startled(n)
+    rigs = [z, j, n]; ms = []
+    # take1/2: a monkey standing in front of the doorway made Muse keep pulling new monkeys out of it -> doorway and ramp empty
+    for i, (p, d) in enumerate((((-5.85, 1.70), (-0.45, -1)), ((-5.25, 1.80), (-0.55, -1)), ((-6.55, 1.0), (-1, -0.55)), ((-7.55, 0.25), (-1, -0.3)), ((-5.05, 0.35), (-0.35, -1)))):
+        m = monkey(i + 1, p, face(p, (p[0] + d[0], p[1] + d[1])), "run"); dir_check([m], d); ms.append(m)
+    rigs += ms + [Animal("lion_stand", (-6.1, -0.55), face((-6.1, -0.55), (-7.6, -3.5))), Animal("horse", (-8.6, 1.9), face((-8.6, 1.9), (-11.6, 1.0))),
+                  Animal("koala", (-6.45, 2.0), face((-6.45, 2.0), (-7.4, 0.5)))]
+    end("o01" + ph, rigs, ((-5.0, -0.6, 1.0), (-5.45, 2.8, 0.7)))
+
+
+CAM["o02"] = ((-4.25, -0.75, 0.95), (-4.40, 2.20, 0.75), 30)
+
+
+def scene_o02(ph):
+    # "Oh no! My animals!" Zibo, hands on his head, watches the last animals run off to the left (a = still in frame, b = gone)
+    c = CAM["o02"][0]; open_hatch(); zp = (-4.5, 1.7)
+    z = kid("zibo", zp, toward(zp, c, (-9.0, 0.5), 0.30)); hands_on_head(z, look=12 if ph == "b" else 6)
+    j = kid("jay", (-3.55, 2.05), toward((-3.55, 2.05), c, (-8.0, 0.8), 0.55)); n = kid("nina", (-2.95, 2.55), toward((-2.95, 2.55), c, (-8.0, 0.8), 0.6))
+    rigs = [z, j, n]
+    if ph == "a":
+        startled(j); startled(n)
+        for i, p in ((3, (-5.45, 1.85)),):                              # t3: nearer ones filled the left edge
+            m = monkey(i, p, face(p, (p[0] - 1, p[1] - 0.4)), "run"); dir_check([m], (-1, -0.4)); rigs.append(m)
+        rigs.append(Animal("koala", (-5.95, 2.5), face((-5.95, 2.5), (-7.5, 1.8))))
+    else:
+        point_at(j, "Right", j.j("RightArm") + Vector((-3.0, -1.2, 0.0))); relaxed(n, 0.05); safe_lean(n, "Head", twist=-10)
+    end("o02" + ph, rigs, (lambda h: ((h.x + 0.1, h.y - 1.3, h.z + 0.05), tuple(h)))(head_c(z)))
+
+
 def scene_chk(ph):
     """line-up of every animal and monkey pose, then the three sets"""
     j = kid("jay", (-3.2, 0), 0); rigs = [j] + [Animal(g_, (x, 0), 0) for g_, x in (("lion_stand", -2.1), ("lion_sit", -1.0), ("lion_lie", 0.1), ("horse", 1.5), ("koala", 2.6)) if os.path.exists(f"{PROPS}/{g_}.glb")]

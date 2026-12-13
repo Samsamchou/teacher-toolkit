@@ -1,13 +1,16 @@
 """Assemble HWG5 Review 2 Daily Talk <Where Are the Animals?> (adapted from HWG7 Review 2 scripts/assemble.py).
   python scripts/assemble.py            -> final/HWG5R2_{1080p,720p}_{sub,nosub}.mp4, final/timeline.json, work/assemble/subs.ass
   python scripts/assemble.py --words    -> only (re)measure word times (work/word_times.json)
-- Main film: Flow clips S02-S16 (voices baked in) + Muse S01 / S17.
+- v2 (12/13): opening A01-A04 = HWG7 Review 2 S01-S04 (the ship lands, "Hi! I'm Zibo!", "Hi! I'm Jay. This is Nina."),
+  A05 = hatch opens, the animals run out (Muse), A06 = "Oh no! My animals!" (Flow); then Flow clips S02-S16 + Muse S17.
+  Subtitled version: picture 84 % on top, subtitles in a dark band below (BAND px), so no line covers a face or an animal.
+  S13: Nina's two soft hums after the line are replaced by the clip's own room tone (HUSH).
 - Overlays (code-drawn, keyed on the clip's own time, so the review shows them too): numbers 1-5 (S06) and 1 (S08) pop in on the
   number word, heart (S12, S14), cross (S13), camera flash + photo border + shutter sound (S15).
 - gamma: S12 / S13 / S14 are matched to the same brightness.
 - Review: card, then the 4 Daily Talk lines (each twice + 3 s "Your turn!" pause), then the other lines once.
-Sound / subtitle rules: same speech RMS per clip; music 18 dB under speech; -16 LUFS; Comic Relief 88 karaoke, MarginV 130; 1080p + 720p."""
-import json, math, re, subprocess, sys
+Sound / subtitle rules: same speech RMS per clip; music 18 dB under speech; -16 LUFS; Comic Relief 88 karaoke in the band; 1080p + 720p."""
+import json, os, math, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -26,9 +29,18 @@ NAME = {"jay": "Jay", "nina": "Nina", "zibo": "Zibo", "all": "All", "narrator": 
 COLOR = {"jay": "&H00FFA040", "nina": "&H00C080FF", "zibo": "&H0060E070", "all": "&H0000E6FF", "narrator": "&H00FFFFFF"}  # &HAABBGGRR
 
 F = lambda s: str(FILM / s)
+H7DIR = FILM.parent / "HWG7 Review 2 Daily talk"
+H7 = lambda s: str(H7DIR / s)
+BAND = 170                                                  # subtitle band (px of 1080) under the 84 % picture
+HUSH = {"S13": (4.2, 5.15, 3.7, 4.2)}                       # source secs (cut from, to, room tone from, to): Nina's hums
 # id, source, in, out, lines [(speaker, text, (win_a, win_b) or None)], extra
 SHOTS = [
-    dict(id="S01", src=F("muse/s01/take1.mp4"), a=0, b=8.0, lines=[], db=-5),
+    dict(id="A01", src=H7("muse/s01/s01_selected.mp4"), a=0, b=None, lines=[("narrator", "One afternoon, a spaceship comes to Ershui.", None)]),
+    dict(id="A02", src=H7("muse/s02/s02_selected.mp4"), a=7 / 24, b=None, lines=[]),
+    dict(id="A03", src=H7("flow/s03_flow_raw.mp4"), a=0, b=None, lines=[("zibo", "Hi! I'm Zibo!", None)]),
+    dict(id="A04", src=H7("flow/s04_flow_raw.mp4"), a=0, b=5.4, lines=[("jay", "Hi! I'm Jay. This is Nina.", None)]),
+    dict(id="A05", src=F("muse/o01/o01_selected.mp4"), a=0, b=3.75, lines=[], db=-5),
+    dict(id="A06", src=F("flow/o02_flow_raw.mp4"), a=0, b=None, lines=[("zibo", "Oh no! My animals!", None)]),
     dict(id="S02", src=F("flow/s02_flow_raw.mp4"), a=0, b=4.8, lines=[("zibo", "Where are you going?", None)]),
     dict(id="S03", src=F("flow/s03_flow_raw.mp4"), a=0.6, b=4.9, lines=[("jay", "I'm going to the library.", None)]),
     dict(id="S04", src=F("flow/s04_flow_raw.mp4"), a=0.8, b=5.4, lines=[("nina", "We're going to the supermarket.", None)]),
@@ -97,12 +109,13 @@ def rms(x):
 WT_FILE = FILM / "work" / "word_times.json"
 
 
-def measure_words():
+def measure_words(keep=None):
+    """keep = word times already measured (12/13: only new shots are measured, the approved v1 times stay)"""
     from faster_whisper import WhisperModel
     model = WhisperModel("small.en", device="cpu", compute_type="int8")
-    out = {}
+    out = dict(keep or {})
     for s in SHOTS:
-        if not s["lines"] or not Path(s["src"]).exists():
+        if not s["lines"] or not Path(s["src"]).exists() or s["id"] in out:
             continue
         a16 =subprocess.run(["ffmpeg", "-v", "error", "-i", s["src"], "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
         pcm = np.frombuffer(a16, np.float32)
@@ -155,12 +168,14 @@ def measure_words():
     return out
 
 
-if "--words" in sys.argv or not WT_FILE.exists():
-    WT = measure_words()
-    if "--words" in sys.argv:
+WT = json.loads(WT_FILE.read_text(encoding="utf-8")) if WT_FILE.exists() and "--words-all" not in sys.argv else {}
+WT.pop("S01", None)                                        # v1 opening (no lines) is gone
+h7wt = json.loads((H7DIR / "work" / "word_times.json").read_text(encoding="utf-8"))
+for k in ("A01", "A03", "A04"): WT.setdefault(k, h7wt["S" + k[1:]])   # same clips, same source times as HWG7
+if any(s["lines"] and Path(s["src"]).exists() and s["id"] not in WT for s in SHOTS) or "--words" in sys.argv:
+    WT = measure_words(WT)
+    if "--words" in sys.argv or "--words-all" in sys.argv:
         sys.exit()
-else:
-    WT = json.loads(WT_FILE.read_text(encoding="utf-8"))
 
 for sid, t_on in ONSET.items():
     w = WT[sid][0]["words"]
@@ -410,6 +425,16 @@ for g in allsegs:
     if g["src"] is None:
         auds.append(None); continue
     x = load(g["src"], g["a"], g["dur"]); n = int(round(g["dur"] * SR)); x = np.pad(x, (0, max(0, n - len(x))))[:n]
+    hk = next((k for k, v in HUSH.items() if byid.get(k, {}).get("src") == g["src"]), None)
+    if hk:                                                 # hums -> room tone from the same clip (tiled, 30 ms crossfades)
+        h0, h1, r0, r1 = HUSH[hk]; tone = load(g["src"], r0, r1 - r0); f = int(0.03 * SR)
+        i0, i1 = max(0, int((h0 - g["a"]) * SR)), min(n, int((h1 - g["a"]) * SR))
+        if i1 > i0:
+            fill = np.concatenate([tone] * (int((i1 - i0) / len(tone)) + 2))[: i1 - i0 + 2 * f]
+            ramp_ = np.linspace(0, 1, f)
+            seg = x[max(0, i0 - f): min(n, i1 + f)].copy(); fl = fill[: len(seg)]
+            w_ = np.ones(len(seg)); w_[:f] = ramp_[: min(f, len(seg))]; w_[-f:] = ramp_[::-1][: min(f, len(seg))]
+            x[max(0, i0 - f): min(n, i1 + f)] = seg * (1 - w_) + fl * w_
     sp = [w for L in g["lines"] for w in L["words"]]
     if sp:
         s0, s1 = int(max(sp[0]["s"], 0) * SR), max(int(sp[-1]["e"] * SR), int(max(sp[0]["s"], 0) * SR) + SR // 4)
@@ -499,6 +524,16 @@ for g in allsegs:
 ev.sort(key=lambda e: e[0])
 for j in range(len(ev) - 1):
     ev[j][1] = min(ev[j][1], ev[j + 1][0] - 0.12)
+PH = H - BAND; PW = round(W * PH / H) // 2 * 2; SUB_Y = PH + BAND // 2 - 4       # 1618 x 910 picture, text centred in the band
+FN88 = ImageFont.truetype(FONT_B, 88); _d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+
+
+def at_band(who, text):
+    """position tag: centred in the band; long lines shrink so they stay on one line inside 1800 px"""
+    wd = _d.textlength((NAME[who] + ": " if NAME[who] else "") + text, font=FN88)
+    return f"{{\\an5\\pos({W // 2},{SUB_Y})" + (f"\\fs{int(88 * 1800 / wd)}" if wd > 1800 else "") + "}"
+
+
 lines = []
 for a, b, L, st0 in ev:
     w = L["words"]
@@ -512,11 +547,11 @@ for a, b, L, st0 in ev:
     else:
         style = "Line"
         name = f"{{\\1c{COLOR[who]}\\2c{COLOR[who]}}}{NAME[who]}: {{\\1c&H0000E6FF&\\2c&H00FFFFFF&}}"
-    lines.append(f"Dialogue: 0,{ts(a)},{ts(b)},{style},,0,0,0,,{name}{''.join(parts).rstrip()}")
+    lines.append(f"Dialogue: 0,{ts(a)},{ts(b)},{style},,0,0,0,,{at_band(who, L['text'])}{name}{''.join(parts).rstrip()}")
 for g in rev_segs:                                         # pause: the whole line stays on screen in white
     if g.get("still"):
         who, text = g["still"]
-        lines.append(f"Dialogue: 0,{ts(g['start'])},{ts(g['start'] + g['dur'] - 0.1)},Line,,0,0,0,,{{\\1c{COLOR[who]}}}{NAME[who]}: {{\\1c&H00FFFFFF&}}{text}")
+        lines.append(f"Dialogue: 0,{ts(g['start'])},{ts(g['start'] + g['dur'] - 0.1)},Line,,0,0,0,,{at_band(who, text)}{{\\1c{COLOR[who]}}}{NAME[who]}: {{\\1c&H00FFFFFF&}}{text}")
 ass = WORK / "subs.ass"
 ass.write_text(head + "\n".join(lines) + "\n", encoding="utf-8-sig")
 
@@ -531,12 +566,15 @@ run("ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", silent, "-i", WORK /
     "-c:v", "copy", "-af", "apad", "-t", f"{T:.4f}", "-c:a", "aac", "-b:a", "192k", nosub)
 assp = ass.as_posix().replace(":", "\\:"); fdir = (FILM / "fonts").as_posix().replace(":", "\\:")
 sub = OUT / f"{P}_1080p_sub.mp4"
-run("ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", nosub, "-vf", f"ass='{assp}':fontsdir='{fdir}'",
+fc = (f"[0:v]split[a][b];[b]gblur=sigma=40,colorchannelmixer=rr=0.45:gg=0.45:bb=0.45,"
+      f"drawbox=x=0:y={PH}:w={W}:h={BAND}:color=0x101622:t=fill[bg];[a]scale={PW}:{PH}:flags=lanczos[fg];"
+      f"[bg][fg]overlay={(W - PW) // 2}:0,ass='{assp}':fontsdir='{fdir}'[v]")
+run("ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", nosub, "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
     "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-c:a", "copy", sub)
 for src, tag in ((sub, "sub"), (nosub, "nosub")):
     run("ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", src, "-vf", "scale=1280:720:flags=lanczos",
         "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-c:a", "aac", "-b:a", "128k", OUT / f"{P}_720p_{tag}.mp4")
 (OUT / "timeline.json").write_text(json.dumps([dict(id=g["id"], start=round(g["start"], 3), dur=round(g["dur"], 3),
-                                                    src=str(Path(g["src"]).relative_to(FILM)) if g["src"] else None, a=g.get("a"))
+                                                    src=Path(os.path.relpath(g["src"], FILM)).as_posix() if g["src"] else None, a=g.get("a"))
                                                for g in allsegs], indent=1), encoding="utf-8")
 print(f"done: main {main_len:.2f}s + review {rev_len:.2f}s + ending {end_len:.2f}s = {total:.2f}s, {nf} frames; {len(lines)} subtitle lines; missing {missing}")

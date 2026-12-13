@@ -218,3 +218,7 @@
 ## ✅ 2026-12-12 老師定案：全片 v4
 - 定案檔 `final/HWG7R2_{1080p,720p}_{sub,nosub}.mp4`（2:48.4）。完整流程文件：`../B5_DailyTalk_3D短片_製作流程.md`（總覽 B5 已連結）。
 - 下一部：HWG5 Review 2 Daily Talk，共用 Jay、Nina、Zibo 和場景；Excuse me／Calm down／Say cheese 是否重複到時再定。v4 的程式與文件 12/12 收工時已 commit。
+
+## 2026-12-13：字幕條重壓版
+- 配合 HWG5 R2 v2，字幕版改成「畫面縮到 84%＋下方 170 px 字幕條」：`scripts/band_resub.py` 用 `final/HWG7R2_1080p_nosub.mp4`＋v4 字幕檔（改寫成 `work/assemble/subs_band.ass`）重壓 1080p／720p 字幕版。無字幕版不變。
+- 原本 v4 字幕版移到 `final/v4/`。老師 12/13 隨 HWG5 v2 一起看過。未 commit。
