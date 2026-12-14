@@ -9,7 +9,7 @@ import { art, rarityTag } from "./items/art.js";
 
 const HOW = {
   button: ["按 Attack!（空白鍵）發射！光圈最亮時按＝會心一擊", "Press Attack!"],
-  charge: ["按住 Attack! 蓄力，到黃色的地方放開！", "Hold… and let go on yellow!"],
+  block: ["牠會丟齒輪！飛進你面前的光圈時，按 Attack!（空白鍵）打回去", "Hit it back!"],
   aim: ["牠會動！用滑鼠點牠，跳最高時打中＝會心一擊", "Click the monster!"],
 };
 const WAIT_MS = 2500;
@@ -37,15 +37,15 @@ export function createMiniGame(env) {
   function play1(mini, done) {
     const map = env.map(), name = MINI_NAMES[mini.monster] ?? { zh: "怪獸", en: "Monster" }, $ = {};
     let phase = "load", mode = null, ended = false, closeTimer = 0, raf = 0, held = false;
-    const press = (e) => { e?.preventDefault(); if (phase !== "play" || held) return; held = true; map.miniInput("down"); }, release = () => { if (!held) return; held = false; map.miniInput("up"); };
+    const press = (e) => { e?.preventDefault(); if (phase !== "play" || held) return; held = true; map.miniInput("down"); }, release = () => { held = false; };
     const el = h("div.mgame", { role: "dialog", "aria-label": `小遊戲：${name.zh}` },
       h("p.mini-strip", {}, mini.boss && h("span.mini-boss", {}, "魔王"), h("b", {}, name.zh), h("span.en", { lang: "en" }, name.en), $.how = h("span.mini-how", {}, "怪獸出現了！"),
         $.note = h("span.mini-note", {}, mini.rewardLeft > 0 ? `打倒有獎勵（今天還有 ${mini.rewardLeft} 場）` : "今天的獎勵拿完了，純練習")),
       $.life = h("div.mini-life", { hidden: true }, $.hearts = h("span.mini-hearts", { role: "img" }), h("span.mini-time", {}, $.bar = h("i", {}))),
       $.big = h("p.mini-big", { "aria-hidden": "true" }),
       $.pad = h("div.mini-pad", { hidden: true },
-        $.gauge = h("div.mini-gauge", { hidden: true }, h("i.zone", {}), $.mark = h("i.mark", {})),
         $.atk = h("button.mini-atk", { type: "button", onpointerdown: press, onpointerup: release, onpointerleave: release, onpointercancel: release }, $.ring = h("i.ring", { "aria-hidden": "true" }), h("b", { lang: "en" }, "Attack!"), $.sub = h("span", {}, "空白鍵"))),
+      $.point = h("p.mini-point", { hidden: true, "aria-hidden": "true" }, h("i", {}), h("b", {}, "點牠！")),
       $.skip = h("button.btn.mini-skip", { type: "button", onclick: () => skip() }, "略過 Skip"),
       $.words = h("div.mini-words", { "aria-hidden": "true" }),
       $.end = h("section.mini-end.panel", { hidden: true, role: "status" }));
@@ -62,9 +62,9 @@ export function createMiniGame(env) {
     function paint(s) {
       if (ended || phase === "end") return;
       if (s.phase !== phase || s.mode !== mode) {
-        const was = phase; phase = s.phase; if (s.mode !== mode) { held = false; mode = s.mode; const [zh, en] = HOW[mode]; $.how.replaceChildren(h("b", {}, zh), h("span.en", { lang: "en" }, en)); el.dataset.mode = mode; $.gauge.hidden = mode !== "charge"; $.sub.textContent = mode === "charge" ? "按住再放開" : mode === "aim" ? "或直接點牠" : "空白鍵"; if (was === "play") big("換一招！", 800); }
+        const was = phase; phase = s.phase; if (s.mode !== mode) { held = false; mode = s.mode; const [zh, en] = HOW[mode]; $.how.replaceChildren(h("b", {}, zh), h("span.en", { lang: "en" }, en)); el.dataset.mode = mode; $.sub.textContent = mode === "aim" ? "用滑鼠點牠" : mode === "block" ? "空白鍵 打回去" : "空白鍵"; if (was === "play") big("換一招！", 800); }
         if (phase === "ready") big("Ready…"); else if (phase === "play" && was !== "play") { big("Go!", 650); play("tick"); } else if (phase === "auto") big("時間到，全部發射！", 900);
-        $.pad.hidden = phase !== "play"; $.skip.hidden = phase === "fin" || phase === "back"; $.life.hidden = phase === "fin" || phase === "back";
+        el.dataset.phase = phase; $.pad.hidden = phase !== "play" && phase !== "ready"; $.point.hidden = !(phase === "ready" && mode === "aim"); $.skip.hidden = phase === "fin" || phase === "back"; $.life.hidden = phase === "fin" || phase === "back";
       }
       if ($.hearts.childElementCount !== s.max) $.hearts.replaceChildren(...Array.from({ length: s.max }, () => h("i", {})));
       [...$.hearts.children].forEach((x, i) => x.classList.toggle("off", i >= s.hp)); $.hearts.setAttribute("aria-label", `愛心 ${s.hp}／${s.max}`);
@@ -75,8 +75,9 @@ export function createMiniGame(env) {
       raf = requestAnimationFrame(tick); const i = map.miniInfo?.(); if (!i || ended) return;
       const r = el.getBoundingClientRect(); $.life.style.transform = `translate(${Math.round(i.head[0] - r.left)}px, ${Math.round(Math.max(110, i.head[1] - r.top))}px) translate(-50%, -100%)`;
       if (i.mode === "button") { $.ring.style.transform = `scale(${0.82 + i.pulse * 0.5})`; $.ring.style.opacity = String(0.35 + i.pulse * 0.65); $.atk.classList.toggle("hot", i.pulse > 0.78); }
-      else if (i.mode === "charge") { $.mark.style.left = `${i.charge * 100}%`; $.atk.classList.toggle("hot", i.charging && i.charge >= i.zone[0] && i.charge <= i.zone[1]); $.atk.classList.toggle("held", i.charging); }
-      else $.atk.classList.remove("hot", "held");
+      else if (i.mode === "block") $.atk.classList.toggle("hot", i.inZone);
+      else $.atk.classList.remove("hot");
+      if (!$.point.hidden && i.where) $.point.style.transform = `translate(${Math.round(i.where[0] - r.left)}px, ${Math.round(i.where[1] - r.top)}px) translate(-50%, -50%)`;
     }
     function big(text, ms = 0) { $.big.textContent = text; $.big.classList.remove("show"); void $.big.offsetWidth; $.big.classList.add("show"); if (ms) setTimeout(() => { if ($.big.textContent === text) $.big.classList.remove("show"); }, ms); }
     function word({ x, y, word: w, kind, ok, crit }) {
@@ -85,7 +86,7 @@ export function createMiniGame(env) {
       $.words.append(b); setTimeout(() => b.remove(), crit ? 1000 : 700);
     }
     async function over({ crits, shots }) {
-      if (ended) return; phase = "end"; $.skip.hidden = $.pad.hidden = $.life.hidden = true; $.big.classList.remove("show"); play("levelup");
+      if (ended) return; phase = "end"; $.skip.hidden = $.pad.hidden = $.life.hidden = $.point.hidden = true; $.big.classList.remove("show"); play("levelup");
       let r = null; try { r = await report(mini.attemptId, "won"); } catch (e) { if (env.fatal(e)) return finish("played"); }
       if (ended) return; if (r?.bag) env.setBag(r.bag);
       const p = r?.prize, okBtn = h("button.btn.primary.big", { type: "button", onclick: () => finish("played") }, "繼續");

@@ -16,7 +16,7 @@ body.mini-on #toasts { left: 50%; top: 70px; bottom: auto; transform: translateX
 
 /* 怪獸頭上：愛心＋倒數條（位置由程式跟著怪獸） */
 .mini-life { position: absolute; left: 0; top: 0; display: grid; justify-items: center; gap: 4px; padding: 5px 10px 6px; border-radius: 12px; background: rgb(15 61 68 / .78); will-change: transform; }
-.mini-life[hidden], .mini-pad[hidden], .mini-gauge[hidden], .mini-end[hidden] { display: none; }
+.mini-life[hidden], .mini-pad[hidden], .mini-point[hidden], .mini-end[hidden] { display: none; }
 .mini-hearts { display: flex; gap: 3px; }
 .mini-hearts i { width: 24px; height: 22px; background: #ff5d7a; clip-path: path("M12 21 C5 15 1 11 1 6.5 A5.5 5.5 0 0 1 12 4.5 A5.5 5.5 0 0 1 23 6.5 C23 11 19 15 12 21 Z"); transition: transform .2s, background .2s; }
 .mini-hearts i.off { background: #5b6f72; transform: scale(.78); }
@@ -29,18 +29,23 @@ body.mini-on #toasts { left: 50%; top: 70px; bottom: auto; transform: translateX
 @keyframes mini-big { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 35% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 @keyframes mini-in { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
 
-/* 下方：Attack! 按鈕（button＝光圈、charge＝上面多一條蓄力條） */
+/* 下方：Attack! 按鈕（button＝光圈會縮放；block＝齒輪進到光圈時按鈕變亮） */
 .mini-pad { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; }
 .mini-atk { position: relative; width: 190px; height: 104px; border: 0; border-radius: 52px; display: grid; place-content: center; justify-items: center; cursor: pointer; font: inherit; color: #3d2a00; background: linear-gradient(#ffe07a, #ffbe3d); box-shadow: 0 8px 0 #c77f00, 0 12px 24px rgb(9 40 45 / .4); touch-action: none; user-select: none; }
 .mini-atk b { font-size: 40px; line-height: 1; } .mini-atk span { font-size: 17px; font-weight: 700; opacity: .75; }
-.mini-atk:active, .mini-atk.held { transform: translateY(5px); box-shadow: 0 3px 0 #c77f00, 0 6px 14px rgb(9 40 45 / .4); }
+.mini-atk:active { transform: translateY(5px); box-shadow: 0 3px 0 #c77f00, 0 6px 14px rgb(9 40 45 / .4); }
 .mini-atk.hot { background: linear-gradient(#fff6c8, #ffd23f); box-shadow: 0 8px 0 #c77f00, 0 0 0 6px #fff, 0 0 34px 10px #ffe27a; }
 .mini-atk .ring { position: absolute; inset: -10px; border-radius: 62px; border: 6px solid #fff; pointer-events: none; }
 .mgame:not([data-mode="button"]) .mini-atk .ring { display: none; }
 .mgame[data-mode="aim"] .mini-atk { width: 150px; height: 76px; opacity: .85; } .mgame[data-mode="aim"] .mini-atk b { font-size: 28px; }
-.mini-gauge { position: relative; width: 320px; height: 26px; border-radius: 13px; border: 4px solid #0f3d44; background: #fff; overflow: hidden; }
-.mini-gauge .zone { position: absolute; top: 0; bottom: 0; left: 66%; width: 24%; background: #ffd23f; }
-.mini-gauge .mark { position: absolute; top: -2px; bottom: -2px; width: 10px; margin-left: -5px; border-radius: 5px; background: #e0533d; }
+/* 開場示範（Ready 的那一秒多）：按鈕自己按兩下；瞄準玩法在怪獸身上出現「點牠！」的圈 */
+.mgame[data-phase="ready"] .mini-atk { pointer-events: none; animation: mini-demo .7s ease-in-out .25s 2; }
+.mgame[data-phase="ready"][data-mode="aim"] .mini-atk { animation: none; }
+@keyframes mini-demo { 0%, 100% { transform: none; filter: none; } 45% { transform: translateY(6px) scale(.96); filter: brightness(1.25); } }
+.mini-point { position: absolute; left: 0; top: 0; margin: 0; display: grid; place-items: center; pointer-events: none; }
+.mini-point i { grid-area: 1 / 1; width: 120px; height: 120px; border-radius: 50%; border: 8px solid #fff; box-shadow: 0 0 0 4px #0f3d44, inset 0 0 0 4px #0f3d44; animation: mini-ping .7s ease-out infinite; }
+.mini-point b { grid-area: 1 / 1; font-size: 34px; color: #fff; -webkit-text-stroke: 7px #0f3d44; paint-order: stroke fill; }
+@keyframes mini-ping { 0% { transform: scale(1.5); opacity: .2; } 60% { transform: scale(.8); opacity: 1; } 100% { transform: scale(.8); opacity: 1; } }
 .mini-skip { position: absolute; right: 14px; bottom: 16px; min-height: 40px; padding: 4px 14px; font-size: 17px; opacity: .9; }
 
 .mini-words { position: absolute; inset: 0; overflow: hidden; }
@@ -59,4 +64,4 @@ body.mini-on #toasts { left: 50%; top: 70px; bottom: auto; transform: translateX
 .mini-prize .muted { font-size: 18px; }
 @keyframes mini-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(.6); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 @media (min-width: 1700px) { .mini-strip { font-size: 26px; min-height: 54px; } .mini-strip > b { font-size: 30px; } .mini-atk { width: 230px; height: 124px; border-radius: 62px; } .mini-atk b { font-size: 48px; } .mini-hearts i { width: 30px; height: 28px; clip-path: path("M15 26 C6 19 1 14 1 8 A7 7 0 0 1 15 5.5 A7 7 0 0 1 29 8 C29 14 24 19 15 26 Z"); } .mini-big { font-size: 130px; } }
-@media (prefers-reduced-motion: reduce) { .mini-strip, .mini-end, .mini-big.show, .mini-word { animation: none; } .mini-big.show { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mini-strip, .mini-end, .mini-big.show, .mini-word, .mini-point i, .mgame[data-phase="ready"] .mini-atk { animation: none; } .mini-big.show { opacity: 1; } }

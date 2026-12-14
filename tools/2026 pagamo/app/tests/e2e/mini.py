@@ -94,7 +94,7 @@ def appear(p, a, shot):
 
 
 def play_bot(p, shot, tag):
-    """照玩法玩到打倒怪獸：button＝光圈亮時按空白鍵、charge＝按住到亮區放開、aim＝點牠。"""
+    """照玩法玩到打倒怪獸：button＝光圈亮時按空白鍵、block＝齒輪飛進光圈時按空白鍵、aim＝點牠。"""
     t0, taken, n = time.time(), set(), 0
     INFO = f"async()=>{{const m={MAP};return m.miniInfo()&&{{...m.miniInfo(),where:m.debug.mini.where()}}}}"
     def snap(k):
@@ -108,13 +108,10 @@ def play_bot(p, shot, tag):
         if s["mode"] == "button":
             if s["pulse"] > 0.85 or n % 4 == 0: p.keyboard.press("Space"); p.wait_for_timeout(150); snap("2-button")
             n += 1; p.wait_for_timeout(50)
-        elif s["mode"] == "charge":
-            p.keyboard.down("Space")
-            for _ in range(90):
-                c = p.evaluate(INFO)
-                if not c or c["mode"] != "charge" or 0.7 <= c["charge"] <= 0.86: break
-                p.wait_for_timeout(15)
-            snap("2-charge"); p.keyboard.up("Space"); p.wait_for_timeout(260)
+        elif s["mode"] == "block":
+            if s["gearU"] > 0.3: snap("2-block")
+            if s["sweet"] or s["gearU"] > 0.96: p.keyboard.press("Space"); p.wait_for_timeout(120); snap("2-block-hit")
+            else: p.wait_for_timeout(8)
         else:
             p.mouse.click(*s["where"]); p.wait_for_timeout(200); snap("2-aim"); p.wait_for_timeout(230)
     p.locator(".mgame.mini-over").wait_for(timeout=10000); p.wait_for_timeout(500)
