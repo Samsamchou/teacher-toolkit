@@ -183,3 +183,11 @@
 - Vertex AI：`gcloud services list --enabled --project hwg6u02ouch` 只有 storage、bigquerystorage，**aiplatform 沒開、texttospeech 也沒開**。
 - ⏸ 等老師同意兩件事：①把 G 槽 main 快轉到 feature/hwg5-u4-practice（含 3D 分支已上線的 3ecf32f；自動模式擋過 `git merge --ff-only`，要老師親口說）②在 hwg6u02ouch 啟用 aiplatform.googleapis.com。之後：worktree 的 `functions/.env.hwg6u02ouch` 加 `SPEAK_ON=true`（不入庫）→ **再問一次**才部署：functions 不加 `--force`（42 支都要留）→ hosting（site 裡 `node node_modules/vite/bin/vite.js build`）→ SHA-256 讀回 → 正式站檢查小遊戲／iPad／4 份小考／截止時間 → 老師自己唸一題口說拿到分數。
 - 部署前先告訴 3D 工作階段，避免同時部署。
+
+## 2026-12-15 部署：HWG5 U4 練習題 35 題＋口說 AI 上正式站（老師「可以，部署」）
+- 老師 12/15 同意：G 槽 main 快轉到 5a4d897（含 3D 小遊戲、截止時間），已 push；hwg6u02ouch 啟用 aiplatform.googleapis.com（texttospeech 沒開），gemini-3.5-flash 測試一次正常。
+- `functions/.env.hwg6u02ouch` 加 `SPEAK_ON=true`（只在 C:/Users/User/dev/land-practice 的工作資料夾裡，不入庫）。
+- functions：43 支全部 Successful update，部署前後 functions:list 清單完全相同（沒有刪除，沒加 --force）。
+- hosting：303 檔（新上傳 46），讀回 SHA-256 303／303 相符（hwg5-u4-p 43 檔），首頁 index-8E1T5593.js，主控台無錯誤；部署後 Cloud Run 沒有 ERROR 紀錄。
+- 踩坑：剛開機時本機 IPv6 連不出去、部分 Google API 首次連線逾時（runtimeconfig、cloudbilling）→ firebase deploy 報 "Cloud Runtime Config is currently experiencing issues"。等網路穩定再部署即可；不要加 `NODE_OPTIONS=--dns-result-order=ipv4first`（會讓登入權杖更新失敗、誤報 Authentication Error）。
+- 待做：老師用學生帳號唸一題口說確認拿到分數、老師題庫頁次數 +1；練習題要在地圖上實際抽到（HWG5 U4 單元）。
