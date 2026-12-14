@@ -1,0 +1,40 @@
+# 3D 畫面升級＋二水怪獸小遊戲｜交接（分支 feature/land-3d-minigame）
+
+規格卡：`rdq/RDQ-spec-3d-visual-minigame-20261214.md`（confirmed，老師 12/14：小遊戲每場 ≤25 秒、魔王 ≤35 秒）。
+這份交接只寫這條開發線；主線的進度看 `HANDOFF.md`。合併時這個檔不會和主線的 HANDOFF 撞在一起。
+
+## 開發線在哪裡
+- 分支 `feature/land-3d-minigame`，工作資料夾 `C:\Users\User\dev\land-3d`（git worktree，只取出 `tools/2026 pagamo/`）。G 槽的 main 沒有切換。
+- 這個資料夾的 `app/` 已經放好 node_modules、`functions/data/questions.js`、`papers.js`、`site/public/qmedia`、`functions/.env.*`（都不入庫，從 12/13 的暫存副本複製來的；主線更新了題目要再複製一次）。
+- 建立 worktree 時踩到的坑：`git sparse-checkout set` 在 Git Bash 裡要寫 `"tools/2026 pagamo/"` 不要用 `/` 開頭（會被換成 `C:/Program Files/Git/...`）；也不要讓它把 `core.sparseCheckout` 寫進共用設定（已清掉，只留在 worktree 自己的 config.worktree）。
+
+## 第 1 段做了什麼（2026-12-14，本機完成，**還沒部署、還沒上預覽網址**）
+1. **佔領／攻擊瞬間兩種版本**（`site/src/map/moment.js`）
+   - a 升旗版：格子彈起來 → 原本的旗子、彩紙、煙火；攻擊是水球從自己的地飛過去。
+   - b 光波版：格子彈起來＋六根光柱＋往外擴的光波；攻擊是天上打下來的光束。
+   - 兩版都有：鏡頭推近再回原位（學生自己動了鏡頭就不拉回）、攻擊打到才震動扣血、格子出現裂痕。每段 ≤1.5 秒；按下一步會直接收掉。
+   - 低畫質（low／lowest）和「減少動態」不播加強效果，只有舊的效果。
+   - 換版本：網址加 `?fx=a`、`?fx=b`、`?fx=off`（這個分頁會記住；預設 a）。
+2. **二水怪獸小遊戲**（3D：`site/src/map/mini.js`；畫面：`site/src/student/mini.js`、`mini.css`）
+   - 時機：答對「這題就佔領／升級」的那一題 → 題目面板先收起來 → 怪獸從那一格冒出來 → 玩完（贏、輸、略過）→ 接著播「佔領成功」。
+   - 不答題。墨水史萊姆＝一直點牠把牠點小（14 下，不點會慢慢長回來）；齒輪小妖＝地上的光球轉到黃色區時按空白鍵或點一下（3 次，沒對準倒退 1 次）；稻田蛙＝牠跳到哪一格就點牠（5 次）。
+   - 魔王（蒸汽鐵龍、水圳龍王）：三種玩法各玩一小段（9 下、2 次、3 次），35 秒。只在升到 5 級、或搶回自己被搶走的地（出生區，或以前佔領過的地）時出現。
+   - 攻擊只有泡泡、光束、水柱、星星（POP!／Zap!／Splash!／Twinkle!），沒有武器；打倒化成星光。
+   - 怪獸模型 8 隻都壓好放在 `site/public/models/mon_*.glb`（各約 60–115 KB，來源 `2026 3D games/godot-ershui-quest/assets/models`，用 `app/tools/pack-monsters.mjs` 壓），小遊戲開始才下載。珍奶怪、鉛筆小鬼、粉筆幽靈還沒有玩法。
+3. **後端只新增兩個函式**（`functions/lib/miniApi.js`、`lib/mini.js`、`shared/mini.js`）：`miniStart`、`miniEnd`。舊函式沒有改。
+   - 一場綁在「剛剛佔領或升級成功的那次作答」上（3 分鐘內、同一次只能玩一場）。怪獸由後端隨機決定。
+   - 每人每天前 3 場有獎勵（輸、贏都算一場；略過、太晚回報不算）。贏了才有獎：一般怪獸一半機率紅包、一半機率道具；魔王一定是少見以上的道具。
+   - 老師把道具關掉時，小遊戲也不出現。新資料放 `minis/{uid}`，規則本來就全擋，不用改 Firestore 規則。
+   - 後端等超過 2.5 秒沒回應，學生端就不等了，直接慶祝（避免剛睡醒的函式讓畫面卡住）。
+
+## 測試
+- `node tests/backend/run.mjs tests/backend/mini.test.mjs`：5 項通過（12/14）。
+- `python tests/e2e/mini.py <資料夾> [--size 1366x768] [--fx a|b]`：整個流程（登入→佔領→小遊戲贏／略過／放著不玩／再贏）。
+- 地圖試驗頁（不用後端）：`site` 裡 `node node_modules/vite/bin/vite.js --port 5189`，開 `http://localhost:5189/map-dev.html`，左上角有「史萊姆／齒輪小妖／稻田蛙／魔王」和版本選單。
+- 連接埠 9199、8180、5101、5179 和主線共用：兩邊不能同時開本機環境，`run.mjs` 會排隊等，`stack.mjs` 被占用時直接停。
+
+## 還沒做／沒驗證
+- 預覽網址：老師看過本機截圖、同意後才 `firebase hosting:channel:deploy`；**後端的兩個新函式要另外問老師才能部署**（預覽網址和正式站共用後端；沒部署前，預覽網址上小遊戲不會出現，只看得到佔領瞬間）。
+- 電腦教室實機（最舊的電腦）沒測；被搶的同學那一邊的畫面（地閃紅光）沒做。
+- 第 2 段（角色對決、答題卡從 3D 場景出來）、第 3 段（地圖生命感）還沒開始。
+- 說明頁（怎麼玩）還沒加小遊戲的說明。

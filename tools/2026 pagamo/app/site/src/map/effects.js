@@ -47,7 +47,7 @@ export function createEffects(scene) {
   };
   const fx = {
     camShake: 0, active: false, flag,
-    stop() { for (const e of pool) { e.g.visible = false; e.wait = 0; } flag.visible = false; ft = 9; },
+    stop() { for (const e of pool) { e.g.visible = false; e.wait = 0; } flag.visible = false; ft = 9; ht = 9; shake.visible = hp.visible = false; },
     capture(q, r, color, wait = 0) { start(q, r, color, false, { wait }); fx.active = true; },
     /** 小小的一團彩紙（小遊戲打到怪獸）：opt＝{ dx, dz, up, wait }，位置相對於格子中心 */
     pop(q, r, color, opt = {}) { start(q, r, color, true, opt); fx.active = true; },

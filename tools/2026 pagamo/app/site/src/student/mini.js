@@ -37,7 +37,7 @@ export function createMiniGame(env) {
   function play1(mini, done) {
     const map = env.map(), name = MINI_NAMES[mini.monster] ?? { zh: "怪獸", en: "Monster" }, $ = {};
     let phase = "load", mode = null, ended = false, closeTimer = 0, lastGot = 0;
-    const el = h("div.mini", { role: "dialog", "aria-label": `小遊戲：${name.zh}` },
+    const el = h("div.mgame", { role: "dialog", "aria-label": `小遊戲：${name.zh}` },
       h("section.mini-top.panel", {},
         h("p.mini-name", {}, mini.boss && h("span.mini-boss", {}, "魔王"), h("b", {}, `${name.zh}出現了！`), h("span.en", { lang: "en" }, name.en)),
         $.how = h("p.mini-how", {}, "怪獸正在跑過來…"),
@@ -69,7 +69,7 @@ export function createMiniGame(env) {
       }
       if (s.got > lastGot) play("star"); lastGot = s.got;
       $.fill.style.width = `${Math.round((s.got / s.need) * 100)}%`; [...$.pips.children].forEach((p, i) => p.classList.toggle("on", i < s.got)); $.pips.setAttribute("aria-label", `${s.got}／${s.need}`);
-      const left = s.phase === "ready" ? s.limit : s.left; $.bar.style.width = `${(left / s.limit) * 100}%`; $.sec.textContent = `${Math.ceil(left)} 秒`; el.classList.toggle("hurry", s.phase === "play" && left <= 5);
+      const left = s.phase === "ready" ? s.limit : s.left; $.bar.style.width = `${(left / s.limit) * 100}%`; $.sec.textContent = `${Math.ceil(left)} 秒`; el.classList.toggle("mini-hurry", s.phase === "play" && left <= 5);
     }
     function big(text, ms = 0) { $.big.textContent = text; $.big.classList.remove("show"); void $.big.offsetWidth; $.big.classList.add("show"); if (ms) setTimeout(() => { if ($.big.textContent === text) $.big.classList.remove("show"); }, ms); }
     function word({ x, y, word: w, ok }) {
@@ -84,8 +84,8 @@ export function createMiniGame(env) {
       const prize = p && h("div.mini-prize", {}, p.kind === "envelope" ? [art("envelope"), h("p", {}, h("b.num", {}, `${COIN.zh} +${p.coins}`), h("span.muted", {}, "紅包"))]
         : [art(p.id), h("p", {}, h("b", {}, ITEMS[p.id].zh), rarityTag(p.rarity), h("span.muted", {}, p.overflow ? `已經有 9 個了，換成${COIN.zh}` : ITEMS[p.id].effect))]);
       $.end.replaceChildren(h("h2", {}, won ? "挑戰成功！" : "差一點！"),
-        h("p.mini-say", {}, !won ? "沒關係，這塊地還是你的。" : p ? "送你一個獎勵：" : r?.counted === false && r?.outcome === "won" ? "今天的獎勵已經拿完了，明天再來！" : "你打倒牠了！"), prize, okBtn);
-      $.end.hidden = false; el.classList.add("over", won ? "won" : "lost"); if (p) play("prize"); okBtn.focus({ preventScroll: true });
+        h("p.mini-say", {}, !won ? "沒關係，這塊地還是你的。" : p ? "送你一個獎勵：" : r?.counted === false && r?.outcome === "won" ? "今天的獎勵已經拿完了，明天再來！" : "你打倒牠了！"), ...[prize, okBtn].filter(Boolean));
+      $.end.hidden = false; el.classList.add("mini-over", won ? "mini-won" : "mini-lost"); if (p) play("prize"); okBtn.focus({ preventScroll: true });
       closeTimer = setTimeout(() => finish("played"), p ? 6000 : 3200); // 沒有按也會自己繼續
     }
 

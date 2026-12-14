@@ -1,8 +1,8 @@
 /* 二水怪獸小遊戲：蓋在地圖上的提示、倒數條、進度、結果。只有按鈕收滑鼠，其他都讓滑鼠穿過去點怪獸 */
 .mini-slot { position: absolute; inset: 0; pointer-events: none; }
-.mini { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; }
-.mini .panel, .mini-skip { pointer-events: auto; }
-body.mini-on :is(.q-slot, .tools, .zoom, .rank, .last, .pop, .pickbar) { visibility: hidden; }
+.mgame { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; }
+.mgame .panel, .mini-skip { pointer-events: auto; }
+body.mini-on :is(.q-slot, .tools, .zoom, .rank, .last, .pop, .pickbar, .me) { visibility: hidden; }
 body.mini-on #toasts { left: 50%; top: auto; bottom: 110px; transform: translateX(-50%); }
 
 .mini-top { margin-top: 12px; width: min(760px, 62vw); padding: 10px 22px 12px; display: grid; gap: 6px; border: 4px solid #ffc83a; animation: mini-in .35s ease-out; }
@@ -21,7 +21,7 @@ body.mini-on #toasts { left: 50%; top: auto; bottom: 110px; transform: translate
 .mini-time { position: relative; height: 26px; border-radius: 13px; background: #d2e4e1; overflow: hidden; }
 .mini-time i { display: block; height: 100%; width: 100%; background: #3aa76d; transition: width .12s linear; }
 .mini-time span { position: absolute; inset: 0; text-align: center; font-size: 18px; font-weight: 700; line-height: 26px; color: #0f3d44; }
-.mini.hurry .mini-time i { background: #e0533d; }
+.mgame.mini-hurry .mini-time i { background: #e0533d; }
 
 .mini-big { align-self: center; margin: 0; font-size: 110px; font-weight: 700; line-height: 1; color: #fff; -webkit-text-stroke: 14px #0f3d44; paint-order: stroke fill; opacity: 0; transform: translateY(18vh); }
 .mini-big.show { animation: mini-big .6s ease-out forwards; }
@@ -39,7 +39,7 @@ body.mini-on #toasts { left: 50%; top: auto; bottom: 110px; transform: translate
 
 .mini-end { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); min-width: 440px; max-width: 80vw; padding: 20px 34px 24px; display: grid; justify-items: center; gap: 10px; border: 5px solid #ffc83a; text-align: center; animation: mini-pop .3s ease-out; }
 .mini-end[hidden] { display: none; }
-.mini.lost .mini-end { border-color: #9db8b5; }
+.mgame.mini-lost .mini-end { border-color: #9db8b5; }
 .mini-end h2 { margin: 0; font-size: 46px; line-height: 1.2; }
 .mini-say { margin: 0; font-size: 24px; }
 .mini-prize { display: flex; align-items: center; gap: 16px; padding: 10px 20px; border-radius: 14px; background: #fff4cf; }

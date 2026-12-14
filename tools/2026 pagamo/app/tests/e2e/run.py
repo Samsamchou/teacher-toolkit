@@ -126,6 +126,7 @@ class Run:
 
     def page(self, who, **opt):
         c = self.b.new_context(viewport={"width": self.size[0], "height": self.size[1]}, screen={"width": self.size[0], "height": self.size[1]}, locale="zh-TW", timezone_id="Asia/Taipei", **opt)
+        c.add_init_script("try{sessionStorage.setItem('land-mini','off')}catch(e){}")  # 怪獸小遊戲另外由 tests/e2e/mini.py 測；這裡照原本的流程
         p = c.new_page()
         p.set_default_timeout(45000)
 

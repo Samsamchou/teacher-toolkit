@@ -179,9 +179,10 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
 
   // 佔領／攻擊瞬間的加強效果：a＝升旗版、b＝光波版、off＝舊版。網址加 ?fx=b 可以換（試玩比較用），這個分頁會記住
   const fxStyle = (() => { try { const v = new URLSearchParams(location.search).get("fx"); if (v) sessionStorage.setItem("land-fx", v); return sessionStorage.getItem("land-fx") ?? "a"; } catch { return "a"; } })();
-  // 二水怪獸小遊戲：佔領或升級成功後、慶祝之前出現。玩的時候題目面板先收起來，地圖回到正中間
+  // 二水怪獸小遊戲：佔領或升級成功後、慶祝之前出現。玩的時候題目面板先收起來，地圖回到正中間。網址加 ?mini=off 這個分頁就不出現（自動測試、比較用）
+  const miniOn = (() => { try { const v = new URLSearchParams(location.search).get("mini"); if (v) sessionStorage.setItem("land-mini", v); return sessionStorage.getItem("land-mini") !== "off"; } catch { return true; } })();
   const miniGame = createMiniGame({ root: $.mini, map: () => map, fatal: (e) => dead || fatal(e), setBag: (b) => items.store.patch(b),
-    enter() { $.q.inert = true; mapBox.style.transform = ""; $.fx.style.right = "0"; clearCelebration($.fx); map.stopEffects?.(); map.setSelected(null); },
+    enter() { $.q.inert = true; mapBox.style.transform = ""; $.fx.style.right = "0"; document.documentElement.style.setProperty("--qw", "0px"); clearCelebration($.fx); map.stopEffects?.(); map.setSelected(null); },
     leave() { $.q.inert = false; if (dead) return; if (question) { shiftMap(); ($.q.querySelector(".q-foot .btn.primary:not(:disabled)") ?? $.q.querySelector(".q-foot .btn"))?.focus({ preventScroll: true }); } } });
 
   // 道具面板和開獎畫面蓋住地圖時，地圖先停著：動畫比較順，也不會被誤判成「電腦太慢」而降低畫質
@@ -453,7 +454,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
           celebrate($.fx, "up", { title: `升到 ${t.level} 級！`, sub: "這塊地更難被搶走了", low });
         }
       };
-      play("correct"); miniGame.run(data.attemptId, here).then((how) => { if (how !== "none" && here()) map.setSelected(t.q, t.r); party(); });
+      if (!miniOn) party(); else miniGame.run(data.attemptId, here).then((how) => { if (how !== "none" && here()) map.setSelected(t.q, t.r); party(); });
     } else {
       play("correct"); map.playHit(t.q, t.r, t.maxHp ? t.hp / t.maxHp : 0, { style: fxStyle }); map.playCheer();
       celebrate($.fx, "ok", { title: "答對了！", sub: data.mode === "train" ? "訓練 +1" : `體力 −${res.hit ?? HIT}`, low });
