@@ -14,7 +14,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 SITE = "http://localhost:5179/"
 OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 PAPER = sys.argv[2] if len(sys.argv) > 2 else ""  # 有兩份以上考卷時，選名稱有這幾個字的那份
-FILL = ["watch TV", "ride a bike", "go jogging"] if "HWG7" in PAPER else ["lion", "tiger", "koala"]
+FILL = ["get up", "go home", "have lunch"] if "U04" in PAPER and "HWG7" in PAPER else ["bank", "park", "museum"] if "U03" in PAPER and "HWG5" in PAPER else ["watch TV", "ride a bike", "go jogging"] if "HWG7" in PAPER else ["lion", "tiger", "koala"]
 bad, errors = [], []
 SHOTS = {"L1": 1, "L3": 1, "LC": 1, "L4": 1, "L5": 3, "L7": 2, "R1": 1, "R2": 1, "R3": 3, "R4": 1, "R5": 1, "R6": 1}
 

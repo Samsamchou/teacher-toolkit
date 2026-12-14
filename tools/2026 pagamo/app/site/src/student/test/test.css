@@ -28,6 +28,9 @@
 .t-media { display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 0; } .t-one > .t-media { flex-direction: row; justify-content: center; }
 .t-media .q-pic { flex: 0 1 auto; height: 330px; max-height: 330px; } .t-ans { min-width: 0; }
 .t-body .opts { grid-template-columns: 1fr; } .t-body[data-kind="listen"].with-pic .opts { grid-template-columns: 1fr 1fr; } .t-body[data-kind="listen"].with-pic .opt { justify-content: center; min-height: 110px; font-size: 44px; }
+/* 有圖的聽力題配 3 個句子選項（HWG5 U03 聽七-3 看地圖）：上面那條是給 O／X 的大按鈕，句子要一欄、一般字級，才不會超出畫面 */
+.t-body[data-kind="listen"].with-pic .opts[data-n="3"] { grid-template-columns: 1fr; gap: 10px; } .t-body[data-kind="listen"].with-pic .opts[data-n="3"] .opt { justify-content: flex-start; min-height: 0; font-size: 27px; line-height: 1.3; }
+@media (min-width: 1800px) and (min-height: 900px) { .t-body[data-kind="listen"].with-pic .opts[data-n="3"] .opt { font-size: 34px; } }
 .t-body .cards { margin-bottom: 0; }
 .t-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .t-pos { font-size: 19px; font-weight: 700; color: var(--ink-2); }
 .t-layer { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: rgb(15 61 68 / .55); padding: 16px; }

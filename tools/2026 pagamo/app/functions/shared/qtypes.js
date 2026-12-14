@@ -72,11 +72,16 @@ function cardsOf(q) {
   return { cards: [...answers.map((a) => a[0]), ...(q.extra ?? [])].map((t) => ({ text: t })), need: answers, also: [] };
 }
 /** 回傳 { pub: 學生看得到的題目（沒有答案）, order: 洗牌順序（存在後端） } */
+/** O／X 題（兩個選項剛好是 O 和 X）不打亂：一律 O 在左、X 在右（老師 2026-12-14） */
+export function oxOrder(options) {
+  const t = (options ?? []).map((o) => String(o?.text ?? o ?? "").trim().toUpperCase());
+  return t.length === 2 && t.includes("O") && t.includes("X") ? [t.indexOf("O"), t.indexOf("X")] : null;
+}
 export function toPublic(q, rnd = Math.random, fixed = null) {
   const pub = { type: q.type, prompt: q.prompt ?? "" };
   if (q.passage) pub.passage = q.passage; if (q.image) pub.image = q.image; if (q.audio?.url && q.type !== "speak") pub.audio = { url: q.audio.url }; // 聽力原文不給學生；口說的標準唸法答完才給
   if (q.type === "choice" || q.type === "listen") {
-    const order = fixed ?? shuffled(q.options.length, rnd);
+    const order = fixed ?? oxOrder(q.options) ?? shuffled(q.options.length, rnd);
     return { pub: { ...pub, options: order.map((i) => (q.options[i].image ? { text: q.options[i].text ?? "", image: q.options[i].image } : q.options[i].text)) }, order };
   }
   if (q.type === "fill") { const { lines, answers } = parseBlanks(q.text); return { pub: { ...pub, lines: lines.map((l) => l.map((x) => (typeof x === "string" ? x : { ...x, ...(letterSizes(answers[x.blank]) ? { size: letterSizes(answers[x.blank]) } : {}) }))) }, order: [] }; }
