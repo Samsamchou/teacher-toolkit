@@ -45,7 +45,7 @@ export function createMiniGame(env) {
         h("div.mini-time", { role: "timer" }, $.bar = h("i", {}), $.sec = h("span.num", {}, ""))),
       $.big = h("p.mini-big", { "aria-hidden": "true" }),
       h("div.mini-foot", {},
-        h("span.mini-note", {}, mini.rewardLeft > 0 ? `挑戰成功有獎勵！今天還有 ${mini.rewardLeft} 場有獎勵` : "今天的獎勵拿完了，這一場純練習"),
+        $.note = h("span.mini-note", {}, mini.rewardLeft > 0 ? `挑戰成功有獎勵！今天還有 ${mini.rewardLeft} 場有獎勵` : "今天的獎勵拿完了，這一場純練習"),
         $.skip = h("button.btn.big.mini-skip", { type: "button", onclick: () => skip() }, "略過 Skip")),
       $.words = h("div.mini-words", { "aria-hidden": "true" }),
       $.end = h("section.mini-end.panel", { hidden: true, role: "status" }));
@@ -80,6 +80,7 @@ export function createMiniGame(env) {
       if (ended) return; phase = "end"; $.skip.hidden = true; $.big.classList.remove("show"); play(won ? "levelup" : "wrong");
       let r = null; try { r = await report(mini.attemptId, won ? "won" : "lost"); } catch (e) { if (env.fatal(e)) return finish("played"); }
       if (ended) return; if (r?.bag) env.setBag(r.bag);
+      if (r) $.note.textContent = r.rewardLeft > 0 ? `今天還有 ${r.rewardLeft} 場有獎勵` : "今天有獎勵的 3 場都玩完了，明天再來！";
       const p = r?.prize, okBtn = h("button.btn.primary.big", { type: "button", onclick: () => finish("played") }, "繼續");
       const prize = p && h("div.mini-prize", {}, p.kind === "envelope" ? [art("envelope"), h("p", {}, h("b.num", {}, `${COIN.zh} +${p.coins}`), h("span.muted", {}, "紅包"))]
         : [art(p.id), h("p", {}, h("b", {}, ITEMS[p.id].zh), rarityTag(p.rarity), h("span.muted", {}, p.overflow ? `已經有 9 個了，換成${COIN.zh}` : ITEMS[p.id].effect))]);

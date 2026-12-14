@@ -27,11 +27,19 @@
    - 老師把道具關掉時，小遊戲也不出現。新資料放 `minis/{uid}`，規則本來就全擋，不用改 Firestore 規則。
    - 後端等超過 2.5 秒沒回應，學生端就不等了，直接慶祝（避免剛睡醒的函式讓畫面卡住）。
 
-## 測試
-- `node tests/backend/run.mjs tests/backend/mini.test.mjs`：5 項通過（12/14）。
-- `python tests/e2e/mini.py <資料夾> [--size 1366x768] [--fx a|b]`：整個流程（登入→佔領→小遊戲贏／略過／放著不玩／再贏）。
+## 測試（2026-12-14 都跑過）
+- `node tests/backend/run.mjs`：整套 77 項通過（原 72＋小遊戲 5）。
+- `python tests/e2e/mini.py <資料夾> [--size 1366x768] [--fx a|b] [--nostack] [--sid 50122] [--video 資料夾]`：整個流程（登入→佔領→小遊戲贏／略過／放著不玩／再贏），1366x768 和 1920x1080 各 13 項通過、主控台沒有錯誤、60 fps。
+- `python tests/e2e/bank.py --size 1366x768`：全部通過（6 種題型，小遊戲用 `?mini=off` 的開關關掉）。
+- `python tests/e2e/run.py`：**沒通過，但不是這條開發線造成的**——`KeyError 'hwg5u4a_L1_3'`，12/13 起地圖會抽到小考題，run.py 的答案表只有內建選擇題。主線也一樣，要另外修。
+- 寫測試時踩到的坑：小遊戲一出現題目面板就收起來（看不見），所以等 `.question.done` 要用 `state="attached"`，判斷有沒有佔領要看資料庫，不要讀面板上的字。
 - 地圖試驗頁（不用後端）：`site` 裡 `node node_modules/vite/bin/vite.js --port 5189`，開 `http://localhost:5189/map-dev.html`，左上角有「史萊姆／齒輪小妖／稻田蛙／魔王」和版本選單。
 - 連接埠 9199、8180、5101、5179 和主線共用：兩邊不能同時開本機環境，`run.mjs` 會排隊等，`stack.mjs` 被占用時直接停。
+
+## 開關和命名
+- `?mini=off`：這個分頁不出現小遊戲（`sessionStorage land-mini`）；`?fx=a|b|off`：佔領瞬間的版本（`land-fx`）。
+- 小遊戲畫面的根樣式是 `.mgame`。**不要用 `.mini`**：那是「短文縮小」和「小獎品卡」原本的樣式，撞名會弄壞版面（12/14 踩過）；`.over`、`.won`、`.lost` 也已經有人用。
+- 給老師看的截圖和錄影：G 槽 `截圖/3D升級-第1段-20261214/`（不入庫）。
 
 ## 還沒做／沒驗證
 - 預覽網址：老師看過本機截圖、同意後才 `firebase hosting:channel:deploy`；**後端的兩個新函式要另外問老師才能部署**（預覽網址和正式站共用後端；沒部署前，預覽網址上小遊戲不會出現，只看得到佔領瞬間）。
