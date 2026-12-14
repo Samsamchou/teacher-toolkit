@@ -178,7 +178,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
   state.pass = () => items.store.pass(); state.freeNext = () => items.store.armed() === "rice"; $.loot.append(items.strip);
 
   // 佔領／攻擊瞬間的加強效果：a＝升旗版、b＝光波版、off＝舊版。網址加 ?fx=b 可以換（試玩比較用），這個分頁會記住
-  const fxStyle = (() => { try { const v = new URLSearchParams(location.search).get("fx"); if (v) sessionStorage.setItem("land-fx", v); return sessionStorage.getItem("land-fx") ?? "a"; } catch { return "a"; } })();
+  const fxStyle = (() => { try { const v = new URLSearchParams(location.search).get("fx"); if (v) sessionStorage.setItem("land-fx", v); return sessionStorage.getItem("land-fx") ?? "b"; } catch { return "b"; } })();
   // 二水怪獸小遊戲：佔領或升級成功後、慶祝之前出現。玩的時候題目面板先收起來，地圖回到正中間。網址加 ?mini=off 這個分頁就不出現（自動測試、比較用）
   const miniOn = (() => { try { const v = new URLSearchParams(location.search).get("mini"); if (v) sessionStorage.setItem("land-mini", v); return sessionStorage.getItem("land-mini") !== "off"; } catch { return true; } })();
   const miniGame = createMiniGame({ root: $.mini, map: () => map, fatal: (e) => dead || fatal(e), setBag: (b) => items.store.patch(b),
