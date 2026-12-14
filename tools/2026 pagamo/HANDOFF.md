@@ -170,3 +170,16 @@
 - 埠 8180 被 3D 工作階段留下的模擬器佔住時，傳訊息請那個工作階段自己關（不要殺別人的程序）。
 - ✅ 12/14 老師「可以，部署」→ 部署正式站：functions 40 個更新成功、hosting 252 檔（新上傳 48），讀回 SHA-256 252／252 相符（hwg5-u3-a 43 檔）。HWG5 U03 小考 A 上線，待老師派考。沒有登入正式站實際作答。
 - ⚠️ 12/14 17:28 這次 functions 部署用了 `--force`，把 3D 分支部署的 miniStart／miniEnd 從 hwg6u02ouch 刪掉（log 有 Successful delete），預覽網址的小遊戲壞了約 17 分鐘；3D 工作階段 17:45 經老師同意重新部署，現在 42 支函式都在（functions:list 確認 miniStart／miniEnd 存在）。正式站沒有用到這兩支，不受影響。之後部署 functions 一律不加 `--force`，或用 --only 指定函式。
+
+## 2026-12-14～15 HWG5 U4 練習題 35 題上地圖題庫＋口說 AI：本機完成，等老師兩個同意
+- 規格卡 `rdq/RDQ-spec-hwg5-u4-practice-35-20261214.md`（confirmed：1A 練習題放進地圖題庫、2A 第 17–24 題重畫、3A 部署前先把 main 合到正式站版本；建議①②③④都採納）。老師 12/14「v3 通過，繼續」。
+- 題目與媒體：`題目草稿/HWG5-U4/build_practice.mjs` 產生 `app/functions/data/practice.js`（35 題，id h5u4-01～35，有答案，**不入庫**，已加進 .gitignore）＋ `app/site/public/qmedia/hwg5-u4-p/` 43 檔 7.0 MB（不入庫）。圖用 Flow Nano Banana 3（0 點），音檔 Gemini TTS Leda／Puck 0.8 倍念兩遍。第 35 題口說句 There is one horse.
+- 程式（分支 **feature/hwg5-u4-practice**，從正式站版本 3ecf32f 開，工作資料夾 `C:/Users/User/dev/land-practice`，sparse 只放這個資料夾；node_modules、practice.js、qmedia 都在裡面）：
+  - bank.js／service.js／index.js：`practice` 跟 papers 一樣只在題目不存在時寫入題庫。
+  - 新環境變數 `SPEAK_ON=true`＝只開口說評分（judge），不開自動語音（TTS）、不存錄音；`VOICE_ON` 維持原意（兩個都開）。
+  - bankApi.teacherBank 回傳 `speak:{on,today,limit:600}`（today＝daily/{台北日期}.speak）；老師題庫頁標題下顯示「🎤 今天全校口說 AI 評分 N／600 次」，沒開就顯示「口說 AI 評分沒有開，學生不會抽到口說題」。
+  - 測試：新增 tests/backend/practice.test.mjs、tests/e2e/practice.py（35 題逐題抽、量超出、圖片載入）；bank.py、run.py 先把 papers／practice 題目關掉再測；run.py 的道具卡改用 `.items-card:has(#items-switch)`（3D 分支小遊戲卡也用 items-card，舊寫法抓到兩張）。
+- 驗證（合併後）：後端 81／81；practice.py 1366／1920 各 35／35 不超出、無錯誤；run.py 186 ✔；bank.py 58 ✔（含口說次數那行）；mini.py、quiz.py、touch.py、until.py 全過。
+- Vertex AI：`gcloud services list --enabled --project hwg6u02ouch` 只有 storage、bigquerystorage，**aiplatform 沒開、texttospeech 也沒開**。
+- ⏸ 等老師同意兩件事：①把 G 槽 main 快轉到 feature/hwg5-u4-practice（含 3D 分支已上線的 3ecf32f；自動模式擋過 `git merge --ff-only`，要老師親口說）②在 hwg6u02ouch 啟用 aiplatform.googleapis.com。之後：worktree 的 `functions/.env.hwg6u02ouch` 加 `SPEAK_ON=true`（不入庫）→ **再問一次**才部署：functions 不加 `--force`（42 支都要留）→ hosting（site 裡 `node node_modules/vite/bin/vite.js build`）→ SHA-256 讀回 → 正式站檢查小遊戲／iPad／4 份小考／截止時間 → 老師自己唸一題口說拿到分數。
+- 部署前先告訴 3D 工作階段，避免同時部署。

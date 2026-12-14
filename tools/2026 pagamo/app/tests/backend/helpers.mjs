@@ -9,7 +9,8 @@ import { needOf } from "../../functions/shared/qtypes.js";
 import { existsSync } from "node:fs";
 // 線上小考的題目也會出現在地圖上（12/13 起六年級也有考卷），測試要認得
 const { PAPERS = [] } = existsSync(new URL("../../functions/data/papers.js", import.meta.url)) ? await import("../../functions/data/papers.js") : {};
-const ALL = [...QUESTIONS, ...PAPERS.flatMap((p) => p.questions)];
+const { PRACTICE = [] } = existsSync(new URL("../../functions/data/practice.js", import.meta.url)) ? await import("../../functions/data/practice.js") : {};
+const ALL = [...QUESTIONS, ...PAPERS.flatMap((p) => p.questions), ...PRACTICE];
 
 // 沒有模擬器就拒絕執行，避免碰到真正的專案
 for (const v of ["FIRESTORE_EMULATOR_HOST", "FIREBASE_AUTH_EMULATOR_HOST"]) if (!process.env[v]) throw new Error(`${v} 未設定，測試只能在模擬器內執行`);

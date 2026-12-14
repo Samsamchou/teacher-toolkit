@@ -13,7 +13,9 @@ initializeApp({ projectId: "demo-ershui-land" });
 const db = getFirestore(), auth = getAuth(), CLS = "501", DAY = 86400000;
 // 線上小考（不入庫的 data/papers.js）：有就一起放進題庫，並派給 501 班
 const { PAPERS = [] } = existsSync(new URL("../../functions/data/papers.js", import.meta.url)) ? await import("../../functions/data/papers.js") : {};
-const svc = createService({ db, auth, world, seed: QUESTIONS, papers: PAPERS, teacherEmails: "teacher@example.com" });
+// 練習題（不入庫的 data/practice.js，例如 HWG5 U4 35 題）：有就一起放進題庫
+const { PRACTICE = [] } = existsSync(new URL("../../functions/data/practice.js", import.meta.url)) ? await import("../../functions/data/practice.js") : {};
+const svc = createService({ db, auth, world, seed: QUESTIONS, papers: PAPERS, practice: PRACTICE, teacherEmails: "teacher@example.com" });
 const T = { uid: "teacher", token: { email: "teacher@example.com", email_verified: true, firebase: { sign_in_provider: "google.com" } } };
 const claims = (r) => { const c = JSON.parse(Buffer.from(r.token.split(".")[1], "base64url")); return { uid: c.uid, token: c.claims }; };
 

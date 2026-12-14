@@ -10,7 +10,7 @@
 
 /* 題庫列表 */
 .bank-page { max-width: 1500px; margin: 0 auto; padding: 20px 28px 60px; display: grid; gap: 16px; }
-.b-head { display: flex; align-items: center; gap: 18px; } .b-head h2 { font-size: 30px; } .b-head .find { width: 300px; margin-left: auto; min-height: 50px; font-size: 19px; }
+.b-head { display: flex; align-items: center; gap: 18px; } .b-head h2 { font-size: 30px; } .b-sub { display: grid; gap: 2px; } .speak-today { font-size: 15px; color: var(--ink-2); } .b-head .find { width: 300px; margin-left: auto; min-height: 50px; font-size: 19px; }
 .b-filter { display: grid; gap: 12px; padding: 14px 18px; border-radius: var(--r); background: var(--paper); border: 1px solid var(--line); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .chips .sep { width: 2px; height: 28px; background: var(--line); margin: 0 6px; }
 .chip { display: inline-flex; gap: 8px; align-items: center; min-height: 42px; padding: 4px 14px; border: 2px solid var(--line); border-radius: 21px; background: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }

@@ -113,6 +113,7 @@ class Bank(Run):
         t.locator("[data-tab=bank]").click()
         t.locator(".bank-page").wait_for()
         self.ok("共 40 題" in t.locator(".b-head p").inner_text() or re.search(r"共 \d+ 題，已發布 \d+ 題", t.locator(".b-head p").inner_text()), "題庫分頁打開：" + t.locator(".b-head p").inner_text())
+        self.ok(re.search(r"今天全校口說 AI 評分 \d+／600 次", t.locator(".speak-today").inner_text()), "題庫頁看得到今天全校口說 AI 評分次數：" + t.locator(".speak-today").inner_text())
         self.shot(t, "bank-start")
 
         # 1 選擇題：圖片＋2 個選項
@@ -269,11 +270,13 @@ class Bank(Run):
         pend = lambda: doc(f"pending/{uid('50102')}")
         energy = lambda: player("50102")["energy"]
         # 線上小考的題目也在 HWG5 Unit 4：這個測驗只要抽到老師剛剛做的題目，先把小考題停用
-        quiz = ROOT / "functions" / "data" / "papers.js"
-        if quiz.exists():
-            for qid in sorted(set(re.findall(r'"(hwg5u4a_\w+)"', quiz.read_text(encoding="utf-8")))):
-                R.patch(f"questions/{qid}", {"status": "off"})
-            R.patch("config/bank", {"v": 99999})
+        # 練習題（data/practice.js，例如 h5u4-01）也一樣
+        for f, pat in (("papers.js", r'"(hwg5u4a_\w+)"'), ("practice.js", r'"id": "(h5u4-\d+)"')):
+            src = ROOT / "functions" / "data" / f
+            if src.exists():
+                for qid in sorted(set(re.findall(pat, src.read_text(encoding="utf-8")))):
+                    R.patch(f"questions/{qid}", {"status": "off"})
+        R.patch("config/bank", {"v": 99999})
 
         # 填充最高：一題 75 點，直接佔領空地
         only("fill")

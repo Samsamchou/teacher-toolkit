@@ -188,6 +188,13 @@ class Run:
     def go(self):
         W, H = self.size
         print(f"\n=== {W}x{H} ===")
+        # 這個測試只認得內建題（questions.js）。小考題（papers.js）和練習題（practice.js）先寫成「停用」：
+        # 補題時看到已經有了就跳過、載入時沒有題目內容也會略過，所以學生抽不到
+        for f, pat in (("papers.js", r'"(hwg\d+u\d+a_\w+)"'), ("practice.js", r'"id": "([\w-]+)"')):
+            src = ROOT / "functions" / "data" / f
+            if src.exists():
+                for qid in sorted(set(re.findall(pat, src.read_text(encoding="utf-8")))):
+                    patch(f"questions/{qid}", {"status": "off"})
         # 老師：Google 登入 → 建班 → 開放
         tc, t = self.page("teacher")
         t.goto(SITE + "teacher.html")
@@ -753,7 +760,7 @@ class Run:
         # 老師關掉道具：學生畫面馬上變，答對也不給星星；打開後東西都還在
         before = goods(bag(S))
         sw = t.locator("#items-switch")
-        self.ok(sw.get_attribute("aria-checked") == "true" and "都會留著" in t.locator(".items-card").inner_text(), "老師後台：「道具：開放」，寫明道具會留著")
+        self.ok(sw.get_attribute("aria-checked") == "true" and "都會留著" in t.locator(".items-card", has=t.locator("#items-switch")).inner_text(), "老師後台：「道具：開放」，寫明道具會留著")
         sw.click()
         a.locator(".chips .off").wait_for(timeout=10000)
         self.ok(sw.get_attribute("aria-checked") == "false" and "道具：關閉" in sw.inner_text(), "老師關閉道具，學生不用重新整理就看到「道具暫停中」")

@@ -24,11 +24,11 @@ const seconds = (file) => new Promise((ok, no) => { const a = new Audio(), u = U
 
 /** run(按鈕, 動作)＝main.js 的錯誤處理；ask＝確認視窗；refresh＝重畫整頁 */
 export function createDesk({ run, ask, toast, refresh }) {
-  let list = null, cur = null, view = null, loading = null, papers = null, paperLoad = null, report = null, sheet = null;
+  let list = null, speak = null, cur = null, view = null, loading = null, papers = null, paperLoad = null, report = null, sheet = null;
   /** 線上小考的考卷（測驗題庫、派考都用） */
   const loadPapers = () => (paperLoad ??= run(null, () => call("teacherPapers", {}, { timeout: 60000 })).then((r) => { paperLoad = null; if (r) { papers = r.papers; view = null; } return !!r; }));
   const st = { book: "HWG5", unit: "", type: "", state: "", find: "" };
-  const load = () => (loading ??= run(null, () => call("teacherBank", {}, { timeout: 60000 })).then((r) => { loading = null; if (r) { list = r.questions; view = null; } return !!r; }));
+  const load = () => (loading ??= run(null, () => call("teacherBank", {}, { timeout: 60000 })).then((r) => { loading = null; if (r) { list = r.questions; speak = r.speak ?? null; view = null; } return !!r; }));
   const put = (q) => { const i = list.findIndex((x) => x.id === q.id), old = list[i]; const next = { ...q, answered: old?.answered ?? 0, right: old?.right ?? 0 }; if (i < 0) list.unshift(next); else list[i] = next; };
   const pack = (q) => ({ ...(q.id ? { id: q.id } : {}), q, tried: q.tried === true });
 
@@ -60,7 +60,8 @@ export function createDesk({ run, ask, toast, refresh }) {
     if (cur) return cur.el;
     if (!list) return need();
     const state = async (q) => { const r = await run(null, () => call("teacherQuestionState", { id: q.id, off: q.status !== "off" })); if (!r) return; put(r.question); toast(r.question.status === "off" ? "停用了，學生抽不到這一題。紀錄都還在。" : "恢復了。"); view = null; refresh(); };
-    view ??= bankList({ list, st, papers: () => { if (papers) return papersView({ papers, onTry: tryPaper }).el; if (!paperLoad) loadPapers().then(refresh); return h("p.muted", {}, "讀取考卷中…"); }, onOpen: open, onNew: () => open(newQuestion("choice", { book: st.book, unit: st.unit || (/^G/.test(st.book) ? "ALL" : "") })), onState: state,
+    const today = speak && h("div.speak-today", {}, speak.on ? `🎤 今天全校口說 AI 評分 ${speak.today}／${speak.limit} 次（打開題庫時的數字）` : "🎤 口說 AI 評分沒有開，學生不會抽到口說題。");
+    view ??= bankList({ note: today, list, st, papers: () => { if (papers) return papersView({ papers, onTry: tryPaper }).el; if (!paperLoad) loadPapers().then(refresh); return h("p.muted", {}, "讀取考卷中…"); }, onOpen: open, onNew: () => open(newQuestion("choice", { book: st.book, unit: st.unit || (/^G/.test(st.book) ? "ALL" : "") })), onState: state,
       onCopy: ({ id, answered, right, changed, ...q }) => { open({ ...q, status: "draft", tried: false }); toast("複製好了，改完要存檔或發布。"); } }).el;
     return view;
   }

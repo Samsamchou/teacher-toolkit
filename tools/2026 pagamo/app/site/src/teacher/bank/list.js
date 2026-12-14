@@ -17,7 +17,7 @@ export function lineOf(q) {
 const thumbOf = (q) => q.image ?? (q.type === "listen" || q.type === "choice" ? q.options[q.answer]?.image : q.type === "drag" && q.mode === "match" ? q.pairs[0]?.image : null);
 
 /** papers()＝測驗題庫的畫面（第三種看法） */
-export function bankList({ list, st, onOpen, onNew, onState, onCopy, papers = null }) {
+export function bankList({ list, st, onOpen, onNew, onState, onCopy, papers = null, note = null }) {
   const box = h("div.bank-page"), n = (f) => list.filter(f).length;
   const chip = (on, label, fn, count) => h("button.chip", { type: "button", "aria-pressed": String(on), disabled: count === 0, onclick: fn }, label, count != null && h("span.num", {}, count));
   const row = (q) => {
@@ -42,7 +42,7 @@ export function bankList({ list, st, onOpen, onNew, onState, onCopy, papers = nu
     const pick = (patch) => () => { Object.assign(st, patch); paint(); };
     const find = h("input.field.find", { type: "search", placeholder: "找題目，例如 elephant", value: st.find ?? "", oninput: (e) => { st.find = e.target.value; paint(); const f = box.querySelector(".find"); f.focus(); f.setSelectionRange(99, 99); } });
     box.replaceChildren(
-      h("div.b-head", {}, h("h2", {}, "題庫"), h("p", {}, `${bookName(st.book)} 共 ${n((q) => q.book === st.book)} 題，已發布 ${n((q) => q.book === st.book && q.status === "live")} 題`), find, h("button.btn.primary.big", { type: "button", onclick: onNew }, "＋ 出新題目")),
+      h("div.b-head", {}, h("h2", {}, "題庫"), h("div.b-sub", {}, h("p", {}, `${bookName(st.book)} 共 ${n((q) => q.book === st.book)} 題，已發布 ${n((q) => q.book === st.book && q.status === "live")} 題`), note), find, h("button.btn.primary.big", { type: "button", onclick: onNew }, "＋ 出新題目")),
       h("div.b-filter", {},
         h("div.seg.books", { role: "radiogroup", "aria-label": "冊次" }, BOOKS.map(([b, name]) => h("button", { type: "button", role: "radio", "aria-checked": String(st.book === b), onclick: pick({ book: b, unit: "", type: "", cat: "", state: "" }) }, name, h("span.num", {}, n((q) => q.book === b))))),
         h("div.chips", {}, chip(!st.unit, "全部單元", pick({ unit: "" })), unitsOf(st.book).map(([u, t]) => chip(st.unit === u, t, pick({ unit: u }), n((q) => q.book === st.book && q.unit === u)))),

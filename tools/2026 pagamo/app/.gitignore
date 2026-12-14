@@ -10,4 +10,5 @@ __pycache__/
 functions/data/questions.js
 docs/題目審查表.md
 functions/data/papers.js
+functions/data/practice.js
 site/public/qmedia/

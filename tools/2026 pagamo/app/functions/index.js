@@ -11,6 +11,7 @@ import { googleVoice } from "./lib/voice.js";
 import * as world from "./shared/world.js";
 import { QUESTIONS } from "./data/questions.js";
 import { PAPERS } from "./data/papers.js";
+import { PRACTICE } from "./data/practice.js";
 
 // 老師信箱（逗號分隔）放在 functions/.env，不進 Git
 const TEACHER_EMAILS = defineString("TEACHER_EMAILS");
@@ -20,12 +21,13 @@ const ENFORCE_APP_CHECK = process.env.ENFORCE_APP_CHECK === "true";
 
 setGlobalOptions({ region: "asia-east1", maxInstances: 5, memory: "512MiB", timeoutSeconds: 60 });
 initializeApp();
-// 圖片和音檔：functions/.env 的 MEDIA_BUCKET。語音和口說評分：VOICE_ON=true 才開。都沒設定時，其他功能照常，只是不能上傳、不出口說題
-const { MEDIA_BUCKET, VOICE_ON, SPEAK_MODEL = "gemini-3.5-flash", LAND_LOCAL_VOICE, GCLOUD_PROJECT, FIREBASE_STORAGE_EMULATOR_HOST: local } = process.env;
+// 圖片和音檔：functions/.env 的 MEDIA_BUCKET。口說 AI 評分：SPEAK_ON=true（只開評分，老師 2026-12-14 同意）；VOICE_ON=true＝評分＋自動語音合成。都沒設定時，其他功能照常，只是不能上傳、不出口說題
+const { MEDIA_BUCKET, VOICE_ON, SPEAK_ON, SPEAK_MODEL = "gemini-3.5-flash", LAND_LOCAL_VOICE, GCLOUD_PROJECT, FIREBASE_STORAGE_EMULATOR_HOST: local } = process.env;
 const media = MEDIA_BUCKET ? storageMedia({ bucket: getStorage().bucket(MEDIA_BUCKET), ...(local && { host: `http://${local}` }) }) : null;
 const fake = (name) => async (x) => (await import(LAND_LOCAL_VOICE))[name](x); // 本機試玩：tests/local/win-voice.mjs
-const voice = LAND_LOCAL_VOICE ? { speak: fake("speak"), judge: fake("judge") } : VOICE_ON === "true" ? googleVoice({ project: GCLOUD_PROJECT, model: SPEAK_MODEL, log: logger }) : {};
-const api = createService({ db: getFirestore(), auth: getAuth(), world, seed: QUESTIONS, papers: PAPERS, voice, media, teacherEmails: () => TEACHER_EMAILS.value(), log: logger });
+const voice = LAND_LOCAL_VOICE ? { speak: fake("speak"), judge: fake("judge") } : VOICE_ON === "true" ? googleVoice({ project: GCLOUD_PROJECT, model: SPEAK_MODEL, log: logger })
+  : SPEAK_ON === "true" ? { judge: googleVoice({ project: GCLOUD_PROJECT, model: SPEAK_MODEL, log: logger }).judge } : {};
+const api = createService({ db: getFirestore(), auth: getAuth(), world, seed: QUESTIONS, papers: PAPERS, practice: PRACTICE, voice, media, teacherEmails: () => TEACHER_EMAILS.value(), log: logger });
 // 每次回應（成功或錯誤）都附上伺服器時間 now：教室電腦的時鐘常常不準，倒數要靠它
 const on = (name, opt = {}) => onCall({ enforceAppCheck: ENFORCE_APP_CHECK, ...opt }, async (req) => {
   try { return { ...(await api[name](req.data, req.auth, { ip: clientIp(req.rawRequest) })), now: Date.now() }; }

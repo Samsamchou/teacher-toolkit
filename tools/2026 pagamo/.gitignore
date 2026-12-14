@@ -16,6 +16,7 @@ app/functions/.env
 app/functions/data/questions.js
 app/docs/題目審查表.md
 app/functions/data/papers.js
+app/functions/data/practice.js
 app/site/public/qmedia/
 
 # 課本大綱截圖（翰林教材），repo 公開，不入庫

@@ -59,9 +59,9 @@ export function poolOf(live, { grade, units, typesOff, cats, speakOk, not }) {
   return same.length ? same : on.length ? on : can;
 }
 
-/** papers＝線上小考（data/papers.js）：考卷的題目也放進題庫（地圖抽得到），第一次用到時補進資料庫 */
-export function createBank({ db, questions, seed, papers = [], log = console }) {
-  const extra = papers.flatMap((p) => p.questions ?? []);
+/** papers＝線上小考（data/papers.js）：考卷的題目也放進題庫（地圖抽得到），第一次用到時補進資料庫；practice＝老師審定的練習題（data/practice.js），一樣補進去 */
+export function createBank({ db, questions, seed, papers = [], practice = [], log = console }) {
+  const extra = [...papers.flatMap((p) => p.questions ?? []), ...practice];
   if (questions) { // 測試用：固定的題庫，不讀資料庫
     const all = new Map([...questions, ...extra].map((x) => [x.id, fromLegacy(x)])), live = [...all.values()];
     return { fresh: async () => ({ live, all }), bump() {} };

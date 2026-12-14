@@ -5,9 +5,9 @@ import { FieldValue } from "./deps.js";
 import { fail } from "./errors.js";
 import { teacherOf, needCls, isObj } from "./guard.js";
 import { cleanQuestion } from "./bank.js";
-import { okAudio } from "./speakApi.js";
+import { okAudio, schoolDay } from "./speakApi.js";
 import { classDocId } from "../shared/rules.js";
-import { TYPES, BOOKS, CATS, unitsOf, problems } from "../shared/qtypes.js";
+import { TYPES, BOOKS, CATS, unitsOf, problems, SPEAK_SCHOOL_DAILY } from "../shared/qtypes.js";
 
 const ID = /^[A-Za-z0-9_-]{3,40}$/;
 const UNIT_KEYS = new Set(BOOKS.flatMap(([b]) => unitsOf(b).map(([u]) => `${b}-${u}`)));
@@ -23,9 +23,11 @@ export function bankApi(ctx) {
   async function teacherBank(_d, a) {
     guard(a);
     await bank.fresh(); // 第一次打開時，先把原本的 70 題搬進來
-    const [qs, stats] = await Promise.all([db.collection("questions").get(), db.collection("qstats").get()]);
+    const [qs, stats, day] = await Promise.all([db.collection("questions").get(), db.collection("qstats").get(), schoolDay(db, ctx.now()).get()]);
     const by = new Map(stats.docs.map((d) => [d.id, d.data()]));
-    return { questions: qs.docs.map((d) => view(d.id, d.data(), by.get(d.id))).sort((x, y) => y.updatedAt - x.updatedAt || (x.id < y.id ? -1 : 1)) };
+    // 今天全校口說 AI 評分幾次（老師 12/14：要看得到，方便盯費用）
+    const speak = { on: !!ctx.voice?.judge, today: day.get("speak") ?? 0, limit: SPEAK_SCHOOL_DAILY };
+    return { speak, questions: qs.docs.map((d) => view(d.id, d.data(), by.get(d.id))).sort((x, y) => y.updatedAt - x.updatedAt || (x.id < y.id ? -1 : 1)) };
   }
 
   async function write(d, a, publish) {
