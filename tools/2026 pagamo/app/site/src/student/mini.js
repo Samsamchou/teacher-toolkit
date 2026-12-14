@@ -12,7 +12,7 @@ const HOW = {
   block: ["牠會丟齒輪！飛進你面前的光圈時，按 Attack!（空白鍵）打回去", "Hit it back!"],
   aim: ["牠會動！用滑鼠點牠，跳最高時打中＝會心一擊", "Click the monster!"],
 };
-const WAIT_MS = 2500;
+const WAIT_MS = 6000;
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
