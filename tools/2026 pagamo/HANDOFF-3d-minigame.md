@@ -93,3 +93,14 @@
 - 沒做：沒有登入正式站實際玩（等老師用假帳號驗收小遊戲和領獎）；教室電腦、低畫質沒測。
 - main 還沒快轉到這個分支（請主線 `git merge --ff-only feature/land-3d-minigame`）；分支還沒推。
 - 下一步：第二段 iPad 支援（雙指縮放、觸控提示文字、橫放排版、螢幕鍵盤不遮題目、舊 iPad 效能）→ 模擬測 → 預覽 → 老師實機。
+
+## 2026-12-14 晚：iPad 支援（規格卡第二段，只在預覽，還沒上正式站）
+
+- `site/src/common/device.js`：`TOUCH`（hover:none＋pointer:coarse；`?touch=1` 可在電腦強制）、`initDevice()` 加 `html.touch`，螢幕鍵盤開著時加 `html.kb` 並寫 `--vvh`／`--vvt`（visualViewport）。
+- `map/controls.js`：兩指捏合縮放（朝兩指中間），第二根手指放下就取消拖曳、不會誤選格子。
+- 觸控版文字：作答提示、答完提示、小遊戲說明和按鈕副標、「怎麼玩」；窄畫面（≤1240 px）小遊戲說明列縮字。
+- 直放：`body::after` 蓋「請把平板轉成橫的」。螢幕鍵盤：題目面板縮到鍵盤上方、圖片縮小。
+- 效能：平板從中畫質開始（`createGovernor` 的 `start`），夠順才升高畫質。
+- 測試：`python tests/e2e/touch.py <資料夾> [--size 1024x768]`（要先開 stack）。1024x768、1180x820 全過；電腦版 mini.py 13 項也過。
+- 只是電腦模擬，沒測到的：真的 iPad Safari（螢幕鍵盤是用假高度模擬的）、舊 iPad 實際幾格、聲音、拖曳題／字母卡／配對題／口說題用手指操作、老師後台。
+- 考卷題目文字「看圖，用鍵盤打出正確的單字」來自不入庫的 papers.js，沒改。

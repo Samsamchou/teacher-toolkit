@@ -3,9 +3,11 @@ import { h } from "../ui.js";
 import { SPEAK_SECONDS } from "@shared/qtypes.js";
 import { makeCards } from "./cards.js";
 
+import { TOUCH } from "../../common/device.js";
 const HINT = { choice: "按鍵盤 1–4 選答案，Enter 送出", listen: "空白鍵再聽一次，按 1–4 選答案", fill: "用鍵盤打字，Tab 換下一格", spell: "點字母卡、拖過去，或直接用鍵盤打字", letters: "聽單字，照順序點字母；點錯再點一下就收回", speak: "按「開始錄音」，大聲唸出句子",
   blank: "把字卡拖到空格，也可以點一下字卡", order: "點字卡排成句子，排錯再點一下就收回", match: "把單字拖到圖片旁邊的格子" };
-export const hintOf = (q) => HINT[q.type === "drag" || q.mode === "letters" ? q.mode : q.type];
+const HINT_TOUCH = { choice: "點一個答案，再按「送出答案」", listen: "點播放鍵可以再聽一次，再點一個答案", fill: "點格子打字，打完按「送出答案」", spell: "點字母卡，或把它拖到格子裡" };
+export const hintOf = (q) => (TOUCH && HINT_TOUCH[q.type === "drag" || q.mode === "letters" ? q.mode : q.type]) || HINT[q.type === "drag" || q.mode === "letters" ? q.mode : q.type];
 
 /** 圖片：點一下放大看 */
 export function picture(img, cls = "q-pic") {

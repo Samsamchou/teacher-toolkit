@@ -21,6 +21,7 @@ import { createItems } from "./items/index.js";
 import { HOW } from "./items/panel.js";
 import { art, hatIcon } from "./items/art.js";
 import { ORDER, leftText } from "./items/rules.js";
+import { TOUCH } from "../common/device.js";
 
 const RELOGIN = new Set(["unauthenticated", "not-signed-in", "session-ended", "not-student"]);
 
@@ -477,14 +478,14 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
     openModal(h("h2", {}, first ? "歡迎來到二水！" : "怎麼玩"),
       h("ol.how", {},
         li("選一格", "點「緊貼著你的領地」的格子。找不到就按「幫我找一格」。"),
-        li("答英語題", `每題用 ${ENERGY_COST} 能量，答對拿回 ${ENERGY_REFUND}。選擇題按 1–4，Enter 送出。`),
+        li("答英語題", `每題用 ${ENERGY_COST} 能量，答對拿回 ${ENERGY_REFUND}。${TOUCH ? "點答案，再按「送出答案」。" : "選擇題按 1–4，Enter 送出。"}`),
         li("變成你的", `空地有 ${TILE_HP} 點體力，答對會扣：一般題 25、拼字和口說 50、填充 75。扣完就佔領！`),
         li("拿道具", `${HOW}按「道具」看看有什麼。`),
         li("保護領地", `點自己的地來訓練，每級多 ${HP_PER_LEVEL} 點體力，最高 ${MAX_LEVEL} 級。`)),
       h("ul.rules", {},
         h("li", {}, `能量每天會補滿 ${ENERGY_MAX} 點，大約 5 分鐘多 1 點。`),
         h("li", {}, `剛加入 ${PROTECT_DAYS} 天內，或只有 ${PROTECT_TILES} 塊地以下的同學，不會被挑戰。`),
-        h("li", {}, "滑鼠拖曳可以移動地圖，滾輪可以放大縮小。水圳、河流、鐵路不能佔，走橋過去！")),
+        h("li", {}, (TOUCH ? "一根手指拖曳可以移動地圖，兩根手指捏合可以放大縮小。" : "滑鼠拖曳可以移動地圖，滾輪可以放大縮小。") + "水圳、河流、鐵路不能佔，走橋過去！")),
       h("div.row.mid", {}, !first && h("button.btn.big", { type: "button", onclick: () => { closeModal(); chooseAvatar(false); } }, "換角色"),
         h("button.btn.primary.big", { type: "button", onclick: closeModal }, first ? "開始探險" : "知道了")));
   }

@@ -14,6 +14,7 @@ import { createLabels } from "./labels.js";
 import { createItemFx } from "./itemfx.js";
 import { serverNow } from "../common/clock.js";
 import { createControls, MAP_W, MAP_D } from "./controls.js";
+import { TOUCH } from "../common/device.js";
 import { createGovernor, LEVELS } from "./quality.js";
 export { seatColor, seatTextColor } from "./colors.js";
 
@@ -67,7 +68,7 @@ export function createMap(canvas, { quality = "auto", onReady, onProgress } = {}
   const gov = createGovernor((l) => {
     const sh = level.shadows !== l.shadows; level = l; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, l.ratio)); sun.castShadow = l.shadows; 
     if (l.shadows) renderer.shadowMap.needsUpdate = true; if (sh) scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); hemi.intensity = l.shadows ? 1.9 : 2.1; api?.resize(); wake(6);
-  }, { auto: quality === "auto", level: quality === "low" ? 2 : 0 });
+  }, { auto: quality === "auto", level: quality === "low" ? 2 : 0, start: TOUCH ? 1 : 0 });
   // ── 主迴圈 ──
   const ms = new Float32Array(60); let mi = 0, mc = 0, cont = false; const stats = { fps: 0, avgMs: 0, drawCalls: 0, triangles: 0, quality: "high", renderer: "" };
   function frame(now) {

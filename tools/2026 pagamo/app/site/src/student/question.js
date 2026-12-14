@@ -10,6 +10,7 @@ import { answerView, hintOf, picture, player } from "./answer/answer.js";
 import { createRec, toBase64 } from "./rec.js";
 import { TYPES } from "@shared/qtypes.js";
 import { ITEMS } from "@shared/items.js";
+import { TOUCH } from "../common/device.js";
 import { art } from "./items/art.js";
 
 const LOCK_MS = 2000; // 答錯後要先看解說：「我懂了」2 秒後才能按
@@ -202,7 +203,7 @@ export function openQuestion({ info, data, root, onResult, onAgain, onTrain, onN
       if (text) { msg.textContent = text; msg.hidden = false; refit(); }
     };
     const buttons = () => {
-      foot.replaceChildren(h("span.tip.muted", {}, again.length > 2 ? "Enter：繼續" : "Enter：繼續　Esc：回地圖"), back, ...again.filter((b) => b !== back));
+      foot.replaceChildren(h("span.tip.muted", {}, TOUCH ? "" : again.length > 2 ? "Enter：繼續" : "Enter：繼續　Esc：回地圖"), back, ...again.filter((b) => b !== back));
       (again[0].disabled ? back : again[0]).focus({ preventScroll: true });
     };
     closeBtn.hidden = true;

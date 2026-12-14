@@ -1,4 +1,5 @@
 // 鏡頭與滑鼠鍵盤：左鍵拖曳平移、滾輪朝游標縮放、右鍵旋轉（有限度）、方向鍵／WASD 平移
+// 觸控：一根手指拖曳平移、點一下選格、兩根手指捏合縮放（朝兩指中間）
 import * as THREE from "three";
 import { hexToWorld, worldToHex, key } from "@shared/hex.js";
 import { COLS, ROWS } from "@shared/rules.js";
@@ -33,7 +34,20 @@ export function createControls(canvas, camera, cb) {
   const zoomAt = (f, x = W / 2, y = H / 2) => { const g = ground(x, y), gx = g.x, gz = g.z, d0 = goal.d; goal.d = clamp(goal.d * f, MIN_DIST, MAX_DIST); const k = goal.d / d0; goal.x = gx + (goal.x - gx) * k; goal.z = gz + (goal.z - gz) * k; rate = 9; limit(); cb.wake(); };
 
   let drag = null; const on = (t, n, f, o) => { t.addEventListener(n, f, o); offs.push(() => t.removeEventListener(n, f, o)); }, offs = [];
-  on(canvas, "pointerdown", (e) => { if (!enabled || drag) return; if (document.activeElement && document.activeElement !== document.body && !document.activeElement.closest("dialog,[role=dialog]")) document.activeElement.blur?.(); const [x, y] = px(e); drag = { id: e.pointerId, b: e.button, x, y, sx: x, sy: y, far: false, t: performance.now() }; try { canvas.setPointerCapture(e.pointerId); } catch { /* 合成事件 */ } });
+  // 兩指捏合：fingers 記住每根手指的位置；第二根手指放下就取消拖曳（放開時不算點一下）
+  const fingers = new Map(); let pinch = null;
+  const span = () => { const [a, b] = [...fingers.values()]; return { d: Math.max(24, Math.hypot(a[0] - b[0], a[1] - b[1])), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; };
+  const lift = (e) => { if (!fingers.delete(e.pointerId)) return; if (fingers.size < 2) pinch = null; };
+  on(canvas, "pointerdown", (e) => {
+    if (e.pointerType !== "touch" || !enabled) return; fingers.set(e.pointerId, px(e)); try { canvas.setPointerCapture(e.pointerId); } catch { /* 合成事件 */ }
+    if (fingers.size === 2) { pinch = span(); if (drag) { drag = null; canvas.style.cursor = ""; } cb.hover(-1, -1); }
+  });
+  on(canvas, "pointermove", (e) => {
+    if (!fingers.has(e.pointerId)) return; fingers.set(e.pointerId, px(e)); if (!pinch || !enabled || fingers.size < 2) return;
+    const now = span(); zoomAt(clamp(pinch.d / now.d, 0.8, 1.25), now.x, now.y); rate = 22; pinch = now;
+  });
+  on(canvas, "pointerup", lift); on(canvas, "pointercancel", lift);
+  on(canvas, "pointerdown", (e) => { if (!enabled || drag || pinch || fingers.size > 1) return; if (document.activeElement && document.activeElement !== document.body && !document.activeElement.closest("dialog,[role=dialog]")) document.activeElement.blur?.(); const [x, y] = px(e); drag = { id: e.pointerId, b: e.button, x, y, sx: x, sy: y, far: false, t: performance.now() }; try { canvas.setPointerCapture(e.pointerId); } catch { /* 合成事件 */ } });
   on(canvas, "pointermove", (e) => {
     if (!enabled) return; const [x, y] = px(e);
     if (!drag) { if (e.pointerType !== "touch") cb.hover(x, y); return; } if (e.pointerId !== drag.id) return;
@@ -56,7 +70,7 @@ export function createControls(canvas, camera, cb) {
     cur, goal, pick, get pitch() { return pitch(cur.d, cur.tilt); }, get dragging() { return !!drag?.far; },
     size(w, h) { W = w; H = h; moved = true; },
     project(q, r, v) { const [x, z] = hexToWorld(q, r); v.set(x, heightAt(q, r), z).project(camera); return { x: (v.x * 0.5 + 0.5) * W, y: (0.5 - v.y * 0.5) * H }; },
-    setEnabled(v) { enabled = v; if (!v) { down.clear(); drag = null; canvas.style.cursor = ""; } },
+    setEnabled(v) { enabled = v; if (!v) { down.clear(); drag = null; pinch = null; fingers.clear(); canvas.style.cursor = ""; } },
     zoom: (f) => zoomAt(f), home() { goal.x = MAP_W * 0.47; goal.z = MAP_D * 0.57; goal.d = 57; goal.yaw = goal.tilt = 0; rate = 4; limit(); cb.wake(); },
     focus(q, r, instant, dist) { const [x, z] = hexToWorld(q, r); goal.x = x; goal.z = z; goal.d = dist ?? Math.min(goal.d, 17); rate = cur.d > 60 ? 2 : 4; limit(); if (instant) Object.assign(cur, goal); moved = true; cb.wake(); },
     /** 直接指定鏡頭目標（世界座標 x、z 和距離）；r＝移動的快慢 */

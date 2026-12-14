@@ -213,3 +213,15 @@ body.asking #toasts { left: 23vw; top: auto; bottom: 16px; width: 43vw; } /* 答
   .question[data-fit="0"] .why li { font-size: 23px; padding: 7px 16px 7px 50px; } .question[data-fit="0"] .why .w-opt { font-size: 26px; } .question[data-fit="0"] .why .mark { left: 17px; top: 7px; } .question[data-fit="0"] :is(.tipbox, .more) { font-size: 24px; } .question[data-fit="0"] .tipbox { padding: 10px 18px; }
   .question:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .full-en { font-size: 32px; } .question:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) :is(.why li, .more, .tipbox, .full-zh) { font-size: 21px; } .hero { width: 280px; } .hero small { font-size: 20px; }
 }
+
+/* ---------- 觸控裝置（iPad、平板；html.touch 由 common/device.js 加上） ---------- */
+html.touch, html.touch body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+html.touch body.student { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } html.touch :is(input, textarea) { -webkit-user-select: text; user-select: text; }
+html.touch .bag-btn kbd { display: none; } /* 鍵盤快捷鍵的小標籤，平板用不到 */
+/* 直放：請學生把平板轉橫（版面只照橫式設計） */
+html.touch body.student::after { content: "請把平板轉成橫的 ↻\A Please turn your iPad sideways"; white-space: pre; position: fixed; inset: 0; z-index: 9999; display: none; place-content: center; text-align: center; padding: 24px; background: #0f3d44; color: #fff; font-size: 34px; font-weight: 700; line-height: 1.7; }
+@media (orientation: portrait) { html.touch:not(.kb) body.student::after { display: grid; } }
+/* 螢幕鍵盤開著：題目面板只佔鍵盤上方看得到的那一塊，圖片縮小，讓題目、格子和送出鈕都留在畫面上 */
+html.touch.kb .question { top: var(--vvt, 0px); bottom: auto; height: var(--vvh, 100%); animation: none; }
+html.touch.kb .q-head { padding-block: 4px; } html.touch.kb .q-body { padding: 8px 18px 6px; gap: 8px; } html.touch.kb .q-foot { padding: 6px 18px 8px; }
+html.touch.kb .q-pic { flex: 0 1 150px; min-height: 90px; max-height: 150px; } html.touch.kb .question .aids { display: none; } html.touch.kb .q-foot .tip { display: none; }

@@ -4,10 +4,16 @@ import { call } from "../common/api.js";
 import { MINI_NAMES } from "@shared/mini.js";
 import { ITEMS, COIN } from "@shared/items.js";
 import { h } from "./ui.js";
+import { TOUCH } from "../common/device.js";
+const KEY = TOUCH ? "點這裡" : "空白鍵";
 import { play } from "./sound.js";
 import { art, rarityTag } from "./items/art.js";
 
-const HOW = {
+const HOW = TOUCH ? {
+  button: ["點 Attack! 發射！光圈最亮時點＝會心一擊", "Tap Attack!"],
+  block: ["牠會丟齒輪！飛進你面前的光圈時，點 Attack! 打回去", "Hit it back!"],
+  aim: ["牠會動！用手指點牠，跳最高時點中＝會心一擊", "Tap the monster!"],
+} : {
   button: ["按 Attack!（空白鍵）發射！光圈最亮時按＝會心一擊", "Press Attack!"],
   block: ["牠會丟齒輪！飛進你面前的光圈時，按 Attack!（空白鍵）打回去", "Hit it back!"],
   aim: ["牠會動！用滑鼠點牠，跳最高時打中＝會心一擊", "Click the monster!"],
@@ -44,7 +50,7 @@ export function createMiniGame(env) {
       $.life = h("div.mini-life", { hidden: true }, $.hearts = h("span.mini-hearts", { role: "img" }), h("span.mini-time", {}, $.bar = h("i", {}))),
       $.big = h("p.mini-big", { "aria-hidden": "true" }),
       $.pad = h("div.mini-pad", { hidden: true },
-        $.atk = h("button.mini-atk", { type: "button", onpointerdown: press, onpointerup: release, onpointerleave: release, onpointercancel: release }, $.ring = h("i.ring", { "aria-hidden": "true" }), h("b", { lang: "en" }, "Attack!"), $.sub = h("span", {}, "空白鍵"))),
+        $.atk = h("button.mini-atk", { type: "button", onpointerdown: press, onpointerup: release, onpointerleave: release, onpointercancel: release }, $.ring = h("i.ring", { "aria-hidden": "true" }), h("b", { lang: "en" }, "Attack!"), $.sub = h("span", {}, KEY))),
       $.point = h("p.mini-point", { hidden: true, "aria-hidden": "true" }, h("i", {}), h("b", {}, "點牠！")),
       $.skip = h("button.btn.mini-skip", { type: "button", onclick: () => skip() }, "略過 Skip"),
       $.words = h("div.mini-words", { "aria-hidden": "true" }),
@@ -62,7 +68,7 @@ export function createMiniGame(env) {
     function paint(s) {
       if (ended || phase === "end") return;
       if (s.phase !== phase || s.mode !== mode) {
-        const was = phase; phase = s.phase; if (s.mode !== mode) { held = false; mode = s.mode; const [zh, en] = HOW[mode]; $.how.replaceChildren(h("b", {}, zh), h("span.en", { lang: "en" }, en)); el.dataset.mode = mode; $.sub.textContent = mode === "aim" ? "用滑鼠點牠" : mode === "block" ? "空白鍵 打回去" : "空白鍵"; if (was === "play") big("換一招！", 800); }
+        const was = phase; phase = s.phase; if (s.mode !== mode) { held = false; mode = s.mode; const [zh, en] = HOW[mode]; $.how.replaceChildren(h("b", {}, zh), h("span.en", { lang: "en" }, en)); el.dataset.mode = mode; $.sub.textContent = mode === "aim" ? (TOUCH ? "用手指點牠" : "用滑鼠點牠") : mode === "block" ? `${KEY} 打回去` : KEY; if (was === "play") big("換一招！", 800); }
         if (phase === "ready") big("Ready…"); else if (phase === "play" && was !== "play") { big("Go!", 650); play("tick"); } else if (phase === "auto") big("時間到，全部發射！", 900);
         el.dataset.phase = phase; $.pad.hidden = phase !== "play" && phase !== "ready"; $.point.hidden = !(phase === "ready" && mode === "aim"); $.skip.hidden = phase === "fin" || phase === "back"; $.life.hidden = phase === "fin" || phase === "back";
       }

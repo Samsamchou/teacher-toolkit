@@ -8,13 +8,14 @@ export const LEVELS = [
 /** 純邏輯（可單獨測試）：每個畫面呼叫 frame(這一格的毫秒, 現在的時間毫秒)
  * - 一次卡住 2 秒（防毒掃描、Windows 更新）不算：要「一直很慢」超過 2.5 秒才直接降到最低
  * - 每段 3 秒用「真實時間」算，靜止時每秒只畫 4 次也能照常累積，大約 30 秒就能升回一級 */
-export function createGovernor(apply, { auto = true, level = 0 } = {}) {
+/** start＝自動模式從第幾級開始（平板從中畫質開始，夠順才升上去） */
+export function createGovernor(apply, { auto = true, level = 0, start = 0 } = {}) {
   let lv = level, sum = 0, n = 0, from = -1, grace = 2000, good = 0, raised = false, locked = false, on = auto;
   let slowFrom = -1, slowLast = -1, slowN = 0, clock = 0;
   const go = (v) => { lv = v; sum = n = 0; from = -1; slowFrom = -1; slowN = 0; grace = 1500; good = 0; apply(LEVELS[lv], lv); };
   return {
     get level() { return lv; }, get auto() { return on; },
-    set(v) { on = v === "auto"; locked = false; raised = false; go(v === "low" ? 2 : v === "high" ? 0 : on ? 0 : lv); },
+    set(v) { on = v === "auto"; locked = false; raised = false; go(v === "low" ? 2 : v === "high" ? 0 : on ? start : lv); },
     rest(ms = 1000) { grace = Math.max(grace, ms); sum = n = 0; from = -1; slowFrom = -1; slowN = 0; },
     frame(ms, now) {
       if (!on) return;

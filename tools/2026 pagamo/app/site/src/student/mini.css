@@ -66,3 +66,6 @@ body.mini-on #toasts { left: 50%; top: 70px; bottom: auto; transform: translateX
 @keyframes mini-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(.6); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 @media (min-width: 1700px) { .mini-strip { font-size: 26px; min-height: 54px; } .mini-strip > b { font-size: 30px; } .mini-atk { width: 230px; height: 124px; border-radius: 62px; } .mini-atk b { font-size: 48px; } .mini-hearts i { width: 30px; height: 28px; clip-path: path("M15 26 C6 19 1 14 1 8 A7 7 0 0 1 15 5.5 A7 7 0 0 1 29 8 C29 14 24 19 15 26 Z"); } .mini-big { font-size: 130px; } }
 @media (prefers-reduced-motion: reduce) { .mini-strip, .mini-end, .mini-big.show, .mini-word, .mini-point i, .mgame[data-phase="ready"] .mini-atk { animation: none; } .mini-big.show { opacity: 1; } }
+/* 較窄的畫面（iPad 橫放 1024–1194 px）：說明列只留中文，字小一點，整句要看得完 */
+@media (max-width: 1240px) { .mini-strip { font-size: 21px; gap: 8px; padding-inline: 12px; } .mini-strip > b { font-size: 23px; } .mini-strip .en { display: none; } .mini-how { padding-left: 8px; } .mini-strip > :last-child:not(.mini-how) { font-size: 16px; } }
+@media (max-width: 1100px) { .mini-strip { font-size: 19px; right: 176px; } .mini-strip > :last-child:not(.mini-how) { display: none; } }

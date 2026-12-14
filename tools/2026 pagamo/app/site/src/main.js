@@ -7,6 +7,7 @@ import { startMap } from "./student/mapctl.js";
 import { startTitle } from "./student/title.js";
 import { startGame } from "./student/game.js";
 import { initSound } from "./student/sound.js";
+import { initDevice } from "./common/device.js";
 import { soundButton } from "./student/soundbtn.js";
 
 const app = document.getElementById("app");
@@ -29,6 +30,7 @@ function showLogin(text = "") {
 }
 
 mountScene(document.getElementById("scene"));
+initDevice();
 initSound(); // 第一次按滑鼠或鍵盤之後才會真的出聲
 document.body.append(soundButton());
 syncClock();
