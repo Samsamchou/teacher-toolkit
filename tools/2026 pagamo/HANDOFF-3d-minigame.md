@@ -81,3 +81,15 @@
 - 截圖和錄影：G 槽 `截圖/3D升級-斜角構圖-20261215/`。預覽頻道 land-3d 已更新到這一版（12/14 下午，index-BZxId8_v.js）。
 
 - 2026-12-14 預覽實玩：三種玩法都玩過。小遊戲函式冷啟動約 2.7 秒，原本網頁只等 2.5 秒會直接略過小遊戲 → `site/src/student/mini.js` 的 `WAIT_MS` 改 6000；預覽 `index-CPFIK0gT.js`。main 全量部署 functions 會刪掉 miniStart／miniEnd（當天已只補部署這兩支）。
+
+## 2026-12-14 晚：上正式站（規格卡 `rdq/RDQ-spec-land-3d-release-ipad-20261214.md` 第一段）
+
+- 老師「好，部署正式站」→ 併入 main 的 39f66aa（無衝突）後，從這個工作樹部署：
+  - 函式只部署 4 支（`--only`，沒有 `--force`）：`teacherMini`（新）、`teacherClass`、`miniStart`、`miniEnd`；正式專案現在 43 支。
+  - 網站 260 檔，讀回 SHA-256 260／260 相符；正式站 `index-BfPxRxVn.js`。首頁、老師頁主控台沒有錯誤。
+- 新功能：老師後台班級頁「二水怪獸小遊戲」開關（班級欄位 `miniOff`，預設開）。
+- 部署前一定要先從 G 槽複製不入庫的 `functions/data/papers.js` 和 `site/public/qmedia/`，否則小考會掉考卷和圖音檔。
+- 測試（合併後）：後端 78、mini.py 13、quiz.py 通過；bank.py 第一次 1 項沒過、原樣重跑全過（沒抓到是哪一項）。1920 沒重跑。
+- 沒做：沒有登入正式站實際玩（等老師用假帳號驗收小遊戲和領獎）；教室電腦、低畫質沒測。
+- main 還沒快轉到這個分支（請主線 `git merge --ff-only feature/land-3d-minigame`）；分支還沒推。
+- 下一步：第二段 iPad 支援（雙指縮放、觸控提示文字、橫放排版、螢幕鍵盤不遮題目、舊 iPad 效能）→ 模擬測 → 預覽 → 老師實機。
