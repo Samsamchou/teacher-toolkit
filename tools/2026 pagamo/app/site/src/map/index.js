@@ -53,7 +53,9 @@ export function createMap(canvas, { quality = "auto", onReady, onProgress } = {}
     wake, click(x, y) { const h = controls.pick(x, y); if (!h) return; const i = info(h[0], h[1]); clicks.forEach((f) => f(h[0], h[1], i)); wake(); },
     hover(x, y) { (pendingHover ??= [0, 0])[0] = x; pendingHover[1] = y; hoverNow = true; wake(); },
   });
-  const mini = createMini({ scene, camera, canvas, controls, avatar, fx, wake });
+  const mini = createMini({ scene, camera, canvas, controls, avatar, fx, wake,
+    // 鏡頭和那一格之間的樹先收起來；影子是預先畫好的，收和放都要重畫一次
+    clearView(ax, az, bx, bz, r) { const dx = bx - ax, dz = bz - az, L = dx * dx + dz * dz || 1, undo = props.clear((x, z) => { const t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / L)); return Math.hypot(x - ax - dx * t, z - az - dz * t) < r; }); if (level.shadows) renderer.shadowMap.needsUpdate = true; return () => { undo(); if (level.shadows) renderer.shadowMap.needsUpdate = true; wake(4); }; } });
   let hoverNow = false, farView = false; const showDetails = () => { for (const m of props.details) m.visible = !farView; props.setSimple(farView); }; // 拉遠時收起小草、改用簡化的樹
   function doHover() { // 每個畫面最多算一次
     hoverNow = false; const h = pendingHover[0] < 0 ? null : controls.pick(pendingHover[0], pendingHover[1]), k = h ? key(h[0], h[1]) : ""; if (k === hoverKey) return; hoverKey = k;
@@ -72,7 +74,7 @@ export function createMap(canvas, { quality = "auto", onReady, onProgress } = {}
     if (hoverNow) doHover();
     const anim = level.animate, moved = controls.update(dt, fx.camShake), acting = avatar.moving || avatar.acting || fx.active || itemFx.flowing || moment.active || mini.active || pushT > 0; time += dt; if (anim || acting) shared.uTime.value = time; shared.uYaw.value = controls.cur.yaw; shared.uTilt.value = controls.pitch * 0.7; shared.uFar.value = Math.min(2.1, Math.max(1, controls.cur.d / 24));
     if (!anim && !moved && !acting && dirty <= 0 && (idleT += dt) < 0.25) { cont = false; return; } idleT = 0; if (dirty > 0) dirty--; // 低畫質靜止時每秒只畫 4 次
-    if (anim) props.train.update(dt); avatar.faceCamera(controls.cur.yaw); avatar.update(dt, anim); overlay.update(dt, time, anim); fx.update(dt); moment.update(dt); mini.update(dt); camTick(dt); itemFx.update(dt); shared.uFlag.value = Math.max(1, (39 * controls.cur.d) / H); if (overlay.setDistance(controls.cur.d)) wake(1); if (labels.update(camera, W, H, dt, controls.cur.d, avoidRects())) wake(1);
+    if (anim) props.train.update(dt); if (!mini.active) avatar.faceCamera(controls.cur.yaw); avatar.update(dt, anim); overlay.update(dt, time, anim); fx.update(dt); moment.update(dt); mini.update(dt); camTick(dt); itemFx.update(dt); shared.uFlag.value = Math.max(1, (39 * controls.cur.d) / H); if (overlay.setDistance(mini.active ? 99 : controls.cur.d)) wake(1); /* 小遊戲鏡頭很近：先收起每塊地的座號牌 */ if (labels.update(camera, W, H, dt, controls.cur.d, avoidRects())) wake(1);
     const d = controls.cur.d, near = level.details && d < (farView ? 27 : 31); if (near === farView) { farView = !near; showDetails(); } scene.fog.near = d * 1.05 + 8; scene.fog.far = d * 2.1 + 55;
     renderer.info.reset(); renderer.render(scene, camera); cont = true;
   }
@@ -129,7 +131,7 @@ export function createMap(canvas, { quality = "auto", onReady, onProgress } = {}
       moment.attack(q, r, from, style, 1 - (Number.isFinite(ratio) ? ratio : 1), () => { fx.hit(q, r, ratio); wake(); }); camPush(q, r, 12.5, 1.25); wake();
     },
     /** 二水怪獸小遊戲（見 mini.js）：傳回 Promise<是否開始>；skipMini＝馬上收起來 */
-    startMini(o) { wake(6); return mini.start({ ...o, simple: calm || !level.animate }); }, skipMini() { mini.skip(); wake(); }, pressMini() { mini.press(); wake(); }, get miniActive() { return mini.active; },
+    startMini(o) { wake(6); return mini.start({ ...o, simple: calm || !level.animate }); }, skipMini() { mini.skip(); wake(); }, /** kind＝"down"｜"up"：Attack! 按鈕或空白鍵 */ miniInput(kind) { mini.input(kind); }, /** 每一格讀的即時數值（按鈕光圈、蓄力條、愛心位置） */ miniInfo: () => mini.info(), get miniActive() { return mini.active; },
     getStats() { let s = 0; for (let i = 0; i < mc; i++) s += ms[i]; stats.avgMs = mc ? +(s / mc).toFixed(2) : 0; stats.fps = mc ? Math.round((1000 * mc) / s) : 0; stats.drawCalls = renderer.info.render.calls; stats.triangles = renderer.info.render.triangles; stats.quality = level.name; return { ...stats }; },
     setQuality(q) { gov.set(q); },
     resize() { const w = canvas.clientWidth || canvas.width, h = canvas.clientHeight || canvas.height; if (!w || !h) return; W = w; H = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = camera.aspect < 1.2 ? 46 : 34; camera.updateProjectionMatrix(); controls.size(w, h); wake(); },

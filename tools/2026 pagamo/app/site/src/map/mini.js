@@ -1,162 +1,172 @@
-// 二水怪獸小遊戲：佔領或升級的那一刻，怪獸從格子冒出來，直接在地圖上玩（不換畫面、不答題，只考手眼反應）。
-// 三種玩法：tap＝連點把牠點小（墨水史萊姆）、time＝光球轉到亮區時按下（齒輪小妖）、pop＝點到跳出來的牠（稻田蛙）。魔王 combo＝三種各玩一小段。
-// 怪獸模型在小遊戲開始時才下載。攻擊只有泡泡、光束、水柱、星星，沒有武器；打倒時化成星光。
+// 二水怪獸小遊戲 v2（規格 rdq/RDQ-spec-minigame-v2-shooting-20261214.md）：佔領或升級的那一刻，怪獸從格子冒出來，
+// 角色轉身朝牠發射 8 種「不用武器」的攻擊（泡泡、光束、棒球、籃球、星星、水柱、火焰、強風），把牠頭上的愛心打完。
+// 三種操作：button＝按 Attack! 就發射（墨水史萊姆）、charge＝按住蓄力、亮區放開（齒輪小妖）、aim＝牠會動，點到牠才打得中（稻田蛙）。魔王三種各一段。
+// 一定打得完：時間到會自動把剩下的打完。會心一擊（Critical）一次扣 2 顆。最後一擊慢動作＋煙火。鏡頭由這裡接手，拉到很近。
 import * as THREE from "three";
-import { TILES, ownable } from "@shared/world.js";
-import { key, neighbors, hexToWorld } from "@shared/hex.js";
 import { loadGlb, simplify, fit } from "./models.js";
+import { hexToWorld } from "@shared/hex.js";
 import { standAt } from "./terrain.js";
 
-/** h＝站在格子上的高度（角色約 1.1） */
+/** h＝站在格子上的高度（角色約 1.1）；hp＝愛心數 */
 export const MONSTERS = {
-  ink_slime: { mode: "tap", h: 0.95 }, gear_gremlin: { mode: "time", h: 1.2 }, paddy_frog: { mode: "pop", h: 0.95 },
-  boss_dragon: { mode: "combo", h: 1.95 }, boss_serpent: { mode: "combo", h: 1.95 },
+  ink_slime: { mode: "button", h: 0.95, hp: 6 }, gear_gremlin: { mode: "charge", h: 1.2, hp: 6 }, paddy_frog: { mode: "aim", h: 0.95, hp: 6 },
+  boss_dragon: { mode: "combo", h: 1.9, hp: 10 }, boss_serpent: { mode: "combo", h: 1.9, hp: 10 },
 };
-const NEED = { tap: 14, time: 3, pop: 5 }, BOSS_NEED = { tap: 9, time: 2, pop: 3 };
-const SHOTS = [["POP!", "#bfe9ff"], ["Zap!", "#ffe27a"], ["Splash!", "#58c4ee"], ["Twinkle!", "#ffd23f"]];
-const READY = 1.9, OUT = 0.85, R_DIAL = 1.18;
-const back = (k) => { const c = 1.70158; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; }; // 衝過頭再彈回來
-const top = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
-const flat = (g) => g.rotateX(-Math.PI / 2);
-const angDiff = (a, b) => { const d = a - b; return Math.abs(Math.atan2(Math.sin(d), Math.cos(d))); };
+// 8 種攻擊輪流出場：dur＝飛多久、arc＝拋物線高度
+export const ATTACKS = [
+  { id: "bubble", word: "POP!", color: "#bfe9ff", dur: 0.5, arc: 0.35 }, { id: "beam", word: "Zap!", color: "#ffe27a", dur: 0.24, arc: 0 },
+  { id: "baseball", word: "Strike!", color: "#ffffff", dur: 0.3, arc: 0.22 }, { id: "basketball", word: "Swish!", color: "#f08a2c", dur: 0.52, arc: 0.85 },
+  { id: "star", word: "Twinkle!", color: "#ffd23f", dur: 0.4, arc: 0.3 }, { id: "water", word: "Splash!", color: "#58c4ee", dur: 0.36, arc: 0.15 },
+  { id: "fire", word: "Fwoosh!", color: "#ff7a2e", dur: 0.38, arc: 0.1 }, { id: "wind", word: "Whoosh!", color: "#d8fff0", dur: 0.44, arc: 0 },
+];
+export const MINI_VIEWS = ["a", "b"]; // a＝貼近那一格（從旁邊看兩個人對打）、b＝第一人稱近景（鏡頭在角色肩膀後面）
+const READY = 1.6, FIN = 1.5, BACK = 0.45, ZONE = [0.66, 0.9], PULSE_S = 1.0, COOL = 0.3;
+const back = (k) => { const c = 1.70158; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const ease = (k) => k * k * (3 - 2 * k);
+const mat = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
 
-export function createMini({ scene, camera, canvas, controls, avatar, fx, wake }) {
-  const cache = new Map(), V = new THREE.Vector3(), V2 = new THREE.Vector3();
+export function createMini({ scene, camera, canvas, controls, avatar, fx, wake, clearView }) {
+  const cache = new Map(), V = new THREE.Vector3(), V2 = new THREE.Vector3(), ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const holder = new THREE.Group(), body = new THREE.Group(); holder.visible = false; holder.add(body); scene.add(holder);
-  const blob = new THREE.Mesh(flat(new THREE.CircleGeometry(0.5, 24)), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+  const blob = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
     vertexShader: "varying vec2 v; void main(){ v = position.xz / .5; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
     fragmentShader: "varying vec2 v; void main(){ gl_FragColor = vec4(.16, .12, .05, .42 * smoothstep(1., .2, length(v))); }" }));
   blob.position.y = 0.04; blob.renderOrder = 4; holder.add(blob);
-  // time：地上的轉盤（底環＋亮區＋會轉的光球）
-  const dial = new THREE.Group(), ringBase = new THREE.Mesh(flat(new THREE.RingGeometry(R_DIAL - 0.11, R_DIAL + 0.11, 48)), top("#12323a", 0.72));
-  const zone = new THREE.Mesh(new THREE.BufferGeometry(), top("#ffd23f", 0.98)), orb = new THREE.Mesh(new THREE.IcosahedronGeometry(0.15, 2), top("#ffffff")), halo = new THREE.Mesh(new THREE.IcosahedronGeometry(0.26, 2), top("#ff5a4d", 0.45));
-  ringBase.renderOrder = 7; zone.renderOrder = 8; halo.renderOrder = 9; orb.renderOrder = 10; dial.add(ringBase, zone, halo, orb); dial.visible = false; scene.add(dial);
-  // pop：怪獸現在在哪一格（地上的黃圈＋頭上的箭頭），被樹擋住也看得到
-  const mark = new THREE.Group(), mRing = new THREE.Mesh(flat(new THREE.RingGeometry(0.6, 0.76, 24)), top("#ffd23f", 0.9)), mArrow = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.32, 4).rotateX(Math.PI), top("#ffc21f"));
-  mRing.renderOrder = 7; mArrow.renderOrder = 9; mark.add(mRing, mArrow); mark.visible = false; scene.add(mark);
-  // 飛出去的泡泡／光球
-  const shot = new THREE.Mesh(new THREE.IcosahedronGeometry(0.14, 2), top("#ffffff", 0.95)); shot.visible = false; shot.renderOrder = 10; scene.add(shot);
+  // 飛出去的攻擊：3 組輪流用；每組有 6 顆球、1 顆星、3 個風圈、1 道光束，依種類顯示
+  const sph = new THREE.IcosahedronGeometry(1, 2), oct = new THREE.OctahedronGeometry(1, 0), tor = new THREE.TorusGeometry(1, 0.16, 6, 20), cyl = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true).rotateX(Math.PI / 2);
+  const shots = Array.from({ length: 3 }, () => {
+    const grp = new THREE.Group(), balls = Array.from({ length: 6 }, () => new THREE.Mesh(sph, mat("#fff"))), star = new THREE.Mesh(oct, mat("#ffd23f")), rings = Array.from({ length: 3 }, () => new THREE.Mesh(tor, mat("#d8fff0", 0.8))), beam = new THREE.Mesh(cyl, mat("#ffe27a", 0.9));
+    beam.material.side = THREE.DoubleSide; beam.material.blending = THREE.AdditiveBlending; grp.add(...balls, star, ...rings, beam); grp.visible = false; grp.renderOrder = 8; scene.add(grp);
+    return { grp, balls, star, rings, beam, on: false, from: new THREE.Vector3(), to: new THREE.Vector3() };
+  });
 
-  let g = null, offKeys = null;
+  let g = null;
   async function model(id) {
     if (!cache.has(id)) cache.set(id, loadGlb(`mon_${id}`).then((gltf) => { const n = fit(simplify(gltf.scene, { lift: 0.14 }), 1); n.scale.setScalar(MONSTERS[id].h / n.userData.height); n.traverse((o) => { if (o.isMesh) o.frustumCulled = false; }); return n; }));
     try { return await cache.get(id); } catch (e) { cache.delete(id); throw e; }
   }
-  const emit = () => g?.onState?.({ phase: g.phase, monster: g.monster, boss: !!g.boss, mode: g.mode, stage: g.si, stages: g.stages.length, got: g.mode === "tap" ? Math.min(g.need, Math.round(g.p * g.need)) : g.got, need: g.need, left: Math.max(0, g.left), limit: g.limit, won: g.won });
   /** 世界座標 → 視窗上的位置（像素） */
-  function screen(x, y, z, out) { const rc = canvas.getBoundingClientRect(); out.set(x, y, z).project(camera); return [rc.left + (out.x * 0.5 + 0.5) * rc.width, rc.top + (0.5 - out.y * 0.5) * rc.height]; }
-  function overMonster(cx, cy) {
-    const p = holder.position, h = g.def.h * body.scale.y, [mx, my] = screen(p.x, p.y + h * 0.5, p.z, V), [, ty] = screen(p.x, p.y + h, p.z, V2);
-    return Math.hypot(cx - mx, cy - my) <= Math.max(40, Math.abs(my - ty) * 2.3); // 範圍放寬一點，小朋友比較好點
+  function screen(v, out) { const rc = canvas.getBoundingClientRect(); out.copy(v).project(camera); return [rc.left + (out.x * 0.5 + 0.5) * rc.width, rc.top + (0.5 - out.y * 0.5) * rc.height]; }
+  const headAt = () => screen(V.set(holder.position.x, holder.position.y + body.position.y + g.def.h * g.size * 1.12, holder.position.z), V2);
+  const emit = () => g?.onState?.({ phase: g.phase, monster: g.monster, boss: !!g.boss, mode: g.mode, hp: Math.max(0, g.hp), max: g.max, left: Math.max(0, g.left), limit: g.limit, crits: g.crits, shots: g.fired, head: headAt() });
+  function overMonster(cx, cy) { const p = holder.position, h = g.def.h * g.size, [mx, my] = screen(V.set(p.x, p.y + body.position.y + h * 0.5, p.z), V2), [, ty] = screen(V.set(p.x, p.y + body.position.y + h, p.z), V2); return Math.hypot(cx - mx, cy - my) <= Math.max(46, Math.abs(my - ty) * 1.15); }
+  const modeNow = () => (g.def.mode !== "combo" ? g.def.mode : g.hp > g.max * 0.6 ? "button" : g.hp > g.max * 0.3 ? "charge" : "aim");
+
+  /** 發射一擊。target＝要打的世界座標（沒給＝怪獸現在的位置）；miss＝一定打不中 */
+  function fire(dmg, crit, miss = false, target = null) {
+    const s = shots.find((x) => !x.on); if (!s) return false;
+    const a = avatar.root.position, k = ATTACKS[g.fired % ATTACKS.length]; g.fired++;
+    s.on = true; s.t = 0; s.k = k; s.dmg = dmg; s.crit = crit; s.miss = miss; s.follow = !target; s.from.set(a.x + g.aim.x * 0.3, a.y + 0.78, a.z + g.aim.z * 0.3);
+    if (target) s.to.copy(target); if (!miss) g.pend += dmg; s.grp.visible = true; avatar.cheer({ calm: true }); wake(); return true;
   }
-  function burst(color, up = 0.5) { if (g.simple) return; fx.pop(g.q, g.r, color, { dx: holder.position.x - g.x, dz: holder.position.z - g.z, up: holder.position.y - g.y + g.def.h * up }); }
-  function fire(cx, cy) {
-    const [word, color] = SHOTS[g.shots++ % SHOTS.length]; g.squash = 1; burst(color);
-    const a = avatar.root.position; g.sx = a.x; g.sy = a.y + 0.85; g.sz = a.z; g.st = 0; shot.material.color.set(color); shot.visible = !g.simple;
-    if (cx == null) [cx, cy] = screen(holder.position.x, holder.position.y + g.def.h, holder.position.z, V);
-    g.onHit?.({ x: cx, y: cy, word, ok: true });
+  function land(s) {
+    const p = holder.position, [x, y] = screen(V.set(s.to.x, s.to.y + 0.35, s.to.z), V2);
+    if (s.miss) { g.onHit?.({ x, y, word: "Miss!", kind: s.k.id, ok: false }); return; }
+    g.pend -= s.dmg; g.hp -= s.dmg; g.squash = 1; g.kick = 1; if (s.crit) { g.crits++; g.shake = 0.16; }
+    if (!g.simple) fx.pop(g.q, g.r, s.k.color, { dx: p.x - g.x, dz: p.z - g.z, up: p.y - g.y + g.def.h * g.size * 0.55 });
+    g.onHit?.({ x, y, word: s.k.word, kind: s.k.id, ok: true, crit: s.crit, last: g.hp <= 0 });
+    if (g.hp <= 0) { if (g.phase !== "fin" && g.phase !== "back") finale(); } else { const m = modeNow(); if (m !== g.mode) setMode(m); emit(); }
   }
-  function newZone() {
-    g.zh = Math.max(0.3, 0.52 * 0.86 ** g.got); g.zc = g.ang + Math.PI * (0.6 + Math.random() * 0.9); g.w = (g.boss ? 2.9 : 2.5) * 1.17 ** g.got * (Math.random() < 0.5 ? 1 : -1);
-    zone.geometry.dispose(); zone.geometry = flat(new THREE.RingGeometry(R_DIAL - 0.15, R_DIAL + 0.15, 14, 1, -g.zh, g.zh * 2)); zone.rotation.y = g.zc;
+  function setMode(m) { g.mode = m; g.charging = false; g.ct = 0; g.cd = 0.25; g.mt = 0; }
+  function finale() {
+    g.phase = "fin"; g.ft = 0; g.slow = g.simple ? 0 : 0.85; g.shake = g.boss ? 0.3 : 0.12; g.charging = false; emit();
+    if (!g.simple) for (let i = 0; i < (g.boss ? 5 : 3); i++) fx.pop(g.q, g.r, ["#ffd23f", "#ff7aa2", "#7fd8ff", "#9be564", "#ffffff"][i], { dx: holder.position.x - g.x + (i - 1.5) * 0.5, dz: holder.position.z - g.z + (i % 2 ? 0.3 : -0.3), up: 0.8 + (i % 3) * 0.5, wait: 0.1 + i * 0.16 });
   }
-  function nextSpot() { let i; do i = Math.floor(Math.random() * g.spots.length); while (g.spots.length > 1 && i === g.spot); g.spot = i; g.ft = 0; g.up = true; const s = g.spots[i]; holder.position.set(s.x, s.y, s.z); }
-  function setStage(i) {
-    g.si = i; g.mode = g.stages[i]; g.need = (g.boss ? BOSS_NEED : NEED)[g.mode]; g.got = 0; g.p = 0; g.lock = 0; g.laugh = 9;
-    dial.visible = g.mode === "time"; mark.visible = g.mode === "pop"; holder.position.set(g.hx, g.y, g.hz); g.jx = g.jz = 0;
-    if (g.mode === "time") { dial.position.set(g.hx, g.y + 0.07, g.hz); g.ang = 0; newZone(); }
-    if (g.mode === "pop") { g.spot = -1; g.show = g.boss ? 1.05 : 1.3; nextSpot(); }
-  }
-  function advance() { if (g.si + 1 < g.stages.length) { burst("#ffffff", 0.7); setStage(g.si + 1); emit(); } else finish(true); }
-  function press(cx, cy) {
+  // 按下／放開（Attack! 按鈕、空白鍵、點畫面）
+  function down(cx, cy) {
     if (!g || g.phase !== "play") return;
-    if (g.mode === "tap") {
-      if (cx != null && !overMonster(cx, cy)) return;
-      g.p = Math.min(1, g.p + 1 / g.need); fire(cx, cy);
-      if (g.p >= 1) return advance();
-      if (g.shots % 4 === 0) { g.jx = (Math.random() - 0.5) * 0.7; g.jz = (Math.random() - 0.5) * 0.5; g.hop = 0; } // 每被點 4 下就跳開一點
-    } else if (g.mode === "time") {
-      if (g.lock > 0) return;
-      if (angDiff(g.ang, g.zc) <= g.zh + 0.06) { g.got++; fire(cx, cy); if (g.got >= g.need) return advance(); newZone(); }
-      else { g.lock = 0.7; g.laugh = 0; g.got = Math.max(0, g.got - 1); newZone(); const [x, y] = cx == null ? screen(g.hx, g.y + g.def.h, g.hz, V) : [cx, cy]; g.onHit?.({ x, y, word: "Miss!", ok: false }); } // 沒對準：倒退一格
-    } else {
-      if (!g.up || g.ft < 0.08 || cx == null || !overMonster(cx, cy)) return;
-      g.got++; fire(cx, cy); g.show = Math.max(0.8, g.show - 0.09); if (g.got >= g.need) return advance(); g.up = false; g.ft = 0;
+    if (g.mode === "button") {
+      if (g.cd > 0 || g.hp - g.pend <= 0) return; const crit = 0.5 + 0.5 * Math.sin((g.t / PULSE_S) * Math.PI * 2) > 0.78;
+      if (fire(crit ? 2 : 1, crit)) g.cd = COOL;
+    } else if (g.mode === "charge") { if (g.cd <= 0 && g.hp - g.pend > 0) { g.charging = true; g.ct = 0; } }
+    else {
+      if (g.cd > 0 || g.hp - g.pend <= 0) return; g.cd = 0.35;
+      if (cx == null) { const hit = Math.abs(g.lat) < 0.22; fire(1, false, !hit, hit ? null : new THREE.Vector3(g.mx, g.y + 0.3, g.mz)); return; } // 用鍵盤：朝正前方打，牠剛好在中間才打得中
+      if (overMonster(cx, cy)) return void fire(g.hopY > 0.32 ? 2 : 1, g.hopY > 0.32);
+      const rc = canvas.getBoundingClientRect(); ndc.set(((cx - rc.left) / rc.width) * 2 - 1, 1 - ((cy - rc.top) / rc.height) * 2); ray.setFromCamera(ndc, camera);
+      const o = ray.ray.origin, d = ray.ray.direction, t = d.y < -0.01 ? Math.min(8, (g.y + 0.3 - o.y) / d.y) : 6; fire(1, false, true, new THREE.Vector3(o.x + d.x * t, g.y + 0.3, o.z + d.z * t));
     }
-    emit(); wake();
   }
-  function finish(won) {
-    g.phase = "out"; g.won = won; g.out = 0; dial.visible = mark.visible = shot.visible = false; emit();
-    if (won && !g.simple) { for (const [i, c] of ["#ffd23f", "#ff7aa2", "#7fd8ff"].entries()) fx.pop(g.q, g.r, c, { dx: holder.position.x - g.x + (i - 1) * 0.35, dz: holder.position.z - g.z, up: holder.position.y - g.y + g.def.h * (0.4 + i * 0.3), wait: i * 0.14 }); }
-  }
+  function up() { if (!g || g.phase !== "play" || g.mode !== "charge" || !g.charging) return; const c = charge(), crit = c >= ZONE[0] && c <= ZONE[1]; g.charging = false; g.cd = COOL; fire(crit ? 2 : 1, crit); }
+  const charge = () => { const u = (g.ct / 1.15) % 2; return u < 1 ? u : 2 - u; }; // 0→1→0 來回
   function cleanup() {
-    const o = g; g = null; holder.visible = dial.visible = mark.visible = shot.visible = false; if (o?.node) body.remove(o.node);
-    offKeys?.(); offKeys = null; canvas.removeEventListener("pointerdown", onDown, true);
-    if (!o) return; controls.setEnabled(true); avatar.put(o.q, o.r);
-    const c = controls.goal; if (c.x === o.cam.tx && c.z === o.cam.tz && c.d === o.cam.td) controls.goTo(o.cam.x, o.cam.z, o.cam.d, 3); wake(6);
+    const o = g; g = null; holder.visible = false; for (const s of shots) { s.on = false; s.grp.visible = false; } if (o?.node) body.remove(o.node);
+    canvas.removeEventListener("pointerdown", onDown, true); removeEventListener("pointerup", onUp, true);
+    if (!o) return; o.unclear?.(); controls.setEnabled(true); avatar.put(o.q, o.r); const c = controls.goal; controls.goTo(c.x, c.z, c.d, 4); wake(8);
   }
-  function onDown(e) { if (!g || e.button !== 0) return; e.preventDefault(); e.stopPropagation(); press(e.clientX, e.clientY); }
+  function onDown(e) { if (!g || e.button !== 0) return; e.preventDefault(); e.stopPropagation(); down(e.clientX, e.clientY); }
+  function onUp() { up(); }
 
   const api = {
-    get active() { return !!g; }, get state() { return g ? { phase: g.phase, mode: g.mode, got: g.got, need: g.need, p: g.p, left: g.left } : null; },
-    /** 開始一場。傳回 false＝模型下載失敗，這一場不玩。
-     * o＝{ monster, boss, q, r, limitMs, simple（低畫質：不放粒子）, onState(狀態), onHit({x,y,word,ok}), onEnd({won, ms}) } */
+    get active() { return !!g; },
+    get state() { return g ? { phase: g.phase, mode: g.mode, hp: g.hp, max: g.max, left: g.left, crits: g.crits, shots: g.fired } : null; },
+    /** 給畫面每一格讀的即時數值：pulse＝按鈕光圈的亮度 0–1（button）、charge＝蓄力 0–1、zone＝亮區、hopY＝牠跳多高（aim） */
+    info() { return g ? { mode: g.mode, phase: g.phase, pulse: 0.5 + 0.5 * Math.sin((g.t / PULSE_S) * Math.PI * 2), charging: !!g.charging, charge: g.charging ? charge() : 0, zone: ZONE, ready: g.cd <= 0, hopY: g.hopY, lat: g.lat, head: headAt() } : null; },
+    /** 怪獸現在在視窗上的位置 [x, y]（自動測試、畫面定位用） */
+    where() { const p = holder.position; return g ? screen(V.set(p.x, p.y + body.position.y + g.def.h * g.size * 0.5, p.z), V2) : null; },
+    /** 開始一場。傳回 false＝模型下載失敗。o＝{ monster, boss, q, r, limitMs, view:"a"|"b", simple, onState, onHit, onEnd({won, crits, shots, ms}) } */
     async start(o) {
       if (g) cleanup();
       const def = MONSTERS[o.monster]; if (!def) return false;
       let node; try { node = await model(o.monster); } catch (e) { console.warn("[mini] 怪獸載入失敗", o.monster, e?.message); return false; }
       if (g) cleanup();
-      const [x, z] = hexToWorld(o.q, o.r), y = standAt(o.q, o.r), c = controls.goal, combo = def.mode === "combo";
-      const spots = [[o.q, o.r], ...neighbors(o.q, o.r)].filter(([a, b]) => TILES.has(key(a, b)) && ownable(a, b)).map(([a, b]) => { const [sx, sz] = hexToWorld(a, b); return { x: sx, y: standAt(a, b), z: sz }; });
-      g = { ...o, def, node, x, y, z, hx: x - 0.3, hz: z - 0.24, stages: combo ? ["tap", "time", "pop"] : [def.mode], limit: o.limitMs / 1000, left: o.limitMs / 1000, phase: "ready", t: 0, tick: 0, shots: 0, squash: 0, st: 9, hop: 9, spots,
-        began: performance.now(), cam: { x: c.x, z: c.z, d: c.d } };
-      body.add(node); holder.visible = true; blob.scale.setScalar(def.h * 0.9); setStage(0); dial.visible = mark.visible = false;
-      controls.setEnabled(false); controls.goTo(x, z + 0.2, def.mode === "tap" ? 9 : def.mode === "time" ? 9.6 : 11.2, 5); Object.assign(g.cam, { tx: c.x, tz: c.z, td: c.d });
-      avatar.put(o.q, o.r); avatar.root.position.x += 0.52; avatar.root.position.z += 0.4;
-      canvas.addEventListener("pointerdown", onDown, true);
-      const onKey = (e) => { if (!g || e.ctrlKey || e.altKey || e.metaKey) return; if (e.code === "Space" || e.key === "Enter") { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && g.mode === "time") press(null, null); } };
-      addEventListener("keydown", onKey, true); offKeys = () => removeEventListener("keydown", onKey, true);
-      emit(); wake(6); return true;
+      const [x, z] = hexToWorld(o.q, o.r), y = standAt(o.q, o.r), view = o.view === "b" ? "b" : "a", size = view === "b" && !o.boss ? 1.2 : 1;
+      // a：角色在左、怪獸在右，鏡頭在南邊近處；b：角色在前（靠鏡頭）、怪獸在後，鏡頭在角色右肩後面
+      const A = view === "a" ? [x - 0.55, z + 0.12] : [x + 0.52, z + 0.72], M = view === "a" ? [x + 0.42, z - 0.08] : [x - 0.3, z - 0.4];
+      const big = o.boss ? 1.35 : 1, camTo = view === "a" ? new THREE.Vector3(x, y + 1.55 * big, z + 3.5 * big) : new THREE.Vector3(x + 1.3, y + 1.55 * big, z + 2.55 * big), lookTo = view === "a" ? new THREE.Vector3(x - 0.05, y + 0.86 * big, z) : new THREE.Vector3(x + 0.02, y + 0.84 * big, z - 0.15);
+      const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
+      g = { ...o, def, node, x, y, z, view, size, ax: A[0], az: A[1], mx: M[0], mz: M[1], aim: new THREE.Vector3(M[0] - A[0], 0, M[1] - A[1]).normalize(), side: view === "a" ? [0, 1] : [1, 0],
+        max: def.hp, hp: def.hp, pend: 0, crits: 0, fired: 0, limit: o.limitMs / 1000, left: o.limitMs / 1000, phase: "ready", t: 0, tick: 0, squash: 0, kick: 0, shake: 0, slow: 0, cd: 0, ct: 0, mt: 0, lat: 0, hopY: 0, auto: 0, began: performance.now(),
+        camFrom: camera.position.clone(), lookFrom: camera.position.clone().addScaledVector(fwd, 12), camTo, lookTo, camT: 0 };
+      g.unclear = clearView?.(camTo.x, camTo.z, x, z - 0.6, 1.55); g.mode = modeNow(); body.add(node); body.rotation.set(0, 0, 0); holder.position.set(g.mx, y, g.mz); holder.visible = true; blob.scale.setScalar(def.h * size * 0.9);
+      controls.setEnabled(false); avatar.put(o.q, o.r); avatar.root.position.set(g.ax, y, g.az); avatar.face(Math.atan2(g.aim.x, g.aim.z));
+      canvas.addEventListener("pointerdown", onDown, true); addEventListener("pointerup", onUp, true);
+      emit(); wake(8); return true;
     },
-    /** 怪獸現在在視窗上的位置 [x, y]（自動測試用） */
-    where() { const p = holder.position; return g ? screen(p.x, p.y + g.def.h * body.scale.y * 0.5, p.z, V) : null; }, get inZone() { return !!g && g.mode === "time" && g.lock <= 0 && angDiff(g.ang, g.zc) <= g.zh * 0.7; }, get up() { return !!g && g.up && g.ft > 0.15; },
-    /** 鍵盤按了一下（time 玩法） */
-    press() { press(null, null); },
-    /** 略過：馬上收起來，不呼叫 onEnd */
-    skip() { cleanup(); },
-    stop() { cleanup(); },
-    update(dt) {
+    /** 按鈕、鍵盤：按下／放開 */
+    input(kind) { if (kind === "down") down(null, null); else up(); wake(); },
+    skip() { cleanup(); }, stop() { cleanup(); },
+    update(real) {
       if (!g) return;
-      g.t += dt; const pose = body, h = g.def.h; let scale = g.t < 0.5 ? Math.max(0.001, back(g.t / 0.5)) : 1, yy = 0, tilt = Math.sin(g.t * 2.2) * 0.05, sx = 1, syk = 1;
-      if (g.phase === "ready" && g.t >= READY) { g.phase = "play"; dial.visible = g.mode === "time"; mark.visible = g.mode === "pop"; emit(); }
+      const dt = g.slow > 0 ? real * 0.28 : real; g.slow = Math.max(0, g.slow - real); g.t += dt; g.cd = Math.max(0, g.cd - dt);
+      const h = g.def.h * g.size; let scale = g.size * (g.t < 0.5 ? Math.max(0.001, back(g.t / 0.5)) : 1), yy = 0, lat = 0; const tilt = Math.sin(g.t * 2.2) * 0.05;
+      if (g.phase === "ready" && g.t >= READY) { g.phase = "play"; emit(); }
       else if (g.phase === "play") {
-        g.left -= dt; if (g.left <= 0) finish(false); else if ((g.tick += dt) >= 0.1) { g.tick = 0; emit(); }
+        g.left -= real; if (g.charging) { g.ct += dt; if (g.ct > 5) up(); }
+        if (g.left <= 0) { g.phase = "auto"; g.charging = false; emit(); } else if ((g.tick += real) >= 0.1) { g.tick = 0; emit(); }
+      } else if (g.phase === "auto") { if ((g.auto -= dt) <= 0 && g.hp - g.pend > 0 && fire(1, false)) g.auto = 0.22; } // 時間到：自動把剩下的打完
+      if (g.mode === "aim" && (g.phase === "play" || g.phase === "auto")) { g.mt += dt; lat = Math.sin(g.mt * 1.9) * 0.55; g.hopY = Math.abs(Math.sin(g.mt * 3.8)) * 0.5; yy += g.hopY; } else g.hopY = 0;
+      g.lat += (lat - g.lat) * Math.min(1, dt * 10); g.kick = Math.max(0, g.kick - dt * 5);
+      holder.position.set(g.mx + g.side[0] * g.lat + g.aim.x * g.kick * 0.16, g.y, g.mz + g.side[1] * g.lat + g.aim.z * g.kick * 0.16);
+      if (g.phase === "fin") {
+        g.ft += real; const k = Math.min(1, g.ft / FIN); scale *= Math.max(0.001, 1 - k * k); body.rotation.y += dt * 18; yy += k * 1.1; // 打倒：轉圈、往上飄、化成星光
+        if (g.ft >= FIN) { g.phase = "back"; g.bt = 0; holder.visible = false; }
+      } else if (g.phase === "back") {
+        g.bt += real; if (g.bt >= BACK) { const o = g, r = { won: true, crits: o.crits, shots: o.fired, ms: Math.round(performance.now() - o.began) }; cleanup(); o.onEnd?.(r); return; }
+      } else body.rotation.y = Math.atan2(g.ax - holder.position.x + (camera.position.x - holder.position.x) * 0.5, g.az - holder.position.z + (camera.position.z - holder.position.z) * 0.5); // 半面向角色、半面向鏡頭
+      let sx = 1, sy = 1; if (g.squash > 0) { g.squash = Math.max(0, g.squash - dt * 6); const s = Math.sin(g.squash * Math.PI); sx = 1 + s * 0.22; sy = 1 - s * 0.26; } else { const b = Math.sin(g.t * 3.1) * 0.03; sx = 1 - b; sy = 1 + b; }
+      body.rotation.z = tilt; body.position.y = yy; body.scale.set(scale * sx, scale * sy, scale * sx); blob.visible = scale > 0.2;
+      // 飛行中的攻擊
+      for (const s of shots) {
+        if (!s.on) continue; s.t += dt; const k = s.k, u = Math.min(1, s.t / k.dur), p = holder.position;
+        if (s.follow) s.to.set(p.x, p.y + body.position.y + h * 0.55, p.z);
+        const at = (v, out) => { const w = Math.max(0, v); return out.lerpVectors(s.from, s.to, w).setY(s.from.y + (s.to.y - s.from.y) * w + Math.sin(w * Math.PI) * k.arc); };
+        for (const m of [...s.balls, s.star, ...s.rings, s.beam]) m.visible = false;
+        const ball = (i, v, r, color, op = 1) => { const m = s.balls[i]; m.visible = v > 0 || i === 0; at(v, m.position); m.scale.setScalar(r); m.material.color.set(color); m.material.opacity = op; };
+        if (k.id === "bubble") for (let i = 0; i < 3; i++) ball(i, u - i * 0.09, 0.19 - i * 0.045 + Math.sin(s.t * 20 + i) * 0.012, i ? "#e9f8ff" : k.color, 0.62);
+        else if (k.id === "baseball") ball(0, u, 0.1, "#ffffff");
+        else if (k.id === "basketball") ball(0, u, 0.19, k.color);
+        else if (k.id === "water") for (let i = 0; i < 6; i++) ball(i, u - i * 0.055, 0.13 - i * 0.015, i % 2 ? "#bfeaff" : k.color, 0.85);
+        else if (k.id === "fire") for (let i = 0; i < 5; i++) ball(i, u - i * 0.06, (0.16 - i * 0.022) * (1 + Math.sin(s.t * 40 + i * 2) * 0.25), i % 2 ? "#ffd23f" : k.color, 0.9);
+        else if (k.id === "star") { s.star.visible = true; at(u, s.star.position); s.star.scale.setScalar(0.2); s.star.rotation.set(s.t * 14, s.t * 11, 0); ball(1, u - 0.1, 0.07, "#fff6c8", 0.8); ball(2, u - 0.2, 0.05, "#fff6c8", 0.6); }
+        else if (k.id === "wind") s.rings.forEach((m, i) => { const v = u - i * 0.13; m.visible = v > 0; at(v, m.position); m.lookAt(s.to); m.scale.setScalar(0.12 + Math.max(0, v) * 0.3); m.material.opacity = 0.85 - i * 0.2; });
+        else { const m = s.beam, e = at(Math.min(1, u * 1.6), V), len = e.distanceTo(s.from); m.visible = true; m.position.lerpVectors(s.from, e, 0.5); m.lookAt(e); m.scale.set(0.07 + Math.sin(s.t * 60) * 0.015, 0.07, Math.max(0.01, len)); m.material.opacity = u < 0.7 ? 0.95 : (1 - u) * 3; }
+        if (u >= 1) { s.on = false; s.grp.visible = false; land(s); if (!g) return; }
       }
-      if (g.phase === "play" || g.phase === "ready") {
-        if (g.mode === "tap") {
-          if (g.phase === "play") g.p = Math.max(0, g.p - dt * 0.03); // 不點牠就會慢慢長回來
-          scale *= 1 - 0.52 * g.p; const tx = g.hx + g.jx, tz = g.hz + g.jz, k = Math.min(1, dt * 9); holder.position.x += (tx - holder.position.x) * k; holder.position.z += (tz - holder.position.z) * k;
-          if (g.hop < 0.35) { g.hop += dt; yy += Math.sin((g.hop / 0.35) * Math.PI) * 0.4; }
-        } else if (g.mode === "time" && g.phase === "play") {
-          g.ang += g.w * dt; g.lock = Math.max(0, g.lock - dt); orb.position.set(Math.cos(g.ang) * R_DIAL, 0.12, -Math.sin(g.ang) * R_DIAL); halo.position.copy(orb.position);
-          const inZone = angDiff(g.ang, g.zc) <= g.zh; halo.material.color.set(g.lock > 0 ? "#8a8378" : inZone ? "#3ee06a" : "#ff5a4d"); halo.scale.setScalar(inZone ? 1.35 : 1); zone.material.opacity = 0.75 + Math.sin(g.t * 9) * 0.2;
-          if (g.laugh < 0.6) { g.laugh += dt; yy += Math.abs(Math.sin(g.laugh * 21)) * 0.22; tilt += Math.sin(g.laugh * 30) * 0.12; } // 沒對準：怪獸跳起來笑
-        } else if (g.mode === "pop" && g.phase === "play") {
-          g.ft += dt;
-          if (g.up) { scale *= Math.min(1, g.ft / 0.14); yy += Math.abs(Math.sin(g.ft * 6.5)) * 0.45; if (g.ft >= g.show) { g.up = false; g.ft = 0; } }
-          else { scale *= Math.max(0.001, 1 - g.ft / 0.14); if (g.ft >= 0.2) nextSpot(); }
-          const p = holder.position; mark.position.set(p.x, p.y + 0.06, p.z); mArrow.position.y = h + 0.75 + Math.sin(g.t * 7) * 0.09; mRing.scale.setScalar(1 + Math.sin(g.t * 7) * 0.06); mark.visible = g.up;
-        }
-      } else if (g.phase === "out") {
-        g.out += dt; const k = Math.min(1, g.out / OUT);
-        if (g.won) { scale *= Math.max(0.001, 1 - k * k); pose.rotation.y += dt * 16; yy += k * 0.9; } // 打倒：轉圈、往上飄、化成星光
-        else { yy += k < 0.5 ? Math.abs(Math.sin(k * 12.6)) * 0.3 : 0; scale *= k < 0.5 ? 1 : Math.max(0.001, 1 - (k - 0.5) * 2); } // 沒成功：跳兩下溜走
-        if (g.out >= OUT) { const o = g, r = { won: o.won, ms: Math.round(performance.now() - o.began) }; cleanup(); o.onEnd?.(r); return; }
-      }
-      if (g.squash > 0) { g.squash = Math.max(0, g.squash - dt * 6); const s = Math.sin(g.squash * Math.PI); sx = 1 + s * 0.22; syk = 1 - s * 0.26; } // 被打到：扁一下
-      else { const b = Math.sin(g.t * 3.1) * 0.03; sx = 1 - b; syk = 1 + b; } // 平常：呼吸
-      if (g.phase !== "out") pose.rotation.y = controls.cur.yaw; pose.rotation.z = tilt; pose.position.y = yy; pose.scale.set(scale * sx, scale * syk, scale * sx); blob.visible = scale > 0.2; blob.material.opacity = 1;
-      if (g.st < 0.16) { g.st += dt; const u = Math.min(1, g.st / 0.16), p = holder.position; shot.position.set(g.sx + (p.x - g.sx) * u, g.sy + (p.y + h * 0.5 - g.sy) * u + Math.sin(u * Math.PI) * 0.3, g.sz + (p.z - g.sz) * u); if (u >= 1) shot.visible = false; }
+      // 鏡頭：0.6 秒拉近 → 停住（會心一擊時抖一下）→ 結束時 0.45 秒回到原位
+      g.camT = Math.min(1, g.camT + real / 0.6); g.shake = Math.max(0, g.shake - real * 0.5);
+      const k = g.phase === "back" ? 1 - ease(Math.min(1, g.bt / BACK)) : ease(g.camT), sh = g.shake ? Math.sin(g.t * 70) * g.shake * 0.25 : 0;
+      camera.position.lerpVectors(g.camFrom, g.camTo, k); camera.position.x += sh; camera.position.y += sh * 0.6; camera.lookAt(V.lerpVectors(g.lookFrom, g.lookTo, k)); camera.updateMatrixWorld();
     },
   };
   return api;

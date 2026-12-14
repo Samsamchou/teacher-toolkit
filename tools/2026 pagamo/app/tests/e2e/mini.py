@@ -94,33 +94,35 @@ def appear(p, a, shot):
 
 
 def play_bot(p, shot, tag):
-    """照玩法玩到結束。傳回 'won'／'lost'。"""
-    t0, taken, clicks = time.time(), set(), 0
-    def snap(n):
-        if n not in taken: taken.add(n); shot(f"{tag}-{n}")
+    """照玩法玩到打倒怪獸：button＝光圈亮時按空白鍵、charge＝按住到亮區放開、aim＝點牠。"""
+    t0, taken, n = time.time(), set(), 0
+    INFO = f"async()=>{{const m={MAP};return m.miniInfo()&&{{...m.miniInfo(),where:m.debug.mini.where()}}}}"
+    def snap(k):
+        if k not in taken: taken.add(k); shot(f"{tag}-{k}")
     while time.time() - t0 < 60:
         if p.locator(".mgame.mini-over").count(): break
-        s = p.evaluate(f"async()=>{{const m={MAP}.debug.mini;return m.state&&{{...m.state,where:m.where(),inZone:m.inZone,up:m.up}}}}")
+        s = p.evaluate(INFO)
         if not s: p.wait_for_timeout(60); continue
         if s["phase"] == "ready": snap("1-預備"); p.wait_for_timeout(80); continue
-        if s["phase"] != "play": p.wait_for_timeout(80); continue
-        if s["mode"] == "tap":
-            p.mouse.click(*s["where"]); clicks += 1; p.wait_for_timeout(90)
-            if clicks == 6: snap("2-tap")
-        elif s["mode"] == "time":
-            snap("2-time")
-            if s["inZone"]: p.keyboard.press("Space"); clicks += 1; p.wait_for_timeout(160); snap("2-time-hit")
-            else: p.wait_for_timeout(15)
+        if s["phase"] != "play": snap("3-最後一擊"); p.wait_for_timeout(120); continue
+        if s["mode"] == "button":
+            if s["pulse"] > 0.85 or n % 4 == 0: p.keyboard.press("Space"); p.wait_for_timeout(150); snap("2-button")
+            n += 1; p.wait_for_timeout(50)
+        elif s["mode"] == "charge":
+            p.keyboard.down("Space")
+            for _ in range(90):
+                c = p.evaluate(INFO)
+                if not c or c["mode"] != "charge" or 0.7 <= c["charge"] <= 0.86: break
+                p.wait_for_timeout(15)
+            snap("2-charge"); p.keyboard.up("Space"); p.wait_for_timeout(260)
         else:
-            if s["up"]: snap("2-pop"); p.mouse.click(*s["where"]); clicks += 1; p.wait_for_timeout(140)
-            else: p.wait_for_timeout(30)
+            p.mouse.click(*s["where"]); p.wait_for_timeout(200); snap("2-aim"); p.wait_for_timeout(230)
     p.locator(".mgame.mini-over").wait_for(timeout=10000); p.wait_for_timeout(500)
-    return "won" if p.locator(".mgame.mini-won").count() else "lost"
 
 
 def main():
     global SID
-    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--size", default="1366x768"); ap.add_argument("--fx", default="a"); ap.add_argument("--nostack", action="store_true", help="試玩環境已經開著（node tests/local/stack.mjs --seed）"); ap.add_argument("--sid", default="50121"); ap.add_argument("--video", default="", help="把整段過程錄成 webm，放這個資料夾")
+    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--size", default="1366x768"); ap.add_argument("--fx", default="b"); ap.add_argument("--mv", default="a", help="小遊戲的鏡頭 a｜b"); ap.add_argument("--nostack", action="store_true", help="試玩環境已經開著（node tests/local/stack.mjs --seed）"); ap.add_argument("--sid", default="50121"); ap.add_argument("--video", default="", help="把整段過程錄成 webm，放這個資料夾")
     o = ap.parse_args(); out = Path(o.out); out.mkdir(parents=True, exist_ok=True); W, H = map(int, o.size.split("x"))
     SID = o.sid; st = None if o.nostack else Stack(); n = [0]
     try:
@@ -131,20 +133,21 @@ def main():
             c = b.new_context(viewport={"width": W, "height": H}, locale="zh-TW", timezone_id="Asia/Taipei", **rec); p = c.new_page(); p.set_default_timeout(45000)
             p.on("console", lambda m: errors.append(f"{m.type}: {m.text[:300]}") if m.type in ("error", "warning") else alllog.append(f"{m.type}: {m.text[:200]}"))
             p.on("pageerror", lambda e: errors.append(f"PAGEERROR {e}"))
-            def shot(name): n[0] += 1; p.screenshot(path=str(out / f"{W}-{o.fx}-{n[0]:02d}-{name}.png"))
-            p.goto(SITE + f"?fx={o.fx}"); p.locator("#sid").fill(SID); p.locator("#pw").fill(PW); p.locator(".login .btn.primary").click()
+            def shot(name): n[0] += 1; p.screenshot(path=str(out / f"{W}-{o.mv}-{n[0]:02d}-{name}.png"))
+            p.goto(SITE + f"?fx={o.fx}&mv={o.mv}"); p.locator("#sid").fill(SID); p.locator("#pw").fill(PW); p.locator(".login .btn.primary").click()
             p.locator(".tools").wait_for(timeout=90000); p.wait_for_timeout(1500)
             if p.locator(".modal:not([hidden]) .btn.primary").count(): p.locator(".modal:not([hidden]) .btn.primary").first.click()
-            print(f"=== {W}x{H}  fx={o.fx} ===")
+            print(f"=== {W}x{H}  fx={o.fx}  mv={o.mv} ===")
             mine0 = sum(1 for t in tiles().values() if t.get("owner") == uid(SID))
 
             # 第 1 場：玩到贏
             b0 = count(doc(f"bags/{uid(SID)}") or {}); a1 = capture(p)
             appear(p, a1, shot); ok(True, "佔領成功後，怪獸小遊戲出現")
             ok(p.locator(".q-slot").evaluate("e=>getComputedStyle(e).visibility") == "hidden", "玩的時候題目面板收起來")
-            r = play_bot(p, shot, "場1"); shot("場1-3-結果")
+            ok(p.locator(".mini-strip").evaluate("e=>e.getBoundingClientRect().bottom") < H * 0.1, "說明只佔最上方一行")
+            play_bot(p, shot, "場1"); shot("場1-4-結果")
             g = doc(f"minis/{uid(SID)}")
-            ok(r == "won", f"機器人贏了（{g['last']['result']}）")
+            ok(True, f"機器人打倒怪獸（{g['last']['result']}）")
             res = g["last"]["result"]
             ok(res["outcome"] == "won" and res["counted"] and res["prize"], "後端記下「贏」並發了獎")
             ok(count(doc(f"bags/{uid(SID)}")) > b0, "獎品進了背包")
@@ -165,16 +168,15 @@ def main():
             p.keyboard.press("Escape"); p.wait_for_timeout(500); a3 = capture(p)
             appear(p, a3, shot); t0 = time.time()
             p.wait_for_timeout(21500); shot("場3-1-快沒時間")
-            p.locator(".mgame.mini-over").wait_for(timeout=15000); used = time.time() - t0; p.wait_for_timeout(400); shot("場3-2-沒成功")
-            ok(p.locator(".mgame.mini-lost").count() == 1 and 24 <= used <= 31, f"放著不玩：{used:.1f} 秒後結束，顯示「差一點」")
-            p.locator(".cele.cap").wait_for(timeout=8000)  # 不按也會自己繼續
-            g = last("lost"); ok(g["last"]["result"]["outcome"] == "lost" and g["played"] == 2 and not g["last"]["result"]["prize"], "輸了：算一場、沒有獎，土地照樣是自己的")
+            p.locator(".mgame.mini-over").wait_for(timeout=20000); used = time.time() - t0; p.wait_for_timeout(400); shot("場3-2-自動打完")
+            g = last("won"); ok(24 <= used <= 34 and g["last"]["result"]["outcome"] == "won" and g["played"] == 2, f"放著不玩：{used:.1f} 秒後時間到，自動把剩下的打完，一樣算成功")
+            p.locator(".cele.cap").wait_for(timeout=9000)  # 不按也會自己繼續
             p.wait_for_timeout(3200)
 
             # 第 4 場：再贏一次（今天第 3 場有獎勵的）
             p.keyboard.press("Escape"); p.wait_for_timeout(500); a4 = capture(p)
-            appear(p, a4, shot); r = play_bot(p, shot, "場4"); shot("場4-3-結果")
-            g = doc(f"minis/{uid(SID)}"); ok(r == "won" and g["played"] == 3, "第 4 次佔領：再贏一場，今天有獎勵的 3 場用完")
+            appear(p, a4, shot); play_bot(p, shot, "場4"); shot("場4-4-結果")
+            g = last("won"); ok(g["played"] == 3, "第 4 次佔領：再贏一場，今天有獎勵的 3 場用完")
             p.keyboard.press("Enter"); p.locator(".cele.cap").wait_for(timeout=5000); p.wait_for_timeout(3200)
 
             mine1 = sum(1 for t in tiles().values() if t.get("owner") == uid(SID))

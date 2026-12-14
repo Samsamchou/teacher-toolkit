@@ -101,7 +101,15 @@ export function buildProps(scene) {
     }
   }
   let simple = false; const setSimple = (v) => { if (v === simple) return; simple = v; for (const [m, hi, lo] of swaps) m.geometry = v ? lo : hi; };
-  return { group, details, setSimple, train: buildTrain(group) };
+  /** 暫時收起某個範圍裡的樹和作物（小遊戲把鏡頭拉很近時才不會被擋住）：hit(x, z)＝要不要收；傳回「放回去」的函式 */
+  function clear(hit) {
+    const saved = [], m4 = new THREE.Matrix4(), zero = new THREE.Matrix4().makeScale(0, 0, 0);
+    for (const m of group.children) { if (!m.isInstancedMesh || m.name === "cloud" || m.name === "furrow") continue; let any = false;
+      for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, m4); if (!hit(m4.elements[12], m4.elements[14])) continue; saved.push([m, i, m4.clone()]); zero.elements[12] = m4.elements[12]; zero.elements[13] = -50; zero.elements[14] = m4.elements[14]; m.setMatrixAt(i, zero); any = true; }
+      if (any) m.instanceMatrix.needsUpdate = true; }
+    return () => { for (const [m, i, old] of saved) { m.setMatrixAt(i, old); m.instanceMatrix.needsUpdate = true; } saved.length = 0; };
+  }
+  return { group, details, setSimple, clear, train: buildTrain(group) };
 }
 
 // 集集線小火車（原創造型，兩節，沿曲線慢慢開）

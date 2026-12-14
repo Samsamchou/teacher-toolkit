@@ -66,6 +66,16 @@ export const SFX = {
     ["C5", "E5", "G5", "C6", "E6", "G6"].forEach((n, i) => tone(ac, out, { f: hz(n), t: t + i * 0.065, d: 0.16, type: "triangle", g: 0.34 }));
     for (const [n, g] of [["C6", 0.3], ["E6", 0.2], ["G6", 0.2], ["C7", 0.1]]) tone(ac, out, { f: hz(n), t: t + 0.4, d: 0.75, type: "triangle", g, hold: 0.15 });
   } },
+  /* 怪獸小遊戲：8 種攻擊各一個短音，加上會心一擊 */
+  atk_bubble: { len: 0.3, peak: 0.34, make(ac, out, t) { tone(ac, out, { f: 420, to: 1250, t, d: 0.13, g: 0.45, a: 0.004 }); tone(ac, out, { f: 900, to: 1900, t: t + 0.1, d: 0.1, g: 0.3, a: 0.003 }); } },
+  atk_beam: { len: 0.32, peak: 0.36, make(ac, out, t) { tone(ac, out, { f: 2100, to: 520, t, d: 0.24, type: "sawtooth", g: 0.2, a: 0.002 }); tone(ac, out, { f: 1050, to: 260, t, d: 0.24, type: "triangle", g: 0.3 }); } },
+  atk_baseball: { len: 0.22, peak: 0.4, make(ac, out, t) { tone(ac, out, { f: 760, to: 300, t, d: 0.07, type: "triangle", g: 0.55, a: 0.001 }); hiss(ac, out, noiseBuffer(ac), { t, d: 0.05, g: 0.2, f: 2500 }); } },
+  atk_basketball: { len: 0.36, peak: 0.4, make(ac, out, t) { tone(ac, out, { f: 190, to: 95, t, d: 0.13, g: 0.6, a: 0.002 }); tone(ac, out, { f: 170, to: 90, t: t + 0.17, d: 0.1, g: 0.4, a: 0.002 }); } },
+  atk_star: { len: 0.4, peak: 0.32, make(ac, out, t) { ["E6", "B6", "E7"].forEach((n, i) => tone(ac, out, { f: hz(n), t: t + i * 0.05, d: 0.2, g: 0.32, a: 0.003 })); } },
+  atk_water: { len: 0.34, peak: 0.34, make(ac, out, t) { hiss(ac, out, noiseBuffer(ac), { t, d: 0.26, g: 0.3, f: 1800, kind: "bandpass", q: 1.2 }); tone(ac, out, { f: 620, to: 240, t, d: 0.2, g: 0.3 }); } },
+  atk_fire: { len: 0.36, peak: 0.36, make(ac, out, t) { hiss(ac, out, noiseBuffer(ac), { t, d: 0.3, g: 0.34, f: 700, kind: "lowpass" }); tone(ac, out, { f: 150, to: 320, t, d: 0.26, type: "sawtooth", g: 0.16 }); } },
+  atk_wind: { len: 0.42, peak: 0.3, make(ac, out, t) { hiss(ac, out, noiseBuffer(ac), { t, d: 0.36, g: 0.32, f: 1100, kind: "bandpass", q: 2.5 }); tone(ac, out, { f: 480, to: 980, t, d: 0.3, g: 0.12, a: 0.05 }); } },
+  crit: { len: 0.6, peak: 0.5, make(ac, out, t) { ["C6", "G6", "C7"].forEach((n, i) => { tone(ac, out, { f: hz(n), t: t + i * 0.045, d: 0.42, type: "triangle", g: 0.36 }); tone(ac, out, { f: hz(n) * 2, t: t + i * 0.045, d: 0.3, g: 0.1 }); }); tone(ac, out, { f: 160, to: 55, t, d: 0.18, g: 0.5 }); } },
   /* 道具用的聲音 */
   // 星星飛進計數器
   star: { len: 0.45, peak: 0.34, make(ac, out, t) { tone(ac, out, { f: hz("B6"), t, d: 0.12, g: 0.4, a: 0.003 }); tone(ac, out, { f: hz("E7"), t: t + 0.07, d: 0.34, g: 0.4, a: 0.003 }); } },

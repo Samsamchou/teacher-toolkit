@@ -98,7 +98,7 @@ export function createAvatar(scene) {
       if (p.length > 9) { const s = p[p.length - 7]; api.put(s.q, s.r); path = p.slice(-6); } else path = moving ? [path[seg], ...p] : p;
       seg = 0; speed = path.length > 4 ? 2 : 1.45; if (!moving) { from = at; t = 0; } moving = true; if (current) pose(current, true); return true;
     },
-    faceCamera(y) { if (!moving) goalYaw = y; },
+    faceCamera(y) { if (!moving) goalYaw = y; }, /** 面向指定方向（小遊戲：轉身面對怪獸） */ face(y) { goalYaw = y; },
     update(dt, animate) {
       if (moving) {
         const to = path[seg], [ax, az] = hexToWorld(from.q, from.r), [bx, bz] = hexToWorld(to.q, to.r);
