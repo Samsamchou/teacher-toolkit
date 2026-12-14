@@ -115,3 +115,4 @@
 - 還沒做：後端函式還沒部署（要老師同意）：`teacherTestAssign`、`teacherPapers`、`myTests`、`testStart`、`teacherAssign`、`teacherClass`、`startQuestion`、`useItem`、`micBroken`、`submitSpeech`。函式部署前，預覽和正式站設了截止時間也不會存（舊函式會忽略）。
 - 沒測到：真的等到時間過期（測試是直接改資料庫時間）；iPad 上的日期時間選擇器；跨日光節約時區（不適用台灣）。
 - 12/14 22:1x：老師說「好，更新函式」→ 只部署 10 個函式（teacherTestAssign、teacherPapers、myTests、testStart、teacherAssign、teacherClass、startQuestion、useItem、micBroken、submitSpeech），全部 Successful update。正式站網站仍是 iPad 版（index-BWgFFChU.js），截止時間的畫面只在預覽（index-8E1T5593.js）；等老師看過再部署網站。主線下次部署這幾個函式前必須先合併 079cb5c。
+- 12/14 晚：老師說「好，部署正式站」→ 只部署網站（index-8E1T5593.js），260 檔讀回相符。截止時間（函式＋網站）全部上線。待辦：push 分支（079cb5c、21ba1ba 與這筆）；主線合併；老師實際派一次有截止時間的小考。
