@@ -1,4 +1,5 @@
 // 老師的題庫：列表、存草稿、發布、停用、指派單元、上傳圖片和音檔、自動產生語音
+import { cleanUntil } from "../shared/until.js";
 import { randomBytes } from "node:crypto";
 import { FieldValue } from "./deps.js";
 import { fail } from "./errors.js";
@@ -71,8 +72,13 @@ export function bankApi(ctx) {
       if (!units.includes(k) || !Array.isArray(l) || !l.every((c) => typeof c === "string" && Object.hasOwn(CATS, c))) throw fail("bad-format");
       const set = [...new Set(l)]; if (set.length && set.length < Object.keys(CATS).length) cats[k] = set;
     }
-    const r = db.doc(`classes/${classDocId(await ctx.year(), needCls(d.cls))}`), v = { units: [...new Set(units)], typesOff: [...new Set(typesOff)], cats };
-    return ctx.tx(async (t) => { if (!(await t.get(r)).exists) throw fail("no-class"); t.update(r, v); return v; });
+    // 截止時間 unitsUntil：過了以後學生回到「這個年級的全部題目」；沒有指派單元就不需要期限
+    const r = db.doc(`classes/${classDocId(await ctx.year(), needCls(d.cls))}`), now = ctx.now();
+    return ctx.tx(async (t) => {
+      const c = await t.get(r); if (!c.exists) throw fail("no-class");
+      const unitsUntil = units.length ? cleanUntil(d.until, c.get("unitsUntil") ?? null, now) : null; if (unitsUntil === undefined) throw fail("bad-until");
+      const v = { units: [...new Set(units)], typesOff: [...new Set(typesOff)], cats, unitsUntil }; t.update(r, v); return v;
+    });
   }
 
   async function teacherUpload(d, a) {

@@ -143,3 +143,10 @@ Branch `feature/land-3d-minigame`. Nothing here changes an existing callable or 
 - `playCapture(q,r,{big,color,style})`, `playHit(q,r,ratio,{style})`: style `"a"` (slab pop + water ball) | `"b"` (slab pop + pillars + wave + sky beam) adds the 3D moment (map/moment.js) and a camera push; skipped when quality is low or prefers-reduced-motion. Other values = old effect only.
 - `startMini({monster,boss,q,r,limitMs,onState,onHit,onEnd})` → Promise<boolean> (false = model failed to load); `skipMini()`, `pressMini()`, `miniActive`; `debug.mini` (`state`, `where()`, `inZone`, `up` for tests), `debug.moment`. Monster models `public/models/mon_<id>.glb` (built by `tools/pack-monsters.mjs`) load on first use.
 - Student UI: `student/mini.js` (HUD root `.mgame` — never a bare `.mini`, that class already means "small" for passages and prize cards; body class `mini-on`), `?fx=a|b|off` picks the moment style for this tab (sessionStorage `land-fx`, default a), `?mini=off` turns the minigame off for this tab (`land-mini`; tests/e2e/run.py and bank.py use it).
+
+## 截止時間（2026-12-14）
+
+- 共用：`functions/shared/until.js`（`isOver`、`cleanUntil`、`untilText`）。時間是毫秒；`null`＝沒有最後期限。新的截止時間要在 10 分鐘後到 60 天內，否則 `bad-until`；送回和原本一樣的值（就算已過期）可以存。
+- 線上小考：`classes/{班}/tests/{考卷}.until`。`teacherTestAssign({ …, until })` 存；`teacherPapers` 的 `classes[].until`、`myTests` 的 `tests[].until`／`over` 讀。過期後 `testStart` 回 `test-over`，但進行中的那一份可以接著寫、交卷，成績和獎勵照算。開關 `on` 的意思不變。
+- 指派任務：`classes/{班}.unitsUntil`。`teacherAssign({ …, until })` 存（沒有單元時一律 `null`）；`teacherClass` 回 `unitsUntil`。過期後出題（`startQuestion`、道具換題、口說換題）當作沒有指派單元＝這個年級的全部題目；`typesOff` 不受影響。
+- 學生端直接讀班級文件的 `units`、`unitsUntil` 顯示「指派題目到…」。

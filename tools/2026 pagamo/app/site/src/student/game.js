@@ -1,4 +1,5 @@
 // 遊戲主畫面：地圖＋HUD＋格子說明＋出題
+import { untilText } from "@shared/until.js";
 import { call, watchClass } from "../common/api.js";
 import { serverNow } from "../common/clock.js";
 import { key } from "@shared/hex.js";
@@ -76,6 +77,8 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
     } catch (e) { if (!dead && !fatal(e)) loadError(e.message, enter); }
   }
   let miniOff = false; // 老師在後台關掉這一班的小遊戲
+  let taskUntil = 0; // 老師指派的單元到什麼時候（0＝沒有期限或沒有指派）
+  const paintTask = () => { const el = $?.task; if (!el) return; const on = taskUntil > serverNow(); el.hidden = !on; if (on) el.textContent = `📌 指派題目到 ${untilText(taskUntil)}`; };
   let knowsClass = false; // 第一次讀到班級資料只設定開關，不跳提示
   function watch() {
     stopWatch?.();
@@ -87,7 +90,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
         state.players = m; map?.setPlayers(m); paintHud(); refreshCard(); if (picking) paintPick();
         if (had && entered && !m.has(state.uid)) reenter(); // 老師重設了地圖
       },
-      cls: (d) => { if (!dead) { miniOff = d.miniOff === true; items.setOff(d.itemsOff === true, !knowsClass); knowsClass = true; } },
+      cls: (d) => { if (!dead) { taskUntil = Array.isArray(d.units) && d.units.length && typeof d.unitsUntil === "number" ? d.unitsUntil : 0; paintTask(); miniOff = d.miniOff === true; items.setOff(d.itemsOff === true, !knowsClass); knowsClass = true; } },
       tiles: (m) => { if (dead) return; const old = state.tiles; state.tiles = m; map?.setTiles(m); if (gotTiles) news(old, m); gotTiles = true; paintLoad(mapState); refreshCard(); if (picking) paintPick(); },
       error: (e) => {
         if (dead) return;
@@ -161,7 +164,8 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
         h("div.me-top", {}, h("span.who", {}, seatBadge(state.seat, "big"), $.hat = h("span", {})), h("span", {}, "領地 ", $.tiles = h("b.num", {}, "–"), " 塊")),
         h("div.energy", { role: "img" }, $.ebar = h("i", {}), $.enum = h("span.num", {}, "")),
         $.enext = h("p.small.num", {}, ""),
-        h("p.small.num", {}, "答對 ", $.correct = h("b", {}, "0"), "／答過 ", $.answered = h("b", {}, "0"), " 題"))), $.loot = h("div.loot-slot", {})),
+        h("p.small.num", {}, "答對 ", $.correct = h("b", {}, "0"), "／答過 ", $.answered = h("b", {}, "0"), " 題"),
+        $.task = h("p.small.num.task", { hidden: true }, ""))), $.loot = h("div.loot-slot", {})),
     $.rank = h("section.rank", { "aria-label": "班上領地排行" }),
     h("p.last", {}, lastLogin ? h("span", {}, "上次登入：", h("b.num", {}, whenText(lastLogin))) : h("span", {}, h("b", {}, "這是你第一次登入")),
       h("span", {}, "如果不是你登入的，請告訴老師。")),
@@ -249,6 +253,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
 
   let rankOpen = true;
   function paintHud() {
+    paintTask();
     const p = me();
     if (!p) return;
     $.face.src = PORTRAIT[p.avatar] || PORTRAIT.zunbo;

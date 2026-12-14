@@ -157,6 +157,68 @@ test("指派任務：每個單元可以只開幾類學習內容（小考的題�
   assert.deepEqual((await T("teacherAssign", { cls: "582", units: ["HWG5-U4"], typesOff: [], cats: { "HWG5-U4": ["word", "phonics", "pattern", "reading", "story"] } })).cats, {});
 });
 
+test("截止時間：小考過了不能再開始、進行中的可以考完；指派任務過了回到全年級", { skip: !has && "沒有 data/papers.js" }, async () => {
+  const { freeNextTo } = await import("./helpers.mjs"), DAYMS = 86400000;
+  await openClass("583", [1, 2]);
+  const [a, b] = [await student("58301"), await student("58302")];
+  const base = { cls: "583", paperId: P.id, on: true, minutes: 40, maxTries: 0, reward: null };
+  // 不合格的截止時間：已經過去、太近、超過 60 天、不是數字
+  for (const until of [clock.now() - MIN, clock.now() + 5 * MIN, clock.now() + 61 * DAYMS, "tomorrow", 1.5]) await rejects(T("teacherTestAssign", { ...base, until }), "bad-until");
+  // 沒寫＝沒有最後期限（和以前一樣）
+  assert.equal((await T("teacherTestAssign", base)).until, null);
+  assert.equal((await S(a, "myTests")).tests[0].until, null); assert.equal((await S(a, "myTests")).tests[0].over, false);
+  // 設 1 天後截止：學生和老師都看得到
+  const until = clock.now() + DAYMS;
+  assert.equal((await T("teacherTestAssign", { ...base, until })).until, until);
+  assert.equal((await S(a, "myTests")).tests[0].until, until);
+  assert.equal((await T("teacherPapers")).papers.find((p) => p.id === P.id).classes.find((c) => c.cls === "583").until, until);
+  // 截止前一刻開始 → 過了截止時間還能接著寫、存答案、交卷拿成績
+  clock.add(DAYMS - 5 * MIN);
+  const v = await S(a, "testStart", { testId: P.id });
+  clock.add(10 * MIN); // 已經過了截止時間
+  const t1 = (await S(a, "myTests")).tests[0];
+  assert.equal(t1.over, true); assert.equal(t1.active, v.runId);
+  assert.equal((await S(a, "testStart", { testId: P.id })).runId, v.runId); // 接著寫同一份
+  const done = await S(a, "testSubmit", { runId: v.runId, answers: {} });
+  assert.ok(done); assert.equal((await S(a, "myTests")).tests[0].tries, 1);
+  // 之後不能再開始；沒考過的同學也不能
+  await rejects(S(a, "testStart", { testId: P.id }), "test-over");
+  await rejects(S(b, "testStart", { testId: P.id }), "test-over");
+  // 已截止時改別的設定（截止時間照舊）可以存；延長 1 天後又可以考
+  assert.equal((await T("teacherTestAssign", { ...base, minutes: 30, until })).until, until);
+  await rejects(S(b, "testStart", { testId: P.id }), "test-over");
+  const more = clock.now() + DAYMS;
+  assert.equal((await T("teacherTestAssign", { ...base, until: more })).until, more);
+  assert.ok((await S(b, "testStart", { testId: P.id })).runId);
+  // 改回沒有最後期限
+  assert.equal((await T("teacherTestAssign", { ...base, until: null })).until, null);
+
+  // 指派任務
+  await db.doc(`classes/115_583/players/${a.uid}`).update({ energy: 300, energyAt: clock.now() });
+  const unitOf = new Map((await T("teacherBank")).questions.map((q) => [q.id, `${q.book}-${q.unit}`]));
+  const ids = new Set(), draw = async (n) => { const out = new Set(); for (let i = 0; i < n; i++) { const [q, r] = await freeNextTo(a), s = await S(a, "startQuestion", { q, r }); out.add(unitOf.get(s.question.id)); ids.add(s.question.id); await db.doc(`classes/115_583/players/${a.uid}`).update({ energy: 300, energyAt: clock.now() }); await db.doc(`pending/${a.uid}`).delete(); /* 不刪的話同一塊地會拿到同一題 */ } return out; };
+  const task = { cls: "583", units: ["HWG5-U4"], typesOff: ["speak"], cats: {} };
+  await rejects(T("teacherAssign", { ...task, until: clock.now() - MIN }), "bad-until");
+  await rejects(T("teacherAssign", { ...task, until: clock.now() + 61 * DAYMS }), "bad-until");
+  assert.equal((await T("teacherAssign", task)).unitsUntil, null); // 沒寫＝沒有期限
+  const tu = clock.now() + DAYMS;
+  assert.equal((await T("teacherAssign", { ...task, until: tu })).unitsUntil, tu);
+  assert.equal((await T("teacherClass", { cls: "583" })).unitsUntil, tu);
+  assert.deepEqual([...(await draw(8))], ["HWG5-U4"]); // 期限內：只抽指派的單元
+  assert.ok(ids.size > 1, "每次要抽到新的題目，測試才有意義");
+  clock.add(DAYMS + MIN);
+  const after = await draw(30);
+  assert.ok([...after].some((k) => k !== "HWG5-U4"), `過期後應該抽到別的單元：${[...after]}`);
+  // 已過期時存其他設定（期限照舊）可以；延長後又只抽指派的單元
+  assert.equal((await T("teacherAssign", { ...task, until: tu })).unitsUntil, tu);
+  const tu2 = clock.now() + DAYMS;
+  await T("teacherAssign", { ...task, until: tu2 });
+  assert.deepEqual([...(await draw(8))], ["HWG5-U4"]);
+  // 取消指派：單元清空，期限也清掉
+  const off = await T("teacherAssign", { cls: "583", units: [], typesOff: ["speak"], cats: {}, until: tu2 });
+  assert.deepEqual(off.units, []); assert.equal(off.unitsUntil, null);
+});
+
 test("Spell the word：多餘的字母可以 0～4 個，字母卡最多 18 張", async () => {
   const { problems } = await import("../../functions/shared/qtypes.js");
   const base = { type: "spell", mode: "letters", prompt: "Listen, look, and spell.", image: { url: "/x.jpg" }, audio: { url: "/x.mp3" } };

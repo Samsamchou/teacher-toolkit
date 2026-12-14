@@ -1,4 +1,5 @@
 // 老師後台的「題庫」和「指派任務」：把畫面（list、editor、assign）接上後端
+import { untilText } from "./until.js";
 import { call } from "../../common/api.js";
 import { h } from "../dom.js";
 import { editor, newQuestion } from "./editor.js";
@@ -80,17 +81,21 @@ export function createDesk({ run, ask, toast, refresh }) {
       onSave: async (p, v, btn) => {
         const r = await run(btn, () => call("teacherTestAssign", { cls: detail.cls, paperId: p.id, ...v }));
         if (!r) return;
-        const c = p.classes.find((x) => x.cls === detail.cls), row = { cls: detail.cls, on: r.on, minutes: r.minutes, maxTries: r.maxTries, reward: r.reward };
+        const c = p.classes.find((x) => x.cls === detail.cls), row = { cls: detail.cls, on: r.on, minutes: r.minutes, maxTries: r.maxTries, reward: r.reward, until: r.until ?? null };
         if (c) Object.assign(c, row); else p.classes.push(row);
-        toast(r.on ? `${detail.cls} 班可以考「${p.title}」了（${r.minutes} 分鐘，${r.maxTries ? `可以考 ${r.maxTries} 次` : "不限次數"}，第一次交卷送${rewardText(r.reward)}）。` : `${detail.cls} 班的「${p.title}」關閉了，成績都還在。`);
+        toast(r.on ? `${detail.cls} 班可以考「${p.title}」了（${r.minutes} 分鐘，${r.maxTries ? `可以考 ${r.maxTries} 次` : "不限次數"}，第一次交卷送${rewardText(r.reward)}${r.until ? `；到 ${untilText(r.until)} 截止` : "；沒有最後期限"}）。` : `${detail.cls} 班的「${p.title}」關閉了，成績都還在。`);
         refresh();
       },
       onReport: async (p, btn) => { const d = await run(btn, () => call("teacherTestReport", { cls: detail.cls, paperId: p.id }, { timeout: 120000 })); if (d) { report = { cls: detail.cls, data: d }; refresh(); } } }).el;
   }
+  let taskBox = null; // { key, list, el }：畫好的「指派任務」區塊
   function assign(detail, onSaved) {
     if (!list) return need();
     const count = (b, u, t, c) => list.reduce((n, q) => n + (q.status === "live" && q.book === b && q.unit === u && (!t || q.type === t) && (!c || q.cat === c) ? 1 : 0), 0);
-    return h("div.assign-page", {}, testsOf(detail), assignView({ cls: detail.cls, now: { units: detail.units ?? [], typesOff: detail.typesOff ?? [], cats: detail.cats ?? {} }, count, onSave: async (v) => { const r = await run(null, () => call("teacherAssign", { cls: detail.cls, ...v })); if (r) { toast(r.units.length ? `${detail.cls} 班的任務開放了，學生下一題就會抽到。` : `${detail.cls} 班現在會抽到這個年級的全部題目。`); onSaved(r); } } }).el);
+    // 上面的小考清單讀完或存檔時整頁會重畫：指派任務的設定沒變就沿用同一塊，老師還沒儲存的勾選才不會不見
+    const key = JSON.stringify([detail.cls, detail.units ?? [], detail.typesOff ?? [], detail.cats ?? {}, detail.unitsUntil ?? null]);
+    if (!taskBox || taskBox.key !== key || taskBox.list !== list) taskBox = { key, list, el: assignView({ cls: detail.cls, now: { units: detail.units ?? [], typesOff: detail.typesOff ?? [], cats: detail.cats ?? {}, until: detail.unitsUntil ?? null }, count, onSave: async (v) => { const r = await run(null, () => call("teacherAssign", { cls: detail.cls, ...v })); if (r) { toast(r.units.length ? `${detail.cls} 班的任務開放了，學生下一題就會抽到${r.unitsUntil ? `；到 ${untilText(r.unitsUntil)} 截止` : ""}。` : `${detail.cls} 班現在會抽到這個年級的全部題目。`); onSaved(r); } } }).el };
+    return h("div.assign-page", {}, testsOf(detail), taskBox.el);
   }
   return { load, leave, bankView, assign, reset() { cur?.stop(); sheet?.stop(); sheet?.el.remove(); sheet = null; cur = list = view = papers = report = null; } };
 }

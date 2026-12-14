@@ -1,4 +1,5 @@
 // 線上小考的老師畫面：測驗題庫（考卷清單、看題目、試考）、派考設定、成績報表（可以匯出 Excel 用的 CSV）
+import { untilRow } from "./until.js";
 import { h } from "../dom.js";
 import { lineOf } from "./list.js";
 /** 考卷裡的選擇題要看題幹（「中文說明：\n題目」的第二行以後），不是正確答案的句子 */
@@ -49,7 +50,7 @@ export function testAssignView({ cls, papers, onSave, onReport }) {
   const box = h("section.card.t-assign");
   const rows = papers.map((p) => {
     const now = p.classes.find((c) => c.cls === cls);
-    return { p, v: { on: now?.on ?? false, minutes: now?.minutes ?? p.minutes, maxTries: now?.maxTries ?? 0, reward: now?.reward ?? { kind: "envelope", coins: 20, qty: 1 } }, saved: !!now, was: JSON.stringify(now ? { on: now.on, minutes: now.minutes, maxTries: now.maxTries, reward: now.reward } : null) };
+    return { p, v: { on: now?.on ?? false, minutes: now?.minutes ?? p.minutes, maxTries: now?.maxTries ?? 0, reward: now?.reward ?? { kind: "envelope", coins: 20, qty: 1 }, until: now?.until ?? null }, saved: !!now, savedUntil: now?.until ?? null, was: JSON.stringify(now ? { on: now.on, minutes: now.minutes, maxTries: now.maxTries, reward: now.reward, until: now.until ?? null } : null) };
   });
   const seg = (label, list, cur, set) => h("div.seg.small", { role: "radiogroup", "aria-label": label }, list.map(([v, t]) => h("button", { type: "button", role: "radio", "aria-checked": String(cur === v), onclick: () => { set(v); paint(); } }, t)));
   function row(r) {
@@ -64,7 +65,8 @@ export function testAssignView({ cls, papers, onSave, onReport }) {
           seg("獎勵", [["none", "不給"], ["envelope", "紅包"], ["item", "道具"]], rw ? rw.kind : "none", (k) => { v.reward = k === "none" ? null : k === "envelope" ? { kind: k, coins: 20, qty: rw?.qty ?? 1 } : { kind: k, item: "random", qty: rw?.qty ?? 1 }; }),
           rw?.kind === "envelope" && seg("紅包面額", COINS.map((c) => [c, `${c} 幣`]), rw.coins, (c) => { rw.coins = c; }),
           rw?.kind === "item" && h("select.field.small", { "aria-label": "道具", onchange: (e) => { rw.item = e.target.value; paint(); } }, h("option", { value: "random", selected: rw.item === "random" }, "隨機（照抽獎機率）"), Object.entries(ITEMS).map(([id, it]) => h("option", { value: id, selected: rw.item === id }, `${it.zh}：${it.effect}`))),
-          rw && seg("數量", [1, 2, 3, 4, 5].map((n) => [n, `×${n}`]), rw.qty, (n) => { rw.qty = n; }))),
+          rw && seg("數量", [1, 2, 3, 4, 5].map((n) => [n, `×${n}`]), rw.qty, (n) => { rw.qty = n; })),
+        untilRow({ until: v.until, saved: r.saved ? r.savedUntil : undefined, name: p.title, set: (t) => { v.until = t; paint(); }, extend: (t, btn) => onSave(p, { ...JSON.parse(r.was), until: t }, btn) })),
       h("div.ta-act", {}, h("button.btn.primary", { type: "button", disabled: !dirty, onclick: (e) => onSave(p, v, e.currentTarget) }, dirty ? (r.saved ? "儲存" : "派考") : "已經儲存"),
         r.saved && h("button.btn", { type: "button", onclick: (e) => onReport(p, e.currentTarget) }, "看成績")));
   }

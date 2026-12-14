@@ -42,7 +42,7 @@ export function teacherApi(ctx) {
     }).sort((x, y) => x.seat - y.seat);
     // 最近 1 小時被鎖過幾次（任何來源）：很多就代表有人在亂試
     const locksLastHour = accounts.docs.reduce((n, s) => n + locksSince(s.data(), now - 3600000), 0);
-    return { cls: d.cls, firstLoginUntil: open(cls.data(), now), locksLastHour, itemsOff: cls.get("itemsOff") === true, miniOff: cls.get("miniOff") === true, units: cls.get("units") ?? [], typesOff: cls.get("typesOff") ?? [], cats: cls.get("cats") ?? {}, students };
+    return { cls: d.cls, firstLoginUntil: open(cls.data(), now), locksLastHour, itemsOff: cls.get("itemsOff") === true, miniOff: cls.get("miniOff") === true, unitsUntil: cls.get("unitsUntil") ?? null, units: cls.get("units") ?? [], typesOff: cls.get("typesOff") ?? [], cats: cls.get("cats") ?? {}, students };
   }
 
   async function teacherCreateAccounts(d, a) {

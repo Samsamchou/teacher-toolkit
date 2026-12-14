@@ -105,3 +105,12 @@
 - 只是電腦模擬，沒測到的：真的 iPad Safari（螢幕鍵盤是用假高度模擬的）、舊 iPad 實際幾格、聲音、拖曳題／字母卡／配對題／口說題用手指操作、老師後台。
 - 考卷題目文字「看圖，用鍵盤打出正確的單字」來自不入庫的 papers.js，沒改。
 - 12/14 晚：老師實機確認 iPad 四項（捏合、提示文字、直放、螢幕鍵盤）後說「iPad 支援可以上正式站」→ 只部署網站（函式沒動），260 檔讀回相符。下一件：截止時間（`rdq/RDQ-spec-deadlines-20261214.md`，等老師確認）。
+
+## 12/14 晚：小考與指派任務的截止時間（規格卡 `rdq/RDQ-spec-deadlines-20261214.md`，confirmed）
+
+- 做了什麼：小考派考設定、指派任務各多一個截止時間（「沒有最後期限」開關、1 天／1 星期／2 週、自訂日期時間）；過期後小考不能再開始（進行中的可考完）、指派任務回到全年級題目；老師頁顯示「到…截止・還剩…」／「已截止」＋「延長 1 天」＋「取消指派」；學生小考清單與資料卡顯示截止時間。
+- 順手修：指派頁上方小考清單讀完或存檔時整頁重畫，會清掉下方指派任務還沒儲存的勾選（`bank.py` 偶爾失敗就是這個）→ `desk.js` 的 `taskBox` 設定沒變就沿用。
+- 檔案：`functions/shared/until.js`（新）、`lib/testApi.js`、`bankApi.js`、`bank.js`（`unitsNow`）、`game.js`、`itemApi.js`、`speakApi.js`、`teacher.js`、`errors.js`；`site/src/teacher/bank/until.js`（新）、`papers.js`、`assign.js`、`desk.js`、`bank.css`；`site/src/student/test/test.js`、`test.css`、`game.js`、`student.css`；`tests/backend/quiz.test.mjs`、`tests/e2e/until.py`（新）。
+- 測試：後端 79／0；`until.py` 21／21；`quiz.py`、`touch.py`（1024x768）、`mini.py`、`bank.py`（連 3 次）都過。
+- 還沒做：後端函式還沒部署（要老師同意）：`teacherTestAssign`、`teacherPapers`、`myTests`、`testStart`、`teacherAssign`、`teacherClass`、`startQuestion`、`useItem`、`micBroken`、`submitSpeech`。函式部署前，預覽和正式站設了截止時間也不會存（舊函式會忽略）。
+- 沒測到：真的等到時間過期（測試是直接改資料庫時間）；iPad 上的日期時間選擇器；跨日光節約時區（不適用台灣）。

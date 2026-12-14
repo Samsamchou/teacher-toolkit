@@ -96,3 +96,6 @@
 .rep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 14px; margin-top: 8px; } .rep-grid span { display: grid; grid-template-columns: 60px 1fr 44px; gap: 6px; align-items: center; font-size: 15px; }
 .rep-grid i { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--good) var(--p), #e3c9c6 var(--p)); }
 body.testing { overflow: hidden; }
+/* 截止時間 */
+.until { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; flex-basis: 100%; } .until .u-label { font-weight: 700; } .until .kind { min-height: 40px; }
+.until .u-left { font-weight: 700; color: #125f80; } .until[data-over="true"] .u-left { color: var(--bad); } .until input[type="datetime-local"] { min-height: 40px; }

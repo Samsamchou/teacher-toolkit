@@ -1,5 +1,6 @@
 // 題庫：Firestore 的 questions/{id}（前端讀不到）。每題有 pub（學生正在用的版本）和 edit（老師改到一半的版本）。
 // 出題時只多讀一份 config/bank（版本號）；老師發布後版本號加 1，各執行個體下一題就會重新載入。
+import { isOver } from "../shared/until.js";
 import { TYPES, DRAGS, BOOKS, CATS, unitsOf, gradeOf, parseOrder, MARK_LIMIT } from "../shared/qtypes.js";
 import { FieldValue } from "./deps.js";
 import { fail } from "./errors.js";
@@ -47,6 +48,8 @@ export function cleanQuestion(raw, mediaOk = () => true) {
 
 /** 這個班級、這位學生現在可以抽到的題目 */
 /** cats＝{ "HWG5-U4": ["word", "pattern"] }：那個單元只開這幾類學習內容（沒寫＝全部） */
+/** 這一班現在指派的單元：過了截止時間（unitsUntil）就當作沒有指派 */
+export const unitsNow = (cls, now) => (isOver(cls.get("unitsUntil"), now) ? [] : cls.get("units"));
 export function poolOf(live, { grade, units, typesOff, cats, speakOk, not }) {
   const off = new Set(typesOff ?? []), can = live.filter((x) => x.id !== not && (speakOk || x.type !== "speak")), on = can.filter((x) => !off.has(x.type));
   const set = new Set(units ?? []), only = (k, x) => !Array.isArray(cats?.[k]) || cats[k].includes(x.cat);

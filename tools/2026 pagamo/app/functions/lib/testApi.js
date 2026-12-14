@@ -1,8 +1,9 @@
 // 線上小考（測驗模式）：老師派考卷給班級 → 學生在限時內作答、交卷 → 成績取最高分、第一次交卷發獎勵、錯的題目進錯題本。
 // 不扣能量、不佔地。老師也可以試考（不記分）。資料：
-//   classes/{班}/tests/{考卷}            派考設定 { paperId, on, minutes, maxTries(0＝不限), reward }
+//   classes/{班}/tests/{考卷}            派考設定 { paperId, on, minutes, maxTries(0＝不限), reward, until(截止時間，毫秒；null＝沒有期限) }
 //   classes/{班}/tests/{考卷}/takers/{uid} 每位學生 { seat, tries, best, active(進行中的卷) , rewarded }
 //   testRuns/{runId}                      一次作答 { uid, classDoc, paperId, endsAt, qorder, orders, answers, done, result }
+import { isOver, cleanUntil } from "../shared/until.js";
 import { randomBytes } from "node:crypto";
 import { fail } from "./errors.js";
 import { studentOf, checkSession, teacherOf, needCls, str } from "./guard.js";
@@ -118,7 +119,7 @@ export function testApi(ctx) {
         if (r && !r.done && now > r.endsAt + GRACE_MS) { await closeRun(k.active, me, null); k = (await takerRef(me.classDoc, d.id, me.uid).get()).data() ?? {}; }
       }
       const a = d.data(), tries = k.tries ?? 0;
-      out.push({ id: d.id, title: paper.title, minutes: a.minutes, count: paper.sections.reduce((n, s) => n + s.items.length, 0), max: maxOf(paper), maxTries: a.maxTries ?? 0,
+      out.push({ until: a.until ?? null, over: isOver(a.until, now), id: d.id, title: paper.title, minutes: a.minutes, count: paper.sections.reduce((n, s) => n + s.items.length, 0), max: maxOf(paper), maxTries: a.maxTries ?? 0,
         tries, triesLeft: a.maxTries ? Math.max(0, a.maxTries - tries) : null, best: k.best ?? null, bestListen: k.bestListen ?? null, bestRead: k.bestRead ?? null,
         lastRun: k.lastRun ?? null, bestRun: k.bestRun ?? null, active: k.active ?? null, reward: a.reward ?? null, rewarded: !!k.rewarded });
     }
@@ -138,11 +139,12 @@ export function testApi(ctx) {
     const as = (await testRef(me.classDoc, pid).get()).data();
     if (!as?.on) throw fail("test-closed");
     const tRef = takerRef(me.classDoc, pid, me.uid), k0 = (await tRef.get()).data() ?? {};
-    if (k0.active) { // 已經有一份在寫：時間還沒到就接著寫，到了就先交掉
+    if (k0.active) { // 已經有一份在寫：時間還沒到就接著寫，到了就先交掉（過了截止時間也讓他把這一份寫完）
       const r = (await runRef(k0.active).get()).data();
       if (r && !r.done && now <= r.endsAt + GRACE_MS) return viewOf(r, k0.active);
       if (r && !r.done) await closeRun(k0.active, me, null);
     }
+    if (isOver(as.until, now)) throw fail("test-over"); // 過了截止時間：不能再開始新的一次
     const paper = paperOf(pid), qOf = await qOfPaper(paper), id = randomBytes(15).toString("base64url");
     const run = { uid: me.uid, sid: me.sid, seat: me.seat, classDoc: me.classDoc, paperId: pid, trial: false, startedAt: now, endsAt: now + as.minutes * 60000, ...newRun(paper, qOf, ctx.randomInt), answers: {}, done: false };
     const got = await ctx.tx(async (t) => {
@@ -188,7 +190,7 @@ export function testApi(ctx) {
     const out = [];
     for (const p of papers) {
       const qOf = questionOf(p, all), given = [];
-      for (const c of cls) { const t = (await testRef(c.id, p.id).get()).data(); if (t) given.push({ cls: c.get("cls"), on: !!t.on, minutes: t.minutes, maxTries: t.maxTries ?? 0, reward: t.reward ?? null }); }
+      for (const c of cls) { const t = (await testRef(c.id, p.id).get()).data(); if (t) given.push({ cls: c.get("cls"), on: !!t.on, minutes: t.minutes, maxTries: t.maxTries ?? 0, reward: t.reward ?? null, until: t.until ?? null }); }
       out.push({ id: p.id, title: p.title, book: p.book, unit: p.unit, minutes: p.minutes, max: maxOf(p), count: p.sections.reduce((n, s) => n + s.items.length, 0),
         sections: p.sections.map((s) => ({ id: s.id, part: s.part, no: s.no, title: s.title, zh: s.zh, each: s.each, partial: !!s.partial, items: s.items.map(qOf).filter(Boolean) })),
         classes: given.sort((x, y) => x.cls.localeCompare(y.cls)) });
@@ -204,7 +206,9 @@ export function testApi(ctx) {
     if (!Number.isInteger(minutes) || minutes < 10 || minutes > 90 || !Number.isInteger(maxTries) || maxTries < 0 || maxTries > 10 || typeof d.on !== "boolean") throw fail("bad-format");
     const reward = cleanReward(d.reward);
     if (!(await db.doc(`classes/${id}`).get()).exists) throw fail("no-class");
-    const v = { paperId: paper.id, on: d.on, minutes, maxTries, reward, updatedAt: ctx.now() };
+    const now = ctx.now(), until = cleanUntil(d.until, (await testRef(id, paper.id).get()).get("until") ?? null, now);
+    if (until === undefined) throw fail("bad-until");
+    const v = { paperId: paper.id, on: d.on, minutes, maxTries, reward, until, updatedAt: now };
     await testRef(id, paper.id).set(v, { merge: true });
     return { cls: d.cls, ...v };
   }

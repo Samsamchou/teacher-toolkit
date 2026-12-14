@@ -225,3 +225,4 @@ html.touch body.student::after { content: "請把平板轉成橫的 ↻\A Please
 html.touch.kb .question { top: var(--vvt, 0px); bottom: auto; height: var(--vvh, 100%); animation: none; }
 html.touch.kb .q-head { padding-block: 4px; } html.touch.kb .q-body { padding: 8px 18px 6px; gap: 8px; } html.touch.kb .q-foot { padding: 6px 18px 8px; }
 html.touch.kb .q-pic { flex: 0 1 150px; min-height: 90px; max-height: 150px; } html.touch.kb .question .aids { display: none; } html.touch.kb .q-foot .tip { display: none; }
+.task { white-space: normal; overflow-wrap: anywhere; }

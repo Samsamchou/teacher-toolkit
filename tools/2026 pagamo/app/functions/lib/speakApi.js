@@ -1,5 +1,6 @@
 // 口說：錄音 → AI 評分 → 和其他題型一樣結算。錄音只在記憶體裡，評完就丟掉，不存檔。
 // 麥克風壞掉、沒有聲音、AI 沒回應 → 自動換一題，不扣能量、不算次數；一天滿 3 次，今天就不再出口說題
+import { unitsNow } from "./bank.js";
 import { fail } from "./errors.js";
 import { studentOf, checkSession, isObj, ATTEMPT_ID } from "./guard.js";
 import { FieldValue } from "./deps.js";
@@ -32,7 +33,7 @@ export function speakApi(ctx, { finish }) {
       const d = pend.data();
       if (!pSnap.exists) throw fail("not-entered");
       if (d?.attemptId !== attemptId || d.x?.type !== "speak") throw fail("no-attempt");
-      const pool = poolOf(live, { grade: Number(me.sid[0]), units: cls.get("units"), typesOff: cls.get("typesOff"), cats: cls.get("cats"), speakOk: false });
+      const pool = poolOf(live, { grade: Number(me.sid[0]), units: unitsNow(cls, ctx.now()), typesOff: cls.get("typesOff"), cats: cls.get("cats"), speakOk: false });
       if (!pool.length) throw fail("no-question");
       const tile = (await t.get(tileRef(me, d.q, d.r))).data() ?? blank(d.q, d.r);
       const next = { ...d, ...newQuestion(d.recent ?? [], now, pool), judging: 0 };

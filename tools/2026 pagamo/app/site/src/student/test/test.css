@@ -83,3 +83,4 @@ body.student .t-top { padding-right: 190px; } body.student .r-head, body.student
 .t-result .tipbox b { flex: none; padding: 0 10px; border-radius: 8px; background: var(--canal); color: #fff; font-size: 18px; line-height: 28px; }
 .t-result .more { display: grid; gap: 2px; padding: 0 6px; font-size: 19px; line-height: 1.45; } .t-result .more .enx { color: #2d5257; }
 .t-result .r-head h1 .tag { display: inline-block; margin-left: 10px; padding: 0 10px; border-radius: 8px; font: 700 18px/30px var(--font); vertical-align: 4px; white-space: nowrap; }
+.tl-until { font-weight: 700; color: #125f80; } .tl-until[data-over="true"] { color: var(--bad); }

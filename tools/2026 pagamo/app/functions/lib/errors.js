@@ -64,6 +64,8 @@ const TABLE = {
   // 線上小考
   "no-paper": ["not-found", "找不到這份考卷，請告訴老師。"],
   "test-closed": ["failed-precondition", "這份小考還沒開放，或已經關閉了。"],
+  "test-over": ["failed-precondition", "這份小考已經過了截止時間。"],
+  "bad-until": ["invalid-argument", "截止時間要在 10 分鐘後到 60 天內。"],
   "test-no-tries": ["failed-precondition", "這份小考的次數用完了。"],
   "no-run": ["not-found", "找不到這份試卷，請重新整理。"],
   "test-done": ["failed-precondition", "這份試卷已經交出去了。"],

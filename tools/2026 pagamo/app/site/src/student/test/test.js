@@ -1,5 +1,6 @@
 // 線上小考（測驗模式）：試卷畫面、倒數、自動存檔、交卷、成績與詳解。學生端和老師試考共用。
 // 試卷＝後端 testStart 的回傳：{ runId, title, endsAt, max, sections: [{ id, part, no, title, zh, each, partial, questions }], answers }
+import { untilText } from "@shared/until.js";
 import { call } from "../../common/api.js";
 import { serverNow } from "../../common/clock.js";
 import { h, toast, clockText } from "../ui.js";
@@ -179,12 +180,13 @@ export function resultView(r, { onBack, onAgain = null, backText = "回到地圖
 /** 學生的小考清單（放進遊戲的對話框）。tests＝myTests 的回傳 */
 export function testList(tests, { onStart, onResult, onClose }) {
   const card = (t) => {
-    const left = t.triesLeft, can = left == null || left > 0 || !!t.active;
+    const left = t.triesLeft, over = !!t.until && serverNow() > t.until, can = (left == null || left > 0 || !!t.active) && (!over || !!t.active);
     return h("article.tl-card", {},
       h("div.tl-main", {}, h("h3", {}, t.title), h("p.num", {}, `${t.count} 題・${t.minutes} 分鐘・滿分 ${t.max.total}（聽力 ${t.max.listen}、讀寫 ${t.max.read}）`),
         h("p", {}, t.tries ? ["已經考 ", h("b.num", {}, t.tries), " 次，最高 ", h("b.num", {}, num(t.best)), " 分"] : "還沒考過", left != null && `　還可以考 ${left} 次`),
+        t.until && h("p.tl-until.num", { "data-over": String(over) }, over ? `⏰ ${untilText(t.until)} 已經截止` : `⏰ 到 ${untilText(t.until)} 截止`),
         t.reward && h("p.tl-gift", {}, t.rewarded ? "🎁 獎勵已經拿到了" : `🎁 第一次交卷送：${rewardText(t.reward)}`)),
-      h("div.tl-act", {}, t.active ? h("button.btn.primary.big", { type: "button", onclick: () => onStart(t) }, "繼續寫") : h("button.btn.primary.big", { type: "button", disabled: !can, onclick: () => onStart(t) }, can ? (t.tries ? "再考一次" : "開始考試") : "次數用完了"),
+      h("div.tl-act", {}, t.active ? h("button.btn.primary.big", { type: "button", onclick: () => onStart(t) }, "繼續寫") : h("button.btn.primary.big", { type: "button", disabled: !can, onclick: () => onStart(t) }, can ? (t.tries ? "再考一次" : "開始考試") : over ? "已經截止" : "次數用完了"),
         t.bestRun && h("button.btn", { type: "button", onclick: () => onResult(t.bestRun) }, "看最高分的詳解")));
   };
   return [h("h2", {}, "線上小考"), tests.length ? h("div.tl", {}, tests.map(card)) : h("p", {}, "現在沒有小考。"),
