@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { createService } from "../../functions/lib/service.js";
-import { needOf } from "../../functions/shared/qtypes.js";
+import { needOf, toPublic } from "../../functions/shared/qtypes.js";
 import { QUESTIONS, db, auth, world, clock, MIN, TEACHER, rejects, openClass, student, docOf, errors } from "./helpers.mjs";
 
 const has = existsSync(new URL("../../functions/data/papers.js", import.meta.url));
@@ -165,4 +165,15 @@ test("Spell the word：多餘的字母可以 0～4 個，字母卡最多 18 張"
   assert.doesNotMatch(msgs({ word: "play basketball", extra: ["i", "o", "d", "c"] }), /多餘|太長|太多/);
   assert.match(msgs({ word: "surf the Internet", extra: ["a", "o", "v", "m"] }), /字母卡太多了（19 張）/);
   assert.match(msgs({ word: "lion", extra: ["a", "b", "c", "d", "e"] }), /最多 4 個/);
+});
+
+test("O／X 題不打亂：一律 O 在左、X 在右", () => {
+  const q = (opts, answer) => ({ type: "listen", prompt: "", options: opts.map((text) => ({ text })), answer });
+  for (let k = 0; k < 30; k++) {
+    const r = Math.random;
+    assert.deepEqual(toPublic(q(["O", "X"], 0), r).pub.options, ["O", "X"]);
+    const back = toPublic(q(["X", "O"], 1), r); assert.deepEqual(back.pub.options, ["O", "X"]); assert.deepEqual(back.order, [1, 0]);
+  }
+  const seen = new Set(); for (let k = 0; k < 40; k++) seen.add(toPublic(q(["A", "B", "C"], 0), Math.random).order.join());
+  assert.ok(seen.size > 1, "其他選擇題照樣打亂");
 });

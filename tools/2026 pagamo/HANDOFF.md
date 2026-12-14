@@ -137,3 +137,24 @@
 ## 2026-12-14 收工
 - 「35 題」＝`題目草稿/HWG5-U4/HWG5 U4 35 題文字審閱稿 v2.docx`（來源 questions.mjs、圖 make_pics.py；12/13 做的，老師還沒審完）。老師 12/14 指定：**這 35 題當練習題**（地圖練習用，不是小考）。審定後要上地圖題庫（HWG5 Unit 4，已發布）。
 - 明天：① 老師確認 HWG7 U04 小考 A 審閱稿 v1 → 畫圖、音檔、上系統 ② 老師審 HWG5 U4 35 題 v2 → 改稿、上地圖題庫 ③ HWG5 U03 小考（還沒開始）。
+
+## 2026-12-14 HWG7 U04 線上小考 A：本機完成，等老師同意部署
+- 老師 12/14「確認審閱稿」。我改了一處：聽力五-4 問句改成 What time does your sister get up?（原本問 go to bed、答 gets up 對不上；答案仍是 X），審閱稿 v1.1。
+- 圖：Flow Nano Banana 3 新畫 18 張（0 點，提示詞 flow_prompts.json，原圖 圖片/flow原圖/）；make_clocks.py 在 9 張圖右上角疊數位鐘（輸出 圖片/）。Flow 改用 Claude in Chrome 操作（chrome-devtools 連不上）；下載用頁面 JS 把 asb 網址的 =s512-rw 換成 =s0 再存檔，Downloads 會變 <uuid>.tmp，依檔案大小對回檔名。
+- 音檔：gemini_tts.py 27 題 44 段；gemini_check.py 盲聽，時間被寫成數字會誤判 → _recheck.py 要求時間用英文字；聽力七-5 第一句被聽成 come home 兩次 → 重做後 go home ✔。音檔總計約 US$0.035。
+- build_bank.py（PID hwg7-u4-a）→ papers.js 三份考卷、qmedia/hwg7-u4-a 45 檔（不入庫）。後端 72/72；quiz.py "HWG7 U04" 1366／1920 各 45 題、不超出畫面、主控台無錯誤；截圖 題目草稿/HWG7-U4-小考A/截圖_本機測試/。
+- 3D 畫面升級＋小遊戲（規格卡 rdq/RDQ-spec-3d-visual-minigame-20261214.md confirmed）已交給另一個工作階段，在分支 feature/land-3d-minigame（C:/Users/User/dev/land-3d）。
+- 12/14 中午：老師要 O／X 固定「O 在左、X 在右」→ qtypes.js 加 oxOrder()（兩個選項剛好是 O 和 X 就不打亂，小考與地圖練習都套用）＋後端測試 73/73。
+- 部署前 Firebase 部署帳號登入過期：用 `firebase login:add`（不帶 email）在瀏覽器登入同一帳號就會更新登入資料；`firebase login --reauth` 只會重登預設帳號（不是部署帳號）。第一次 functions 部署遇到 cloudbilling 請求失敗，重試就好。
+- ✅ 12/14 部署正式站：functions 40 個更新成功、hosting 209 檔，讀回 SHA-256 209／209 相符。HWG7 U04 小考 A 上線，待老師派考。
+
+## 2026-12-14 下午 HWG5 U03 線上小考 A：審閱稿 v1 交出，等老師審
+- 規格卡 rdq/RDQ-spec-hwg5-u03-quiz-a-20261214.md confirmed（1A、2A、3A、建議①～④；補充字 tea shop、restaurant、train station 只放題幹和選項）。
+- 題目草稿/HWG5-U3-小考A/：quizA.py → quizA.json（45 題 100 分，檢查通過）、make_map.py（程式畫街道地圖 圖片/map-town.jpg）、make_docx.py → 審閱稿 v1.docx／.pdf。地點圖從 12/09 單字文法小考複製到 圖片/。
+- 四類來源：知識庫 tools/English exam/teachingmaterial-backup-20261017/knowledge/HWG5/（units/U3.md 課本＋習作文字、listening/04_Unit 3.md 聽力題庫 57 筆、_converted/題庫/04_試題、02_試題素養題、_converted/期末考考卷範本/114學年度）。
+- 審定後：Flow 新畫 7 張（聽五 2、讀四 4、讀五 1）→ Gemini 音檔 → build_bank.py（PID hwg5-u3-a，照 HWG7-U4 版，R4 用 images 欄位）→ 本機測試 → 老師同意才部署。
+
+## 2026-12-14 收工
+- HWG5 U03 小考 A 審閱稿 v1 已交（PDF＋街道地圖），老師說「等等確認」→ 明天第一件：老師回覆審閱稿（改題號或「審閱稿確認」）→ Flow 7 張 → Gemini 音檔 → build_bank.py（PID hwg5-u3-a）→ quiz.py FILL 加 bank、park、museum → 本機兩種螢幕測試 → 問老師才部署。
+- 3D 畫面升級＋小遊戲（另一個工作階段，分支 feature/land-3d-minigame，C:/Users/User/dev/land-3d，最新 commit 4442294，未 push）：第三種玩法「擋回去」完成，預覽 https://ershuienglishland--land-3d-2k78tp9c.web.app（和正式站共用資料庫，用測試帳號）。等老師試玩；獎勵分級要改後端，部署前先問。
+- 其他待辦不變：HWG7 U04 小考 A 已上線待老師派考；HWG5 U4 35 題 v2 老師還沒審完（當地圖練習題）。
