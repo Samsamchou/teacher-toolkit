@@ -7,8 +7,8 @@ body.mini-on :is(.q-slot, .tools, .zoom, .rank, .last, .pop, .pickbar, .me) { vi
 body.mini-on #toasts { left: 50%; top: 70px; bottom: auto; transform: translateX(-50%); }
 
 /* 一行說明 */
-.mini-strip { position: absolute; left: 12px; right: 190px; top: 10px; margin: 0; min-height: 46px; padding: 4px 16px; display: flex; align-items: center; gap: 12px; border-radius: 14px; background: rgb(15 61 68 / .92); color: #fff; font-size: 22px; line-height: 1.25; white-space: nowrap; overflow: hidden; animation: mini-in .3s ease-out; }
-.mini-strip > b { font-size: 24px; color: #ffe08a; } .mini-strip .en { font-size: 18px; opacity: .8; }
+.mini-strip { position: absolute; left: 12px; right: 190px; top: 10px; margin: 0; min-height: 54px; padding: 4px 16px; display: flex; align-items: center; gap: 12px; border-radius: 14px; background: rgb(15 61 68 / .92); color: #fff; font-size: 26px; line-height: 1.25; white-space: nowrap; overflow: hidden; animation: mini-in .3s ease-out; }
+.mini-strip > b { font-size: 28px; color: #ffe08a; } .mini-strip .en { font-size: 19px; opacity: .8; }
 .mini-boss { padding: 0 10px; border-radius: 8px; background: #c8322b; font-weight: 700; }
 .mini-how { display: flex; align-items: baseline; gap: 10px; padding-left: 12px; border-left: 2px solid rgb(255 255 255 / .35); overflow: hidden; text-overflow: ellipsis; }
 .mini-how b { font-weight: 700; }

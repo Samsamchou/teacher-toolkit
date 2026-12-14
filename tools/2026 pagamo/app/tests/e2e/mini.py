@@ -122,7 +122,7 @@ def play_bot(p, shot, tag):
 
 def main():
     global SID
-    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--size", default="1366x768"); ap.add_argument("--fx", default="b"); ap.add_argument("--mv", default="a", help="小遊戲的鏡頭 a｜b"); ap.add_argument("--nostack", action="store_true", help="試玩環境已經開著（node tests/local/stack.mjs --seed）"); ap.add_argument("--sid", default="50121"); ap.add_argument("--video", default="", help="把整段過程錄成 webm，放這個資料夾")
+    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--size", default="1366x768"); ap.add_argument("--fx", default="b"); ap.add_argument("--mv", default="b", help="小遊戲的鏡頭 a｜b"); ap.add_argument("--nostack", action="store_true", help="試玩環境已經開著（node tests/local/stack.mjs --seed）"); ap.add_argument("--sid", default="50121"); ap.add_argument("--video", default="", help="把整段過程錄成 webm，放這個資料夾")
     o = ap.parse_args(); out = Path(o.out); out.mkdir(parents=True, exist_ok=True); W, H = map(int, o.size.split("x"))
     SID = o.sid; st = None if o.nostack else Stack(); n = [0]
     try:

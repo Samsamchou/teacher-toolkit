@@ -9,7 +9,7 @@ import { standAt } from "./terrain.js";
 
 /** h＝站在格子上的高度（角色約 1.1）；hp＝愛心數 */
 export const MONSTERS = {
-  ink_slime: { mode: "button", h: 0.95, hp: 6 }, gear_gremlin: { mode: "charge", h: 1.2, hp: 6 }, paddy_frog: { mode: "aim", h: 0.95, hp: 6 },
+  ink_slime: { mode: "button", h: 0.95, hp: 6 }, gear_gremlin: { mode: "button", h: 1.2, hp: 6 } /* 蓄力玩法 12/14 老師取消；第三種玩法（擋回去）做好前先用按鈕 */, paddy_frog: { mode: "aim", h: 0.95, hp: 6 },
   boss_dragon: { mode: "combo", h: 1.9, hp: 10 }, boss_serpent: { mode: "combo", h: 1.9, hp: 10 },
 };
 // 8 種攻擊輪流出場：dur＝飛多久、arc＝拋物線高度
@@ -50,7 +50,7 @@ export function createMini({ scene, camera, canvas, controls, avatar, fx, wake, 
   const headAt = () => screen(V.set(holder.position.x, holder.position.y + body.position.y + g.def.h * g.size * 1.12, holder.position.z), V2);
   const emit = () => g?.onState?.({ phase: g.phase, monster: g.monster, boss: !!g.boss, mode: g.mode, hp: Math.max(0, g.hp), max: g.max, left: Math.max(0, g.left), limit: g.limit, crits: g.crits, shots: g.fired, head: headAt() });
   function overMonster(cx, cy) { const p = holder.position, h = g.def.h * g.size, [mx, my] = screen(V.set(p.x, p.y + body.position.y + h * 0.5, p.z), V2), [, ty] = screen(V.set(p.x, p.y + body.position.y + h, p.z), V2); return Math.hypot(cx - mx, cy - my) <= Math.max(46, Math.abs(my - ty) * 1.15); }
-  const modeNow = () => (g.def.mode !== "combo" ? g.def.mode : g.hp > g.max * 0.6 ? "button" : g.hp > g.max * 0.3 ? "charge" : "aim");
+  const modeNow = () => (g.def.mode !== "combo" ? g.def.mode : g.hp > g.max * 0.5 ? "button" : "aim");
 
   /** 發射一擊。target＝要打的世界座標（沒給＝怪獸現在的位置）；miss＝一定打不中 */
   function fire(dmg, crit, miss = false, target = null) {
@@ -92,7 +92,7 @@ export function createMini({ scene, camera, canvas, controls, avatar, fx, wake, 
   function cleanup() {
     const o = g; g = null; holder.visible = false; for (const s of shots) { s.on = false; s.grp.visible = false; } if (o?.node) body.remove(o.node);
     canvas.removeEventListener("pointerdown", onDown, true); removeEventListener("pointerup", onUp, true);
-    if (!o) return; o.unclear?.(); controls.setEnabled(true); avatar.put(o.q, o.r); const c = controls.goal; controls.goTo(c.x, c.z, c.d, 4); wake(8);
+    if (!o) return; o.unclear?.(); avatar.root.scale.setScalar(1); controls.setEnabled(true); avatar.put(o.q, o.r); const c = controls.goal; controls.goTo(c.x, c.z, c.d, 4); wake(8);
   }
   function onDown(e) { if (!g || e.button !== 0) return; e.preventDefault(); e.stopPropagation(); down(e.clientX, e.clientY); }
   function onUp() { up(); }
@@ -112,14 +112,14 @@ export function createMini({ scene, camera, canvas, controls, avatar, fx, wake, 
       if (g) cleanup();
       const [x, z] = hexToWorld(o.q, o.r), y = standAt(o.q, o.r), view = o.view === "b" ? "b" : "a", size = view === "b" && !o.boss ? 1.2 : 1;
       // a：角色在左、怪獸在右，鏡頭在南邊近處；b：角色在前（靠鏡頭）、怪獸在後，鏡頭在角色右肩後面
-      const A = view === "a" ? [x - 0.55, z + 0.12] : [x + 0.52, z + 0.72], M = view === "a" ? [x + 0.42, z - 0.08] : [x - 0.3, z - 0.4];
+      const A = view === "a" ? [x - 0.55, z + 0.12] : [x + 0.72, z + 0.86], M = view === "a" ? [x + 0.42, z - 0.08] : [x - 0.3, z - 0.4];
       const big = o.boss ? 1.35 : 1, camTo = view === "a" ? new THREE.Vector3(x, y + 1.55 * big, z + 3.5 * big) : new THREE.Vector3(x + 1.3, y + 1.55 * big, z + 2.55 * big), lookTo = view === "a" ? new THREE.Vector3(x - 0.05, y + 0.86 * big, z) : new THREE.Vector3(x + 0.02, y + 0.84 * big, z - 0.15);
       const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
       g = { ...o, def, node, x, y, z, view, size, ax: A[0], az: A[1], mx: M[0], mz: M[1], aim: new THREE.Vector3(M[0] - A[0], 0, M[1] - A[1]).normalize(), side: view === "a" ? [0, 1] : [1, 0],
         max: def.hp, hp: def.hp, pend: 0, crits: 0, fired: 0, limit: o.limitMs / 1000, left: o.limitMs / 1000, phase: "ready", t: 0, tick: 0, squash: 0, kick: 0, shake: 0, slow: 0, cd: 0, ct: 0, mt: 0, lat: 0, hopY: 0, auto: 0, began: performance.now(),
         camFrom: camera.position.clone(), lookFrom: camera.position.clone().addScaledVector(fwd, 12), camTo, lookTo, camT: 0 };
       g.unclear = clearView?.(camTo.x, camTo.z, x, z - 0.6, 1.55); g.mode = modeNow(); body.add(node); body.rotation.set(0, 0, 0); holder.position.set(g.mx, y, g.mz); holder.visible = true; blob.scale.setScalar(def.h * size * 0.9);
-      controls.setEnabled(false); avatar.put(o.q, o.r); avatar.root.position.set(g.ax, y, g.az); avatar.face(Math.atan2(g.aim.x, g.aim.z));
+      controls.setEnabled(false); avatar.put(o.q, o.r); avatar.root.position.set(g.ax, y, g.az); avatar.root.scale.setScalar(view === "b" ? 0.85 : 1); avatar.face(Math.atan2(g.aim.x, g.aim.z));
       canvas.addEventListener("pointerdown", onDown, true); addEventListener("pointerup", onUp, true);
       emit(); wake(8); return true;
     },

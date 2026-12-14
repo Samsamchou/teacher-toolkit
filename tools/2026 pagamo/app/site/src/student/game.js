@@ -182,7 +182,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
   // 二水怪獸小遊戲：佔領或升級成功後、慶祝之前出現。玩的時候題目面板先收起來，地圖回到正中間。網址加 ?mini=off 這個分頁就不出現（自動測試、比較用）
   const miniOn = (() => { try { const v = new URLSearchParams(location.search).get("mini"); if (v) sessionStorage.setItem("land-mini", v); return sessionStorage.getItem("land-mini") !== "off"; } catch { return true; } })();
   // 小遊戲的鏡頭：a＝貼近那一格、b＝第一人稱近景。網址加 ?mv=b 可以換（老師挑選用）
-  const miniView = (() => { try { const v = new URLSearchParams(location.search).get("mv"); if (v) sessionStorage.setItem("land-mv", v); return sessionStorage.getItem("land-mv") ?? "a"; } catch { return "a"; } })();
+  const miniView = (() => { try { const v = new URLSearchParams(location.search).get("mv"); if (v) sessionStorage.setItem("land-mv", v); return sessionStorage.getItem("land-mv") ?? "b"; } catch { return "b"; } })();
   const miniGame = createMiniGame({ root: $.mini, view: miniView, map: () => map, fatal: (e) => dead || fatal(e), setBag: (b) => items.store.patch(b),
     enter() { $.q.inert = true; mapBox.style.transform = ""; $.fx.style.right = "0"; document.documentElement.style.setProperty("--qw", "0px"); clearCelebration($.fx); map.stopEffects?.(); map.setSelected(null); },
     leave() { $.q.inert = false; if (dead) return; if (question) { shiftMap(); ($.q.querySelector(".q-foot .btn.primary:not(:disabled)") ?? $.q.querySelector(".q-foot .btn"))?.focus({ preventScroll: true }); } } });
