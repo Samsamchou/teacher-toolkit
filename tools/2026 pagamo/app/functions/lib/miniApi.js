@@ -38,7 +38,7 @@ export function miniApi(ctx) {
     return ctx.tx(async (t) => {
       const now = ctx.now(), [acc, cls, mSnap] = await t.getAll(R.account, R.cls, miniRef(me));
       checkSession(me, acc);
-      if (cls.get("itemsOff") === true) return none("off"); // 老師關掉道具時，小遊戲也不出現
+      if (cls.get("itemsOff") === true || cls.get("miniOff") === true) return none("off"); // 老師關掉道具或關掉小遊戲時，小遊戲不出現
       if (!mine) return none("no-capture");
       const m = mSnap.data() ?? {};
       if (m.game?.attemptId === attemptId) return { mini: { ...view(m.game), rewardLeft: rewardLeft(m, now) } }; // 重送：同一場

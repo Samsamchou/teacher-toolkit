@@ -263,6 +263,20 @@ function firstView(d) {
       open && h("button.btn.danger", { type: "button", onclick: (e) => firstLogin(0, e.currentTarget) }, "立即關閉")));
 }
 
+async function setMini(off, btn) {
+  const cls = st.cls, r = await run(btn, () => call("teacherMini", { cls, off }));
+  if (!r) return;
+  if (st.detail?.cls === cls) st.detail.miniOff = r.miniOff;
+  toast(r.miniOff ? `${cls} 班的小遊戲已經關閉，佔領後直接回到地圖。` : `${cls} 班的小遊戲已經開放。`);
+  render(); document.getElementById("mini-switch")?.focus();
+}
+function miniView(d) {
+  const on = !d.miniOff;
+  return h("section.card.items-card", { "data-on": String(on) },
+    h("div", {}, h("h3", {}, "二水怪獸小遊戲"), h("p", {}, "學生佔領或升級成功後，會玩一場大約 20 秒的小遊戲。關閉後不會出現小遊戲，答題、佔領和道具都不受影響。")),
+    h("button.switch", { id: "mini-switch", type: "button", role: "switch", "aria-checked": String(on), "aria-label": `${d.cls} 班的小遊戲`, onclick: (e) => setMini(on, e.currentTarget) }, h("i", { "aria-hidden": "true" }), h("b", {}, on ? "小遊戲：開放" : "小遊戲：關閉")));
+}
+
 function itemsView(d) {
   const on = !d.itemsOff;
   return h("section.card.items-card", { "data-on": String(on) },
@@ -304,7 +318,7 @@ function classView() {
   return h("div.main", {},
     h("div.head", {}, h("h2", {}, `${d.cls} 班`), h("p", {}, `共 ${d.students.length} 人，${changed} 人已改密碼，${d.students.length - changed} 人還沒改`),
       h("div.end", {}, h("span.muted.num", {}, `${clockText(st.at)} 更新`), refresh)),
-    firstView(d), itemsView(d),
+    firstView(d), itemsView(d), miniView(d),
     h("section.card", {},
       d.locksLastHour > 0 && h("div.row.lockinfo", {}, h("p", {}, `最近 1 小時，有 ${d.locksLastHour} 次因為密碼錯太多被鎖住。`,
         d.locksLastHour >= 5 ? "次數很多，可能有人在亂試別人的帳號；校外的人猜錯只會鎖住他自己，不會擋住教室裡的學生。" : ""),

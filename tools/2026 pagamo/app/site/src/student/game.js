@@ -74,6 +74,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
       if (!player.avatar) chooseAvatar(true); else paintLoad(mapState);
     } catch (e) { if (!dead && !fatal(e)) loadError(e.message, enter); }
   }
+  let miniOff = false; // 老師在後台關掉這一班的小遊戲
   let knowsClass = false; // 第一次讀到班級資料只設定開關，不跳提示
   function watch() {
     stopWatch?.();
@@ -85,7 +86,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
         state.players = m; map?.setPlayers(m); paintHud(); refreshCard(); if (picking) paintPick();
         if (had && entered && !m.has(state.uid)) reenter(); // 老師重設了地圖
       },
-      cls: (d) => { if (!dead) { items.setOff(d.itemsOff === true, !knowsClass); knowsClass = true; } },
+      cls: (d) => { if (!dead) { miniOff = d.miniOff === true; items.setOff(d.itemsOff === true, !knowsClass); knowsClass = true; } },
       tiles: (m) => { if (dead) return; const old = state.tiles; state.tiles = m; map?.setTiles(m); if (gotTiles) news(old, m); gotTiles = true; paintLoad(mapState); refreshCard(); if (picking) paintPick(); },
       error: (e) => {
         if (dead) return;
@@ -456,7 +457,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
           celebrate($.fx, "up", { title: `升到 ${t.level} 級！`, sub: "這塊地更難被搶走了", low });
         }
       };
-      if (!miniOn) party(); else miniGame.run(data.attemptId, here).then((how) => { if (how !== "none" && here()) map.setSelected(t.q, t.r); party(); });
+      if (!miniOn || miniOff) party(); else miniGame.run(data.attemptId, here).then((how) => { if (how !== "none" && here()) map.setSelected(t.q, t.r); party(); });
     } else {
       play("correct"); map.playHit(t.q, t.r, t.maxHp ? t.hp / t.maxHp : 0, { style: fxStyle }); map.playCheer();
       celebrate($.fx, "ok", { title: "答對了！", sub: data.mode === "train" ? "訓練 +1" : `體力 −${res.hit ?? HIT}`, low });

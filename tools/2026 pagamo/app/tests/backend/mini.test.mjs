@@ -78,6 +78,12 @@ test("不能開始的情況：沒佔領、答錯、別人的作答、亂給的�
   await t("teacherItems", { cls: "461", off: true });
   assert.deepEqual(await begin(a, c2.attemptId), { mini: null, why: "off" });
   await t("teacherItems", { cls: "461", off: false });
+  // 老師只關掉小遊戲：小遊戲不出現，道具照常；打開後恢復
+  await rejects(a.call("teacherMini", { cls: "461", off: true }), "not-teacher"); await rejects(t("teacherMini", { cls: "461", off: "yes" }), "bad-format");
+  assert.deepEqual(await t("teacherMini", { cls: "461", off: true }), { miniOff: true });
+  assert.deepEqual([(await t("teacherClass", { cls: "461" })).miniOff, (await t("teacherClass", { cls: "461" })).itemsOff], [true, false]);
+  assert.deepEqual(await begin(a, c2.attemptId), { mini: null, why: "off" });
+  assert.deepEqual(await t("teacherMini", { cls: "461", off: false }), { miniOff: false });
   assert.ok((await begin(a, c2.attemptId)).mini);
   // 身分
   for (const [name, d] of [["miniStart", { attemptId: c2.attemptId }], ["miniEnd", { attemptId: c2.attemptId, outcome: "lost" }]]) {

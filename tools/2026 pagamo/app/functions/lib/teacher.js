@@ -42,7 +42,7 @@ export function teacherApi(ctx) {
     }).sort((x, y) => x.seat - y.seat);
     // 最近 1 小時被鎖過幾次（任何來源）：很多就代表有人在亂試
     const locksLastHour = accounts.docs.reduce((n, s) => n + locksSince(s.data(), now - 3600000), 0);
-    return { cls: d.cls, firstLoginUntil: open(cls.data(), now), locksLastHour, itemsOff: cls.get("itemsOff") === true, units: cls.get("units") ?? [], typesOff: cls.get("typesOff") ?? [], cats: cls.get("cats") ?? {}, students };
+    return { cls: d.cls, firstLoginUntil: open(cls.data(), now), locksLastHour, itemsOff: cls.get("itemsOff") === true, miniOff: cls.get("miniOff") === true, units: cls.get("units") ?? [], typesOff: cls.get("typesOff") ?? [], cats: cls.get("cats") ?? {}, students };
   }
 
   async function teacherCreateAccounts(d, a) {
@@ -154,5 +154,16 @@ export function teacherApi(ctx) {
       return { itemsOff: d.off };
     });
   }
-  return { teacherItems, teacherHome, teacherClass, teacherCreateAccounts, teacherFirstLogin, teacherResetPassword, teacherUnlock, teacherUnlockClass, teacherResetMap };
+  // 小遊戲開關：關閉時佔領後不出現二水怪獸小遊戲；答題、佔領、道具都不受影響
+  async function teacherMini(d, a) {
+    guard(a);
+    if (typeof d?.off !== "boolean") throw fail("bad-format");
+    const ref = db.doc(`classes/${await classDoc(d.cls)}`);
+    return ctx.tx(async (t) => {
+      if (!(await t.get(ref)).exists) throw fail("no-class");
+      t.update(ref, { miniOff: d.off });
+      return { miniOff: d.off };
+    });
+  }
+  return { teacherItems, teacherMini, teacherHome, teacherClass, teacherCreateAccounts, teacherFirstLogin, teacherResetPassword, teacherUnlock, teacherUnlockClass, teacherResetMap };
 }

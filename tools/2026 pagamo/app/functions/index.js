@@ -55,6 +55,7 @@ export const teacherResetPassword = on("teacherResetPassword");
 export const teacherUnlock = on("teacherUnlock");
 export const teacherUnlockClass = on("teacherUnlockClass");
 export const teacherItems = on("teacherItems");
+export const teacherMini = on("teacherMini");
 export const teacherBank = on("teacherBank");
 export const teacherQuestionSave = on("teacherQuestionSave");
 export const teacherQuestionPublish = on("teacherQuestionPublish");
