@@ -21,7 +21,7 @@
   - App Check 沒開；「只鎖打錯的網路來源」在正式環境沒驗證。
   - 電腦教室實機（check.html）還沒測。
   - 沒修：題目每年級 15 題、讀取量約 9.5 萬次／節、二八水水公園模型待老師確認。
-- **部署方式**：在 C 槽副本（有 node_modules）執行；先 `site` 裡 `npx vite build`，再分開部署 `--only firestore:rules`、`--only functions --force`、`--only hosting`，都加 `--project hwg6u02ouch --account <部署帳號>`。G 槽不裝套件。
+- **部署方式**：在 C 槽副本（有 node_modules）執行；先 `site` 裡 `npx vite build`，再分開部署 `--only firestore:rules`、`--only functions`（⚠️ 12/14 起不要加 `--force`：會刪掉 3D 分支另外部署的 miniStart／miniEnd；分支併回 main 前用 `--only functions:land.<名稱>` 或對「刪除」選否）、`--only hosting`，都加 `--project hwg6u02ouch --account <部署帳號>`。G 槽不裝套件。
 - **Git**：`app/` 與 `截圖/` 尚未 commit。題庫（含答案）與 `.env*` 設為不入庫，因為 repo 公開。
 
 ## 2026-12-12 下午：音效、答對動畫、詳細解答、錯題本（本機完成，尚未部署）
@@ -158,3 +158,15 @@
 - HWG5 U03 小考 A 審閱稿 v1 已交（PDF＋街道地圖），老師說「等等確認」→ 明天第一件：老師回覆審閱稿（改題號或「審閱稿確認」）→ Flow 7 張 → Gemini 音檔 → build_bank.py（PID hwg5-u3-a）→ quiz.py FILL 加 bank、park、museum → 本機兩種螢幕測試 → 問老師才部署。
 - 3D 畫面升級＋小遊戲（另一個工作階段，分支 feature/land-3d-minigame，C:/Users/User/dev/land-3d，最新 commit 4442294，未 push）：第三種玩法「擋回去」完成，預覽 https://ershuienglishland--land-3d-2k78tp9c.web.app（和正式站共用資料庫，用測試帳號）。等老師試玩；獎勵分級要改後端，部署前先問。
 - 其他待辦不變：HWG7 U04 小考 A 已上線待老師派考；HWG5 U4 35 題 v2 老師還沒審完（當地圖練習題）。
+
+## 2026-12-14 晚 HWG5 U03 線上小考 A：本機完成，等老師同意部署
+- 老師 12/14「審閱稿 v1 通過」。
+- 圖：Flow Nano Banana 3 新畫 7 張（0 點；提示詞 `題目草稿/HWG5-U3-小考A/flow_prompts.json`，原圖 `圖片/flow原圖/`，總覽 `圖片/HWG5-U3-小考A_7張圖_總覽.jpg`）。讀五博物館圖的空白路牌用 `make_sign.py` 透視貼上 White Street（Comic Relief）。下載：頁面 JS 把 asb 網址的 =s512-rw／=s1600-rw 換成 =s0，fetch 後用 a.download 存，Downloads 仍是 <uuid>.tmp，依大小對回檔名。
+- 音檔：gemini_tts.py 27 題 49 段（約 US$0.019），gemini_check.py 盲聽 25／27；兩題「不符」是同音字（tow＝toe、Poe＝Po、rows＝rose），不用重做。帳本總計約 US$0.030。
+- build_bank.py（PID hwg5-u3-a）→ papers.js 四份、qmedia/hwg5-u3-a 43 檔（不入庫，已複製到 G 槽 app）。quiz.py FILL 加 bank／park／museum。
+- 系統改動：test.css——有圖的聽力題配 3 個句子選項（聽七-3 看地圖）原本套到 O／X 用的兩欄 44px 大按鈕，1366 超出 71 px；改成一欄、27px（大螢幕 34px）。
+- 驗證：後端 73／73；quiz.py HWG5 U03 1366／1920 各 45 題、不超出、主控台無錯誤；另外三份（HWG5 U04、HWG7 U03、HWG7 U04）重跑也都不超出、無錯誤。截圖 `題目草稿/HWG5-U3-小考A/截圖_本機測試/`。
+- 部署要 functions（papers.js）＋hosting（qmedia、test.css）；老師同意才部署。
+- 埠 8180 被 3D 工作階段留下的模擬器佔住時，傳訊息請那個工作階段自己關（不要殺別人的程序）。
+- ✅ 12/14 老師「可以，部署」→ 部署正式站：functions 40 個更新成功、hosting 252 檔（新上傳 48），讀回 SHA-256 252／252 相符（hwg5-u3-a 43 檔）。HWG5 U03 小考 A 上線，待老師派考。沒有登入正式站實際作答。
+- ⚠️ 12/14 17:28 這次 functions 部署用了 `--force`，把 3D 分支部署的 miniStart／miniEnd 從 hwg6u02ouch 刪掉（log 有 Successful delete），預覽網址的小遊戲壞了約 17 分鐘；3D 工作階段 17:45 經老師同意重新部署，現在 42 支函式都在（functions:list 確認 miniStart／miniEnd 存在）。正式站沒有用到這兩支，不受影響。之後部署 functions 一律不加 `--force`，或用 --only 指定函式。
