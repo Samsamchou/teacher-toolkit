@@ -53,6 +53,7 @@ export function createMap(canvas, { quality = "auto", onReady, onProgress } = {}
     wake, click(x, y) { const h = controls.pick(x, y); if (!h) return; const i = info(h[0], h[1]); clicks.forEach((f) => f(h[0], h[1], i)); wake(); },
     hover(x, y) { (pendingHover ??= [0, 0])[0] = x; pendingHover[1] = y; hoverNow = true; wake(); },
   });
+  let miniWas = false; // 小遊戲進行中：道具圖示、座號旗、座號牌都收起來
   const mini = createMini({ scene, camera, canvas, controls, avatar, fx, wake,
     // 鏡頭和那一格之間的樹先收起來；影子是預先畫好的，收和放都要重畫一次
     clearView(ax, az, bx, bz, r) { const dx = bx - ax, dz = bz - az, L = dx * dx + dz * dz || 1, undo = props.clear((x, z) => { const t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / L)); return Math.hypot(x - ax - dx * t, z - az - dz * t) < r; }); if (level.shadows) renderer.shadowMap.needsUpdate = true; return () => { undo(); if (level.shadows) renderer.shadowMap.needsUpdate = true; wake(4); }; } });
@@ -74,7 +75,7 @@ export function createMap(canvas, { quality = "auto", onReady, onProgress } = {}
     if (hoverNow) doHover();
     const anim = level.animate, moved = controls.update(dt, fx.camShake), acting = avatar.moving || avatar.acting || fx.active || itemFx.flowing || moment.active || mini.active || pushT > 0; time += dt; if (anim || acting) shared.uTime.value = time; shared.uYaw.value = controls.cur.yaw; shared.uTilt.value = controls.pitch * 0.7; shared.uFar.value = Math.min(2.1, Math.max(1, controls.cur.d / 24));
     if (!anim && !moved && !acting && dirty <= 0 && (idleT += dt) < 0.25) { cont = false; return; } idleT = 0; if (dirty > 0) dirty--; // 低畫質靜止時每秒只畫 4 次
-    if (anim) props.train.update(dt); if (!mini.active) avatar.faceCamera(controls.cur.yaw); avatar.update(dt, anim); overlay.update(dt, time, anim); fx.update(dt); moment.update(dt); mini.update(dt); camTick(dt); itemFx.update(dt); shared.uFlag.value = Math.max(1, (39 * controls.cur.d) / H); if (overlay.setDistance(mini.active ? 99 : controls.cur.d)) wake(1); /* 小遊戲鏡頭很近：先收起每塊地的座號牌 */ if (labels.update(camera, W, H, dt, controls.cur.d, avoidRects())) wake(1);
+    if (anim) props.train.update(dt); if (!mini.active) avatar.faceCamera(controls.cur.yaw); avatar.update(dt, anim); overlay.update(dt, time, anim); fx.update(dt); moment.update(dt); mini.update(dt); camTick(dt); itemFx.update(dt); shared.uFlag.value = Math.max(1, (39 * controls.cur.d) / H); if (mini.active !== miniWas) { miniWas = mini.active; itemFx.setHidden(miniWas); overlay.hideFlags(miniWas); } if (overlay.setDistance(mini.active ? 99 : controls.cur.d)) wake(1); /* 小遊戲鏡頭很近：先收起每塊地的座號牌 */ if (labels.update(camera, W, H, dt, controls.cur.d, avoidRects())) wake(1);
     const d = controls.cur.d, near = level.details && d < (farView ? 27 : 31); if (near === farView) { farView = !near; showDetails(); } scene.fog.near = d * 1.05 + 8; scene.fog.far = d * 2.1 + 55;
     renderer.info.reset(); renderer.render(scene, camera); cont = true;
   }

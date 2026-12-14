@@ -70,16 +70,16 @@ export function createMini({ scene, camera, canvas, controls, avatar, fx, wake, 
     const p = holder.position, [x, y] = screen(V.set(s.to.x, s.to.y + 0.35, s.to.z), V2);
     if (s.miss) { g.onHit?.({ x, y, word: "Miss!", kind: s.k.id, ok: false }); return; }
     g.pend -= s.dmg; g.hp -= s.dmg; g.squash = 1; g.kick = 1; if (s.crit) { g.crits++; g.shake = 0.16; }
-    if (!g.simple) fx.pop(g.q, g.r, s.k.color, { dx: p.x - g.x, dz: p.z - g.z, up: p.y - g.y + g.def.h * g.size * 0.55 });
+    if (!g.simple) fx.pop(g.q, g.r, s.k.color, { dx: p.x - g.x, dz: p.z - g.z, up: p.y - g.y + g.def.h * g.size * 0.55, size: 0.5, amt: 0.4 });
     g.onHit?.({ x, y, word: s.k.word, kind: s.k.id, ok: true, crit: s.crit, last: g.hp <= 0 });
     if (g.hp <= 0) { if (g.phase !== "fin" && g.phase !== "back") finale(); } else { const m = modeNow(); if (m !== g.mode) setMode(m); emit(); }
   }
   function setMode(m) { g.mode = m; g.cd = 0.25; g.mt = 0; g.gear = null; g.gt = 0.5; gear.visible = false; }
-  function throwGear(demo) { const p = holder.position; g.gear = { t: 0, dur: demo ? 1.15 : Math.max(0.62, 1.2 - g.thrown * 0.08), demo }; if (!demo) g.thrown++; gFrom.set(p.x, p.y + g.def.h * g.size * 0.6, p.z); gear.visible = true; }
+  function throwGear(demo) { const p = holder.position; g.gear = { t: 0, dur: demo ? 1.15 : Math.max(0.62, 1.2 - g.thrown * 0.08), demo }; if (!demo) g.thrown++; gFrom.set(p.x - g.aim.x * 0.6, p.y + g.def.h * g.size * 0.45, p.z - g.aim.z * 0.6); /* 從牠靠主角這一側的手邊丟出來，不蓋住牠的臉 */ gear.visible = true; }
   const gearU = () => (g?.gear ? g.gear.t / g.gear.dur : -1);
   function finale() {
     g.phase = "fin"; g.ft = 0; g.slow = g.simple ? 0 : 0.85; g.shake = g.boss ? 0.3 : 0.12; g.gear = null; gear.visible = false; emit();
-    if (!g.simple) for (let i = 0; i < (g.boss ? 5 : 3); i++) fx.pop(g.q, g.r, ["#ffd23f", "#ff7aa2", "#7fd8ff", "#9be564", "#ffffff"][i], { dx: holder.position.x - g.x + (i - 1.5) * 0.5, dz: holder.position.z - g.z + (i % 2 ? 0.3 : -0.3), up: 0.8 + (i % 3) * 0.5, wait: 0.1 + i * 0.16 });
+    if (!g.simple) for (let i = 0; i < (g.boss ? 5 : 3); i++) fx.pop(g.q, g.r, ["#ffd23f", "#ff7aa2", "#7fd8ff", "#9be564", "#ffffff"][i], { dx: holder.position.x - g.x + (i - (g.boss ? 2 : 1)) * 1.25, dz: holder.position.z - g.z - 0.6, up: g.def.h * g.size + 0.9 + (i % 2) * 0.5, wait: 0.1 + i * 0.16, size: 0.55, amt: 0.6 }); // 煙火放在怪獸頭頂上方和兩旁的天空，不蓋住牠
   }
   // 按下／放開（Attack! 按鈕、空白鍵、點畫面）
   function down(cx, cy) {
@@ -120,17 +120,17 @@ export function createMini({ scene, camera, canvas, controls, avatar, fx, wake, 
       const def = MONSTERS[o.monster]; if (!def) return false;
       let node; try { node = await model(o.monster); } catch (e) { console.warn("[mini] 怪獸載入失敗", o.monster, e?.message); return false; }
       if (g) cleanup();
-      const [x, z] = hexToWorld(o.q, o.r), y = standAt(o.q, o.r), view = o.view === "b" ? "b" : "a", size = view === "b" && !o.boss ? 1.2 : 1;
-      // a：角色在左、怪獸在右，鏡頭在南邊近處；b：角色在前（靠鏡頭）、怪獸在後，鏡頭在角色右肩後面
-      const A = view === "a" ? [x - 0.55, z + 0.12] : [x + 0.72, z + 0.86], M = view === "a" ? [x + 0.42, z - 0.08] : [x - 0.3, z - 0.4];
-      const big = o.boss ? 1.35 : 1, camTo = view === "a" ? new THREE.Vector3(x, y + 1.55 * big, z + 3.5 * big) : new THREE.Vector3(x + 1.3, y + 1.55 * big, z + 2.55 * big), lookTo = view === "a" ? new THREE.Vector3(x - 0.05, y + 0.86 * big, z) : new THREE.Vector3(x + 0.02, y + 0.84 * big, z - 0.15);
+      const [x, z] = hexToWorld(o.q, o.r), y = standAt(o.q, o.r), view = o.view === "b" ? "b" : "a", size = view === "b" && !o.boss ? 1.15 : 1;
+      // a：角色在左、怪獸在右，鏡頭在南邊近處；b：斜角構圖（規格 rdq/RDQ-spec-minigame-diagonal-view-20261215.md）——角色在畫面左下（背後斜側、半身）、怪獸在右上，兩個不重疊，攻擊由左往右飛
+      const A = view === "a" ? [x - 0.55, z + 0.12] : [x - 0.85, z + 1.05], M = view === "a" ? [x + 0.42, z - 0.08] : [x + 0.75, z - 0.4];
+      const big = o.boss ? 1.35 : 1, camTo = view === "a" ? new THREE.Vector3(x, y + 1.55 * big, z + 3.5 * big) : new THREE.Vector3(x - 0.4, y + 1.55 * big, z + 2.95 * big), lookTo = view === "a" ? new THREE.Vector3(x - 0.05, y + 0.86 * big, z) : new THREE.Vector3(x - 0.15, y + 0.82 * big, z - 0.1);
       const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
       g = { ...o, def, node, x, y, z, view, size, ax: A[0], az: A[1], mx: M[0], mz: M[1], aim: new THREE.Vector3(M[0] - A[0], 0, M[1] - A[1]).normalize(), side: view === "a" ? [0, 1] : [1, 0],
         max: def.hp, hp: def.hp, pend: 0, crits: 0, fired: 0, limit: o.limitMs / 1000, left: o.limitMs / 1000, phase: "ready", t: 0, tick: 0, squash: 0, kick: 0, shake: 0, slow: 0, cd: 0, mt: 0, gear: null, gt: 0.5, thrown: 0, flash: 0, demo: false, lat: 0, hopY: 0, auto: 0, began: performance.now(),
         camFrom: camera.position.clone(), lookFrom: camera.position.clone().addScaledVector(fwd, 12), camTo, lookTo, camT: 0 };
-      g.unclear = clearView?.(camTo.x, camTo.z, x, z - 0.6, 1.55); g.mode = modeNow(); body.add(node); body.rotation.set(0, 0, 0); holder.position.set(g.mx, y, g.mz); holder.visible = true; blob.scale.setScalar(def.h * size * 0.9);
+      g.unclear = clearView?.(camTo.x, camTo.z, x, z - 0.6, view === "b" ? 2.1 : 1.55); g.mode = modeNow(); body.add(node); body.rotation.set(0, 0, 0); holder.position.set(g.mx, y, g.mz); holder.visible = true; blob.scale.setScalar(def.h * size * 0.9);
       controls.setEnabled(false); avatar.put(o.q, o.r); avatar.root.position.set(g.ax, y, g.az); avatar.root.scale.setScalar(view === "b" ? 0.85 : 1); avatar.face(Math.atan2(g.aim.x, g.aim.z));
-      gTo.set(g.ax + g.aim.x * 0.55, y + 0.8, g.az + g.aim.z * 0.55); hoop.position.copy(gTo); hoop.lookAt(g.mx, y + 0.8, g.mz);
+      { const d = view === "b" ? 0.62 : 0.55; gTo.set(g.ax + g.aim.x * d, y + 0.8, g.az + g.aim.z * d); } /* b：光圈在角色和怪獸中間的空地上 */ hoop.position.copy(gTo); hoop.lookAt(g.mx, y + 0.8, g.mz);
       canvas.addEventListener("pointerdown", onDown, true);
       emit(); wake(8); return true;
     },
@@ -155,7 +155,7 @@ export function createMini({ scene, camera, canvas, controls, avatar, fx, wake, 
           if (g.gear.demo) { if (u >= 0.97) { g.gear = null; gear.visible = false; g.flash = 1; } }
           else if (u >= BONK) { g.gear = null; gear.visible = false; g.gt = 0.6; avatar.shake(); const [x, y] = screen(V.set(g.ax, g.y + 1.0, g.az), V2); g.onHit?.({ x, y, word: "咚！", kind: "miss", ok: false }); }
         }
-        const u = gearU(), hot = u >= CATCH[0] && u <= CATCH[1]; hoop.material.color.set(g.flash > 0 ? "#ffffff" : hot ? "#3ee06a" : "#ffd23f"); hoop.scale.setScalar(1 + g.flash * 0.35 + (hot ? 0.12 : 0)); hoop.material.opacity = 0.55 + (hot ? 0.4 : 0) + g.flash * 0.3;
+        const u = gearU(), hot = u >= CATCH[0] && u <= CATCH[1]; hoop.material.color.set(g.flash > 0 ? "#ffffff" : hot ? "#3ee06a" : "#ffd23f"); hoop.scale.setScalar((g.view === "b" ? 0.72 : 1) * (1 + g.flash * 0.35 + (hot ? 0.12 : 0))); hoop.material.opacity = 0.55 + (hot ? 0.4 : 0) + g.flash * 0.3;
       } else if (gear.visible) { gear.visible = false; g.gear = null; }
       if (g.mode === "aim" && (g.phase === "play" || g.phase === "auto")) { g.mt += dt; lat = Math.sin(g.mt * 1.9) * 0.55; g.hopY = Math.abs(Math.sin(g.mt * 3.8)) * 0.5; yy += g.hopY; } else g.hopY = 0;
       g.lat += (lat - g.lat) * Math.min(1, dt * 10); g.kick = Math.max(0, g.kick - dt * 5);

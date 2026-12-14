@@ -10,9 +10,9 @@ function burstMesh() {
   const v = new Float32Array(N * 4), c = new Float32Array(N * 3), k = new THREE.Color(), pal = ["#ffd23f", "#ff7aa2", "#7fd8ff", "#ffffff", "#9be564"];
   for (let i = 0; i < N; i++) { const a = hash2(i, 1) * 6.283, s = 0.5 + hash2(i, 2) * 1.7; v.set([Math.cos(a) * s, 2.4 + hash2(i, 3) * 2.8, Math.sin(a) * s, hash2(i, 4) * 6.28], i * 4); k.set(pal[i % 5]); c.set([k.r, k.g, k.b], i * 3); }
   g.setAttribute("aVel", new THREE.InstancedBufferAttribute(v, 4)); g.setAttribute("aCol", new THREE.InstancedBufferAttribute(c, 3)); g.instanceCount = N;
-  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uMix: { value: new THREE.Color() }, uAmt: { value: 1 }, uMixK: { value: 0.5 }, uFloor: { value: 0.03 } },
-    vertexShader: `attribute vec4 aVel; attribute vec3 aCol; uniform float uT, uAmt, uMixK, uFloor; uniform vec3 uMix; varying vec3 vC; varying float vA;
-      void main(){ float t = uT; vec3 c = vec3(aVel.x * t, max(aVel.y * t - 4.6 * t * t, uFloor), aVel.z * t) * uAmt; vec4 mv = modelViewMatrix * vec4(c, 1.); float r = aVel.w + t * (5. + aVel.x * 3.); float sz = mix(.10, .17, fract(aVel.w * 3.7));
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uMix: { value: new THREE.Color() }, uAmt: { value: 1 }, uMixK: { value: 0.5 }, uFloor: { value: 0.03 }, uSize: { value: 1 } },
+    vertexShader: `attribute vec4 aVel; attribute vec3 aCol; uniform float uT, uAmt, uMixK, uFloor, uSize; uniform vec3 uMix; varying vec3 vC; varying float vA;
+      void main(){ float t = uT; vec3 c = vec3(aVel.x * t, max(aVel.y * t - 4.6 * t * t, uFloor), aVel.z * t) * uAmt; vec4 mv = modelViewMatrix * vec4(c, 1.); float r = aVel.w + t * (5. + aVel.x * 3.); float sz = mix(.10, .17, fract(aVel.w * 3.7)) * uSize;
         vec2 p = position.xy * sz * vec2(1., abs(cos(r * 1.7)) * .8 + .2); mv.xy += vec2(p.x * cos(r) - p.y * sin(r), p.x * sin(r) + p.y * cos(r)); gl_Position = projectionMatrix * mv; vC = mix(aCol, uMix, step(1. - uMixK, fract(aVel.w * 5.3))); vA = smoothstep(1.35, .95, t) * smoothstep(0., .05, t); }`,
     fragmentShader: "varying vec3 vC; varying float vA; void main(){ gl_FragColor = vec4(vC, vA);" + CS });
   const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = 6; return mesh;
@@ -41,15 +41,15 @@ export function createEffects(scene) {
   flag.add(pole, cloth, knob); flag.visible = false; flag.renderOrder = 6; scene.add(flag);
   let next = 0, ht = 9, hx = 0, hz = 0, r0 = 1, r1 = 1, ft = 9, fy = 0; const FLAG_S = 3.3;
   // opt：wait＝幾秒後才放、dx/dz＝偏移、up＝離地高度（空中的煙火）
-  const start = (q, r, color, hit, { wait = 0, dx = 0, dz = 0, up = 0 } = {}) => {
+  const start = (q, r, color, hit, { wait = 0, dx = 0, dz = 0, up = 0, size = 1, amt = null } = {}) => {
     const e = pool[next], [x, z] = hexToWorld(q, r); next = (next + 1) % pool.length; e.g.position.set(x + dx, standAt(q, r) + 0.06 + up, z + dz); e.g.visible = wait <= 0; e.wait = wait; e.t = 0; e.hit = hit;
-    const u = e.burst.material.uniforms; u.uT.value = 0; u.uMix.value.set(color); u.uMixK.value = hit ? 1 : 0.45; u.uAmt.value = hit ? 0.5 : up ? 0.8 : 1; u.uFloor.value = up ? -9 : 0.03; e.ring.material.color.set(color); e.beam.material.uniforms.uC.value.set(color); e.beam.visible = !hit && !up; e.ring.visible = !up;
+    const u = e.burst.material.uniforms; u.uT.value = 0; u.uMix.value.set(color); u.uMixK.value = hit ? 1 : 0.45; u.uAmt.value = amt ?? (hit ? 0.5 : up ? 0.8 : 1); u.uSize.value = size; u.uFloor.value = up ? -9 : 0.03; e.ring.material.color.set(color); e.beam.material.uniforms.uC.value.set(color); e.beam.visible = !hit && !up; e.ring.visible = !up;
   };
   const fx = {
     camShake: 0, active: false, flag,
     stop() { for (const e of pool) { e.g.visible = false; e.wait = 0; } flag.visible = false; ft = 9; ht = 9; shake.visible = hp.visible = false; },
     capture(q, r, color, wait = 0) { start(q, r, color, false, { wait }); fx.active = true; },
-    /** 小小的一團彩紙（小遊戲打到怪獸）：opt＝{ dx, dz, up, wait }，位置相對於格子中心 */
+    /** 小小的一團彩紙（小遊戲打到怪獸）：opt＝{ dx, dz, up, wait, size＝紙片大小倍率, amt＝散開範圍 }，位置相對於格子中心 */
     pop(q, r, color, opt = {}) { start(q, r, color, true, opt); fx.active = true; },
     /** 佔領成功的完整慶祝：地面彩紙＋插旗＋空中兩發煙火；simple＝慢電腦只放一發 */
     celebrate(q, r, color, simple) {

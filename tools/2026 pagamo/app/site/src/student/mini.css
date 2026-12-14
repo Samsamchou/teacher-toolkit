@@ -30,7 +30,8 @@ body.mini-on #toasts { left: 50%; top: 70px; bottom: auto; transform: translateX
 @keyframes mini-in { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
 
 /* 下方：Attack! 按鈕（button＝光圈會縮放；block＝齒輪進到光圈時按鈕變亮） */
-.mini-pad { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; }
+/* 斜角構圖：主角在左下、怪獸在右上，按鈕放在主角這一側（主角右邊的空地上），不壓到怪獸 */
+.mini-pad { position: absolute; left: 40%; bottom: 18px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; }
 .mini-atk { position: relative; width: 190px; height: 104px; border: 0; border-radius: 52px; display: grid; place-content: center; justify-items: center; cursor: pointer; font: inherit; color: #3d2a00; background: linear-gradient(#ffe07a, #ffbe3d); box-shadow: 0 8px 0 #c77f00, 0 12px 24px rgb(9 40 45 / .4); touch-action: none; user-select: none; }
 .mini-atk b { font-size: 40px; line-height: 1; } .mini-atk span { font-size: 17px; font-weight: 700; opacity: .75; }
 .mini-atk:active { transform: translateY(5px); box-shadow: 0 3px 0 #c77f00, 0 6px 14px rgb(9 40 45 / .4); }

@@ -66,7 +66,7 @@ export function createOverlay(scene) {
     fragmentShader: `uniform sampler2D uTex; varying vec2 vUv; varying float vL; void main(){ gl_FragColor = vec4(texture2D(uTex, vUv).rgb * vL, 1.);
       #include <colorspace_fragment>
       }` }));
-  flags.frustumCulled = false; root.add(flags);
+  flags.frustumCulled = false; root.add(flags); let hush = false, selWas = false;
   const poles = new THREE.InstancedMesh(merge([cyl(0.022, 0.026, 1.5, 0, 0, 0, "#fff3d6"), paint(new THREE.IcosahedronGeometry(0.055, 1).translate(0, 1.53, 0), "#f2b632"), cyl(0.12, 0.15, 0.06, 0, 0, 0, "#d6c39a", 8)]), new THREE.MeshLambertMaterial({ vertexColors: true }), 30); poles.count = 0; poles.frustumCulled = false; root.add(poles);
   poles.material.onBeforeCompile = (s) => { s.uniforms.uFar = shared.uFlag; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uFar;").replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed *= uFar;"); }; // 拉遠時旗子放大，座號仍看得見
   // 每塊地上的座號小牌（放大時才顯示）：色盲的同學不用靠顏色也知道是誰的地
@@ -125,16 +125,17 @@ export function createOverlay(scene) {
       const [x, z] = hexToWorld(...best), y = standAt(...best), s = uid === me ? 1.3 : 1, px = x - 0.45, pz = z - 0.26; homes.set(uid, best);
       poles.setMatrixAt(f, M.compose(V.set(px, y, pz), Q0, SC.setScalar(s))); fOff.setXYZW(f, px, y + 1.26 * s, pz, s); fSeat.setX(f++, p.seat);
     }
-    fg.instanceCount = f; flags.visible = poles.visible = f > 0; poles.count = f; fOff.needsUpdate = fSeat.needsUpdate = poles.instanceMatrix.needsUpdate = true;
+    fg.instanceCount = f; flags.visible = poles.visible = !hush && f > 0; poles.count = f; fOff.needsUpdate = fSeat.needsUpdate = poles.instanceMatrix.needsUpdate = true;
   }
   const move = (g, q, r) => { const [x, z] = hexToWorld(q, r); g.position.set(x, standAt(q, r) + 0.045, z); g.visible = true; };
   return {
     setMe(u) { me = u; rebuild(); }, setTiles(m) { tiles = m ?? new Map(); rebuild(); }, setPlayers(m) { players = m ?? new Map(); rebuild(); }, setHints(v) { showHints = v; rebuild(); },
     redrawText: () => atlas.redraw(), home: (uid) => homes.get(uid) ?? null,
     hover(q, r, ok = true) { if (q === null) { hover.visible = false; return; } move(hover, q, r); hover.children[0].material.color.set(ok ? "#ffffff" : "#8a8378"); hover.children[1].visible = ok; },
-    select(q, r) { if (q === null || q === undefined) { select.visible = false; return; } move(select, q, r); selAt = 0; },
+    select(q, r) { if (hush) { selWas = !(q === null || q === undefined); if (selWas) move(select, q, r); select.visible = false; return; } if (q === null || q === undefined) { select.visible = false; return; } move(select, q, r); selAt = 0; },
     info(q, r) { const k = key(q, r), t = tiles.get(k); return { owner: t?.owner ?? null, seat: t?.owner ? seatOf(t) ?? null : null, level: t?.owner ? t.level ?? 1 : 0, mine: !!me && t?.owner === me, adjacent: frontier.has(k) }; },
     colorAt(q, r) { const t = tiles.get(key(q, r)); return t?.owner ? seatColor(seatOf(t)) : "#fff3c4"; },
+    /** 小遊戲進行中：座號旗先收起來 */ hideFlags(v) { if (!!v === hush) return; hush = !!v; if (hush) { selWas = select.visible; select.visible = hover.visible = false; } else select.visible = selWas; flags.visible = poles.visible = !hush && fg.instanceCount > 0; },
     /** 鏡頭距離：近的時候淡入每塊地的座號牌 */
     setDistance(d) {
       const a = Math.min(1, Math.max(0, (30 - d) / 4)), m = tags.material.uniforms.uA;

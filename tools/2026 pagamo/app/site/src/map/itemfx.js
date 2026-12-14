@@ -68,6 +68,7 @@ export function createItemFx(scene, now = Date.now) {
     counts.shields = b; counts.blessed = blessed.size; counts.pick = pick?.length ?? 0; seen = t0;
   }
   return {
+    /** 小遊戲進行中：整層先收起來 */ setHidden(v) { root.visible = !v; },
     counts, get flowing() { return ft < 2.4; }, get picking() { return !!pick; },
     setTiles(m) { tiles = m ?? new Map(); rebuild(); }, setPlayers(m) { players = m ?? new Map(); rebuild(); }, setHomes(f) { homes = f; },
     setPass(p) { if (p === pass || (p && pass && p.q === pass.q && p.r === pass.r && p.until === pass.until)) return; pass = p ?? null; rebuild(); },
