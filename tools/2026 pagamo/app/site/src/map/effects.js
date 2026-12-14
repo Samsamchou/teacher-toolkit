@@ -49,6 +49,8 @@ export function createEffects(scene) {
     camShake: 0, active: false, flag,
     stop() { for (const e of pool) { e.g.visible = false; e.wait = 0; } flag.visible = false; ft = 9; },
     capture(q, r, color, wait = 0) { start(q, r, color, false, { wait }); fx.active = true; },
+    /** 小小的一團彩紙（小遊戲打到怪獸）：opt＝{ dx, dz, up, wait }，位置相對於格子中心 */
+    pop(q, r, color, opt = {}) { start(q, r, color, true, opt); fx.active = true; },
     /** 佔領成功的完整慶祝：地面彩紙＋插旗＋空中兩發煙火；simple＝慢電腦只放一發 */
     celebrate(q, r, color, simple) {
       start(q, r, color, false);

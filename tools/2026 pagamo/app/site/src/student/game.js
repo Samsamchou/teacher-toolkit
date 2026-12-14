@@ -12,6 +12,7 @@ import { avatarView, NAMES } from "./avatar.js";
 import { PORTRAIT } from "./scene.js";
 import { play, duck, music } from "./sound.js";
 import { celebrate, clearCelebration } from "./celebrate.js";
+import { createMiniGame } from "./mini.js";
 import { createMistakes } from "./mistakes.js";
 import { testView, resultView, testList } from "./test/test.js";
 import { TILES, ownable } from "@shared/world.js";
@@ -99,7 +100,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
   let reentering = false, lastAvatar = null;
   async function reenter(tries = 0) {
     if (dead || (reentering && !tries)) return;
-    reentering = true; unanswered = null; closeCard(); stopPick();
+    reentering = true; unanswered = null; closeCard(); stopPick(); miniGame.stop();
     if (question) { question.close(); leaveQuestion(true); }
     try {
       const { player } = await call("enterGame");
@@ -167,7 +168,7 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
       tool("幫我找一格", findOne, ".primary"), tool("回到我的家", goHome),
       $.test = h("button.btn.tool.test-btn", { type: "button", hidden: true, onclick: () => openTests() }, "小考", $.testN = h("span.badge.num", { hidden: true }, "0")),
       $.book = h("button.btn.tool.book-btn", { type: "button", onclick: openBook }, "錯題本", $.bookN = h("span.badge.num", { hidden: true }, "0")), tool("說明", () => openHelp()), $.quality = tool("", nextQuality), tool("登出", askLogout)),
-    $.pop = h("div.pop", {}), $.q = h("div.q-slot", {}), $.fx = h("div.fx", { "aria-hidden": "true" }), $.modal = h("div.modal", { hidden: true }),
+    $.pop = h("div.pop", {}), $.q = h("div.q-slot", {}), $.fx = h("div.fx", { "aria-hidden": "true" }), $.mini = h("div.mini-slot", {}), $.modal = h("div.modal", { hidden: true }),
     $.pick = h("div.pickbar", { role: "status", hidden: true, "data-safe": "" }), $.prize = h("div.prize", { role: "dialog", "aria-modal": "true", hidden: true }));
 
   // 道具：星星、寶箱、背包、抽獎、帽子
@@ -175,6 +176,13 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
   const items = createItems({ prizeRoot: $.prize, openModal: (...k) => { openModal(...k); $.modal.firstChild.classList.add("items-sheet"); }, closeModal: () => closeModal(), fatal: (e) => dead || fatal(e) || (e.code === "not-entered" && (reenter(), true)),
     me, energy, live, patchMe: (x) => patchMe(x), startPick: (id) => startPick(id), canOpen: () => !dead && !question && !starting && !picking && $.modal.hidden, changed: () => { if (dead) return; map?.setPass(items.store.pass()); refreshCard(); question?.refreshAids?.(); } });
   state.pass = () => items.store.pass(); state.freeNext = () => items.store.armed() === "rice"; $.loot.append(items.strip);
+
+  // 佔領／攻擊瞬間的加強效果：a＝升旗版、b＝光波版、off＝舊版。網址加 ?fx=b 可以換（試玩比較用），這個分頁會記住
+  const fxStyle = (() => { try { const v = new URLSearchParams(location.search).get("fx"); if (v) sessionStorage.setItem("land-fx", v); return sessionStorage.getItem("land-fx") ?? "a"; } catch { return "a"; } })();
+  // 二水怪獸小遊戲：佔領或升級成功後、慶祝之前出現。玩的時候題目面板先收起來，地圖回到正中間
+  const miniGame = createMiniGame({ root: $.mini, map: () => map, fatal: (e) => dead || fatal(e), setBag: (b) => items.store.patch(b),
+    enter() { $.q.inert = true; mapBox.style.transform = ""; $.fx.style.right = "0"; clearCelebration($.fx); map.stopEffects?.(); map.setSelected(null); },
+    leave() { $.q.inert = false; if (dead) return; if (question) { shiftMap(); ($.q.querySelector(".q-foot .btn.primary:not(:disabled)") ?? $.q.querySelector(".q-foot .btn"))?.focus({ preventScroll: true }); } } });
 
   // 道具面板和開獎畫面蓋住地圖時，地圖先停著：動畫比較順，也不會被誤判成「電腦太慢」而降低畫質
   const cover = new MutationObserver(() => map?.setPaused?.(!dead && (!$.prize.hidden || (!$.modal.hidden && items.panelOpen()))));
@@ -431,15 +439,23 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
     const t = res.tile, low = /^low/.test(map.getStats().quality);
     if (!res.correct) { play("wrong"); map.playShake(); return celebrate($.fx, "miss", { title: "差一點！" }); }
     if (res.note) { play("correct"); map.playCheer(); return celebrate($.fx, "ok", { title: "答對了！", low }); }
-    if (res.captured) {
-      play("capture"); map.playCapture(t.q, t.r, { big: true, color: colorOf(state.seat) }); map.playCheer({ big: true });
-      if (res.loot?.bonusTile) map.playFlow(t, res.loot.bonusTile, colorOf(state.seat));
-      celebrate($.fx, "cap", { title: "佔領成功！", sub: `你現在有 ${res.player.tiles} 塊領地`, low });
-    } else if (res.leveled) {
-      play("levelup"); map.playCapture(t.q, t.r); map.playCheer();
-      celebrate($.fx, "up", { title: `升到 ${t.level} 級！`, sub: "這塊地更難被搶走了", low });
+    if (res.captured || res.leveled) {
+      // 先玩怪獸小遊戲（有的話），玩完不管輸贏都接著慶祝。學生已經按了下一步就不再播
+      const mine = question, here = () => !dead && question === mine;
+      const party = () => {
+        if (!here()) return;
+        if (res.captured) {
+          play("capture"); map.playCapture(t.q, t.r, { big: true, color: colorOf(state.seat), style: fxStyle }); map.playCheer({ big: true });
+          if (res.loot?.bonusTile) map.playFlow(t, res.loot.bonusTile, colorOf(state.seat));
+          celebrate($.fx, "cap", { title: "佔領成功！", sub: `你現在有 ${res.player.tiles} 塊領地`, low });
+        } else {
+          play("levelup"); map.playCapture(t.q, t.r, { style: fxStyle }); map.playCheer();
+          celebrate($.fx, "up", { title: `升到 ${t.level} 級！`, sub: "這塊地更難被搶走了", low });
+        }
+      };
+      play("correct"); miniGame.run(data.attemptId, here).then((how) => { if (how !== "none" && here()) map.setSelected(t.q, t.r); party(); });
     } else {
-      play("correct"); map.playHit(t.q, t.r, t.maxHp ? t.hp / t.maxHp : 0); map.playCheer();
+      play("correct"); map.playHit(t.q, t.r, t.maxHp ? t.hp / t.maxHp : 0, { style: fxStyle }); map.playCheer();
       celebrate($.fx, "ok", { title: "答對了！", sub: data.mode === "train" ? "訓練 +1" : `體力 −${res.hit ?? HIT}`, low });
     }
   }
@@ -498,8 +514,8 @@ export function startGame({ app, user, claims, lastLogin, onLogout, onExpired })
 
   function stop() {
     if (dead) return;
-    dead = true; testing?.stop(); testing = null; document.body.classList.remove("testing"); listen.abort(); clearTimeout(clockTimer); clearTimeout(rejoin); stopWatch?.(); stopMap?.(); question?.close(); stopPick(); items.stop(); cover.disconnect(); map?.setPaused?.(false);
-    document.body.classList.remove("asking", "playing"); mapBox.style.transform = ""; duck(false); clearCelebration($.fx); map?.stopEffects?.();
+    dead = true; miniGame.stop(); testing?.stop(); testing = null; document.body.classList.remove("testing"); listen.abort(); clearTimeout(clockTimer); clearTimeout(rejoin); stopWatch?.(); stopMap?.(); question?.close(); stopPick(); items.stop(); cover.disconnect(); map?.setPaused?.(false);
+    document.body.classList.remove("asking", "playing", "mini-on"); $.q.inert = false; mapBox.style.transform = ""; duck(false); clearCelebration($.fx); map?.stopEffects?.();
     document.documentElement.style.removeProperty("--qw");
     map?.setSelected(null); map?.setMe(null); map?.setTiles(new Map()); map?.setPlayers(new Map()); map?.setPass(null); map?.setAvatar(null);
   }

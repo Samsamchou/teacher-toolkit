@@ -23,6 +23,7 @@ const TABLE = {
   "low-energy": ["resource-exhausted", "能量不夠，休息一下再來。"],
   "max-level": ["failed-precondition", "這塊地已經是最高等級了。"],
   "no-attempt": ["not-found", "找不到這一題，請重新選一塊地。"],
+  "no-mini": ["not-found", "這一場小遊戲已經結束了。"],
   "expired": ["deadline-exceeded", "這一題超過時間了，請重新選一塊地。"],
   // 道具
   "items-off": ["failed-precondition", "老師先把道具關起來了，等一下再用。"],

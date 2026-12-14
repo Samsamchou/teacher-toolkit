@@ -8,6 +8,7 @@ import { itemApi } from "./itemApi.js";
 import { teacherApi } from "./teacher.js";
 import { bankApi } from "./bankApi.js";
 import { testApi } from "./testApi.js";
+import { miniApi } from "./miniApi.js";
 import { createBank } from "./bank.js";
 import { SCHOOL_YEAR } from "../shared/rules.js";
 import { FRUIT_PER_DAY } from "../shared/items.js";
@@ -28,7 +29,7 @@ export function createService({ db, auth, world, questions, seed, papers = [], v
     // 全班同時搶同一塊地時多試幾次
     tx: (fn) => db.runTransaction(fn, { maxAttempts: 12 }),
   };
-  const api = { ...accountApi(ctx), ...gameApi(ctx), ...itemApi(ctx), ...teacherApi(ctx), ...bankApi(ctx), ...testApi(ctx) };
+  const api = { ...accountApi(ctx), ...gameApi(ctx), ...itemApi(ctx), ...teacherApi(ctx), ...bankApi(ctx), ...testApi(ctx), ...miniApi(ctx) };
   const out = {};
   for (const [name, fn] of Object.entries(api))
     out[name] = async (data, authCtx, meta = {}) => {

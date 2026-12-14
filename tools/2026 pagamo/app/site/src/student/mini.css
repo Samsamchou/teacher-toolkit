@@ -1,0 +1,51 @@
+/* 二水怪獸小遊戲：蓋在地圖上的提示、倒數條、進度、結果。只有按鈕收滑鼠，其他都讓滑鼠穿過去點怪獸 */
+.mini-slot { position: absolute; inset: 0; pointer-events: none; }
+.mini { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; }
+.mini .panel, .mini-skip { pointer-events: auto; }
+body.mini-on :is(.q-slot, .tools, .zoom, .rank, .last, .pop, .pickbar) { visibility: hidden; }
+body.mini-on #toasts { left: 50%; top: auto; bottom: 110px; transform: translateX(-50%); }
+
+.mini-top { margin-top: 12px; width: min(760px, 62vw); padding: 10px 22px 12px; display: grid; gap: 6px; border: 4px solid #ffc83a; animation: mini-in .35s ease-out; }
+.mini-name { margin: 0; display: flex; align-items: baseline; justify-content: center; gap: 12px; font-size: 30px; line-height: 1.25; }
+.mini-name .en { font-size: 22px; color: var(--ink-2); }
+.mini-boss { align-self: center; padding: 0 12px; border-radius: 8px; background: #c8322b; color: #fff; font-size: 22px; font-weight: 700; line-height: 34px; }
+.mini-how { margin: 0; display: grid; justify-items: center; font-size: 26px; line-height: 1.3; text-align: center; }
+.mini-how .en { font-size: 22px; color: var(--ink-2); }
+.mini-row { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 34px; font-size: 22px; font-weight: 700; }
+.mini-stage { padding: 0 10px; border-radius: 8px; background: #0f3d44; color: #fff; line-height: 32px; }
+.mini-pips { display: flex; gap: 8px; }
+.mini-pips i { width: 30px; height: 30px; border-radius: 50%; border: 4px solid #0f3d44; background: #fff; }
+.mini-pips i.on { background: #ffc83a; box-shadow: 0 0 0 3px rgb(255 200 58 / .45); }
+.mini-meter { width: 300px; height: 26px; border-radius: 13px; border: 4px solid #0f3d44; background: #fff; overflow: hidden; }
+.mini-meter i { display: block; height: 100%; width: 0; background: #ffc83a; transition: width .12s; }
+.mini-time { position: relative; height: 26px; border-radius: 13px; background: #d2e4e1; overflow: hidden; }
+.mini-time i { display: block; height: 100%; width: 100%; background: #3aa76d; transition: width .12s linear; }
+.mini-time span { position: absolute; inset: 0; text-align: center; font-size: 18px; font-weight: 700; line-height: 26px; color: #0f3d44; }
+.mini.hurry .mini-time i { background: #e0533d; }
+
+.mini-big { align-self: center; margin: 0; font-size: 110px; font-weight: 700; line-height: 1; color: #fff; -webkit-text-stroke: 14px #0f3d44; paint-order: stroke fill; opacity: 0; transform: translateY(18vh); }
+.mini-big.show { animation: mini-big .6s ease-out forwards; }
+@keyframes mini-big { 0% { opacity: 0; transform: translateY(18vh) scale(.4); } 30% { opacity: 1; transform: translateY(18vh) scale(1.15); } 100% { opacity: 1; transform: translateY(18vh) scale(1); } }
+@keyframes mini-in { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
+
+.mini-foot { margin-bottom: 14px; display: flex; align-items: center; gap: 16px; }
+.mini-note { padding: 6px 16px; border-radius: 12px; background: rgb(15 61 68 / .9); color: #fff; font-size: 20px; }
+.mini-skip { min-height: 52px; font-size: 22px; }
+
+.mini-words { position: absolute; inset: 0; overflow: hidden; }
+.mini-word { position: absolute; transform: translate(-50%, -50%); font-size: 44px; color: #ffe08a; -webkit-text-stroke: 8px #14552e; paint-order: stroke fill; white-space: nowrap; animation: mini-word .7s ease-out forwards; }
+.mini-word.bad { color: #fff; -webkit-text-stroke-color: #7a2a22; }
+@keyframes mini-word { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 20% { opacity: 1; transform: translate(-50%, -90%) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -190%) scale(1); } }
+
+.mini-end { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); min-width: 440px; max-width: 80vw; padding: 20px 34px 24px; display: grid; justify-items: center; gap: 10px; border: 5px solid #ffc83a; text-align: center; animation: mini-pop .3s ease-out; }
+.mini-end[hidden] { display: none; }
+.mini.lost .mini-end { border-color: #9db8b5; }
+.mini-end h2 { margin: 0; font-size: 46px; line-height: 1.2; }
+.mini-say { margin: 0; font-size: 24px; }
+.mini-prize { display: flex; align-items: center; gap: 16px; padding: 10px 20px; border-radius: 14px; background: #fff4cf; }
+.mini-prize img, .mini-prize .art { width: 96px; height: 96px; object-fit: contain; }
+.mini-prize p { margin: 0; display: grid; justify-items: start; gap: 2px; font-size: 24px; text-align: left; }
+.mini-prize .muted { font-size: 18px; }
+@keyframes mini-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(.6); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@media (min-width: 1700px) { .mini-top { width: 900px; } .mini-name { font-size: 38px; } .mini-how { font-size: 32px; } .mini-big { font-size: 150px; } }
+@media (prefers-reduced-motion: reduce) { .mini-top, .mini-end, .mini-big.show, .mini-word { animation: none; } .mini-big.show { opacity: 1; } }

@@ -59,6 +59,8 @@ export function createControls(canvas, camera, cb) {
     setEnabled(v) { enabled = v; if (!v) { down.clear(); drag = null; canvas.style.cursor = ""; } },
     zoom: (f) => zoomAt(f), home() { goal.x = MAP_W * 0.47; goal.z = MAP_D * 0.57; goal.d = 57; goal.yaw = goal.tilt = 0; rate = 4; limit(); cb.wake(); },
     focus(q, r, instant, dist) { const [x, z] = hexToWorld(q, r); goal.x = x; goal.z = z; goal.d = dist ?? Math.min(goal.d, 17); rate = cur.d > 60 ? 2 : 4; limit(); if (instant) Object.assign(cur, goal); moved = true; cb.wake(); },
+    /** 直接指定鏡頭目標（世界座標 x、z 和距離）；r＝移動的快慢 */
+    goTo(x, z, d, r = 4) { goal.x = x; goal.z = z; goal.d = d; rate = r; limit(); moved = true; cb.wake(); },
     /** 傳回 true＝鏡頭有動 */
     update(dt, shake) {
       if (down.size) { let dx = 0, dz = 0; for (const k of down) { dx += KEYS[k][0]; dz += KEYS[k][1]; } const v = goal.d * 0.62 * dt, c = Math.cos(cur.yaw), s = Math.sin(cur.yaw); goal.x += (dx * c + dz * s) * v; goal.z += (-dx * s + dz * c) * v; rate = 10; limit(); }

@@ -72,3 +72,6 @@ export const teacherPapers = on("teacherPapers");
 export const teacherTestAssign = on("teacherTestAssign");
 export const teacherTestReport = on("teacherTestReport", { timeoutSeconds: 120 });
 export const teacherResetMap = on("teacherResetMap", { timeoutSeconds: 300 });
+// 二水怪獸小遊戲（2026-12-14 新增）
+export const miniStart = on("miniStart");
+export const miniEnd = on("miniEnd");
