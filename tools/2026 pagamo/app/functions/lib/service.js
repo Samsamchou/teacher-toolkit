@@ -15,11 +15,11 @@ import { FRUIT_PER_DAY } from "../shared/items.js";
 
 const YEAR_CACHE_MS = 60000;
 
-// questions＝固定題庫（測試用）；seed＝第一次使用時搬進資料庫的題目；voice＝{judge, speak}；media＝{save, ok}
-export function createService({ db, auth, world, questions, seed, papers = [], practice = [], voice = {}, media = null, teacherEmails, now = Date.now, random = randomInt, fruitPerDay = FRUIT_PER_DAY, log = console }) {
+// questions＝固定題庫（測試用）；seed＝第一次使用時搬進資料庫的題目；bulk＝大批匯入的題目（翰林光碟題庫，版本號變了才匯入一次）；voice＝{judge, speak}；media＝{save, ok}
+export function createService({ db, auth, world, questions, seed, papers = [], practice = [], bulk = null, voice = {}, media = null, teacherEmails, now = Date.now, random = randomInt, fruitPerDay = FRUIT_PER_DAY, log = console }) {
   let cache = null;
   const ctx = {
-    db, auth, world, bank: createBank({ db, questions, seed, papers, practice, log }), papers, voice, media, log, now, randomInt: random, fruitPerDay,
+    db, auth, world, bank: createBank({ db, questions, seed, papers, practice, bulk, log }), papers, voice, media, log, now, randomInt: random, fruitPerDay,
     teacherEmails: () => parseEmails(typeof teacherEmails === "function" ? teacherEmails() : teacherEmails),
     async year() {
       if (!cache || Math.abs(now() - cache.at) > YEAR_CACHE_MS)

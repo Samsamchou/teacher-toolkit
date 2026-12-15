@@ -12,6 +12,7 @@ export function lineOf(q) {
   if (q.type === "listen") return q.audio?.text ?? q.prompt;
   if (q.type === "drag" && q.mode === "order") return q.order;
   if (q.type === "drag" && q.mode === "match") return q.pairs.map((p) => p.text).join("、");
+  if (q.type === "drag" && q.mode === "label") return q.labels.map((l) => l.text).join("、");
   return ["fill", "drag"].includes(q.type) ? q.text.replace(/\n/g, "　") : q.fullEn || q.prompt;
 }
 const thumbOf = (q) => q.image ?? (q.type === "listen" || q.type === "choice" ? q.options[q.answer]?.image : q.type === "drag" && q.mode === "match" ? q.pairs[0]?.image : null);

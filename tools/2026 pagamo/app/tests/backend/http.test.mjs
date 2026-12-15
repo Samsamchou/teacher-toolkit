@@ -1,4 +1,5 @@
 // 透過模擬器的真實 HTTP 路徑：Functions、Auth（ID token）、安全規則
+import { TYPES } from "../../functions/shared/qtypes.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -78,7 +79,7 @@ test("HTTP：答題一輪，回應不含答案", async () => {
   const [q, r] = await freeNextTo(me), s = await call("startQuestion", { q, r }, id);
   assert.ok(!/answer|explain/i.test(Object.keys(s).concat(Object.keys(s.question)).join()));
   const w = await call("submitAnswer", { attemptId: s.attemptId, ...rightFor(s.question) }, id);
-  assert.equal(w.correct, true); assert.equal(w.tile.hp, 50);
+  assert.equal(w.correct, true); if (!w.captured) assert.equal(w.tile.hp, 75 - TYPES[s.question.type].hit, s.question.type); // 翰林題庫有拼字（扣 50），抽到哪種就照那種算
   await rejects(call("startQuestion", { q: -50, r: 0 }, id), "bad-format");
 });
 

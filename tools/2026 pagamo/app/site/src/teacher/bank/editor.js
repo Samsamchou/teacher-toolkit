@@ -5,7 +5,7 @@ import { typeIcon } from "./icons.js";
 import { answerView, hintOf } from "../../student/answer/answer.js";
 
 const PROMPT = { choice: "Look and choose.", listen: "Listen and choose.", drag: "Look and fill in the blanks.", fill: "Look and write.", spell: "Look and spell.", speak: "Read it aloud." };
-const DRAG_PROMPT = { blank: PROMPT.drag, order: "Look and make the sentence.", match: "Match the words and the pictures." };
+const DRAG_PROMPT = { blank: PROMPT.drag, order: "Look and make the sentence.", match: "Match the words and the pictures.", label: "Look and label the picture." };
 const SPELLS = { letters: "Spell the word（一張卡一個字母）", tiles: "音節卡（一張卡幾個字母）" }, SPELL_PROMPT = { letters: "Listen, look, and spell the word.", tiles: PROMPT.spell };
 const promptOf = (type, mode) => (type === "drag" ? DRAG_PROMPT[mode] : type === "spell" ? SPELL_PROMPT[mode] ?? PROMPT.spell : PROMPT[type]);
 const modeFor = (type, mode) => (type === "spell" ? (SPELLS[mode] ? mode : "letters") : type === "drag" ? (DRAGS[mode] ? mode : "blank") : mode);
@@ -83,8 +83,8 @@ export function editor({ q, api, onClose }) {
     spell: () => box("要拼的單字", null, seg("拼字種類", Object.entries(SPELLS), isLetters(q) ? "letters" : "tiles", (k) => set({ mode: k, prompt: q.prompt === promptOf("spell", q.mode) ? SPELL_PROMPT[k] : q.prompt, ...(k === "letters" ? { extra: mixLetters(q.word) } : { tiles: splitTiles(q.word) }) }, true)),
       isLetters(q) ? [h("div.two", {}, label("單字或片語", text("word", "elephant", { then: (v) => { set({ extra: mixLetters(v) }); tiles.value = q.extra.join(" / "); look(v); } }), h("span.ok", { id: "voc-got" }, found)), label("多餘的字母（0～4 個）", tiles, "自動配容易搞混的字母，可以自己改，用 / 分開；不要就清空"))] : h("div.two", {}, label("單字", text("word", "elephant", { then: (v) => { set({ tiles: splitTiles(v) }); tiles.value = q.tiles.join(" / "); } })), label("字母卡", tiles, "自動拆好了，可以自己改，用 / 分開"))),
     speak: () => box("要唸的句子", null, label("學生看著唸", text("sentence", "There are three horses.")), h("p.hintbox", {}, "AI 評分 85 分通過，答對扣 50 點體力。每位學生每天最多 20 次。")),
-    drag: () => box("拖放", null, seg("拖放種類", Object.entries(DRAGS), q.mode, (k) => set({ mode: k, prompt: q.prompt === DRAG_PROMPT[q.mode] ? DRAG_PROMPT[k] : q.prompt }, true)),
-      q.mode === "blank" ? [gapText("A: How [many] elephants [are] there?\nB: There are two [elephants]."), extraField("誘答，用 / 分開，建議 2 張")] : q.mode === "order" ? label("把句子切成字卡", text("order", "How many / lions / are / there?"), "用 / 分開，照正確的順序寫") : pairs()),
+    drag: () => box("拖放", null, seg("拖放種類", Object.entries(DRAGS).filter(([k]) => k !== "label" || q.mode === "label"), q.mode, (k) => set({ mode: k, prompt: q.prompt === DRAG_PROMPT[q.mode] ? DRAG_PROMPT[k] : q.prompt }, true)),
+      q.mode === "blank" ? [gapText("A: How [many] elephants [are] there?\nB: There are two [elephants]."), extraField("誘答，用 / 分開，建議 2 張")] : q.mode === "order" ? label("把句子切成字卡", text("order", "How many / lions / are / there?"), "用 / 分開，照正確的順序寫") : q.mode === "label" ? h("p.hintbox", {}, `圖上 ${q.labels?.length ?? 0} 個空格：${(q.labels ?? []).map((l) => l.text).join("、")}。空格位置要在下一版的標籤題編輯器裡改。`) : pairs()),
   };
 
   // 一鍵出題：打好單字，單字網站有的話就自動帶入圖片、發音、中文

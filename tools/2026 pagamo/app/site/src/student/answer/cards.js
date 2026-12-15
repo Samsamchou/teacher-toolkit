@@ -12,6 +12,8 @@ export function makeCards(q, { onChange, sound }) {
   const many = q.lines && q.lines.flat().filter((x) => x.blank != null).length > 1;
   const area = kind === "blank" ? h("div.lines", {}, q.lines.map((l) => h("p.line", { lang: "en" }, l.map((x) => (typeof x === "string" ? x : h("span.gapbox", {}, many && h("small", {}, `(${x.blank + 1})`), slots[x.blank]))))))
     : kind === "match" ? h("div.pairs", { "data-n": n, "data-long": q.cards.some((c) => c.length > 14) ? "" : null }, q.pictures.map((p, i) => h("figure", {}, p ? h("img", { src: p.url, alt: p.alt ?? `圖片 ${i + 1}`, draggable: false }) : h("span.no-pic", {}, `圖片 ${i + 1}`), slots[i])))
+    : kind === "label" ? h("div.labelpic", { style: { "aspect-ratio": String(q.ratio), "--r": String(q.ratio) }, "data-n": n }, h("img", { src: q.image.url, alt: q.image.alt ?? "題目圖片", draggable: false }),
+      slots.map((s, i) => { const b = q.boxes[i]; Object.assign(s.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` }); if (n > 1) s.dataset.no = String(i + 1); return s; }))
     : letters ? h("div.tray.letters", { "aria-label": "要拼的單字" }, word(q.shape)) : h(`div.tray.${kind}`, {}, slots);
   // "_____ __" → 每個字一組，中間空開；o'clock 的 ' 直接印出來
   function word(shape) { let i = 0; return shape.split(" ").map((w) => h("span.word", {}, [...w].map((c) => (c === "_" ? slots[i++] : h("b.mark", {}, c))))); }
@@ -23,8 +25,14 @@ export function makeCards(q, { onChange, sound }) {
     if (put[aim] >= 0) aim = Math.max(0, free(aim));
     slots.forEach((s, i) => { const c = put[i]; s.replaceChildren(...(c < 0 ? [] : [cards[c]])); s.classList.toggle("filled", c >= 0); s.classList.toggle("aim", !off && c < 0 && i === aim && kind !== "order"); });
     cards.forEach((c, i) => { if (at(i) < 0) homes[i].replaceChildren(c); homes[i].classList.toggle("away", at(i) >= 0); });
+    if (kind === "label") fitLabels();
     // 字卡離開後留下同樣大小的空位，其他卡片才不會亂跳
     bank.hidden = off && put.every((c) => c >= 0); clear.hidden = off || put.every((c) => c < 0 || c === given); onChange();
+  }
+  // 標籤題：字太長放不進圖上的框就把字縮小（最小 10 px）；回到字卡區就恢復
+  function fitLabels() {
+    cards.forEach((c, i) => { if (at(i) < 0) c.style.fontSize = ""; });
+    requestAnimationFrame(() => slots.forEach((s) => { const t = s.firstElementChild; if (!t) return; t.style.fontSize = ""; let f = parseFloat(getComputedStyle(t).fontSize); while (t.scrollWidth > s.clientWidth - 2 && f > 10) { f -= 1; t.style.fontSize = `${f}px`; } }));
   }
   function place(c, i) { // 那一格有卡片就互換
     const from = at(c), old = put[i]; if (from === i || (given >= 0 && (old === given || c === given))) return; put[i] = c; if (from >= 0) put[from] = old; aim = Math.max(0, free(i)); sound("tick"); paint();

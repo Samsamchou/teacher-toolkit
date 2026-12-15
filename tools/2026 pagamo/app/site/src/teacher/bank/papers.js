@@ -11,7 +11,7 @@ const PART = { listen: "聽力", read: "讀寫" };
 const COINS = [10, 20, 50, 100];
 const num = (n) => (n == null ? "–" : Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, ""));
 export const rewardText = (r) => !r ? "不給獎勵" : r.kind === "envelope" ? `紅包 ${r.coins} 柚子幣 ×${r.qty}` : `${r.item === "random" ? "隨機道具" : ITEMS[r.item]?.zh ?? "道具"} ×${r.qty}`;
-const kindOf = (q) => (isLetters(q) ? "拼字 Spell the word" : q.type === "drag" ? { blank: "拖放填空", order: "拖放排序", match: "句子配圖" }[q.mode] : TYPES[q.type]?.zh ?? q.type);
+const kindOf = (q) => (isLetters(q) ? "拼字 Spell the word" : q.type === "drag" ? { blank: "拖放填空", order: "拖放排序", match: "句子配圖", label: "圖上標籤" }[q.mode] : TYPES[q.type]?.zh ?? q.type);
 
 /** 測驗題庫：每份考卷一張卡；「看題目」展開每一大題 */
 export function papersView({ papers, onTry }) {
@@ -41,6 +41,7 @@ function answerOf(q) {
   if (q.type === "choice" || q.type === "listen") return q.options[q.answer]?.text ?? "";
   if (q.type === "drag" && q.mode === "order") return q.order.replace(/ \/ /g, " ");
   if (q.type === "drag" && q.mode === "match") return q.pairs.map((p, i) => `${i + 1}. ${p.text}`).join("　");
+  if (q.type === "drag" && q.mode === "label") return q.labels.map((l, i) => `${i + 1}. ${l.text}`).join("　");
   if (q.type === "spell") return q.word;
   return (q.text.match(/\[([^\]]+)\]/g) ?? []).map((x) => x.slice(1, -1)).join("、");
 }

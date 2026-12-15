@@ -21,6 +21,7 @@ const setBag = (me, x) => db.doc(`bags/${me.uid}`).set({ uid: me.uid, classDoc: 
 const ids = {};
 async function publish(k, unit) { const q = { ...FX[k], unit: unit ?? FX[k].unit }; if (k === "listen") q.audio = { ...q.audio, ...(await T("teacherSpeak", { text: q.audio.text, voice: "Leda" })) };
   if (k === "match") { const i = await T("teacherUpload", { data: PNG.toString("base64") }); q.pairs = q.pairs.map((p) => ({ ...p, image: i })); }
+  if (k === "label") q.image = await T("teacherUpload", { data: PNG.toString("base64") });
   return (await T("teacherQuestionPublish", { q, tried: true })).question; }
 // 只開放一題：另外開一個單元專門放這一題
 const only = async (cls, book, unit) => T("teacherAssign", { cls, units: [`${book}-${unit}`], typesOff: [] });
@@ -78,8 +79,8 @@ test("指派：只抽到勾選的單元；可以關掉題型；不合法的擋�
   await rejects(T("teacherAssign", { cls: "599", units: [], typesOff: [] }), "no-class");
 });
 
-test("聽力、拖放三種、填充、拼字：答對答錯都結算正確，獎勵照題型", async () => {
-  const me = await solo("514", "R2"), HIT = { listen: 25, blank: 25, order: 25, match: 25, fill: 75, spell: 50 };
+test("聽力、拖放四種、填充、拼字：答對答錯都結算正確，獎勵照題型", async () => {
+  const me = await solo("514", "R2"), HIT = { listen: 25, blank: 25, order: 25, match: 25, label: 25, fill: 75, spell: 50 };
   for (const k of Object.keys(HIT)) {
     const q = await publish(k, "R2"); ids[k] = q.id;
     for (const ok of [false, true]) {
@@ -98,7 +99,7 @@ test("聽力、拖放三種、填充、拼字：答對答錯都結算正確，�
     }
     await T("teacherQuestionState", { id: q.id, off: true });
   }
-  const { items } = await S(me, "myMistakes"); assert.equal(items.length, 6); assert.ok(items.every((x) => x.learned));
+  const { items } = await S(me, "myMistakes"); assert.equal(items.length, Object.keys(HIT).length); assert.ok(items.every((x) => x.learned));
   await checkCounters("115_514");
 });
 

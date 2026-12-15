@@ -15,7 +15,9 @@ const db = getFirestore(), auth = getAuth(), CLS = "501", DAY = 86400000;
 const { PAPERS = [] } = existsSync(new URL("../../functions/data/papers.js", import.meta.url)) ? await import("../../functions/data/papers.js") : {};
 // 練習題（不入庫的 data/practice.js，例如 HWG5 U4 35 題）：有就一起放進題庫
 const { PRACTICE = [] } = existsSync(new URL("../../functions/data/practice.js", import.meta.url)) ? await import("../../functions/data/practice.js") : {};
-const svc = createService({ db, auth, world, seed: QUESTIONS, papers: PAPERS, practice: PRACTICE, teacherEmails: "teacher@example.com" });
+// 翰林光碟題庫（不入庫的 data/hanlin.js，HWG5／HWG7 1,160 題）：有就一起匯入
+const { HANLIN = [], HANLIN_VERSION = "" } = existsSync(new URL("../../functions/data/hanlin.js", import.meta.url)) ? await import("../../functions/data/hanlin.js") : {};
+const svc = createService({ db, auth, world, seed: QUESTIONS, papers: PAPERS, practice: PRACTICE, bulk: { key: "hanlin", version: HANLIN_VERSION, questions: HANLIN }, teacherEmails: "teacher@example.com" });
 const T = { uid: "teacher", token: { email: "teacher@example.com", email_verified: true, firebase: { sign_in_provider: "google.com" } } };
 const claims = (r) => { const c = JSON.parse(Buffer.from(r.token.split(".")[1], "base64url")); return { uid: c.uid, token: c.claims }; };
 

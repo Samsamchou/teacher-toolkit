@@ -10,7 +10,8 @@ import { existsSync } from "node:fs";
 // 線上小考的題目也會出現在地圖上（12/13 起六年級也有考卷），測試要認得
 const { PAPERS = [] } = existsSync(new URL("../../functions/data/papers.js", import.meta.url)) ? await import("../../functions/data/papers.js") : {};
 const { PRACTICE = [] } = existsSync(new URL("../../functions/data/practice.js", import.meta.url)) ? await import("../../functions/data/practice.js") : {};
-const ALL = [...QUESTIONS, ...PAPERS.flatMap((p) => p.questions), ...PRACTICE];
+const { HANLIN = [] } = existsSync(new URL("../../functions/data/hanlin.js", import.meta.url)) ? await import("../../functions/data/hanlin.js") : {};
+const ALL = [...QUESTIONS, ...PAPERS.flatMap((p) => p.questions), ...PRACTICE, ...HANLIN];
 
 // 沒有模擬器就拒絕執行，避免碰到真正的專案
 for (const v of ["FIRESTORE_EMULATOR_HOST", "FIREBASE_AUTH_EMULATOR_HOST"]) if (!process.env[v]) throw new Error(`${v} 未設定，測試只能在模擬器內執行`);
@@ -62,7 +63,7 @@ export function choiceFor(question, right = true) {
 export function rightFor(question) {
   const x = ALL.find((y) => y.id === question.id);
   if (question.options) {
-    const t = Array.isArray(x.answer) ? x.options[x.answer[0]] : x.options[x.answer], txt = (o) => (typeof o === "string" ? o : o.text);
+    const t = Array.isArray(x.answer) ? x.options[x.answer[0]] : x.options[x.answer], txt = (o) => (typeof o === "string" ? `${o}|` : `${o.text}|${o.image?.url ?? ""}`); // 翰林圖片選項沒有文字，要連圖一起比
     return { choice: question.options.findIndex((o) => txt(o) === txt(t)) };
   }
   if (x.type === "fill") return { answer: needOf(x) };

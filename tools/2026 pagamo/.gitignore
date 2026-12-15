@@ -17,6 +17,8 @@ app/functions/data/questions.js
 app/docs/題目審查表.md
 app/functions/data/papers.js
 app/functions/data/practice.js
+# 翰林光碟題庫轉出的 1,160 題（有答案、書商版權）＋圖音（qmedia/hanlin-hwg5、hanlin-hwg7，已在 qmedia/ 規則內）
+app/functions/data/hanlin.js
 app/site/public/qmedia/
 
 # 課本大綱截圖（翰林教材），repo 公開，不入庫

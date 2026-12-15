@@ -12,6 +12,7 @@ import * as world from "./shared/world.js";
 import { QUESTIONS } from "./data/questions.js";
 import { PAPERS } from "./data/papers.js";
 import { PRACTICE } from "./data/practice.js";
+import { HANLIN, HANLIN_VERSION } from "./data/hanlin.js";
 
 // 老師信箱（逗號分隔）放在 functions/.env，不進 Git
 const TEACHER_EMAILS = defineString("TEACHER_EMAILS");
@@ -27,7 +28,7 @@ const media = MEDIA_BUCKET ? storageMedia({ bucket: getStorage().bucket(MEDIA_BU
 const fake = (name) => async (x) => (await import(LAND_LOCAL_VOICE))[name](x); // 本機試玩：tests/local/win-voice.mjs
 const voice = LAND_LOCAL_VOICE ? { speak: fake("speak"), judge: fake("judge") } : VOICE_ON === "true" ? googleVoice({ project: GCLOUD_PROJECT, model: SPEAK_MODEL, log: logger })
   : SPEAK_ON === "true" ? { judge: googleVoice({ project: GCLOUD_PROJECT, model: SPEAK_MODEL, log: logger }).judge } : {};
-const api = createService({ db: getFirestore(), auth: getAuth(), world, seed: QUESTIONS, papers: PAPERS, practice: PRACTICE, voice, media, teacherEmails: () => TEACHER_EMAILS.value(), log: logger });
+const api = createService({ db: getFirestore(), auth: getAuth(), world, seed: QUESTIONS, papers: PAPERS, practice: PRACTICE, bulk: { key: "hanlin", version: HANLIN_VERSION, questions: HANLIN }, voice, media, teacherEmails: () => TEACHER_EMAILS.value(), log: logger });
 // 每次回應（成功或錯誤）都附上伺服器時間 now：教室電腦的時鐘常常不準，倒數要靠它
 const on = (name, opt = {}) => onCall({ enforceAppCheck: ENFORCE_APP_CHECK, ...opt }, async (req) => {
   try { return { ...(await api[name](req.data, req.auth, { ip: clientIp(req.rawRequest) })), now: Date.now() }; }

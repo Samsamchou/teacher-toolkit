@@ -59,8 +59,10 @@ export function openQuestion({ info, data, root, onResult, onAgain, onTrain, onN
   // 放不下時依序：加寬選項、縮小留白；1366×768 也不用捲動
   function fit() {
     if (done) return refit?.();
-    el.dataset.fit = "0";
+    el.dataset.fit = "0"; el.removeAttribute("data-long");
     for (let i = 0; i <= 4; i++) { el.dataset.fit = String(i); if (body.scrollHeight <= body.clientHeight + 1 && el.scrollHeight <= el.clientHeight + 1) break; }
+    // 長短文（翰林閱讀題約 15 行）縮到最小還放不下：只讓短文在自己的框裡捲，題目、選項、送出鈕都看得到（老師 2026-12-15）
+    if (passage && body.scrollHeight > body.clientHeight + 1) el.setAttribute("data-long", "");
   }
   /* ---------- 道具：一題最多用 1 個 ---------- */
   function drop(i) { // 這個選項不能選了
@@ -170,7 +172,7 @@ export function openQuestion({ info, data, root, onResult, onAgain, onTrain, onN
     const show = longText && h("button.linkish.small", { type: "button", "aria-expanded": "false", onclick: () => { const on = passage.hidden; passage.hidden = !on; show.textContent = on ? "收起短文" : "看短文"; show.setAttribute("aria-expanded", String(on)); refit(); } }, "看短文");
     if (passage) { passage.classList.add("mini"); passage.hidden = !!longText; }
     const mini = h("div.q-mini", {}, h("p.q-again", { lang: "en" }, h("span.tag", {}, "題目"), lines.join(" "), show, q.audio && player(q.audio.url, { big: false, label: "再聽一次" }).el, speak && x.model && player(x.model, { big: false, label: "聽標準唸法" }).el),
-      passage, (!choosing || q.image) && h(`div.q-kept${q.image ? ".with-pic" : ""}`, {}, q.image && picture(q.image), !choosing && !speak && view.el));
+      passage, (!choosing || q.image) && h(`div.q-kept${q.image && q.mode !== "label" ? ".with-pic" : ""}`, {}, q.image && q.mode !== "label" && picture(q.image), !choosing && !speak && view.el));
     view.lock(true); view.mark?.((res.slots ?? []).map((s) => s.ok)); view.stop();
     const verdict = h(`div.result.${res.correct ? "good" : "bad"}`, { role: "status" },
       h("p.r-title", {}, h("b", {}, title), h(`span${/苦瓜|龍眼蜜|開閘|可是/.test(sub) ? ".keep" : ""}`, {}, sub), h("span.gains", {}, stars > 0 && h("span.gain.star.num", {}, h("i.st", { "aria-hidden": "true" }), `星星 +${stars}`),
