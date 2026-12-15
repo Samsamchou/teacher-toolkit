@@ -191,3 +191,48 @@
 - hosting：303 檔（新上傳 46），讀回 SHA-256 303／303 相符（hwg5-u4-p 43 檔），首頁 index-8E1T5593.js，主控台無錯誤；部署後 Cloud Run 沒有 ERROR 紀錄。
 - 踩坑：剛開機時本機 IPv6 連不出去、部分 Google API 首次連線逾時（runtimeconfig、cloudbilling）→ firebase deploy 報 "Cloud Runtime Config is currently experiencing issues"。等網路穩定再部署即可；不要加 `NODE_OPTIONS=--dns-result-order=ipv4first`（會讓登入權杖更新失敗、誤報 Authentication Error）。
 - 待做：老師用學生帳號唸一題口說確認拿到分數、老師題庫頁次數 +1；練習題要在地圖上實際抽到（HWG5 U4 單元）。
+
+## 2026-12-15 翰林光碟題庫（HWG5＋HWG7 1,135 題）：本機完成，圖與音檔重做中（老師關機前交接）
+- 規格卡三張都 confirmed：`rdq/RDQ-spec-hanlin-hwg5-7-bank-20261215.md`（全部上線、①64 kbps ②一次匯入 ③標來源 ④自動解析 ⑤老師題庫頁壓測）、`rdq/RDQ-spec-hanlin-r03-spell-20261215.md`（R03 改「拼字」letters 模式，已有拼字題的 21 字不收、只收 35 字）、`rdq/RDQ-spec-hanlin-media-rebuild-20261215.md`（音檔 Gemini、圖 Codex 黑白線稿、先用光碟原版上線再分批換）。
+- **工作資料夾（C 槽，不入庫）** `C:\Users\User\dev\hanlin115\`：extract.py → parse.py → media.py（out/hanlin.json＋out/qmedia）→ `build_hanlin.mjs <app 路徑>`（寫 hanlin.js 並複製 qmedia）。程式備份在 `題目草稿/翰林光碟題庫/程式/`。
+- **平台程式（分支 feature/hanlin-bank，C:\Users\User\dev\land-practice，未 commit）**：bank.js／service.js／index.js 一次匯入（config/bank.imports.hanlin 版本不同才補寫缺的題目，不改不刪）；question.js＋student.css 長短文縮到最小還放不下就在框內捲（data-long）；測試 hanlin.test.mjs、e2e/hanlin.py、local/add601.mjs（模擬器 601 班）、helpers.mjs 圖片選項比對修正。`app/functions/data/hanlin.js` 不入庫（已加進 .gitignore）。
+- ⚠️ 現在的 hanlin.js 是**本機測試版**（`SKIP_NO_AUDIO=1`，1,132 題，少 3 題缺音檔的拼字題）**不能部署**。3 個音檔補好後不加旗標重建（應為 1,135 題）。
+- 驗證：後端 83／83；e2e 132 題 ×1366／1920 全過（長短文已修）；拼字 32 題兩種螢幕都過；老師題庫頁 1,455 題載入 1.1–1.5 秒、捲動 52 fps，不用分頁。審閱稿 v2：`題目草稿/翰林光碟題庫/翰林光碟題庫_審閱稿_v2.docx`。截圖 `截圖/翰林光碟題庫-本機-20261215/`。
+- 不收的 13 題：12 題 R12 答案是圖或表格、05050809（短文內嵌符號圖）。
+
+### 圖重做（老師 12/15「可以，開始分批重畫」，四類分法已同意）
+- 428 張去重後 185 組交 Codex（一組畫一張）、49 組有字（留白後程式疊字）；日曆 45＋大數字 5 程式畫（calendar_draw.py，已逐張對過原圖 ✅）；國旗、符號、圖表、地圖、2 張類比時鐘（時間是答案）保留原圖 79 張；表格內小圖示 137 張保留。
+- 檔案：redraw_plan.py（分類，產生 redraw/todo_all.json、draw_groups.json、calendars.json、bignums.json、keep.json、text_keys.json）、redraw.py（Codex，已畫的跳過，記錄 redraw/redraw_log.jsonl）、overlay.py（組首圖複製給組員＋疊字，設定 redraw/overlay.json，輸出 redraw/final/）、gridsheet.py（有字的圖加格線找留白位置）、compare.py（原圖／新圖對照）。media.py 的 blob() 已改成：bignums → calendars → redraw/final → 光碟原圖。
+- **關機時進度：185 組畫好約 97 組**（15:53）。1 組 HWG7_040-rId7 被 Codex 安全審查擋（moderation_blocked）→ 最後換說法重畫，再擋就保留原圖。
+- **開機後接續**：
+  1. `cd C:\Users\User\dev\hanlin115` → `python redraw.py redraw/todo_all.json`（背景跑，已畫的自動跳過；約 1 分鐘一張，剩約 88 張）。
+  2. 畫完：gridsheet.py 逐批看 49 組有字的圖 → 寫 overlay.json 的 box（0–1 比例；叉叉用 {"mark":"x"}）→ `python overlay.py` → compare.py 全部對照逐張檢查（人數、動物數量、動作；畫錯的移到 redraw/old 重畫）。
+  3. `python media.py` → 刪 app 的 qmedia/hanlin-hwg5、hwg7 → `node build_hanlin.mjs "C:/Users/User/dev/land-practice/tools/2026 pagamo/app"`（版本號應不變，只換圖）→ e2e 抽測 → 交老師看對照頁＋遊戲截圖。
+
+### 音檔重做（Gemini，每天 100 次）
+- 拼字 35 字已做 32 字（Leda、0.8 倍、念兩遍）；缺 spell-have-lunch、spell-go-home、spell-get-up。原本排程 16:07 自動補做，**關機會取消** → 開機後手動 `python spell_tts.py`（會產生 out/拼字發音_試聽.mp3 35 字版，交老師並複製到 `題目草稿/翰林光碟題庫/`）。
+- 對話樣本：`python dialogue_tts.py out/audio_samples hl-05050088 hl-05070141 hl-05070668`（multi-speaker A=Puck、B=Leda；女生名字用 Leda；印出每段基頻檢查男女聲有沒有換錯——論壇回報 3.8 TTS 有這個問題）→ 交老師聽，確認後才大量做 416 軌（約 5 天）。
+- 帳本 `spell_audio/音檔_帳本.json`；進度表 `題目草稿/翰林光碟題庫/重做進度.md`。
+
+### 之後
+- 平台程式 commit 到 feature/hanlin-bank（不含資料與媒體）→ 合 main → **問老師**才部署 functions（不加 --force）＋hosting（先用光碟原版上線，之後換圖只要 hosting）。
+
+### 12/15 晚：圖全部重畫完（Codex 120 組＋Google Flow 65 組）
+- Codex 17:10 額度用完後，老師改用 Google Flow 畫剩下 65 組（`rdq/RDQ-spec-hanlin-flow-redraw-20261215.md` confirmed：每張附原圖＋Codex 畫風圖 `redraw/new/HWG7_046-rId19.png` 當 style_sample、Flow 不畫字、程式疊字、補白邊不裁切）。
+- Flow 專案「翰林光碟題庫重畫 HWG7」（Nano Banana 3、2k、x1、0 點）；程式：`flow_job.py <i> --all` 寫頁面腳本到 `%TEMP%\flow_upload\flow_job.js`（chrome-devtools 的上傳與 sourcePath 只能用這個資料夾）→ evaluate_script 執行（等上一張畫好並下載、放原圖與畫風圖、設比例、填提示詞）→ press_key Enter 送出（程式 click 生成鈕不會送）。`flow_collect_batch.py` 依下載檔大小收進 redraw/new 並記 source=flow。
+- 踩坑：滑鼠停在圖上的浮動卡片也有「素材」按鈕 → 素材計數要限定在提示框內；Flow 安全審查擋過 1 次（洗澡圖），按「重試」就過。
+- 16 組 Flow 有字圖疊字完成；185 組（299 張）逐張對照檢查完，無需重畫（`題目草稿/翰林光碟題庫/重畫對照_1215/`）。
+- 重建：1,135 題、問題 0、hanlin.js 版本 a5853ffa0b3c（**已是完整 1,135 題，不是 SKIP_NO_AUDIO 測試版**）；e2e 抽 24 題（Flow 圖 21＋拼字 3）1366／1920 都正常（`遊戲截圖_Flow抽查_1215/`）。
+- **剩下**：416 軌對話音檔等老師聽 3 支樣本（`音檔樣本/`）後才做；平台程式 commit、部署都等老師說。
+- **12/15 晚 對話音檔開工**（老師聽過樣本說可以）：`cd C:\Users\User\dev\hanlin115` → `python dialogue_batch.py`（每天台灣 16:00 後額度重置，一天約 100 支，已做的跳過；新檔 redo_audio/，media.py 優先用）。12/15 做好 84／416；4 支男女聲待老師聽（`題目草稿/翰林光碟題庫/音檔樣本/待確認男女聲_1215/`）。每批做完：`python media.py` → `node build_hanlin.mjs "C:/Users/User/dev/land-practice/tools/2026 pagamo/app"`（應為 1,135 題；12/15 修過 media.py 少 import 讓題目掉到 683 題的錯）。男女聲表、檢查方法見 `題目草稿/翰林光碟題庫/重做進度.md`。
+- **排程**：Windows 工作排程器「hanlin-audio-daily」每天 16:30 自動跑（daily_audio.cmd），電腦要開著並登入。看進度：`redo_audio/daily_<日期>.log` 最後的「摘要」行；做完會自己刪排程。要停：`schtasks /delete /tn hanlin-audio-daily /f`。
+
+### 12/15 深夜：略過的 13 題閱讀測驗 → 24 小題＋新題型「圖上標籤」（審閱稿 v1 等老師看）
+- 規格卡 `rdq/RDQ-spec-hanlin-skipped-label-20261215.md`（confirmed：1C、2B 一題最多 4 格、3B 先上 1,135 題、建議 1–5 全採納）。
+- **新題型 drag/label（標籤題）**：`{type:"drag", mode:"label", image, ratio, labels:[{x,y,w,h,text}]（0–1 比例，最多 6 格）, extra:[≤4]}`；全部格子對才算對。改了 qtypes.js（cardsOf／toPublic 給 boxes＋ratio／problems）、bank.js（cleanQuestion 夾 0–1）、學生端 cards.js（圖上空格、字太長自動縮小）、answer.js、question.js、answer.css、老師題庫頁顯示（編輯器只顯示格子答案，**拖框編輯器是第 2 階段**，老師試過標籤題後直接做、不用再問）。測試：tests/backend/label.test.mjs（3 個純函式）、bank.test.mjs 拖放加 label；整套後端測試全過（http.test 抽到拼字扣 50 的假設已修）。
+- 24 小題：標籤 10（05050603 a/b、05070395、05070392、05070856 a/b、05070773 a/b、05070244 a/b）、字卡填空格 3（05070772、05070245 a/b）、圖字配對 3（05050725、05070623-a、05070624）、選擇 8（05050815 ×3、05050809 ×4 短文用 ★●◆▲、05070623-b）。
+- 程式：`C:\Users\User\dev\hanlin115\skipped_build.py`（圓餅圖、表格、班級圖、長條圖程式畫，空格比例由畫圖座標算；招牌中文程式疊字）→ `out/skipped/skipped_extra.json`＋`out/skipped/qmedia/`；`HANLIN_EXTRA=1 node build_hanlin.mjs <app>` 才會加進去（**沒設就是正式 1,135 題，版本 a5853ffa0b3c；目前 app 裡就是正式版**）。審閱稿 `make_skip_review.py`。備份在 `題目草稿/翰林光碟題庫/程式/` 與 `略過題轉換/資料/`。
+- 小圖 30 張 Codex 重畫（`redraw/new/SK-*`），洗澡圖被安全審查擋 → 改畫成沒有人的蓮蓬頭＋毛巾＋肥皂。
+- e2e：`HL_ANSWER=1 python tests/e2e/hanlin.py <截圖> <題號> 1366x768,1920x1080`（拖放題照正解作答、第一格用滑鼠拖；`1024x768t`＝iPad 觸控）。三種螢幕照正解都判對。iPad 上 05050809、05070772、05070245-b 要捲 22–55 px；1366 上 05050809 捲 22 px。**3 組的圖字配對（data-n=3）在 1366 會把字卡擠出畫面**——05070245-b 因此改成填空格；平台這個版面之後要修。
+- 審閱稿：`題目草稿/翰林光碟題庫/略過題轉換/翰林略過題_審閱稿_v1.pdf／.docx`（23 頁）已交老師。**老師說「審閱稿通過」後**：build_hanlin.mjs 改成一直加 skipped_extra（或 HANLIN_EXTRA=1 進 daily_audio.cmd）→ 1,159 題 → 部署前問老師。
+- 平台程式 commit 在 feature/hanlin-bank（不含 hanlin.js、qmedia）。
