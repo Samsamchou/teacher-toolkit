@@ -236,3 +236,122 @@
 - e2e：`HL_ANSWER=1 python tests/e2e/hanlin.py <截圖> <題號> 1366x768,1920x1080`（拖放題照正解作答、第一格用滑鼠拖；`1024x768t`＝iPad 觸控）。三種螢幕照正解都判對。iPad 上 05050809、05070772、05070245-b 要捲 22–55 px；1366 上 05050809 捲 22 px。**3 組的圖字配對（data-n=3）在 1366 會把字卡擠出畫面**——05070245-b 因此改成填空格；平台這個版面之後要修。
 - 審閱稿：`題目草稿/翰林光碟題庫/略過題轉換/翰林略過題_審閱稿_v1.pdf／.docx`（23 頁）已交老師。**老師說「審閱稿通過」後**：build_hanlin.mjs 改成一直加 skipped_extra（或 HANLIN_EXTRA=1 進 daily_audio.cmd）→ 1,159 題 → 部署前問老師。
 - 平台程式 commit 在 feature/hanlin-bank（不含 hanlin.js、qmedia）。
+- **12/16 老師：「13 題的審閱稿 v1 通過」** → build_hanlin.mjs 改成一律加 out/skipped/skipped_extra.json（`HANLIN_EXTRA=0` 才不加；檔案不見會停下來）。重建：**1,159 題、問題 0、版本 20e19cdbefba**（就是實測過的版本），qmedia 多 23 張 sk-*；hanlin.test 2／2 過。每天 16:30 的音檔排程重建也會帶到。**還沒部署**，部署前問老師。4 支待確認男女聲 12/16 已傳給老師聽。
+- **12/16 老師：4 支待確認男女聲（t086、t095、t100、t251）都沒問題** → 12/15 那批 9 支待查全部確認（另 5 支是音色比對確認）；redo_audio/要人聽.json 每支加 resolved。之後排程新做的若又有基頻分不清、音色比對也分不清的，一樣放 音檔樣本/待確認男女聲_<日期>/ 給老師聽。
+
+## 2026-12-16 部署：翰林光碟題庫上正式站（老師「審閱稿 v3 通過，部署到正式站；有音檔的題目只要部署音檔是新做的（Gemini）」）
+- build_hanlin.mjs：聽力、聽音排序題的音檔若還是光碟原音（redo_audio 沒有新檔）先不收（HANLIN_ALL_AUDIO=1 才全收，本機測試用、不能部署）；只複製題目真的用到的圖和音檔。拼字 35 個發音都是 Gemini。
+- 上線 **799 題**（版本 d0bada11c7d7）：選擇 536、拖放 96（含標籤 10）、填充 40、拼字 35、聽力 92；先不收 360 題（聽力 340、聽音排序 20），**每天 16:30 排程做好新音檔、重建後，要再部署才會上線（部署前問老師）**。
+- 核對：上線的 84 個對話音軌全部和 redo_audio 的 Gemini 檔一模一樣；網站建置檔裡沒有題目文字。hanlin.test 門檻改成 >700 題，並檢查每個圖音檔都在 site/public（未 commit）。
+- functions：43 支 Successful update，部署前後 functions:list 相同（沒加 --force）。hosting：698 檔（新上傳 335），讀回 SHA-256 698／698 相符（翰林 395 檔）。
+- 題目匯入：第一次有人抽題或開老師題庫頁時才會把 799 題寫進 Firestore（status live，老師改過的不覆蓋）；部署後還沒人用、沒有 ERROR 紀錄。之後可查 `firebase functions:log` 的「bank: hanlin d0bada11c7d7 added」。
+- 踩坑：剛開機第一次 functions:list 報 Authentication Error、deploy 報「Error generating the service identity for eventarc」，都是網路還沒穩，過一兩分鐘再跑就好（第 3 次成功）。
+- 平台程式跑在 feature/hanlin-bank（d74da37＋測試修改），G 槽 main 還沒合；要合 main 先問老師。
+
+## 2026-12-16 部署：老師後台側欄改版＋選擇題 2–4 個選項（只部署網站）
+- 規格卡：`rdq/RDQ-spec-teacher-sidebar-20261216.md`、`rdq/RDQ-spec-choice-options-20261216.md`（都 confirmed）。老師看過截圖後說「部署到正式站」。
+- 側欄 8 項：班級、指派任務、指派小考、目前指派總覽、小考成績、題庫、出新題目、設定。派任務／派小考改成先選範圍、最後勾好幾班（全五／全六年級快速鍵）；已有任務的班一班一班問取代或合併；派過的小考再派會提醒成績保留。總覽可取消、延長 1 天、關閉、看成績；設定一次改好幾班的首次登入、道具、小遊戲；網址 #頁名，重新整理停在原頁；寬度 <1280 或開編輯器時側欄縮成圖示列。
+- 選擇題：新的選擇／聽力題先給 2 格，按「＋ 加選項」最多 4 格；學生端一律隨機（原本就是），O／X 照舊 O 左 X 右；鍵盤提示照選項數（1–2、1–3）；選項寫「以上皆是」「A 和 B」、all of the above 等會黃字提醒（可發布）。
+- 修好：一登入先按「出新題目」沒開題庫時，存草稿、發布會失敗（題庫清單還沒讀）。
+- 新測試：`tests/e2e/sidebar.py`（38 項）、`tests/e2e/options.py`、`functions/test/options.unit.test.js`（2/3/4 個選項各抽 200 次、O／X 200 次）。run.py、bank.py、quiz.py、until.py 改成新側欄點法；run.py、bank.py 測試前也停用翰林光碟題（學生才抽得到測試自己的題）。全部通過（run.py 檢查頁的「登入網址」項目受本機網路影響，網路好時才過）。
+- 舊的單元測試有 2 個沒過、和這次無關（12/15 以前就這樣）：qtypes「發布前檢查」的標籤題測試資料沒有圖；「第一版 70 題轉新格式」被判還沒選學習內容。
+- 部署：只有 hosting，後端沒動。部署前確認正式站是早上翰林版（舊分頁 UI、最後修改 08:00）。hosting 698 檔，讀回 SHA-256 698／698 相符；首頁 index-B_Q-0jWP.js、老師頁 teacher-D8g8Wi7Y.js；兩頁主控台無錯誤。
+- 程式仍在 C 槽 feature/hanlin-bank，未 commit。
+
+## 2026-12-16 下午 部署：老師後台上傳圖片／音檔＋自動語音在正式站打開
+- 規格卡 `rdq/RDQ-spec-media-upload-20261216.md`（老師 1A 台灣地區、2A 自動語音、建議①②③④）。原因：正式站從沒開過 Storage、沒設 `MEDIA_BUCKET`，所有上傳都回「這個檔案不能用」。
+- 開了 Firebase Storage 預設桶 `hwg6u02ouch.firebasestorage.app`（asia-east1，地區不能改）和 Text-to-Speech API（Chirp3-HD）；storage.rules 已部署（全部禁止直接讀寫）。`.env.hwg6u02ouch` 加 `MEDIA_BUCKET`、`VOICE_ON=true`（檔案不入庫）。
+- 程式：新錯誤 `media-off`、`voice-off`（功能沒開）；`bad-media` 只用在格式或大小不對。編輯器範例字前面加「例：」、淡灰斜體。新測試 `tests/e2e/upload.py`。
+- 測試：後端 86／86、bank.py 全過、upload.py 用老師的 02.png 全過；單元 80／82（同樣是那 2 個舊的）。
+- 部署：functions 43 支更新、清單不變、沒加 --force；hosting 698 檔讀回 698／698（teacher-BAzAXjY-.js、index-B_Q-0jWP.js）。正式桶用 02.png 測：有權杖 200 且內容相同、沒權杖 403、不能列出資料夾，測試檔已刪。
+- **還沒做**：在正式站老師頁實際按一次上傳、試答、學生端看圖（老師頁要老師的 Google 登入）。
+- 踩坑：`Failed to make request to …googleapis.com`＝網路斷一下，等 30–45 秒重跑。
+- 每月 Storage 用量（建議④，每月第一次開工查一次，記在這裡）：2026-12-16 開通，0 個檔案。
+
+## 2026-12-16 晚：自動寫解說＋出題修正（本機完成，**等老師同意部署**）
+- 規格卡 `rdq/RDQ-spec-auto-explain-20261216.md`、`rdq/RDQ-spec-remaining-stages-20261216.md`（都 confirmed；後者第 1 段完成，接著第 2 段班級報表 → 第 3 段二水特色 → 第 4 段收尾）。
+- 自動解說：新函式 `teacherExplain`（`functions/lib/explain.js`，Gemini 3.5 Flash，圖片一起給）；只補空格、不改老師的答案；AI 寫的格子記在 `q.ai`／選項 `whyAi`，沒看過不能發布（後端也擋）。實測每次輸入約 1,500、輸出約 1,200 token。`tests/local/explain-try.mjs` 可用真 AI 試題目（會花錢）。
+- 出題：一位學生把能抽的題都看過一輪才重複（pending.recent 最多 1,500 題）；teacherClass／teacherAssign 多回傳 `pool`，總覽顯示「可抽 N 題」，少於 20 標黃、不擋。
+- 2 個舊單元測試修好（標籤題測試資料補圖；第一版 HWG 題本來就沒有學習內容）。單元 85／85、後端 87／87、`tests/e2e/explain.py` 全過。
+- 翰林 799 題的「為什麼」有 704 題只是「答案是 ○○」：10 題重寫樣本在 `題目草稿/解說重寫樣本/`（不入庫），等老師審。
+- 老師 12/16 已在正式站成功上傳圖片（截圖看得到）。
+- 「刪除題目」規格卡 `rdq/RDQ-spec-delete-question-20261216.md` 等老師選。
+- 部署要：functions（新增 1 支）＋hosting。
+
+### ▶ 12/16 晚老師關機前的答覆，開機後從這裡接
+老師：「可以部署；樣本可以；1A、2A、3A；建議採納①②」。**還沒部署**（怕關機中斷）。依序做：
+1. **部署自動寫解說＋出題修正（已同意，不用再問）**：C 槽 `land-practice/…/app`，先確認正式站老師頁還是 `teacher-BAzAXjY-.js`（沒被別人改過）→ `npx vite build` → functions（不加 --force，新增 teacherExplain，43→44 支）→ hosting → 逐檔讀回 SHA-256 → 看函式紀錄有沒有錯誤。
+2. **翰林 704 題解說重寫（樣本已通過，費用約 NT$300）**：用 `functions/lib/explain.js` 同一套提示詞批次寫，先交審閱稿，老師審過才寫進題庫；老師改過的題不覆蓋。
+3. **刪除題目**（`rdq/RDQ-spec-delete-question-20261216.md` confirmed）：只刪老師自己出的；先放「已刪除」30 天可救回；答過的也能刪；可勾好幾題一次刪；永久刪除時清掉沒人用的圖音檔。做好給截圖、問過才部署。
+4. 地圖練習班級報表 → 二水特色 → 收尾（`RDQ-spec-remaining-stages-20261216.md`）。
+程式都在 C 槽 feature/hanlin-bank，未 commit（老師 3B：課堂驗收後才 commit）。
+
+## 2026-12-16 夜：自動寫解說＋出題修正已上正式站；解說重寫、刪除題目、練習報表等老師看
+**上一段第 1 項已完成**，不用再部署一次。
+- 部署（約 17:00）：functions 44 支成功（新增 teacherExplain、沒加 --force）；hosting 讀回 698／698 相符。正式站現在是 `teacher-0M47XQaR.js`、`index-3DDgc4S2.js`。
+- **翰林 704 題解說重寫：寫完、檢查完，等老師審，還沒放進題庫。** 審閱稿 `題目草稿/解說重寫樣本/翰林解說重寫_HWG5_審閱稿_v1`（407 題、99 頁）、`…_HWG7_審閱稿_v1`（297 題、77 頁），各有 docx、pdf。定稿資料 `題目草稿/解說重寫_704_定稿.json`（explain＝新解說，question＝題目修正）。費用約 US$8.04。
+  - 放進題庫時：保留原本的 fullEn／fullZh（題目修正的除外），只換 explainZh、tipZh、補 whys；老師改過的題不覆蓋；`functions/data/hanlin.js` 也要同步。
+  - 題目本身要修 10 題：05050799、05050510-4（答案也改）、05050479、05050715、05070210、05070394-2、05070396-1～4。
+  - 檢查只看文字和圖，沒有聽音檔。
+- **2 張圖漏了人名（正式站 7 題學生分不出誰是誰）**：05070478（4 題）、05070621（3 題）。已在本機補好（檔名不變，部署 hosting 才會生效）。原因：`hanlin115/media.py` 的 table() 在同一格有圖也有字時漏掉字，已修；全部表格掃過，只有這 2 張。
+- **刪除題目（本機完成，等老師看截圖、同意部署）**：勾選多題、確認視窗、「已刪除」30 天內可救回；只能刪老師自己出的（id 開頭 q_）。超過 30 天的，在老師打開題庫時清掉，沒人用的圖和音檔一起清。
+- **練習報表（本機完成，等老師看截圖、同意部署）**：老師頁新增「練習報表」，可選今天／這週／全部，可下載 CSV，只有座號。
+- 截圖：`截圖/刪題與練習報表_20261216/`（1～4 png、練習報表範例.csv）。
+- 測試：單元 87／87；後端整套 88／89，唯一失敗是測試本身把 403 寫成 404，改好後 bank.test.mjs 11／11（整套沒有重跑）；manage.py、sidebar.py、bank.py 全過。
+- 部署這兩項時要做：
+  1. 先確認正式站還是上面那兩個 js 檔名。
+  2. 先建索引，等到 READY：`gcloud firestore indexes composite create --project hwg6u02ouch --collection-group=attempts --field-config field-path=classDoc,order=ascending --field-config field-path=at,order=descending`
+  3. `npx vite build` → functions（44→46：teacherQuestionDelete、teacherReport，不加 --force）→ hosting → 逐檔讀回。
+- 之後：二水特色（先做搗蛋獼猴魔王；校史要附來源給老師查證）→ 收尾。程式仍未 commit（課堂驗收後才 commit）。
+
+## 2026-12-16 夜：刪除題目＋練習報表＋2 張補人名的圖已上正式站（老師「部署到正式站」）
+- 索引 attempts（classDoc ASC, at DESC）READY；functions 46 支（新增 teacherQuestionDelete、teacherReport，沒加 --force）；hosting 讀回 698／698 相符。正式站現在是 `teacher-Djtkkyka.js`、`index-Dr0S5gQn.js`。部署後沒有錯誤紀錄。
+- 單元 87／87（這次先部署了後端才正確跑完測試；指令要用 `node --test test/*.test.js`，不是 `test/`）。
+- 還沒在正式站用老師帳號實際按過刪除和報表。
+- **還在等老師**：審 704 題解說＋10 題題目修正，審過才寫進題庫。
+- 下一步：二水特色，先做搗蛋獼猴魔王。
+
+## 2026-12-16 夜：「已刪除」獨立成左側欄一頁（已上正式站）
+- 規格卡 `rdq/RDQ-spec-trash-page-20261216.md`（confirmed，1A 2A ①②③）。老師反映：已刪除藏在題庫篩選列最後、還要先選冊別，太難找。
+- 左側欄第 10 項「🗑️ 已刪除」（`site/src/teacher/bank/trash.js`）：全部冊別、快到期的在前、剩 3 天內紅字、可勾多題救回。刪除後提示在畫面下方，有「復原」按鈕停 10 秒。題庫篩選列拿掉已刪除。
+- 側欄要顯示題數，所以登入後台就會在背景讀題庫。
+- 只改老師後台前端，後端不動；只部署 hosting，讀回 698／698 相符；正式站現在是 `teacher-CtVmh2MB.js`、`index-Dr0S5gQn.js`。
+- 測試：manage.py、sidebar.py、bank.py 全過。截圖 `截圖/已刪除頁_20261216/`。
+
+## 2026-12-16 夜：審題網頁上正式站，等老師審 132 題
+- 規格卡 `rdq/RDQ-spec-review-704-20261216.md`（confirmed）。functions 48 支（新增 teacherReview、teacherReviewMark），hosting 讀回 698／698 相符；正式站現在是 `teacher-DGmY2Kwx.js`、`index-Dr0S5gQn.js`。還沒用老師帳號在正式站實際按過。
+- **10 題題目修正已寫進正式站題庫**（連同新解說）；`config/bank.v`＝7；寫入前備份在 `題目草稿/`。
+- AI 先自己作答再核對 704 題，約 US$5.4：作答和標準答案不同只有 5 題（1 題是比對程式分不清大小寫）；解說核對找出 42 處，多半是用詞不準，已改好並重查。仍有 2 題圖可能要換：05070550（Fay 是 she，圖像男生）、05070701（上床像起床）。
+- 審題頁：左側欄「✅ 審題」，有題目要審時才出現。必看 89（題目有修正的排最前面）＋抽查 43；抽查同單元 2 題要改會自動再加 20 題。資料在 Firestore `reviews/{id}`（704 筆，verdict ok／fix、note）。審題不會動到學生看到的題庫。
+- 又有 9 題題目本身建議修正（05050558、05050559、05050722-3、-4、05050600-3、-4、05070360、05070098、05050479），只放在審題頁，老師通過才上線。
+- **老師說「審完了」之後**：讀 reviews 裡 verdict＝fix 的 → 改 `題目草稿/解說重寫_704_定稿.json` → 給老師看 → 同意後 `node tests/local/hanlin-apply.mjs <定稿> <ids> --write` 寫進全部 704 題 → **把同樣內容寫進 `hanlin115/applied.json`**（重建 hanlin.js 會套用，不然會回到舊解說）→ `reviews` 的 kind 清空。
+- 還沒做：學生「這題怪怪的」按鈕＋老師清單（先給老師看截圖，再問部署）；之後二水特色（搗蛋獼猴魔王）。
+- 測試：單元 87／87；後端 12 個檔 90 項全過（整套一次跑會超過 10 分鐘，要分檔跑）；review.py、sidebar.py、manage.py 全過。程式仍未 commit。
+- **Gemini 音檔 179／416，還剩 237 支**。12/16 排程沒跑：16:59 才開機、錯過 16:30，17:07 被 Windows 擋下（0x800710E0；排程設定用電池時不啟動、錯過不補跑）；已手動補跑 95 支，額度用完。新音檔可讓題庫變 898 題，還沒部署，`functions/data/hanlin.js` 還是線上版 d0bada11c7d7；**每天 16:30 的排程會把它重建成新版，之後部署 functions 前要先問老師新聽力題要不要一起上線**。12 支自動檢查有疑問，記在 `hanlin115/redo_audio/要人聽.json`。
+- 12/16 夜老師同意：排程 hanlin-audio-daily 已改成錯過會自動補跑、沒插電也能跑（讀回確認）；電腦關機或睡眠時仍不會跑，開機登入後才補。
+
+## 2026-12-16 夜：「這題怪怪的」本機完成，等老師看截圖、同意部署
+- 學生：答題後詳解（答對、答錯）、錯題本、小考詳解都有「🤔 這題怪怪的」，選答案怪／圖怪／聲音怪／看不懂，不能打字；一人一題一次，每天最多 10 題。老師：左側欄第 10 項「🚩 回報的題目」，只顯示班級座號，可「打開題目來改」「處理好了」。
+- 程式：`functions/lib/flagApi.js`（flagQuestion、teacherFlags、teacherFlagDone）、`functions/shared/flags.js`、`site/src/student/flag.js`、`site/src/teacher/flags.js`。資料在 Firestore `flags`、`flagDays`，不用建索引。
+- 測試：單元 87／87、`tests/backend/flag.test.mjs`、`tests/e2e/flag.py`（先跑 `tests/local/flag-seed.mjs`）、sidebar.py、review.py、quiz.py 全過；其他後端檔這次沒重跑。截圖 `截圖/這題怪怪的_20261216/`。
+- 部署時：先確認正式站還是 `teacher-DGmY2Kwx.js`；**確認 `functions/data/hanlin.js` 還是 d0bada11c7d7**（每天 16:30 排程會重建成含新聽力題的版本，不同就先問老師）；functions 48→51（不加 --force）→ hosting → 逐檔讀回。
+- ✅ **12/16 夜已上正式站**（老師同意）：functions 51 支（新增 flagQuestion、teacherFlags、teacherFlagDone，沒加 --force）；hosting 讀回 698／698 相符；正式站現在是 `teacher-BESYC04l.js`、`index-DBwSRPdP.js`；部署後沒有錯誤紀錄。還沒用真帳號在正式站實際按過；小考詳解裡的按鈕沒有實際送出測過。下一步：搗蛋獼猴魔王（先截圖再部署）；老師說「審完了」就處理 704 題解說。
+
+## 12/16 夜：搗蛋獼猴魔王（做到一半，暫停；未部署、未 commit）
+- 已完成：`functions/shared/boss.js`、`functions/lib/bossApi.js`（teacherBoss／startBoss／bossPrize）、`game.js` 打魔王結算、`tests/backend/boss.test.mjs`；單元 87／87、boss 2、game 14、items 25 全過。模型 `site/public/models/mon_boss_monkey.glb`（258 KB，壓縮工具 `tools/pack-boss-monkey.mjs`）。
+- 寫好但**還沒建置、沒看過畫面**：`site/src/map/boss.js`（動作）和 `map/index.js` 的 bossShow／bossFight／bossRatio／bossDo。
+- 還沒做：學生畫面（`student/game.js`、`question.js`：血量條、「去打魔王」、答題分支、打敗和領獎）、老師側欄開關頁、`tests/e2e/boss.py`、特寫檢查、截圖。
+- 注意：functions 的程式已經含魔王，之後部署其他功能時會一起帶上去（沒有老師開場就不會出現）；要先跟老師說。
+- 老師同時提出三個新需求：標籤題編輯器、從題庫組小考、AI 出題（RDQ 進行中）。
+
+## 12/16 深夜收工：標籤題、組小考、AI 出題、獼猴魔王四段都在本機完成，**全部還沒部署、還沒 commit**，等老師看截圖
+規格卡：`rdq/RDQ-spec-label-quiz-ai-20261216.md`、`rdq/RDQ-spec-remaining-stages-20261216.md`。上面「做到一半」那段已經做完，以這段為準。程式在 C 槽 worktree `C:\Users\User\dev\land-practice`（分支 feature/hanlin-bank，未 commit）。
+- **標籤題**（截圖 `截圖/標籤題_20261216/`）：老師可自己畫框 1–4 個、字卡最多 8 張（至少 1 張干擾字卡）。舊標籤題 hl-05070244-a 沒有干擾字卡，照樣可以作答；老師重新編輯它時才要補一張。
+- **組小考**（`截圖/組小考_20261216/`）：左側欄「🧩 組小考」；可混單元，只收已發布的題目；口說題可放，錄 3 次取最高、交卷後才看得到分數。
+- **AI 出題**（`截圖/AI出題_20261216/`）：「出新題目」上面打一句話，一次最多 20 題，全部存成草稿；先用題庫的圖，不合才用 AI 畫新圖（每天最多 40 張，可重畫）。真的 AI 試過「出 10 題 HWG5 U4 選擇題」：10 題草稿、7 張題庫圖、3 張新圖、2 題提醒老師檢查。測試畫圖 3 張約 US$0.10，文字另計（約 60k in／38k out）。
+- **獼猴魔王**（`截圖/獼猴魔王_20261216/`）：老師左側欄「🐒 獼猴魔王」選班、人數、長短後開場；學生地圖上方有搗蛋力橫條和「去打魔王」。打敗後牠鞠躬道歉、有答對過的人每人 2 個寶箱。新檔：`site/src/student/boss.js`、`site/src/teacher/boss.js`、`tests/e2e/boss.py`。
+  - 修正：彎腰原本往旁邊倒（模型骨頭的軸是斜的），`map/boss.js` 的 turn() 改成以身體方向轉。打魔王時學生資料卡縮小，才看得到獼猴的臉。
+- **測試**：單元 87／87；後端 16 個檔全過（hanlin 測試因新規則加了上面那題的例外）；瀏覽器測試：sidebar、options、label、hanlin（舊 10 題標籤題）、quiz、mine、manage、aimake、flag、boss、touch、mini、run（1366×768）全部通過
+- 沒做到的：沒有用真的 28 人同時打；沒有在教室舊電腦、實體 iPad 上試。AI 出題測試時瀏覽器曾當掉兩次，後來都正常，原因沒查出來。
+- **老師同意部署後**：① 確認正式站還是 `teacher-BESYC04l.js`、`index-DBwSRPdP.js` ② 確認 `functions/data/hanlin.js` 還是 d0bada11c7d7（每天 16:30 排程會重建，不同就先問老師）③ functions 51 支＋新增的（不加 --force）→ hosting → 逐檔讀回。四段的後端在同一份程式裡，會一起上線。④ 正式站的畫圖功能要先試一張。
+- 之後：花旗木季／跑水節 → 校史區 → 收尾；老師說「審完了」就處理 704 題解說。
