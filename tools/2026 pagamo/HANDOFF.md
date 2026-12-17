@@ -355,3 +355,25 @@
 - 沒做到的：沒有用真的 28 人同時打；沒有在教室舊電腦、實體 iPad 上試。AI 出題測試時瀏覽器曾當掉兩次，後來都正常，原因沒查出來。
 - **老師同意部署後**：① 確認正式站還是 `teacher-BESYC04l.js`、`index-DBwSRPdP.js` ② 確認 `functions/data/hanlin.js` 還是 d0bada11c7d7（每天 16:30 排程會重建，不同就先問老師）③ functions 51 支＋新增的（不加 --force）→ hosting → 逐檔讀回。四段的後端在同一份程式裡，會一起上線。④ 正式站的畫圖功能要先試一張。
 - 之後：花旗木季／跑水節 → 校史區 → 收尾；老師說「審完了」就處理 704 題解說。
+
+## 2026-12-17 標籤題：框不擋人、不擋字（本機完成，未部署、未 commit）
+
+- 規格卡 `rdq/RDQ-spec-label-box-position-20261217.md`（confirmed）。截圖 `截圖/標籤題_不擋圖_20261217/`。
+- 題目格式多三個欄位：`line`（貼底線的框）、`under`（排在圖片下方）、`via`（線從左邊或右邊繞）。位置一律由 `shared/qtypes.js` 的 `labelSpots()` 算；舊題目沒有這些欄位，位置不變。
+- 老師端：`teacher/bank/underline.js`（找底線、找空位、算線要從哪邊繞）、`labels.js`（自動移開、放回原位、提醒）。
+- 後端多一個函式 `teacherSpots`（AI 看圖，同一張圖只看一次，存 `spots/`，一天最多 200 張）→ 部署後正式站是 52＋個函式。
+- 測試：`tests/backend/spots.test.mjs`、`tests/e2e/labelbox.py`（用真的 AI；需要老師給的兩張圖，圖不入庫）。
+- 這次的修改和 12/16 的四段要一起部署（步驟見上一段），等老師同意。
+
+## 2026-12-17 上午：標籤題修改＋12/16 四段已上正式站（老師「部署到正式站」）
+
+- functions 51→61 支（新增 startBoss、bossPrize、teacherBoss、teacherDraft、teacherDraw、teacherSpots、teacherPaperSave、teacherPaperDelete、teacherTestGrade、testSpeech；沒加 --force）；hosting 讀回 699／699 相符。正式站現在是 `teacher-ComiWrvt.js`、`index-1VyTMn72.js`。`hanlin.js` 仍是 d0bada11c7d7。程式還沒 commit。
+- **踩坑**：這台電腦的 Node 連 Google 偶爾逾時（firebase 會誤報「Cloud Runtime Config is currently experiencing issues」）。先設 `NODE_OPTIONS=--network-family-autoselection-attempt-timeout=5000` 再部署，仍可能要重試。
+- **踩坑**：新函式建立後若 `Failed to set invoker`，再部署一次不會補，瀏覽器會拿到 403。要用 `gcloud run services add-iam-policy-binding <小寫函式名> --member=allUsers --role=roles/run.invoker` 補，再逐支 POST 確認是 401／400、不是 403。
+- AI 看圖和畫圖：用正式專案的 Vertex AI 直接測過都能用（`tests/local/try-vertex.mjs`）；**還沒用老師帳號在正式站的網頁上實際按過**。部署後沒有錯誤紀錄。
+
+## 2026-12-17：老師實測回報兩點，✅ 已修好並上正式站（老師「部署到正式站」；只部署 hosting，699／699 相符，現在是 `teacher-Gwyf3CRj.js`、`index-1VyTMn72.js`；未 commit）
+
+- 框沒貼齊底線：正式站的圖在 Firebase Storage，沒有 CORS，網頁讀不到像素（本機測不出來）→ 改用 AI 找到的空格（blank）貼齊；AI 看完才補貼；舊草稿多一個「貼齊底線」按鈕。
+- 不能發布：AI 寫的解說沒按「✔ 看過了」。頁尾加「去看解說」按鈕；按「看過了」不再需要重新試答。
+- 測試 `tests/e2e/labellive.py`（模擬讀不到像素）。部署前正式站應是 `teacher-ComiWrvt.js`。
