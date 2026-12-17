@@ -377,3 +377,42 @@
 - 框沒貼齊底線：正式站的圖在 Firebase Storage，沒有 CORS，網頁讀不到像素（本機測不出來）→ 改用 AI 找到的空格（blank）貼齊；AI 看完才補貼；舊草稿多一個「貼齊底線」按鈕。
 - 不能發布：AI 寫的解說沒按「✔ 看過了」。頁尾加「去看解說」按鈕；按「看過了」不再需要重新試答。
 - 測試 `tests/e2e/labellive.py`（模擬讀不到像素）。部署前正式站應是 `teacher-ComiWrvt.js`。
+
+## 2026-12-17 傍晚：對話音檔 272／416（還剩 144），本機題庫重建到 1,003 題，未部署
+
+- 排程 17:08 開機補跑，做好 93 支，17:31 今日額度用完。每天最多約 100 次呼叫，12/18、12/19 的 16:30 各接一批，應可做完；做完會自刪排程。帳本累計約 US$0.25。
+- 本機 `hanlin.js` 現在是 **95eca1115b43**（線上仍是 d0bada11c7d7，備份 `C:/Users/User/dev/hanlin115/out/hanlin_live_d0bada11c7d7.js`）：比線上多 204 題（聽力 196、聽音排序 8），沒有少題。**此時部署 functions＋hosting 會連新題一起上線，要先問老師**；只想改別的就先還原備份（qmedia 也要重建）。
+- 重建曾失敗：`hl-05070244-a`（已上線舊題）沒有干擾字卡，撞到 12/16 新規則 → `build_hanlin.mjs` 的 NO_EXTRA 只放過這一題。
+- 待聽 36 支（`redo_audio/要人聽.json`）：7 支單字題是誤報（念對了）；29 支對話台詞正確，只是程式分不清男女聲。最可疑 5 支接成 `題目草稿/翰林光碟題庫/試聽_男女聲_20261217.mp3`（t360、t037、t080、hwg7 t034、t363；應是 A 男 B 女）。
+
+## 2026-12-17 晚：204 題新聽力題已部署（functions 61 全部更新、hosting 973／973 相符）；闖關升級建議稿等老師選方向
+
+- 題目匯入要等老師開一次「題庫」或學生抽題（config/bank.imports.hanlin 從 d0bada11c7d7 變成 95eca1115b43 才算真的進題庫）。老師已試聽男女聲，說都對。
+- 闖關升級：`研究/闖關升級_研究與模型盤點_20261217.md`、`截圖/闖關升級_20261217/候選模型.jpg`；RDQ 第一輪問題已送出，還沒動工。
+
+## 2026-12-17 夜：《Zibo 的太空船》闖關第一批本機完成，⚠ 未部署、未 commit，等老師看截圖
+
+- 規格卡 `rdq/RDQ-spec-zibo-adventure-20261217.md`（confirmed）；截圖 `截圖/闖關_20261217/`（十種闖關動作.jpg、總覽_電腦.jpg、總覽_平板.jpg）。動工前備份 `C:/Users/User/dev/land-backup/app_before_zibo_20261217.tgz`。
+- 程式（land-practice／feature/hanlin-bank）：規則 `functions/shared/story.js`、`lib/storyApi.js`（新函式 storyPick、teacherStory）；場景 `site/src/map/stage.js`、`stageacts.js`、`stageparts.js`；學生端 `student/quest.js`、`quest.css`；老師端 `teacher/task.js`（5 種組合）、`settings.js`（闖關／原本模式，班級欄位 `storyOff`）；模型打包 `tools/pack-story.mjs`。學生進度在 `stories/{uid}`。
+- 測試：單元 87／87；後端 18 組全過；`tests/e2e/story.py`（1366×768、1024×768 觸控）全過；`run.py` 94 項改在原本模式下跑，全過；boss.py、mini.py 全過。模擬慢 4 倍的處理器：場景 60 fps、約 2.4 萬面（地圖 12.7 萬面），開關 40 次記憶體不增加。
+- **還沒驗證**：真的 iPad（記憶體、發熱）、舊教室電腦、28 人同時、「掃描太空船」（標籤題）只在試作頁和效能測試跑過，沒有在真正答題流程裡走過；口說題用原本畫面，也沒在這次重測。故事配音還沒錄（等題目音檔 12/19 左右做完，先報價）。
+- 部署建議：先把各班 `storyOff` 設成 true 再部署（hosting → functions 全部，不加 --force；新函式若 403 要補 allUsers），老師只開一個測試班用學校 iPad 試玩，沒問題再全開。部署前查 `hanlin.js` 是不是線上的 95eca1115b43。
+- **踩坑**：同名 Mixamo 骨架的原始角度不一定相同，走路動作不能直接抄數字（肩膀歪、手穿腿）；要換算「離開 T 字姿勢的世界旋轉」＋先對齊手臂方向，作法在 `pack-story.mjs`。
+
+## 2026-12-17 夜：✅《Zibo 的太空船》闖關第一批已上正式站（老師「把闖關部署到正式站」；未 commit）
+
+- hosting 977／977 讀回相符（`index-BT1QrlzL.js`、`teacher-Cw77dNnc.js`）；functions 61→63 支（新增 storyPick、teacherStory，都能呼叫，沒有 403）。hanlin.js 仍是 95eca1115b43。
+- **部署前已把 501、502、601、602 全部設成原本模式（storyOff=true）**，學生目前看不到闖關。老師要到「設定 → 玩法」勾一個測試班 →「用闖關模式」，用學校 iPad 試玩，順了再全開。之後新建的班級預設是闖關模式。
+- 待老師實測：iPad 發熱與記憶體、舊教室電腦、28 人同時、標籤題動作、口說題。出狀況就把那班切回「用原本模式」。
+- 還沒用老師真的帳號在正式站按過開關和組合按鈕。
+
+## 2026-12-17 深夜：老師電腦實測回報三個問題，本機修好、**還沒部署**
+
+1. 小遊戲停在「Ready…」：怪獸還在載入時按了「再答一題」，新題目的闖關場景先開，把小遊戲蓋住。修法：演出時就先問 miniStart、面板鎖到怪獸出來（最多多等 2 秒）；`starting` 時怪獸不再出來；`showQuestion` 一定先 `miniGame.stop()`；`map/mini.js` 載完模型再看一次 `alive()`。
+2. 答對後全部按鈕按不動：放大圖片的 `<dialog class="zoom">` 和地圖的 `.zoom` 同名，被 `body.asking .zoom{visibility:hidden}` 藏起來，看不見卻鎖住整頁（**原本模式也有**，按 Esc 可解）。改名 `pic-zoom`；平板也顯示「點一下放大」。
+3. 圖＋句子的選項擠在一起：新增 `.opts.mixed`（圖上句下）；05050722 的 6 張符號圖（原本只有 23–43 px）重畫成 480 px，檔名不變。
+
+新測試 `tests/e2e/minirace.py`（三種載入順序）。踩坑：新 class 名稱先 grep 全站 CSS；`showModal()` 的視窗一定要測「看得見」。
+待改題庫文字：hl-05050722-4 的完整句少了主詞，中文翻譯也一樣（原文看本機題庫）。
+
+檢查結果：單元 87、mini.py、minirace.py、story.py（電腦）、run.py 188 項全過；story.py 平板尺寸沒有確認到結尾行，開工補跑。網站已建置（`index-BXBZWGEV.js`、`teacher-eNZ_bvsi.js`），**只需部署 hosting**。正式站 501 目前是闖關模式，其他三班是原本模式。
