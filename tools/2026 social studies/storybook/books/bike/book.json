@@ -1,0 +1,618 @@
+{
+ "id": "bike",
+ "title": "臺灣腳踏車的世界大冒險",
+ "subtitle": "關稅與國際經貿組織",
+ "cover": {
+  "img": "img/cover.webp",
+  "scene": "Xiao Yu proudly riding a shiny futuristic orange bicycle he invented across a world map path, cargo ship and airplane in the background, Captain Taiwan cheering beside him, bright adventurous mood.",
+  "audio": "audio/cover.mp3",
+  "times": [
+   [
+    0.0,
+    3.41
+   ]
+  ]
+ },
+ "pages": [
+  {
+   "n": 1,
+   "segs": [
+    {
+     "who": "n",
+     "text": "有一天，小宇發明了一款超級厲害的腳踏車，決定把它賣到全世界，成為國際大老闆！",
+     "say": "有一天，小宇發明了一款超級厲害的腳踏車，決定把它賣到全世界，成為國際大老闆！"
+    }
+   ],
+   "kw": [
+    "發明腳踏車",
+    "賣到全世界"
+   ],
+   "labels": [],
+   "scene": "Xiao Yu in a small workshop proudly presenting his invention, a sleek super cool orange bicycle with glowing details, dreaming of a thought bubble showing himself as a boss in a suit with a globe; tools on the wall.",
+   "img": "img/p01.webp",
+   "audio": "audio/p01.mp3",
+   "times": [
+    [
+     0.0,
+     9.12
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "segs": [
+    {
+     "who": "n",
+     "text": "沒想到，才剛開始做生意，就遇到了三大挑戰。",
+     "say": "沒想到，才剛開始做生意，就遇到了三大挑戰。"
+    }
+   ],
+   "kw": [
+    "三大挑戰"
+   ],
+   "labels": [],
+   "scene": "Xiao Yu with his orange bicycle standing at the start of a long road that has three big doorway gates ahead, each gate glowing with a mysterious light; he looks surprised and determined. No numbers, no text.",
+   "img": "img/p02.webp",
+   "audio": "audio/p02.mp3",
+   "times": [
+    [
+     0.0,
+     5.57
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "segs": [
+    {
+     "who": "n",
+     "text": "第一關：神祕的4,000元。小宇在臺灣賣一輛腳踏車，只要20,000元，但是出口到美國，竟然變成24,000元！",
+     "say": "第一關，神祕的四千元。小宇在臺灣賣一輛腳踏車，只要兩萬元，但是出口到美國，竟然變成兩萬四千元！"
+    }
+   ],
+   "kw": [
+    "第一關：神祕的4,000元",
+    "臺灣 20,000元",
+    "美國 24,000元"
+   ],
+   "labels": [
+    {
+     "text": "20,000元",
+     "x": 27.6,
+     "y": 46.8,
+     "s": 0.62,
+     "r": 8,
+     "bg": 1
+    },
+    {
+     "text": "24,000元",
+     "x": 89.6,
+     "y": 45.6,
+     "s": 0.82,
+     "r": 7
+    }
+   ],
+   "scene": "Two shops side by side: left a Taiwanese bike shop with the orange bicycle and a blank price tag, right an American-style bike store with the same orange bicycle and a bigger blank price tag; a cargo ship sails between them; Xiao Yu points in shock. Price tags must be completely blank.",
+   "img": "img/p03.webp",
+   "audio": "audio/p03.mp3",
+   "times": [
+    [
+     0.0,
+     11.98
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "segs": [
+    {
+     "who": "yu",
+     "text": "「奇怪！我的腳踏車又沒有長出翅膀，怎麼突然貴了4,000元？」",
+     "say": "奇怪！我的腳踏車又沒有長出翅膀，怎麼突然貴了四千元？"
+    }
+   ],
+   "kw": [
+    "貴了 4,000元？"
+   ],
+   "labels": [],
+   "scene": "Funny scene: Xiao Yu scratching his head, imagining his orange bicycle with big white feathery wings flying away, a puzzled expression; question-mark shaped clouds.",
+   "img": "img/p04.webp",
+   "audio": "audio/p04.mp3",
+   "times": [
+    [
+     0.0,
+     6.48
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "segs": [
+    {
+     "who": "n",
+     "text": "原來，美國政府課徵了20%的關稅。",
+     "say": "原來，美國政府課徵了百分之二十的關稅。"
+    }
+   ],
+   "kw": [
+    "關稅 20%"
+   ],
+   "labels": [],
+   "scene": "At an American port customs office, a friendly AMERICAN customs officer (a woman with brown hair in a plain navy uniform and peaked cap, clearly a different person from Captain Taiwan) stamps a document next to Xiao Yu's orange bicycle in an open shipping crate, while a few gold coins drop into a small tax box on her desk. Xiao Yu watches with his mouth open. Captain Taiwan is NOT in this picture. No text, no numbers, no flags.",
+   "img": "img/p05.webp",
+   "audio": "audio/p05.mp3",
+   "times": [
+    [
+     0.0,
+     4.97
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "segs": [
+    {
+     "who": "n",
+     "text": "所謂的關稅，就是政府為了保護本國產業、增加國家財政收入等目的，對進口貨物徵收的稅金。",
+     "say": "所謂的關稅，就是政府為了保護本國產業、增加國家財政收入等目的，對進口貨物徵收的稅金。"
+    }
+   ],
+   "kw": [
+    "關稅",
+    "保護本國產業",
+    "增加財政收入",
+    "進口貨物的稅金"
+   ],
+   "labels": [],
+   "scene": "Explainer-style picture: imported goods (crates, bicycles) passing through a gate; a shield protecting a small local factory on one side, and coins flowing into a government building's piggy bank on the other side. Clean, simple, no text.",
+   "img": "img/p06.webp",
+   "audio": "audio/p06.mp3",
+   "times": [
+    [
+     0.0,
+     9.94
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "segs": [
+    {
+     "who": "n",
+     "text": "這樣一來，美國的腳踏車廠商比較有競爭優勢，但是美國消費者卻可能要花更多的錢。",
+     "say": "這樣一來，美國的腳踏車廠商比較有競爭優勢，但是美國消費者卻可能要花更多的錢。"
+    }
+   ],
+   "kw": [
+    "本國廠商有優勢",
+    "消費者花更多錢"
+   ],
+   "labels": [],
+   "scene": "Left: an American bicycle factory owner smiling happily next to his bicycles. Right: an American family customer looking at their wallet with a worried face in a bike store. Balanced two-sided composition. No text.",
+   "img": "img/p07.webp",
+   "audio": "audio/p07.mp3",
+   "times": [
+    [
+     0.0,
+     8.81
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "segs": [
+    {
+     "who": "n",
+     "text": "小宇煩惱地說：",
+     "say": "小宇煩惱地說："
+    },
+    {
+     "who": "yu",
+     "text": "「如果每個國家都收這麼高的關稅，我的腳踏車還賣得出去嗎？」",
+     "say": "如果每個國家都收這麼高的關稅，我的腳踏車還賣得出去嗎？"
+    }
+   ],
+   "kw": [
+    "賣得出去嗎？"
+   ],
+   "labels": [],
+   "scene": "Xiao Yu sitting on boxes of unsold orange bicycles in a warehouse, chin in hands, worried; through the window a world map with many closed gates around different countries.",
+   "img": "img/p08.webp",
+   "audio": "audio/p08.mp3",
+   "times": [
+    [
+     0.0,
+     2.47
+    ],
+    [
+     2.82,
+     7.96
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "segs": [
+    {
+     "who": "n",
+     "text": "第二關：尋找國際貿易幫手。這時候，臺灣隊長出現了，介紹兩個國際經貿組織給小宇認識。",
+     "say": "第二關，尋找國際貿易幫手。這時候，臺灣隊長出現了，介紹兩個國際經貿組織給小宇認識。"
+    }
+   ],
+   "kw": [
+    "第二關：尋找國際貿易幫手",
+    "國際經貿組織"
+   ],
+   "labels": [],
+   "scene": "Captain Taiwan arrives energetically, opening a large folding map to show two glowing meeting places to Xiao Yu, who perks up with hope.",
+   "img": "img/p09.webp",
+   "audio": "audio/p09.mp3",
+   "times": [
+    [
+     0.0,
+     10.7
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "segs": [
+    {
+     "who": "n",
+     "text": "第一個是亞太經濟合作會議（APEC），主要促進亞洲與太平洋地區的貿易合作。臺灣在民國80年（1991年）加入。",
+     "say": "第一個是亞太經濟合作會議，A P E C，主要促進亞洲與太平洋地區的貿易合作。臺灣在民國八十年，一九九一年加入。"
+    }
+   ],
+   "kw": [
+    "APEC 亞太經濟合作會議",
+    "亞洲・太平洋",
+    "1991年加入"
+   ],
+   "labels": [],
+   "scene": "A map of the Asia-Pacific region around the Pacific Ocean, with friendly representatives standing on the coasts of Asia, Oceania and the Americas passing goods (fruit boxes, electronics, bicycles) across the ocean along dotted ship routes; Taiwan island highlighted gently. No text.",
+   "img": "img/p10.webp",
+   "audio": "audio/p10.mp3",
+   "times": [
+    [
+     0.0,
+     12.94
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "segs": [
+    {
+     "who": "n",
+     "text": "第二個是世界貿易組織（WTO），主要希望降低關稅、促進商品自由流通與公平競爭。臺灣在民國91年（2002年）成為正式會員。",
+     "say": "第二個是世界貿易組織，W T O，主要希望降低關稅、促進商品自由流通與公平競爭。臺灣在民國九十一年，二零零二年成為正式會員。"
+    }
+   ],
+   "kw": [
+    "WTO 世界貿易組織",
+    "降低關稅",
+    "公平競爭",
+    "2002年成為會員"
+   ],
+   "labels": [],
+   "scene": "A big round globe-shaped meeting room where representatives of many countries lower a toll gate bar together, goods flow freely along a conveyor around the globe, a balanced scale symbolizes fair competition. No text.",
+   "img": "img/p11.webp",
+   "audio": "audio/p11.mp3",
+   "times": [
+    [
+     0.0,
+     15.22
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "segs": [
+    {
+     "who": "n",
+     "text": "小宇開心地說：",
+     "say": "小宇開心地說："
+    },
+    {
+     "who": "yu",
+     "text": "「太好了！有了這些組織，各國就可以一起討論做生意的規則了！」",
+     "say": "太好了！有了這些組織，各國就可以一起討論做生意的規則了！"
+    }
+   ],
+   "kw": [
+    "一起討論貿易規則"
+   ],
+   "labels": [],
+   "scene": "Xiao Yu jumping happily with his arms up next to his orange bicycle, Captain Taiwan giving a thumbs up; background shows people around a table drawing a rule book together.",
+   "img": "img/p12.webp",
+   "audio": "audio/p12.mp3",
+   "times": [
+    [
+     0.0,
+     2.47
+    ],
+    [
+     2.82,
+     9.13
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "segs": [
+    {
+     "who": "n",
+     "text": "第三關：國際貿易的VIP俱樂部。沒想到，小宇又發現，有些國家為了國家安全與經濟利益，組成了自己的區域性經濟貿易組織，就像成立VIP俱樂部一樣。",
+     "say": "第三關，國際貿易的 V I P 俱樂部。沒想到，小宇又發現，有些國家為了國家安全與經濟利益，組成了自己的區域性經濟貿易組織，就像成立 V I P 俱樂部一樣。"
+    }
+   ],
+   "kw": [
+    "第三關：VIP俱樂部",
+    "區域性經濟貿易組織",
+    "國家安全・經濟利益"
+   ],
+   "labels": [],
+   "scene": "A fancy club building with a velvet rope and golden door; well-dressed adult representatives of several countries (diverse clothing) holding golden membership cards walk inside together; Xiao Yu stands OUTSIDE the velvet rope, peeking curiously, and Captain Taiwan stands outside next to him (Captain Taiwan does NOT hold a card and does NOT go inside). The sign above the door is blank.",
+   "img": "img/p13.webp",
+   "audio": "audio/p13.mp3",
+   "times": [
+    [
+     0.0,
+     17.06
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "segs": [
+    {
+     "who": "n",
+     "text": "會員之間可以享有優惠的貿易條件，提高自己的競爭力。",
+     "say": "會員之間可以享有優惠的貿易條件，提高自己的競爭力。"
+    }
+   ],
+   "kw": [
+    "會員享優惠",
+    "提高競爭力"
+   ],
+   "labels": [],
+   "scene": "Inside the golden club: adult member representatives of several countries (diverse clothing, none of them Xiao Yu or Captain Taiwan) happily pass boxes of goods to each other along a special shiny golden express conveyor lane decorated with gift ribbons and discount stars, fast and cheerful. Through a big window in the background, tiny Xiao Yu and Captain Taiwan look in from outside. No text.",
+   "img": "img/p14.webp",
+   "audio": "audio/p14.mp3",
+   "times": [
+    [
+     0.0,
+     6.07
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "segs": [
+    {
+     "who": "n",
+     "text": "但是，沒有加入的國家可能被排除在優惠貿易之外，甚至加深國際貿易的衝突與對立。",
+     "say": "但是，沒有加入的國家可能被排除在優惠貿易之外，甚至加深國際貿易的衝突與對立。"
+    }
+   ],
+   "kw": [
+    "沒加入被排除",
+    "衝突與對立"
+   ],
+   "labels": [],
+   "scene": "Outside the club: representatives of non-member countries stand behind the velvet rope with their goods stuck in a long slow line, some arguing; dark clouds over the outside area, contrast with the warm light inside.",
+   "img": "img/p15.webp",
+   "audio": "audio/p15.mp3",
+   "times": [
+    [
+     0.0,
+     8.86
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "segs": [
+    {
+     "who": "n",
+     "text": "其中一個重要的貿易協定，就是跨太平洋夥伴全面進步協定（CPTPP）。",
+     "say": "其中一個重要的貿易協定，就是跨太平洋夥伴全面進步協定，C P T P P。"
+    }
+   ],
+   "kw": [
+    "CPTPP",
+    "跨太平洋夥伴全面進步協定"
+   ],
+   "labels": [],
+   "scene": "A grand bridge made of linked hands stretching across the Pacific Ocean, connecting countries around the Pacific rim (Asia, Oceania, the Americas), ships and planes traveling along it; a big golden agreement scroll floating above (blank, no text).",
+   "img": "img/p16.webp",
+   "audio": "audio/p16.mp3",
+   "times": [
+    [
+     0.0,
+     7.94
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "segs": [
+    {
+     "who": "n",
+     "text": "臺灣在民國110年（2021年）提出加入申請。",
+     "say": "臺灣在民國一百一十年，二零二一年提出加入申請。"
+    }
+   ],
+   "kw": [
+    "2021年申請加入"
+   ],
+   "labels": [],
+   "scene": "Captain Taiwan and Xiao Yu politely handing a big application envelope at the golden club door to a receptionist, hopeful expressions. The envelope has no text.",
+   "img": "img/p17.webp",
+   "audio": "audio/p17.mp3",
+   "times": [
+    [
+     0.0,
+     5.88
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "segs": [
+    {
+     "who": "yu",
+     "text": "「那趕快加入啊！」",
+     "say": "那趕快加入啊！"
+    },
+    {
+     "who": "n",
+     "text": "小宇興奮地說。",
+     "say": "小宇興奮地說。"
+    }
+   ],
+   "kw": [
+    "趕快加入！"
+   ],
+   "labels": [],
+   "scene": "Xiao Yu excitedly running toward the golden club door pulling Captain Taiwan's sleeve, big grin, energetic motion lines.",
+   "img": "img/p18.webp",
+   "audio": "audio/p18.mp3",
+   "times": [
+    [
+     0.0,
+     2.18
+    ],
+    [
+     2.53,
+     4.98
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "segs": [
+    {
+     "who": "n",
+     "text": "臺灣隊長搖搖頭：",
+     "say": "臺灣隊長搖搖頭："
+    },
+    {
+     "who": "cap",
+     "text": "「沒那麼簡單！加入的條件之一，就是必須獲得全體會員國的一致同意，這對臺灣來說是一大挑戰！」",
+     "say": "沒那麼簡單！加入的條件之一，就是必須獲得全體會員國的一致同意，這對臺灣來說是一大挑戰！"
+    }
+   ],
+   "kw": [
+    "全體會員國一致同意",
+    "一大挑戰"
+   ],
+   "labels": [],
+   "scene": "Captain Taiwan gently shaking his head with a serious kind face; behind the club door, a long row of member representatives each holding up a voting card, most cards green but a couple still undecided gray; Xiao Yu looks thoughtful. No text.",
+   "img": "img/p19.webp",
+   "audio": "audio/p19.mp3",
+   "times": [
+    [
+     0.0,
+     2.69
+    ],
+    [
+     3.04,
+     12.49
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "segs": [
+    {
+     "who": "n",
+     "text": "小宇終於明白，原來臺灣積極參與國際經貿組織及區域性經濟貿易協定，就是希望能夠擴大市場、降低關稅、提升競爭力，讓國內經貿與國際接軌！",
+     "say": "小宇終於明白，原來臺灣積極參與國際經貿組織及區域性經濟貿易協定，就是希望能夠擴大市場、降低關稅、提升競爭力，讓國內經貿與國際接軌！"
+    }
+   ],
+   "kw": [
+    "擴大市場",
+    "降低關稅",
+    "提升競爭力",
+    "與國際接軌"
+   ],
+   "labels": [],
+   "scene": "Xiao Yu riding his orange bicycle along a bright road that connects Taiwan island to a big world map, cargo ships and planes carrying bicycles to many countries, Captain Taiwan waving; sunrise, hopeful ending.",
+   "img": "img/p20.webp",
+   "audio": "audio/p20.mp3",
+   "times": [
+    [
+     0.0,
+     15.19
+    ]
+   ]
+  }
+ ],
+ "review": [
+  {
+   "term": "關稅",
+   "desc": "商品進口時，政府收取的稅金"
+  },
+  {
+   "term": "APEC",
+   "desc": "亞太地區的貿易合作夥伴"
+  },
+  {
+   "term": "WTO",
+   "desc": "討論世界貿易規則、促進公平競爭的組織"
+  },
+  {
+   "term": "區域性經濟貿易組織",
+   "desc": "會員之間享有貿易優惠的俱樂部"
+  },
+  {
+   "term": "CPTPP",
+   "desc": "臺灣希望加入的重要區域貿易協定"
+  }
+ ],
+ "think": {
+  "q": "假如你是小宇，一輛腳踏車原本賣20,000元，加上20%的關稅後變成24,000元，但是其他國家的腳踏車因為享有免關稅優惠，只要20,000元。品質完全相同的情況下，消費者會買哪一輛呢？",
+  "hint": "這就是臺灣為什麼要積極參與國際經貿組織的重要原因！",
+  "audio": "audio/think.mp3",
+  "times": [
+   [
+    0.0,
+    21.65
+   ],
+   [
+    22.0,
+    27.06
+   ]
+  ]
+ },
+ "review_audio": {
+  "audio": "audio/review.mp3",
+  "times": [
+   [
+    0.0,
+    2.57
+   ],
+   [
+    2.92,
+    7.96
+   ],
+   [
+    8.31,
+    12.34
+   ],
+   [
+    12.69,
+    18.79
+   ],
+   [
+    19.14,
+    25.26
+   ],
+   [
+    25.61,
+    31.08
+   ]
+  ]
+ }
+}

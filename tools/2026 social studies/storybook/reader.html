@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>語音繪本</title>
+<link rel="stylesheet" href="reader.css?v=5">
+</head>
+<body class="reader">
+<div class="topbar">
+  <a class="btn ghost" href="index.html" aria-label="回書櫃">🏠 書櫃</a>
+  <div class="book-title" id="bookTitle"></div>
+  <label class="auto"><input type="checkbox" id="autoplay"> <span>自動播放</span></label>
+</div>
+
+<main class="stage" id="stage">
+  <section class="pic" id="pic">
+    <div class="frame" id="frame">
+      <img id="img" alt="">
+      <div class="labels" id="labels"></div>
+      <div class="kw" id="kw"></div>
+    </div>
+  </section>
+  <section class="words" id="words"></section>
+</main>
+
+<nav class="controls">
+  <button class="btn nav" id="prev" aria-label="上一頁">◀</button>
+  <button class="btn play" id="play">▶ 播放</button>
+  <div class="count" id="count"></div>
+  <button class="btn nav" id="next" aria-label="下一頁">▶</button>
+</nav>
+<div class="progress"><div id="bar"></div></div>
+
+<audio id="audio" preload="auto" playsinline></audio>
+<script src="reader.js?v=5"></script>
+</body>
+</html>

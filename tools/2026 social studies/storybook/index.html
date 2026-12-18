@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>臺灣與世界｜社會課語音繪本</title>
+<link rel="stylesheet" href="reader.css?v=5">
+</head>
+<body class="home">
+<header class="home-head">
+  <h1>🌏 臺灣與世界</h1>
+  <p>社會課語音繪本：點一本書，聽故事、看圖片</p>
+</header>
+<main class="shelf" id="shelf"></main>
+<footer class="home-foot">圖片：AI 繪製（Codex）｜配音：Microsoft Edge 語音｜故事：二水國小社會課</footer>
+<script>
+const BOOKS = ["friends", "bike"];
+const shelf = document.getElementById("shelf");
+BOOKS.forEach(async (id, i) => {
+  const a = document.createElement("a");
+  a.className = "book-card";
+  a.href = `reader.html?book=${id}`;
+  shelf.appendChild(a);
+  const b = await fetch(`books/${id}/book.json`).then(r => r.json());
+  a.innerHTML = `
+    <div class="book-cover"><img src="books/${id}/${b.cover.img}" alt="" onerror="this.parentNode.classList.add('noimg')"></div>
+    <div class="book-info">
+      <span class="book-no">第 ${i + 1} 本</span>
+      <h2>${b.title}</h2>
+      <p>${b.subtitle}｜${b.pages.length} 頁</p>
+    </div>`;
+});
+</script>
+</body>
+</html>

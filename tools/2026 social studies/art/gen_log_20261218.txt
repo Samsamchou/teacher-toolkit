@@ -1,0 +1,36 @@
+friends/cover OK (1536, 1024) 300 KB
+friends/p01 OK (1536, 1024) 320 KB
+friends/p02 OK (1536, 1024) 311 KB
+friends/p03 OK (1536, 1024) 251 KB
+friends/p04 OK (1536, 1024) 266 KB
+friends/p05 OK (1536, 1024) 344 KB
+friends/p06 OK (1536, 1024) 311 KB
+friends/p07 OK (1536, 1024) 193 KB
+friends/p08 已有，略過
+friends/p09 OK (1536, 1024) 380 KB
+friends/p10 OK (1536, 1024) 361 KB
+friends/p11 OK (1536, 1024) 376 KB
+friends/p12 OK (1536, 1024) 259 KB
+friends/p13 OK (1536, 1024) 229 KB
+friends/p14 OK (1536, 1024) 401 KB
+bike/cover OK (1536, 1024) 362 KB
+bike/p01 OK (1536, 1024) 291 KB
+bike/p02 OK (1536, 1024) 299 KB
+bike/p03 已有，略過
+bike/p04 OK (1536, 1024) 215 KB
+bike/p05 OK (1536, 1024) 315 KB
+bike/p06 OK (1536, 1024) 230 KB
+bike/p07 OK (1536, 1024) 388 KB
+bike/p08 OK (1536, 1024) 364 KB
+bike/p09 OK (1536, 1024) 161 KB
+bike/p10 OK (1536, 1024) 326 KB
+bike/p11 OK (1536, 1024) 426 KB
+bike/p12 OK (1536, 1024) 341 KB
+bike/p13 OK (1536, 1024) 337 KB
+bike/p14 OK (1536, 1024) 332 KB
+bike/p15 OK (1536, 1024) 386 KB
+bike/p16 OK (1536, 1024) 376 KB
+bike/p17 OK (1536, 1024) 282 KB
+bike/p18 OK (1536, 1024) 185 KB
+bike/p19 OK (1536, 1024) 281 KB
+bike/p20 OK (1536, 1024) 310 KB

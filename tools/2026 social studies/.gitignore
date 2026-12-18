@@ -1,0 +1,5 @@
+# 不入庫：AI 原圖、給老師看的樣張、本機預覽設定
+art/png/
+samples/
+.claude/
+__pycache__/
