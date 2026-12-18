@@ -1,5 +1,7 @@
 # 社會課語音繪本（臺灣與世界）交接
 
+正式網站：https://samsamchou.github.io/teacher-toolkit/tools/2026%20social%20studies/storybook/
+
 規格卡：`rdq/RDQ-spec-social-storybooks-20261218.md`（confirmed）｜查證表：`查證表.md`
 
 ## 兩本書
@@ -17,7 +19,9 @@
 - 12/18：查證完、切頁完、定裝照、2 頁樣圖（friends p08、bike p03）、部分樣音、閱讀器完成 → 等老師看樣張。
 - 12/18 老師通過樣張 → 36 張圖＋全部配音完成（交友 2:46、腳踏車 3:11）。逐張檢查後重畫 bike p05（海關改美國人員）、p13、p14（隊長不能進 VIP 俱樂部＝臺灣還不是 CPTPP 會員）。
 - 本機檢查：76 個圖／音檔都讀得到、字幕時間軸齊全、自動播放一路翻到複習頁、iPad 橫直版面正常。總覽圖在 `samples/全書總覽_*.jpg`。
-- 下一步：老師看總覽 → 同意後 commit＋push（只推 storybook/、scripts/、rdq/、查證表、HANDOFF；`art/png` 原圖與 `samples/` 不推）→ GitHub Pages 讀回 → 學校 iPad 實測。
+- ✅ 12/18 老師同意 → commit 6291cf8 已 push，GitHub Pages 上線並讀回 84 檔相符（book.json 只差換行字元）。
+  正式網址：https://samsamchou.github.io/teacher-toolkit/tools/2026%20social%20studies/storybook/
+- 下一步：學校 iPad 實測（播音、翻頁、自動播放）；老師若要改某頁 → 改 `scripts/stories.py` → 重生該頁圖／音 → push。
 
 ## 踩坑
 - 改 CSS／JS 要把 `?v=` 版本號加一，不然瀏覽器吃舊檔。

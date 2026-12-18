@@ -67,6 +67,9 @@
   `thankful card/` 學生感恩卡動畫（6 位學生各一支，2D 繪本程式動畫，先讀 `thankful card/film-project/HANDOFF.md`）。
   先讀該資料夾 `HANDOFF.md`；影音不入庫。
 
+- `tools/2026 social studies/`：社會課語音繪本〈臺灣的世界交友大冒險〉〈臺灣腳踏車的世界大冒險〉（一段一頁、Codex 水彩圖、
+  edge-tts 旁白／小宇／臺灣隊長三聲音），GitHub Pages 上線 2026-12-18。先讀該資料夾 `HANDOFF.md`；`art/png`、`samples/` 不入庫。
+
 ## 工作注意事項
 
 - **教材編輯規則 v2**（2026-11-22 起，所有課程）：做任何教案或教材前先讀 `tools/教材編輯規則_v2.md`——網路查證必走；每 1–3 堂同主題課交可編輯簡報＋影片＋單字圖字卡＋一張學習單（有影片加 Kahoot）。
