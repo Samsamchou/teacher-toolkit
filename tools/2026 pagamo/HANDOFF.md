@@ -416,3 +416,10 @@
 待改題庫文字：hl-05050722-4 的完整句少了主詞，中文翻譯也一樣（原文看本機題庫）。
 
 檢查結果：單元 87、mini.py、minirace.py、story.py（電腦）、run.py 188 項全過；story.py 平板尺寸沒有確認到結尾行，開工補跑。網站已建置（`index-BXBZWGEV.js`、`teacher-eNZ_bvsi.js`），**只需部署 hosting**。正式站 501 目前是闖關模式，其他三班是原本模式。
+
+## 2026-12-18：三個修正上正式站＋單題修正
+
+- 只部署 hosting：977／977 讀回相符，`index-BXBZWGEV.js`、`teacher-eNZ_bvsi.js`；functions 沒動（63 支）。第一次部署請求失敗、線上沒變，重試成功。平板尺寸 story.py 20 項補跑通過。
+- hl-05050722-4：用 `hanlin-apply.mjs` 把完整句、中文、解說、小訣竅、錯誤選項說明寫進正式站（config/bank v 11→12），同樣內容已寫進 `hanlin115/applied.json`（舊檔 `.bak_20261218`）；單題定稿與寫入前備份在 `題目草稿/單題修正_05050722-4*.json`。
+- 題目的線索句（銀行、家各在哪個地點旁邊）老師 12/18 同意後也加了：新工具 `app/tests/local/hanlin-prompt-one.mjs <id> <舊片段> <新片段> [--write]`（只改 pub.prompt，config/bank v 12→13），applied.json 這題已是定稿完整三項。之後套用整份定稿時 `hanlin-apply.mjs` 對這題會回「已經是新的」或略過，不用再處理；重建 hanlin.js 會自動帶入。加長後的題目沒有在平板尺寸看過版面。
+- 測試環境剛關掉馬上重開會失敗（連接埠還沒放掉），等 8 秒再開。
