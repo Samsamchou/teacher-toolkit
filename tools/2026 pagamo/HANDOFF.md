@@ -423,3 +423,98 @@
 - hl-05050722-4：用 `hanlin-apply.mjs` 把完整句、中文、解說、小訣竅、錯誤選項說明寫進正式站（config/bank v 11→12），同樣內容已寫進 `hanlin115/applied.json`（舊檔 `.bak_20261218`）；單題定稿與寫入前備份在 `題目草稿/單題修正_05050722-4*.json`。
 - 題目的線索句（銀行、家各在哪個地點旁邊）老師 12/18 同意後也加了：新工具 `app/tests/local/hanlin-prompt-one.mjs <id> <舊片段> <新片段> [--write]`（只改 pub.prompt，config/bank v 12→13），applied.json 這題已是定稿完整三項。之後套用整份定稿時 `hanlin-apply.mjs` 對這題會回「已經是新的」或略過，不用再處理；重建 hanlin.js 會自動帶入。加長後的題目沒有在平板尺寸看過版面。
 - 測試環境剛關掉馬上重開會失敗（連接埠還沒放掉），等 8 秒再開。
+
+## 2026-12-18 下午：背景音樂降到四分之一（已上正式站）
+
+- 規格卡 `rdq/RDQ-spec-bgm-volume-20261218.md`。`site/src/student/sound.js` 加 `S.vol`（預設 0.25）、`MUSIC_VOL`、`musicVolume(v)`；`renderOffline` 多第 4 個參數 vol。量測：音樂 −29.4 → −41.5 dB（−12.1），音效不變。`tests/e2e/audio.py` 的音樂門檻跟著調低。
+- 只部署 hosting：977／977，`index-DWSbiGFc.js`。聲音檢查、story.py 26 項、run.py 188 項全過。老師還沒實際聽過。
+- 老師實測：答對後馬上按再答一題不卡、放大圖關掉後按鈕能按 ✅。
+- 接下來：第 2 段全班音樂音量設定（班級欄位，要部署 functions＋hosting，先問）→ 故事配音（先報費用）→ 闖關後續分支（另開規格卡）。
+
+## 2026-12-18 14:30：全班音樂音量設定上正式站
+
+- 班級文件新欄位 `music`（off｜min｜low｜full，沒有＝min）；新函式 `teacherMusic`（functions 63 → 64，全部 Successful，新函式回 401 不是 403）；老師設定頁多「背景音樂」一列與一欄；學生端 cls 監聽即時套用。新測試 `tests/e2e/musicvol.py`、`tests/backend/mini.test.mjs` 加三行。
+- hosting 977／977，`index-BQuXGKzE.js`、`teacher-GuI00sgY.js`。剛部署完馬上讀回會有幾個檔 404，等十幾秒再讀就相符。
+- 第二批闖關規格卡草稿 `rdq/RDQ-spec-zibo-batch2-20261218.md`（等老師確認，還沒動工）。
+
+## 2026-12-18 傍晚：闖關第二批本機進度（未部署、未 commit）
+
+規格卡 `rdq/RDQ-spec-zibo-batch2-20261218.md`（confirmed）。順序：動作 ✅ → 分支 ✅ → 魔王模型（等老師同意 Tripo 點數）→ 搶地對決小故事 → 配音（先報費用）。
+
+- **8 種新動作**（`site/src/map/stageacts.js`）：button、mailbox（選擇）、gate、drum（聽力）、shelf（拖放）、stones（拼字）、pipe（填充）、radio（口說）。`shared/story.js` 的 ACTS 共 18 種，新增 `PICK_ACTS`（用選項編號的動作，quest.js 的 THINGS 改讀它）。口說題現在有場景（radio），不再用舊畫面。規格卡寫的「把缺的齒輪補上」和原本的機器太像，改成「接好水管」。
+- **8 條分支**（`shared/story.js` BRANCHES 共 10 條，每個景點一條）：library、post、market、lintemple、yuanquan、waterpark、fengbo、baobao。和規格卡草稿不同的地方：地圖上沒有體育館、源泉車站、市場、親水公園這四個獨立景點，實際是八堡圳公園、源泉國小、二水超市、二八水水公園，故事跟著改（八堡圳＝水流太急排石頭；源泉國小＝校鐘不響）。
+- **魔王**：SOLO 每筆多 `mon`（dragon｜bookworm｜windbird｜rockgiant｜mudcrab）；模型檔名 `mon_boss_<mon>.glb`，沒有檔案時自動用蒸汽鐵龍。畫面上的魔王名稱都改成讀 SOLO[id].zh。
+- 場景：`stage.js` PLACES 加 8 個景點的配色，背景建築用 `<id>:bld_<id>`；`stageparts.js` ITEM 加 book、letter、apple、banana、drop、bell、stone、lunch、tool；日誌分支卡片按鈕移到右邊（10 條才不會太長）。
+- 測試：單元 87 過；`story.py` 1366×768 26 項、1024×768 觸控 20 項全過（測試改成 10 條分支）。**還沒跑** run.py（原本模式）、mini.py、minirace.py、後端測試；口說題的 radio 場景只在單獨場景頁看過，沒有在真的口說流程走過。
+- 單獨看場景的方法：把 scratchpad 的 `lab-stage.html` 複製到 `site/`，`npx vite --port 5190`，跑 `lab_stage2.py`／`lab_places.py`；看完要刪掉 `site/lab-stage.html`。截圖在 `截圖/闖關第二批_20261218/`。
+- story.py 偶爾會在截圖時瀏覽器自己關掉（TargetClosedError），重跑就過。
+
+### 12/18 晚：四隻新魔王、搶地對決、魔王加進小遊戲（本機，未部署、未 commit）
+- **四隻魔王模型**：參考圖用 Flow Nano Banana 3（0 點，`美術/魔王參考圖_20261218/`），Tripo HD Model／Private／H3.5 各 60 點，共 240 點，餘額 8,395 → 8,155（帳本 `美術/魔王參考圖_20261218/tripo-ledger.json`）。原始 GLB（每個約 170 MB、約 500 萬面）在 `C:\Users\User\dev\land-3d\boss2\`（不入庫）。壓縮：`app/tools/pack-boss-new.mjs`（8 千面、貼圖 512 WebP，109–173 KB）；gltf-transform 等套件裝在 `C:\Users\User\dev\land-3d\packer\`（app 裡沒有 node_modules 給 tools 用，要在 packer 資料夾執行）。闖關場景大小：`stageacts.js` boss.load 依魔王調整（螃蟹 2.5、鳥 2.9、其他 3.3）。
+- **搶地對決小故事**（規格卡第 5 點）：`shared/story.js` 新增 `DUEL`（ask／got／miss 三句），`stepOf` 搶地＝`{ line: "duel", place: 最近的景點 }`，`advance` 不算進度。場景（`stage.js` duelFlag／duelEnd）：開場同學的橘旗從天上插下來；搶到了旗子倒下、換 Zibo 綠旗＋彩紙；沒搶到旗子晃一晃。搶地規則、能量、道具都沒動。截圖 `截圖/闖關第二批_20261218/搶地對決.jpg`。**要部署後端**（stepOf 在伺服器上）。
+- **魔王加進小遊戲**（規格卡 `rdq/RDQ-spec-minigame-new-bosses-20261218.md`，confirmed：1C 2A 3B、建議全採納）：`shared/mini.js` 魔王 6 隻、一般怪獸 7 隻（新的一般版 bookworm／windbird／rockgiant／mudcrab 借用魔王模型，`map/mini.js` MONSTERS 的 `file`；玩法 button／aim／block／button），名稱有 `say` 的出場時在上方字條多一句英文＋中文（`student/mini.js` `.mini-line`，1100 px 以下只留英文）。全部班都有。截圖 `截圖/闖關第二批_20261218/小遊戲13隻怪獸.jpg`。**要部署後端**（抽怪獸在 miniStart）。
+- 故事配音還沒錄：要錄的英文句 142 句（主線 14、分支 100、魔王 22、對決 3、小遊戲 4），約 3,400 字元。注意 Gemini TTS 每日額度和翰林對話音檔排程（16:30）共用。
+- **測試（12/18 晚，全部本機）**：單元 87／87；後端 18 組全過（story.test 改成 10 條分支＋搶地對決檢查）；story.py 1366 與 1024 觸控全過；musicvol、minirace 全過；mini.py 兩次主控台沒有錯誤（抽到小石頭人、小旋風鳥、小泥巴螃蟹）；run.py 原本模式全部通過。小遊戲台詞原本會把玩法說明擠掉，改成只在開場倒數顯示。
+- 還沒驗證：學校 iPad、舊電腦、28 人同時；搶地對決只在場景試驗頁和後端測試看過，沒在真的瀏覽器搶同學的地走過一次；新魔王在小遊戲裡只用機器人打過。
+- 部署前要做：比對正式站有沒有被別的工作階段改過、`functions/data/hanlin.js` 版本＝正式站 `config/bank.imports.hanlin`；先 hosting 再 functions（不加 --force）。
+
+### 12/18 17:00 第二批闖關＋搶地對決＋小遊戲新魔王上正式站（老師同意）
+- 網站：`index-CDgPgQoI.js`、`teacher-DRouELuq.js`，讀回 1,113／1,113。後端：64 個函式 Successful（沒加 --force），startQuestion／miniStart／startBoss／teacherMusic 都回 401，正式站首頁和老師頁主控台沒有錯誤。
+- **翰林題庫版本**：今天 16:30 排程做了 94 支對話音檔（剩 50 支），而且把本機 `hanlin.js` 重建成 `53ab4995c621`（多了有新音檔的聽力題）。正式站還是 `95eca1115b43`，新聽力題要老師同意才上，所以這次部署先換回舊版（從 `C:\Users\User\dev\land-backup\app_batch2_wip_20261218.tgz` 取出），部署完再放回新版（新版備份 `land-backup\hanlin_53ab4995c621.js`）。部署後正式站 config/bank 還是 95eca、v 13。新增唯讀工具 `app/tests/local/bank-version.mjs` 查正式站版本。
+- 新分支、搶地對決只在開闖關的 501；小遊戲新魔王全部班。
+- 待老師：試玩（搶同學的地看插旗、新分支、新魔王）；看 80 句分支英文；決定故事配音用 Gemini 還是 Colab；有新音檔的聽力題要不要上。
+
+- **故事配音（12/18 老師決定）**：等翰林排程做完（12/19 16:30 應剩 0），**12/20 用 Gemini 語音錄**；清單 `配音/故事配音清單_20261218.md`（143 列、實錄 142 句），✅ 老師 12/18 看過，清單內容通過（英文不改）。12/20 直接照清單錄：Zibo 用 Puck，小遊戲 4 句怪獸台詞用 Algenib（清單開頭的建議）；錄好先給老師試聽，再接進遊戲、部署前再問。
+
+### 12/18 晚：翰林 704 題新解說寫進正式站（老師：「審完了」「全部通過，直接寫進題庫」）
+- 審題頁和 Word／PDF 審閱稿都沒有標記，老師確認全部通過。審題結果備份 `題目草稿/reviews_20261218.json`（新唯讀工具 `app/tests/local/review-dump.mjs`）。
+- `hanlin-apply.mjs` 寫入 694 題（另 10 題 12/16 已寫），連同 9 題題目修正（定稿 question 共 18 題）；寫入前備份 `題目草稿/解說重寫_704_定稿_寫入前備份_1797585932106.json`；讀回 704／704 都是新的；config/bank v 13→14（imports.hanlin 仍 95eca1115b43）。寫入時暫時換回正式站版 hanlin.js 當比對基準。
+- `hanlin115/applied.json` 改成 explain 704／question 18（備份 applied.json.bak_20261218_704；05050479 以定稿為準）→ 重建本機 hanlin.js **e9d73c041f7a**（含新音檔聽力題，還沒上線）；新工具 `app/tests/local/hanlin-compare.mjs` 比對本機和正式站 704 題一致。
+- `reviews` 的 kind 清空 132 筆（`app/tests/local/review-close.mjs`），老師頁審題選項會消失。
+- 圖可能要換的 2 題（05070550、05070701）沒動。
+
+### 12/18 晚：搶地對決瀏覽器實測、新聽力題盤點
+- 新測試 `app/tests/e2e/duel.py`（25 號搶 26 號的地；開本機 stack 後跑）：地圖卡寫搶地對決、開場插旗、答錯「旗子還在」、搶到換綠旗「現在是我們的地」、不算分支進度、主控台沒錯，**全部通過**。截圖 `截圖/闖關第二批_20261218/搶地對決_實際流程.jpg`。
+- 新聽力題（唯讀工具 `app/tests/local/hanlin-new.mjs`）：本機 e9d73c041f7a 比正式站多 **100 題**（HWG7：R1 31、U1 2、U2 31、U3 30、U4 6；聽力 94、拖放 6），都有音檔和舊式解說，**沒有小訣竅、沒經過解說重寫**。12/19 16:30 剩下 50 支音檔做完後要再數一次。上線要部署後端（hanlin.js），先問老師；建議先照 704 題的方式重寫解說（約 US$0.011／題）。
+- 下一段闖關（花旗木季／跑水節／校史區）RDQ 第一輪問題 12/18 晚送出，還沒動工。
+
+### 12/18 晚：校史區（闖關第三批）規格卡 confirmed、事實表給老師核對
+- 規格卡 `rdq/RDQ-spec-school-history-20261218.md`（confirmed：1A 2C 3A 4A、建議全採納；節慶下一輪）。
+- 事實表與 11 張卡片 `研究/校史區_事實表與卡片_20261218.md`：校友 4 位都在學校官方「傑出校友菁英錄」（kux-eses.github.io/alumni，名單用腳本載入，要用瀏覽器開才看得到）；1941 校名只有維基一個來源，先不放；125 週年主軸「百年樹人、卓越傳承」出自聯合報 2026-12-05。
+- 等老師核對 → 12 句英文併入 12/20 故事配音 → 再做進遊戲。
+
+### 12/18 晚：校史區做進遊戲（本機完成，未部署、未 commit；老師「核對沒問題」）
+- 玩法：地圖上點**二水國小**→ 景點卡多一塊「🏫 校史區」（已翻開 n／11 頁）→「進校史區」→ 學校場景（後面是二水國小建築、中間偏後一塊**程式畫字的校名木招牌**，0 點）→ 答題就是闖關動作；答對 3 題翻開一頁，招牌轉一圈換成新校名、撒紙花 → 回地圖跳出那一頁的卡片（英文句＋中文＋介紹；紀念碑卡用藍色安全提醒框）→「繼續翻下一頁」。
+- Zibo 日誌新增「校史區：二水國小」區塊：11 格（翻開的可以點開重看卡片，下一頁橘框）、「去校史區／接著翻」按鈕。11 頁都翻完後景點卡改成「看收集到的卡片」。
+- 規則照規格卡：能量和訓練自己的地一樣（扣 15、答對退 9），星星照常；**不佔地、不掉道具、不開寶箱**；只有開闖關的班（storyOff 同一個開關）；小遊戲、道具、紅包、搶地、能量都沒改。進度存在 `stories/{uid}.hist`（0–33）。
+- 程式：`functions/shared/story.js`（HISTORY 11 頁、HIST_STEP 3、histPages、histSign、loadStory 加 hist）；`functions/lib/bossApi.js`（startBoss 收 `{ hist: true }`，沿用同一個函式、不加新函式）；`functions/lib/game.js`（mode "hist" 結算、tale `{ hist, page }`、note "hist-over"）；`functions/lib/board.js`（題目回傳翻頁進度）；`functions/lib/errors.js`（hist-done）；網站 `student/quest.js`（字幕、場景、翻頁卡、日誌頁、景點卡區塊）、`student/game.js`（startHist、續答、景點卡）、`student/question.js`（標題「二水國小」、翻頁進度條、按鈕）、`student/tileinfo.js`、`map/stage.js`（招牌與翻牌）、`student/quest.css`。
+- 測試：後端 `story.test.mjs` 新增校史區一項（5／5）；新畫面測試 `app/tests/e2e/history.py <資料夾> [尺寸] [學號]`（開本機 stack 後跑）：1366×768 與 1024×768 觸控都全部通過。截圖 `截圖/校史區_20261218/`。
+- 故事配音：校史區 12 句已在 `配音/故事配音清單_20261218.md`（#144–155），12/20 一起錄；錄好前遊戲裡是字幕。
+- 12/18 深夜完整測試（校史區＝第一次上線的內容）：後端 18 檔全過、原本模式 run.py 全部通過、校史區 501（HWG5）與 601（HWG7，新帳號要先選角色，測試已補）全部通過、單元 87／87。快照 `phase1_src_20261218b.tgz`（暫存資料夾），部署第一次上線前要把工作區還原成這份（第二次的修改已經放進工作區）。
+
+### 12/18 深夜：公平與防亂猜（規格卡 `rdq/RDQ-spec-fairness-anti-guess-20261218.md` confirmed：「1b 2d 3a 3b 3c 3d 4a 建議全部採納」「照這份開始」）
+- 分兩次上線：**第一次**＝校史區＋其他三班在老師頁切成闖關（不用改程式）；**第二次**＝下面的保護、補救、防亂猜規則。兩次都要老師說好才部署。
+- 唯讀查正式站：目前只有 1 個帳號真的答過題（181 題、74%），學生還沒開始玩，所以數字先用規格卡的預設值。
+- 第二次的內容（本機寫好，未部署、未 commit）：
+  - 規則數字存在班級資料 `classes/{id}.rules`（`functions/shared/rules.js` 的 RULES／rulesOf／protectedBy），老師頁「設定 → 公平與防亂猜」可改、填 0＝關掉、學生端即時套用：保護（加入 30 天內而且 ≤15 塊；≤7 塊永遠保護；祝福照舊）、同一天被搶 3 塊自動送 1 個圳水護盾（一天一次）、太快門檻（選擇／標籤 3 秒、拖放／填空／拼字 4 秒；聽力加上音檔長度；口說不算）、冷卻 10 秒、連錯 3 題訂正、連對 3 題起星星 ×2。
+  - 後端：新檔 `functions/lib/fair.js`（冷卻、訂正題 mode "fix"、連對、被搶送護盾；狀態存 `stories/{uid}.guard`）；`game.js`／`bossApi.js` 開題先擋冷卻、要訂正就先出訂正題（不扣能量、沒有星星、不算題數、報表不算）；作答紀錄多 `secs`、`fast`；老師端沿用舊函式：`teacherStory {cls, rules}` 改數字、`teacherItems {cls, give:{seats,item}}` 送護盾／祝福；`report.js` 加平均秒數、太快答錯、標紅（答 ≥20 題且 <50%，或太快答錯 ≥5 次）。
+  - 網站：地圖卡寫「剛加入、領地還不多，受到保護」、答太快的「我懂了」要等冷卻、「先想一想」提示、訂正題標題「答對這一題才能繼續」、連對星星 ×2、送道具的通知、說明頁新規則；老師頁數字表單、送道具、報表紅色列＋兩欄＋CSV 多三欄。
+  - 舊後端測試用老師可調的數字還原成舊規則（`tests/backend/helpers.mjs` 的 OLD_RULES）；新測試 `tests/backend/fair.test.mjs`（5 項：保護邊界 29／31 天、15／16 塊、冷卻、訂正、連對、自動送護盾一天一次、老師送道具）；畫面測試 `tests/e2e/fair.py`。
+  - 測試結果（12/18 深夜）：單元 89／89；後端 19 檔全過（含 fair 5／5）；畫面 `fair.py` 1366×768 全部通過（25 項，含老師頁）、1024×768 觸控全部通過（18 項）；截圖 `截圖/公平防亂猜_20261218/`（23 張）。
+  - 測試抓到並修好：①搶地時讀對方背包會和對方同時放護盾互卡（Transaction is invalid）→「今天被搶幾塊」改記在對方玩家資料、背包只合併寫入不讀；②老師頁送道具按鈕讀到舊座號 → 按下時才讀輸入框；③進地圖沒回傳「要先訂正」。
+  - 舊畫面測試配合 30 天保護：run.py、duel.py 的對手、本機種子資料的假同學改成加入 31 天前。
+  - 部署前程式審查（4 個角度＋反向驗證，只讀），確認並修好：①欠訂正時題目被刪或停用，挑戰同學的地會出錯（交易先寫後讀）→ openFix 不寫、讀完才寫；②訂正題可以用獼猴換題卡跳過 → 訂正題不能用道具（後端 cant-help、前端不顯示道具）；③停用的題目、老師把「連錯要訂正」或冷卻設成 0 時，已經欠的訂正／冷卻立即取消；④訂正題不算進題目答對率（qstats）；⑤老師送道具超過 9 個改成換柚子幣、自動送的護盾讀取時最多算 9 個；⑥訂正題從魔王、校史區開時畫面不顯示魔王戰；⑦訂正題不扣紅頭巾次數；⑧超過一天的送道具通知不再跳；⑨說明頁設 0 的規則不寫；⑩音檔長度最多算 30 秒；⑪duel.py 括號被我改壞（已修）。沒改：老師一次勾好幾班存數字＝同一組數字存到每一班（設計如此）。
+  - 修完後端測試：fair 6／6（新增「訂正題不能用道具、關掉規則立即取消、冷卻設 0 放行」一項）、items 25、game 14、boss 2、story 5；單元 89／89。
+- 踩坑：完整測試還在跑的時候就開始改程式，跑到一半的 run.py 讀到改到一半的檔案而失敗。之後**測試沒跑完前不改工作區**，第二階段先在暫存副本寫。
+
+### 12/18 深夜：校史區＋公平與防亂猜上正式站（老師：「完整測試結果出來後，直接部署 / 部署完成，就收工 / 收工完成，就幫我將電腦關機」）
+- 原本規格卡寫兩次上線；老師說測完直接部署，所以**合成一次**（校史區＋保護／補救／防亂猜）。
+- 修完審查問題後的完整測試全部通過：後端 19 檔（fair 6／6）；畫面 story 1366／1024t、musicvol、minirace、duel、history 501 1366／1024t、history 601、fair 1366／1024t、mini、run.py 全部通過；單元 89／89。
+  - 三支舊測試配合新規則改過（程式沒錯）：musicvol 老師表格最後一欄變成「公平規則」→ 讀倒數第二欄；run.py 機器人答很快又答錯會冷卻 10 秒（「我懂了（10）」也算）；run.py 連對 3 題第 3 題星星加倍 → 背包 4 顆。
+- 部署（12/18 約 23:55）：部署前查正式站還是 17:00 版（index-CDgPgQoI.js、teacher-DRouELuq.js）、題庫 hanlin 95eca1115b43 v14。
+  - 網站：**index-CTyBcM-l.js、teacher-B88yrC5i.js**，讀回 1113／1113 相符，學生頁與老師頁主控台沒有錯誤。
+  - 後端：64 個函式（沒有 --force），部署時暫時換回 95eca 的 hanlin.js、部署完換回本機 e9d73；沒登入呼叫回 401（useItem 先檢查道具名稱回 400，原本就這樣）。
+  - Firestore 規則沒動。
+- 502、601、602 用 `node tests/local/class-modes.mjs --quest 502,601,602` 切成闖關（只改 storyOff，和老師頁開關同一個欄位）；讀回四班都是闖關、rules 都是預設（null）。
+- 程式仍在 `C:\Users\User\dev\land-practice` 分支 feature/hanlin-bank，**未 commit**（照慣例等課堂驗收、老師說好再 commit／合併）。
+- 下一步：老師實測（訂正題、冷卻、連對加倍、校史區、老師頁「公平與防亂猜」與送道具、練習報表「可能在猜」）；12/20 Gemini 錄故事配音 154 句；12/19 16:30 翰林音檔排程（電腦要開著）後重數新聽力題（上線要先問老師）；花旗木季／跑水節。

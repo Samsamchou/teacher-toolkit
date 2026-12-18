@@ -1,0 +1,11 @@
+{
+ "note": "Tripo 帳本：HD Model、Private、H3.5、60 點／個。參考圖用 Flow Nano Banana 3（0 點）。",
+ "balance_before": 8395,
+ "items": [
+  {"date": "2026-12-18", "name": "bookworm 書蟲大王", "ref": "bookworm.png", "task": "e524d9ef-fe3e-42ea-81e2-555f50908c6e", "credits": 60},
+  {"date": "2026-12-18", "name": "windbird 旋風鳥", "ref": "windbird.png", "task": "de200810-a61b-4f2f-8086-d0a4855c1062", "credits": 60},
+  {"date": "2026-12-18", "name": "rockgiant 石頭巨人", "ref": "rockgiant.png", "task": "3b0cc216-9133-410a-bfae-8856af6c8ef8", "credits": 60},
+  {"date": "2026-12-18", "name": "mudcrab 泥巴螃蟹王", "ref": "mudcrab.png", "task": "35d58782-b9ed-4485-b0d1-2c28d9486c44", "credits": 60}
+ ],
+ "balance_after": 8155
+}
