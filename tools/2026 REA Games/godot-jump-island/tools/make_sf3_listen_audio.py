@@ -56,6 +56,15 @@ def ff(*a):
 def dur(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]))
 
+def bit_guard(wav):
+    """2026-12-19：anullsrc 預設 8-bit，沒加 aformat=s16 就 concat 會整支降成 8-bit、停頓有嗡聲。被降成 8-bit 就停。"""
+    import wave, numpy as np
+    with wave.open(str(wav), 'rb') as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16)
+    nz = x[x != 0]
+    if len(nz) > 1000 and float(np.mean(nz % 256 == 0)) > 0.99:
+        raise SystemExit(f'音檔被降成 8-bit（會有背景嗡聲）：{wav}')
+
 
 def questions():
     """{題號: 唸的字}"""
@@ -127,13 +136,16 @@ def main():
         inputs, labels = [], []
         for k, s in enumerate(seq):
             if isinstance(s, float):
-                inputs += ["-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono:d={s}"]
+                inputs += ["-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono:d={s},aformat=sample_fmts=s16"]  # 12/19：一定要 16-bit
             else:
                 inputs += ["-i", str(WORK / f"{s}.wav")]
             labels.append(f"[{k}:a]")
         mp3 = OUT / f"{qid}.mp3"
+        chk = mp3.with_suffix(".check.wav")  # 先出 16-bit WAV 驗位元深度，再轉 MP3（12/19）
         ff(*inputs, "-filter_complex", "".join(labels) + f"concat=n={len(seq)}:v=0:a=1[o]", "-map", "[o]",
-           "-c:a", "libmp3lame", "-b:a", "128k", str(mp3))
+           "-ac", "1", "-c:a", "pcm_s16le", str(chk))
+        bit_guard(chk)
+        ff("-i", str(chk), "-c:a", "libmp3lame", "-b:a", "128k", str(mp3)); chk.unlink()
         # 慢速版（教師 2026-11-11 RDQ ④「慢速再聽一次」）：整段 0.7 倍、音高不變。
         # 本來想在遊戲裡即時變速（音效匯流排＋PitchShift），但網頁版 Godot 在執行中新增匯流排會讓
         # 全部聲音都不播放（教師 iPad 實測），所以改成事先做好的檔案。

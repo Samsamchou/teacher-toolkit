@@ -207,3 +207,7 @@ godot --headless --path . --export-release "Web" "../../escape room HWG5-U01-U02
   - 按「Go! 繼續」後有約 5–10 秒頁面沒回應（截圖逾時），之後恢復。
   - 學號已是「任務完成」時，登入後只看到 Mission Complete 畫面，要按「再玩一次」才進得去遊戲。
 - 沒測：iPad 觸控、聽力題（答案台階）在瀏覽器裡。等老師說明是哪個畫面、哪個裝置。
+
+## 2026-12-19 SF3 聽力音檔背景嗡聲修正（已上線）
+- `data/sf3/listen_audio/` 20 題＋20 慢速共 40 支，從 `listen_audio_work` 原始錄音離線重串（0 元）；原因是 anullsrc 8-bit（11/11 老師在 iPad 聽到的「微微雜音」）。舊檔備份 `C:\Users\User\dev\backup_audio_8bit_20261219\ext\jump\`；`tools/make_sf3_listen_audio.py` 已加 s16＋bit_guard（舊版 `.bak_20261219_8bit`）。
+- 線上：hwg5-clock-tower 的 `ershui-3d-quest-jump/bank/` 換成 bank-f6c76caa47a6.pak（只換 mp3）；**jump3d 遊戲本體沒動**——部署是從 C 槽暫存副本做的，jump3d 用正式站下載的版本，G 槽 Ken v2（index.pck、兩套 _v2 服裝）仍未上線。之後從 G 槽部署時鐘塔站會一併推上 Ken v2。

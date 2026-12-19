@@ -90,3 +90,8 @@
 - 內建瀏覽器的視窗大小模擬會被重設，拖曳用的座標點擊測試不可靠。控制改用 pointer 事件和位置回報驗證。
 - Google Drive 掛載資料夾剛寫入的檔案，馬上用 ffmpeg 讀取可能只讀到一部分（慶祝音效第一次轉檔只得到 0.29 秒）。轉檔請在暫存資料夾做完再複製進專案，並重新解碼確認長度。
 - 網站在 2026-10-18 搬進 `public/hwg5-u01-u02/` 子資料夾。學生的 localStorage 存檔鍵沒有改，舊進度仍可續玩。
+
+## 2026-12-19 題庫包音檔背景嗡聲修正（已部署）
+- 7 個任務的 bank pak 換掉 mp3（非 mp3 0 改變，bank.json 只改 pak 檔名）：hwg5r1 8dc7899a1946、hwg5u01 96c4014ef84d、hwg5u02 9776dce0f7a0、hwg7r1 d1bbf59d35b9、hwg7u01 61b49411ec6b、hwg7u02 4406e17e9853、jump（ershui-3d-quest-jump）f6c76caa47a6。舊 pak＋bank.json 備份 `C:\Users\User\dev\backup_audio_8bit_20261219\clocktower_paks\<任務>\`。
+- 部署（只 hosting:hwg5-clock-tower）從 C 槽暫存副本 `C:\Users\User\dev\stage_clocktower_20261219\` 做，jump3d 換成正式站版本，避免推上 G 槽未上線的 Ken v2；部署後全站讀回 423/423。
+- **注意**：G 槽 `site/public/jump3d/` 仍是 Ken v2 工作中版本；下一次直接從 G 槽部署會一併上線。ershui-3d-quest／-hwg7 題庫包未受影響、沒動。

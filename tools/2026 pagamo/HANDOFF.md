@@ -555,3 +555,57 @@
 - **16:30 錄音排程改了（老師 12/19：「先製作HWG7 期末考整卷音檔，再製作此網站音檔」）**：`C:\Users\User\dev\hanlin115\daily_audio.py`（舊版 `.bak_20261219`）先在 English exam 的 `HWG7_115_期末聽力_20261219\_紀錄\audio` 跑 `audio_build.py tts clips_full.json` → `assemble ... HWG7_115期末聽力_整卷_0.8倍速`（主檔在 `音檔_0.8倍速\`，還差 43 段），做好以後每天跳過，再做網站對話音檔（同一份 Gemini 每日 100 次額度）。「115 期中末考聽力卷」工作階段已取消它自己的自動錄音，主檔做好後由它檢查長度、停頓、爆音再交付；看 `redo_audio\daily_20261219.log` 的「HWG7 期末聽力整卷：完成／還沒完成」。
   - 注意：排程最後仍會執行 build_hanlin.mjs 重建本機 hanlin.js；下次部署後端前照舊用 bank-version.mjs 比對。
 - **下一步**：老師課堂驗收強制小考（先用「暫停強制小考」控制時機）與節慶；Zibo 節慶 4 句台詞老師審過可加進 12/20 Gemini 故事錄音；驗收後再 commit 程式（feature/hanlin-bank，光碟題庫檔不入庫）。
+
+### 12/19 16:30 排程結果
+- HWG7 期末聽力整卷錄完（53 段，`音檔_0.8倍速\HWG7_115期末聽力_整卷_0.8倍速.mp3` 7:51），等「115 期中末考聽力卷」工作階段聽檢後交付。
+- 網站對話音檔 **416／416 全部做完**（今天 50 支，帳本累計約 US$0.38）；media.py 重建本機 hanlin.js → **4225f3a6e30f**（1,159 題、問題 0）。正式站仍是 95eca1115b43。
+- 今天標⚠ 5 支（hwg7 t323 男女聲音高差小、t339–t342 聽音排序辨識只聽到一遍）→ **老師 12/19 聽 MP3：1–5 都可以**；`redo_audio/要人聽.json` 已加 resolved。試聽檔在 `截圖/試聽_20261219/`（不入庫）。
+- （更正：實際要上線的是 **156 題**＝HWG7 聽力 144＋聽音排序 12，不是 360；其餘當初暫緩的題目早已隨音檔陸續進題庫。）已在 12/19 傍晚和雜音修正一起部署，見下一段。
+
+### 12/19 傍晚 音檔背景雜音修正＋156 題上線
+- **起因**：老師試聽 5 支說「都有背景雜音」。原因是 ffmpeg 插空白用的 `anullsrc` 預設 **u8（8-bit）**，和 Gemini 配音 concat 後整支被降成 8-bit，停頓處約 −46 dB 低頻嗡聲（原始錄音約 −69 dB）。受影響：翰林 451 支中約 428 支、小考 A 126 支中 119 支；期末聽力整卷、雲端自動語音沒事。
+- **規格卡**：`rdq/RDQ-spec-audio-noise-fix-20261219.md`（老師 1A 2A 3A、建議全部採納；「修後可以，整批換上去」）。
+- **修法**：7 支錄音程式（`hanlin115/spell_tts.py`＋G 槽備份、5 支小考 `gemini_tts.py`；舊版都存 `.bak_20261219_8bit`）空白加 `,aformat=sample_fmts=s16`，串好先出 16-bit WAV 跑 `bit_guard()`（被降成 8-bit 就停）再轉 MP3。
+- **重做 577 支**（翰林 451＋小考 126），全部用保留的原始錄音離線重串，**0 次 Gemini、0 元**。證明：用舊寫法從同一批原始錄音重串，和舊檔 577／577 逐位元相同 → 唯一差別就是格式修正。舊檔 1,154 個備份在 `C:\Users\User\dev\backup_audio_8bit_20261219\{source,live}`。
+- 修前修後 3 組（t323、t339、HWG5-U3 聽力五-1）放 `截圖/試聽_20261219/修前修後/`（不入庫），老師聽過說可以。
+- 換檔後 media.py＋build_hanlin.mjs 重建：1,159 題、問題 0、媒體 874 個（mp3 451）；hanlin.js 版本**仍是 4225f3a6e30f**（版本雜湊不含音檔）。
+- 完整回歸 fulltest2.sh（換檔後 fulltest5）全部通過：後端 21 檔、闖關 13 項、小遊戲、原本模式、單元 89 項。（換檔前那輪 items.test 與 history 601 各一次失敗，是同時重做音檔負荷太重，單獨重跑都過。）
+- **部署（12/19 傍晚）**：部署前檢查正式站仍 index-BaGGp6Sv.js／teacher-D5TJwPXG.js、翰林 95eca1115b43。網站資產名稱不變，**讀回 1187／1187**（qmedia 新音檔一起換掉）；後端 64 函式全部成功（沒有 --force、沒有刪除），8 個 callable 未登入回 401。
+  - 正式站翰林版本暫時還是 95eca1115b43 v14：要等老師打開題庫頁或學生抽題才會匯入新的 4225f3a6e30f（**只新增 156 題**，老師改過的題目、重寫的解說不覆蓋）。
+- **預防（所有專案）**：`tools/動畫共用踩坑規則.md` 第 33 類；共用工具 `tools/共用音訊工具/audio_safe.py`（`concat_safe()`、`bit_guard()`、`check`）＋README；teacher-toolkit `CLAUDE.md`、`agent.md` 各一條；18 個 Claude skill＋9 個 Codex skill 開頭加同一段規則；Claude 記憶 audio-concat-16bit-rule。
+- **下一步**：老師打開題庫頁確認版本變 4225f3a6e30f、HWG7 聽力新題可抽；課堂驗收強制小考與節慶；全站掃描（其他工具有沒有同樣寫法）結果回報老師，只報不改。
+
+### 12/19 晚 全站 8-bit 掃描結果（只報不改，等老師決定）
+- 範圍：teacher-toolkit 全部工具＋C:\Users\User\dev；程式逐一打開 anullsrc，音檔量測 16,886 個＋拆開 hwg5-clock-tower 9 個 bank .pak 的 269 支；反向驗證全部成立（有重做實驗：不加 s16 停頓 −44.8 dB、加了 −62.8 dB）。
+- **受影響（已上線）**：
+  1. Ken's Jump Island SF3 聽力 40 支＋慢速 40 支（`2026 REA Games/godot-jump-island/tools/make_sf3_listen_audio.py`；11/11 老師在 iPad 聽到「微微雜音」就是這個）→ hwg5-clock-tower `ershui-3d-quest-jump` bank。
+  2. English exam 小考 8 份（`teachingmaterial-backup-20261017/output/` 的 HWG5 Starter-U1、U02、Review1、U03單字文法，HWG7 U01、U02、Review1、U03單字文法，各自 `_紀錄/audio/assemble.py`）→ 全部在 Wayground；其中 6 份也逐位元相同地在 hwg5-clock-tower 闖關 bank（hwg5u01、hwg5u02、hwg5r1、hwg7u01、hwg7u02、hwg7r1）。
+  - 原始錄音（work_08、raw_1x）都乾淨 → 可以和領地爭奪戰一樣 0 元離線重串。
+- 低影響：`G5_listening_computer_class/檢視用`（速度比較樣本）、HWG5 Review1 `試聽_OpenAI` 2 支（試聽用）。
+- 沒事：ershui-3d-quest／-hwg7 原本闖關、感恩節、Lesson Hub、GPT Sites、影片配音、期末聽力整卷、各 skill 只有規則段沒有舊範本。
+- 沒掃到：G 槽 json 設定檔、Godot .pck 內部（來源量過乾淨）、每檔只解前 120 秒。
+
+### 12/19 夜 全站 8-bit 修正完成（老師：「好，照這個作法修，先給我試聽」→「可以，整批換上去」）
+- 186 支從原始錄音離線重串（0 元，無 TTS）：舊程式重串與線上逐位元相同 186/186；新版全過 bit_guard、長度差 0；雜音頻段幀數各組降約 70%。舊檔備份 `C:\Users\User\dev\backup_audio_8bit_20261219\ext\<組>\`。
+- G 槽來源已換：`godot-jump-island/data/sf3/listen_audio/`（40）、8 份小考 `音檔_0.8倍速_每題/`（146）；9 支產音程式（含 G5_listening_computer_class）都加了 s16＋bit_guard（備份 `.bak_20261219_8bit`）。
+- **hwg5-clock-tower**：7 個題庫包只換 mp3（非 mp3 0 改變），從 C 槽暫存副本 `C:\Users\User\dev\stage_clocktower_20261219\` 部署（因為 G 槽 jump3d 有未上線的 Ken v2），讀回 423/423；舊 pak 備份在 `backup_audio_8bit_20261219\clocktower_paks\`。**之後若從 G 槽部署時鐘塔站，會一併推上 jump3d Ken v2**。
+- **Wayground 8 份小考**：全部換檔並受限制發布；8 份已發布版本逐支下載比對，154 個音檔位置全是新檔（HWG7 U01／U02、HWG5 Starter-U1／U02 各 24，兩份 Review1 各 19，HWG5 U03 9、HWG7 U03 11）。
+  - 踩坑：L5 對話題組（6 份各 4 題）與 HWG5 U03 Q8–Q9 的音檔除了附件欄，還嵌在題目文字的 `<audio src>` 裡；只換附件欄會漏掉 → 一律用整題文字搜尋取代，發布後用「每個 audioQuestions 網址都必須在附件欄」檢查。
+  - API：上傳 POST media.quizizz.com `/_mdserver/upload/v1/uploadFile`（不帶 cookie，FormData 順序 destination→folder→mimeType→file，否則網址少 `_audio/`）；存題 PATCH `/v3/quiz/<id>/version/<draftVersion>/questions` `{updates:[整題]}`；開編輯頁幾秒後才有草稿；發布按右上「發布」。
+
+### 12/19 深夜 小遊戲加三種新玩法（本機完成，⚠ 未上預覽、未部署、未 commit；等老師看截圖和錄影）
+- 規格卡 `rdq/RDQ-spec-minigame-three-modes-20261219.md`（confirmed：老師「1a 1b 1c 2c 3c」、建議①–⑤全採、「這份可以照著開始做」）。動工前備份 `C:\Users\User\dev\land-backup\mini_before_3modes_20261219.tgz`。
+- **6 種玩法**：原本 button／block／aim，加 **mash 連打爆發**（按 8 下衝滿一次；最近 1 秒按 6 下以上＝會心一擊；按住和鍵盤自動重複不算）、**dodge 左右閃躲**（東西丟向主角站的那一邊，← → 或 ◀ ▶ 換邊，閃過自動反擊；飛到 66% 以後才閃＝會心一擊）、**mole 打地鼠**（縮小的怪獸從 4 個草叢輪流冒出來，滑鼠點或按 1–4；停留中段跳最高＝會心一擊；小雞點到不扣愛心、0.6 秒不能再點；小雞和草叢都是程式做的，0 點）。
+- 玩法不綁怪獸：`student/mini.js` 的 `pickModes()` 每場從 6 種抽（一般 1 種、魔王 4 種不重複），第一段不和上一場一樣（記在 localStorage `land-mini-last-<uid>`）。魔王四段、`MINI_BOSS_LIMIT_MS` 35 → 45 秒（`functions/shared/mini.js`，**上正式站要部署後端**；網站端取 max(後端給的, 45 秒)，所以預覽網址不用先改後端）。
+- 新玩法開場有示範（力量條自己衝滿、主角自己閃開、怪獸冒出來＋「點牠！」圈）；每種第一次出現多 2 秒「怎麼玩」卡片（`land-mini-seen-<uid>`；打到一半才遇到時卡片放上方、不暫停）。
+- 測試用：網址加 `?mm=mash` 或 `?mm=mash,dodge,mole,aim`（好幾段）指定玩法；`tests/e2e/mini.py --mm …`，機器人會玩 6 種。
+- 改的檔：`site/src/map/mini.js`、`site/src/student/mini.js`、`mini.css`、`student/game.js`（多傳 uid）、`functions/shared/mini.js`、`tests/e2e/mini.py`、`tests/backend/mini.test.mjs`（只改標題）。
+- 個別測試（1366×768，各 4 場）：mash、dodge、mole 各一輪、四段連續兩輪、1024×768 兩輪，全部通過、主控台沒有錯誤。截圖與 2 段錄影在 `截圖/小遊戲三種新玩法_20261219/`（不入庫），12/19 23:15 已傳給老師。
+- **還沒做／已知問題**：
+  1. 閃躲的落點圈在截圖裡看不到（可能被主角身體擋住）→ 明天改成畫在主角頭上或換成 HUD 箭頭提示。
+  2. 真的魔王（升到最高級才出現）沒實際打過，只用一般怪獸＋`?mm=` 四段模擬；觸控（iPad 手指點 ◀ ▶、連點）只測了 1024×768 的滑鼠和鍵盤，沒用觸控模式跑。
+  3. 驗收條件「連續 10 場不重複」沒有專門測（只有 fulltest 的隨機 4 場）。
+  4. 老師看過截圖和錄影 → 修 → 上預覽網址（`firebase hosting:channel:deploy`，和正式站共用資料庫，用測試帳號）→ 老師電腦＋iPad 試玩 → 問過才上正式站（網站＋後端，不加 --force；部署前照舊比對正式站 index-BaGGp6Sv.js／teacher-D5TJwPXG.js 與翰林版本）。
+- 另外待做：老師 12/19 要的「進度總覽網頁」還沒做；156 題解說重寫、2 張圖（05070550、05070701）、3 組圖字配對版面三項建議還沒動工（老師貼過這三項但沒有明說要做，開工先問）。
+- **完整回歸（12/19 23 時，fulltest2.sh）**：後端 22 檔全過（mini 5／5）；闖關 1366／1024t、音樂、minirace、對決、校史區 501（1366／1024t）、公平（1366／1024t）、節慶（1366／1024t）、強制小考、小遊戲隨機玩法整輪、原本模式 run.py 全部通過；單元 89／89。校史區 601 在整輪裡有 1 項沒過（「答對 1 題：進度 1／3」），單獨重跑全部通過（和 12/19 傍晚同一種負荷造成的偶發，沒有改程式）。
+- 12/19 深夜收工：只 commit 文件；程式仍在 C 槽 feature/hanlin-bank 未 commit。
