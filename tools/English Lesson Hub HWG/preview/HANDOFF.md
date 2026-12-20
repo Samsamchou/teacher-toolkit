@@ -1,5 +1,32 @@
 # English Lesson Hub V03 — Results 通行碼部署交接
 
+<!-- lesson-hub-label-fill-choice-20261220:handoff -->
+> **2026-12-20 14:47 已正式部署**（老師「部署」）：liveV2 `livev2-00033-qay` → `livev2-00034-yif`（LIVE_* 與 Secret 不變）、Hosting `d13dd010a9470a81` → `18f45ef6bffbaa07`，讀回 338／338；見 `../rdq/DEPLOYMENT-label-fill-choice-20261220.md`、證據 `../qa/label-fill-choice-production-20261220/`。未 commit；等老師正式站＋iPad 驗收。
+> **2026-12-20 下午 標籤題、填充題出題方式改成和領地爭奪戰一樣＋選擇題選項可放圖片**：規格 `../rdq/RDQ-spec-label-fill-choice-image-20261220.md`（confirmed，結果在卡片最後）。
+> - 填充題：句子裡用 `[ ]` 框答案、`/` 分替代答案（`FillEditor.jsx`、`FillQuestion.jsx`、`parity.mjs` 的 `parseFill`）；學生端一字母一格、Enter 換格。
+> - 選擇題：`block.optionImages`（和 `options` 等長）；`OptionImage.jsx`、`AnswerEditor.jsx`。
+> - 標籤題：`anchors` 改成框 `{x,y,w,h,px?,py?,under?,line?,fixed?}`，沒被框用到的 `labels`＝干擾字卡；`LabelEditor.jsx`、`LabelQuestion.jsx`、`LabelStage.jsx`、`label-underline.mjs`、`label.css`。舊題（中心點＋direction）照常上課，第一次編輯才轉成框。
+> - 驗證：Temp Node 386／386、functions 10／10、建置成功；本機課堂三種題型實跑到課後報告；截圖 `qa/label-fill-choice-20261220/`。
+> - 還沒驗證：正式站、實體 iPad 拖字卡、舊標籤題在編輯器轉換（只有自動測試）、分配作答頁實跑。
+> - **部署／復原要 liveV2＋Hosting 一起**（後端驗證與判分有改），保留 7 個 LIVE_* 設定。
+<!-- /lesson-hub-label-fill-choice-20261220:handoff -->
+
+<!-- lesson-hub-mp4-trim-20261220:handoff -->
+> **2026-12-20 13:33 已正式部署**（老師「部署」）：liveV2 `livev2-00032-zub` → `livev2-00033-qay`（LIVE_* 與 Secret 不變）、Hosting `8f8dfcb29721ec8b` → `d13dd010a9470a81`，讀回 338／338；見 `../rdq/DEPLOYMENT-mp4-trim-20261220.md`、證據 `../qa/mp4-trim-production-20261220/`；復原兩個一起；未 commit。
+> **2026-12-20 上傳的 MP4 影片也能修剪起訖時間**：規格 `../rdq/RDQ-spec-mp4-trim-20261220.md`（confirmed，結果在卡片最後）。原因：修剪從 `88f2fdb` 起只支援 YouTube；12/08 影片預載提示改用上傳 MP4 後就沒有修剪按鈕。
+> - 資料：畫布 `kind: 'video'` 物件可帶 `trim: {start, end}`（整數秒、至少 5 秒）；`video.mjs` 新增 `validateTrimRange`，`blockVideoTrim` 先看 `syncVideoId` 的影片物件；`slide-canvas.mjs` 驗證放寬；`functions/generated/` 已同步——**部署必須 liveV2＋Hosting 一起上**（只上 Hosting 時伺服器會擋存檔）。
+> - 介面：上傳影片後自動跳出修剪視窗（轉檔排隊中的不跳）；選取影片有「✂ 修剪影片」；視窗 `YouTubeTrim.jsx` 改名匯出 `VideoTrim`，上傳影片版多「設為開始／設為結束」。播放用 `ClipVideo.jsx`（`ClipBar` 疊在影片下緣、進度從片段開頭算、到結束自動停、重播從開始）；`UploadedVideo.jsx` 同步夾在片段內，「跳至片段第幾秒」改相對秒數；學生題幹／分配作答頁走 `TrimmedVideo`。
+> - 驗證：Temp `%TEMP%\lesson-hub-mp4-trim-20261220`（重新 npm ci；舊 Temp 的 firebase 套件缺 package.json）Node 380／380（新增 `tests/mp4-trim.test.mjs` 4 項、`youtube-trim.test.mjs` 改 1 處）、functions 10／10、建置成功。本機實測 60 秒測試片：自動跳窗、設為開始 12／結束 27、預覽停在 27；編輯器、老師開課（播放→27 秒自動停→重播回 12）、學生題目預覽都只播片段。截圖 `qa/mp4-trim-20261220/`。
+> - 還沒驗證：正式站、實體 iPad Safari、YouTube 修剪回歸（只有自動測試）。
+<!-- /lesson-hub-mp4-trim-20261220:handoff -->
+
+<!-- lesson-hub-racer-20261210:handoff -->
+> **2026-12-10 12:19 已正式部署：新單人課間遊戲 Kart Racing（3D 賽車）**（老師「同意正式上線」）：liveV2 `livev2-00031-low` → `livev2-00032-zub`（LIVE_* 與 Secret 不變）、Hosting `9381262ea9796516` → `8f8dfcb29721ec8b`，讀回 338／338；見 `../rdq/DEPLOYMENT-racer-20261210.md`、證據 `../qa/racer-production-20261210/`。未 commit。
+> - 規則：1 次機會＝25 秒 1 回合；iPad 回報星星數，伺服器上限 30（`RACER_CAP`）；配置由伺服器種子決定；回報後回合自動結束（`endsItself`），老師切題後仍收回報；老師端 `gamesInPlay`。
+> - 程式：`src/live/RacerReward.jsx`、`racer.css`、`sports3d/racer-host.js`（3D）、`racer-2d.js`（備援）、`racer-audio.js`、`racer-layout.mjs`、`racer-track.mjs`；`functions/generated` 已同步。
+> - 還沒驗證：正式站實際開課／分配、實體 iPad 聲音與流暢度、難度是否要調。
+<!-- /lesson-hub-racer-20261210:handoff -->
+
 <!-- lesson-hub-canvas-shapes-20261208:handoff -->
 > **2026-12-08 17:31 已正式部署**（老師「確認部署」）：liveV2 `livev2-00030-wax` → `livev2-00031-low`（LIVE_* 與 Secret 不變）、Hosting `3591f012e0dd7eac` → `9381262ea9796516`，讀回 312／312；見 `../rdq/DEPLOYMENT-canvas-shapes-copy-20261208.md`，證據 `../qa/canvas-shapes-production-20261208/`；復原要兩個一起還原；未 commit；正式站編輯器實操＋iPad 手繪待老師。
 > **2026-12-08 晚 投影片編輯器：新增圖形、96／120px 字級、右鍵跨頁／跨課程複製**：規格 `../rdq/RDQ-spec-canvas-shapes-copy-20261208.md`（confirmed，進度在卡片最後）。新物件 `kind: 'shape'`（三角形、圓形、正方形、直線、箭頭、手繪、✗、○、✓；`stroke`／`strokeWidth`／`fill`／`points` 0–1000），驗證在 `slide-canvas.mjs`（已同步 `functions/generated/`）——**部署必須 liveV2＋Hosting 一起上**（只上 Hosting 時存檔會被伺服器擋：字級上限 120、物件種類）。幾何與剪貼簿在 `src/live/canvas-tools.mjs`，SVG 在 `CanvasShapes.jsx`，編輯器 `SlideCanvas.jsx`。剪貼簿存 localStorage `lh-canvas-clipboard-v1`（同一台電腦可跨課程；貼上時把素材紀錄加進目標頁 `media`，伺服器讀素材只看該頁 media，所以學生端讀得到）。Temp `%TEMP%\lesson-hub-shapes-20261208` Node 374／374、functions 10／10、建置成功；截圖 `qa/canvas-shapes-copy-20261208/`。
