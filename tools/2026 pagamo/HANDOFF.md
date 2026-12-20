@@ -609,3 +609,52 @@
 - 另外待做：老師 12/19 要的「進度總覽網頁」還沒做；156 題解說重寫、2 張圖（05070550、05070701）、3 組圖字配對版面三項建議還沒動工（老師貼過這三項但沒有明說要做，開工先問）。
 - **完整回歸（12/19 23 時，fulltest2.sh）**：後端 22 檔全過（mini 5／5）；闖關 1366／1024t、音樂、minirace、對決、校史區 501（1366／1024t）、公平（1366／1024t）、節慶（1366／1024t）、強制小考、小遊戲隨機玩法整輪、原本模式 run.py 全部通過；單元 89／89。校史區 601 在整輪裡有 1 項沒過（「答對 1 題：進度 1／3」），單獨重跑全部通過（和 12/19 傍晚同一種負荷造成的偶發，沒有改程式）。
 - 12/19 深夜收工：只 commit 文件；程式仍在 C 槽 feature/hanlin-bank 未 commit。
+
+### 12/20 上午 小遊戲新玩法修正與補測（本機，⚠ 仍未上預覽、未部署、未 commit）
+- **閃躲落點圈看不到＝程式錯**：`map/mini.js` 建立 `mark` 那一行，中文註解寫在行中間，後面的 `mark.visible=false; scene.add(mark)` 全變成註解，圈從沒加進場景 → 註解移到行尾。圈立在主角位置、保留深度測試（畫在主角身後，不擋臉；試過關掉深度測試會蓋住臉）。紅＝會被丟到、綠＝已閃開。**踩坑：一行多句的寫法，註解只能放行尾。**
+- `tests/e2e/mini.py` 新增 `--touch`（網址 `?touch=1`＋觸控螢幕；機器人用手指點 Attack!、◀ ▶、草叢）與 `--boss`（把自己一塊 1 級地改成 4 級 → 答對升到 5 級 → 後端派魔王；檢查 boss=true、limitMs=45000、四段四種不同玩法、打贏有記錄）。
+- 結果（全部主控台沒有錯誤）：閃躲 1366 ✔；觸控 1024×768（mash,dodge,mole／dodge,mole,mash）✔；真的魔王 電腦 ✔（書蟲大王、石頭巨人）、觸控 ✔；隨機玩法整輪 13 項 ✔；`pickModes` 模擬 2 萬場，0 次連續同玩法、6 種次數平均。
+- 注意：`?mm=` 在一般怪獸上指定 4 段時，每段只有 1–2 格血，會心一擊可能直接跳過最後一段（只是測試指定造成；真的魔王 10 格血沒有這個問題）。
+- 新截圖與魔王錄影在 `截圖/小遊戲三種新玩法_20261220/`（不入庫），已傳老師。**下一步**：老師看過 → 問過才上預覽網址 → 電腦＋iPad 實機試玩 → 問過才上正式站（網站＋後端 45 秒）。上線前要再跑一次完整回歸（今天只跑了小遊戲相關）。
+
+### 12/20 上午 小遊戲新玩法上預覽網址（老師：「放上預覽網址」）
+- 預覽頻道 `mini6`：https://ershuienglishland--mini6-u2cthz33.web.app（到 2027-01-03）；資產 index-CPQEBdAU.js／teacher-CUDMbuGa.js；只有 hosting，正式站沒動（仍 index-BaGGp6Sv.js）。預覽網址和正式站共用資料庫，用測試帳號試。
+- 進度總覽網頁：`進度總覽/index.html`（可入庫，沒有學生資料），也建立成 Claude artifact（slug d27e8384-f54c-4d83-85c1-de4e6e0fcee0，https://claude.ai/artifact/SzaWga8EoK7SrQife6bhRH，只有老師看得到）。
+
+### 12/20 中午 故事配音、解說重寫、2 張圖、3 組配對版面、節慶台詞（老師：「接著錄故事配音 154 句／156 題解說重寫／2 張圖要換／圖字配對 3 組的版面／Zibo 節慶 4 句台詞」）
+- **正式站題庫已是 4225f3a6e30f v17（共 1,445 題）**：老師 12/20 打開題庫頁，156 題 HWG7 聽力已匯入（bank-version.mjs 讀回）。
+- **解說重寫：實際是 360 題不是 156 題**（12/16 之後陸續進題庫、解說只有「錄音：…」的聽力 335＋排序 25；1,159 − 799 = 360）。`explain-batch.mjs` 全部寫完，0 失敗，約 **US$3.85**。
+  - 結果每題一檔 `題目草稿/解說重寫_360/`；定稿 `題目草稿/解說重寫_360_定稿.json`（explain 360、question 0）；產生程式 scratchpad `final360.py`（照 704 題的 final.py）；正式站題目倒出 scratchpad `live_q_20261220.json`、`h156.json`（檔名沿用，內容 360 題）。
+  - 審閱稿 `題目草稿/解說重寫樣本/翰林新進題目解說重寫_HWG5_審閱稿_v1`（133 題、30 頁）、`…_HWG7_審閱稿_v1`（227 題、52 頁），docx＋pdf。開頭標 1 題「圖可能要換」：05050359（圖是聖誕樹、錄音講拐杖糖和冰淇淋，答案 X 沒錯）。
+  - **還沒寫進題庫**。老師審完 → `node tests/local/hanlin-apply.mjs 題目草稿/解說重寫_360_定稿.json <ids> --write` → 同樣內容寫進 `hanlin115/applied.json`（重建 hanlin.js 才不會回到舊解說）。寫入前照舊用正式站版 hanlin.js 當比對基準。
+- **故事配音**（`配音/story_tts.py`，Gemini gemini-3.8-flash-tts；Zibo＝Puck、#140–143 怪獸＝Algenib；1× 不變速、裁頭尾、-16 LUFS、16-bit bit_guard 後轉 MP3 64k）：158 句＝清單 154 句（#136 和 #114 同一句）＋節慶 4 句（f1–f4，`配音/節慶台詞.json`）。
+  - 音檔 `配音/音檔/`（已加進 .gitignore；raw_1x 原始錄音保留、mp3/、work/、clips.json、帳本.json、試聽_全部.mp3）。
+  - **Gemini TTS 每日 100 次（過去 24 小時滾動）**：昨天 16:30 排程用完，今天上午只錄到 6 句（f1–f4、s001、s002，faster-whisper 逐字核對全對）。背景迴圈 scratchpad `story_loop.sh` 每 30 分鐘接著錄，做完 158 句或到 12/21 20:00 停（應用程式重啟會停 → 再跑 `python story_tts.py` 同一行接續）。每句約 US$0.001。
+  - 試聽 `截圖/試聽_20261220/Zibo_節慶4句＋主線2句_試聽.mp3`（不入庫）。錄好全部 → 給老師試聽 → 接進遊戲（目前遊戲裡是字幕）→ 部署前再問。
+- **2 張圖重畫**（Google Flow「編輯圖像」快速流程＝Nano Banana 3，0 點；原圖直接改，畫風不變）：
+  - 05070550（HWG7 U3，Fay）：男生 → 綁馬尾的女生，書桌書架不變。
+  - 05070701（HWG7 U4，go to bed）：女孩躺在床上打哈欠、窗外月亮星星、時鐘 11:30 清楚；兩個男生不變。
+  - 換進 `site/public/qmedia/hanlin-hwg7/05070550-rid14.jpg`、`05070701-rid16.jpg` 和 `hanlin115/out/qmedia/…`（同檔名，800×600）；重建用原檔 `hanlin115/redraw/final/HWG7_053-rId14.png`、`HWG7_054-rId16.png` 也換掉。舊圖備份 `C:\Users\User\dev\backup_redraw_20261220\`。Flow 原始大圖 scratchpad `redraw2/new_*.jpg`。
+  - **要部署網站才會上線**（qmedia 預設快取 1 小時）。05070701 的解說「女孩正要躺下蓋被子」可改成「女孩躺在床上打哈欠、窗外有月亮」——等老師看圖同意再寫進題庫。
+- **3 組圖字配對版面**（`site/src/student/test/test.css`）：目前題庫其實沒有 3 組題（05070245-b 早改成填空格、另外三題都是 4 組），老師自己出 3 組題才會遇到。重現：卡片字長（>14 字，例如 Juliet and Ashely）時 `[data-long]` 規則把 3 欄蓋成 2 欄、圖固定 190 px → 1366 超出 258 px、iPad 363 px。修法：`.pairs[data-long][data-n="3"] { --cols: 3 }`、3 組圖高 `min(170px, 17vh)`、長字卡圖高 `min(190px, 21vh)`。本機模擬器把 hl-05070623-a 改成 3 組長字卡測：1366 不超出、iPad 只剩短文自己捲 15 px（和其他閱讀題一樣）；hl-05050725 改 3 組短字卡 1366／1920 都正常。4 組的規則沒動。
+- **Zibo 節慶 4 句台詞**（`functions/shared/fest.js`）：①The pink trees are blooming! Answer right to collect petals. ②We did it! Look at the sea of pink flowers! ③The canal water is running! Answer right to fill the buckets. ④We did it! The water lanterns are glowing! —— 已先錄好（f1–f4），等老師看文字＋聽音檔；要改字只要重錄那一句。
+- 這次程式改動（未 commit、未部署）：test.css；qmedia 2 張圖。上正式站要跑完整回歸 fulltest2.sh，問過老師。
+
+### 12/20 下午 360 題解說上正式站、小遊戲高低差修正上預覽
+- **360 題新解說已寫進正式站**（老師同意）：`node tests/local/hanlin-apply.mjs 題目草稿/解說重寫_360_定稿.json <ids> --write`，讀回 360／360「已經是新的」，config/bank v18（hanlin 4225f3a6e30f）。寫入前備份在 `題目草稿/解說重寫_360_定稿_寫入前備份_*.json`；同內容併進 `C:\Users\User\dev\hanlin115\applied.json`（explain 704→1,064，舊檔 `applied.json.bak_20261220_360`），之後重建 hanlin.js 不會蓋回舊解說。
+- **小遊戲高低差**（規格 `rdq/RDQ-spec-minigame-height-flatten-20261220.md`，confirmed：1A 2A 3A＋建議全採納）：原因是主角、怪獸站位超出自己那塊地，旁邊較高的地把身體埋住；`clearView` 原本只收樹房子。
+  - 做法：`terrain.js` 記每塊地的頂點範圍，新增 `flatten(hit, y0)`（範圍內比 y0 高的地整塊往下移、同高的地帶 32% 泥土色；水、橋、鐵路、地標不動；側牆往下多留到 LAND_Y−0.6 免得露洞；壓平中 heightAt 讀 FLAT）；`index.js` 的 `clearView` 加第 6 個參數 `{x,z,y,rad}`，壓平範圍內樹房子、節慶樹全收，overlay 重放（`overlay.refresh()`）；`mini.js` rad 2.4（魔王 ×1.35）、`boss.js`（獼猴魔王）rad 2.6。
+  - ⚠️ 踩坑：在一行很長的程式中間加 `//` 註解，會把同一行後面的程式（放怪獸、`holder.visible`）一起註解掉 → 長行裡只能用 `/* */`。
+  - 測試：新 `tests/e2e/mini_height.py <截圖> [--size] [--touch] [--mv a|b] [--n 10]`：找高低差最大的 10 塊地，每塊開小遊戲（前 3 塊再開魔王），從鏡頭看主角、怪獸腳到頭 6 點有沒有被地擋住＋腳底 5 點有沒有陷進地裡，再暫時恢復地形看「修正前」，結束後比對地形與樹房子恢復。測試用掛鉤：`terrain.reliefList()`、`mini.blocked()`、`mini.unflat()`。
+  - 結果：1366（b 鏡頭）、1024 觸控、1366 a 鏡頭 5 塊 → **修正前每塊都抓到「怪獸陷進地裡」（最深 0.99）、修正後 0 個問題、全部恢復原樣、主控台 0 錯誤**。獼猴魔王 1366／1024：全身看得到、收起後地形恢復。闖關、校史區是另外的舞台（自己的平地），沒有這個問題。`mini.py --boss --video` 全過（魔王四段 button/mole/dodge/block）。截圖、比較圖、魔王戰錄影在 `截圖/高低差_20261220/`。
+- **預覽網址 mini6 已更新**：https://ershuienglishland--mini6-u2cthz33.web.app（到 2027-01-03），資產 index-DmhOR5A2.js／teacher-dCkS_Co-.js，含小遊戲新玩法＋高低差修正＋2 張新圖＋3 組版面；正式站沒動（仍 index-BaGGp6Sv.js）。部署要 `--account <老師帳號>`（預設登入帳號沒權限）。
+- **下一步**：等老師電腦＋iPad 試玩預覽 → 跑 fulltest2.sh → 比對正式站資產與翰林版本（tests/local/bank-version.mjs）→ 網站＋後端（MINI_BOSS_LIMIT_MS 45000，不加 --force）→ 讀回。05070701 解說可順便改成符合新圖（女孩躺在床上打哈欠、窗外月亮、11:30）。
+- 故事配音：背景迴圈仍在跑（每 30 分鐘試一次，到 12/21 20:00），目前 7／158，被 Gemini 每天 100 次的額度擋住（滾動 24 小時）。
+
+### 12/20 14:00 小遊戲新玩法＋高低差修正＋2 圖＋3 組版面上正式站
+- 老師試玩預覽 mini6 說「沒問題」→ 完整回歸 fulltest2.sh：後端 21 檔全過、functions 單元 89／0、闖關／音樂／minirace／對決／校史區（501 1366、1024t、601）／公平／節慶／強制小考／小遊戲全過；run.py 一次「Could not reach Cloud Firestore backend（本機模擬器 10 秒沒回應）」→ 單獨重跑 188 項全過。
+- 部署前比對：正式站仍 index-BaGGp6Sv.js、翰林 4225f3a6e30f（本機相同）、MINI_BOSS_LIMIT_MS 45000。
+- 部署（`--account <老師帳號>`，不加 --force）：functions 64 個全部 update；hosting 讀回 **1,187／1,187 相符**，正式站 **index-DmhOR5A2.js、teacher-dCkS_Co-.js**；學生頁、老師頁主控台 0 錯誤；05070550 新圖大小與本機相同。
+- 05070701 解說改成符合新圖（躺在床上打哈欠、窗外月亮、11:30；get up 的說明改「晚上準備睡覺」）：`題目草稿/解說_05070701_新圖_定稿.json`，寫入讀回「已經是新的」，config/bank v19；同內容併進 hanlin115/applied.json。
+- 進度總覽 `進度總覽/index.html` 更新成上線後狀態，也更新了 claude.ai 網頁版本（slug d27e8384-…，版本 1797746745-6a6e）。
+- 程式仍未 commit（課堂驗收後才 commit）。待：課堂驗收（強制小考、節慶、小遊戲新玩法）、學校 iPad 實機、故事配音 7／158（Gemini 每日額度，背景迴圈到 12/21 20:00）、Zibo 節慶 4 句老師審。

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>領地爭奪戰進度總覽</title>
+<meta name="claude:search" content="二水英語領地爭奪戰的建置進度總覽：一張六角形土地圖標出每個功能已上線、在預覽或還沒做，下面列出老師要做的事、學生端與老師端功能、每日上線時間線和待辦。像專案看板或進度報告。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1d20);--ink:light-dark(#10292e,#e8f1f0);--soft:light-dark(#4d6366,#a9bfbf);--teal:#10343a;--teal2:#1c5058;--sun:#f6b52e;--pink:#f2789f;--line:light-dark(#d9e3e2,#24403f);--panel:light-dark(#f3f7f6,#132a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(24px,3vw,34px);font-weight:900;margin-bottom:6px}
+h2+p.lead{margin:0 0 22px;color:var(--soft)}
+a{color:inherit}
+.hero{background:var(--teal);color:#eef6f5}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:900;line-height:1.05}
+.hero .date{color:#9fc4c2;margin:10px 0 18px;font-size:15px}
+.verdict{font-size:clamp(17px,1.8vw,20px);margin:0 0 22px;max-width:34em}
+.verdict b{color:var(--sun)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:0}
+.figs div{border-top:2px solid #2f6870;padding-top:8px}
+.figs dt{font-size:14px;color:#9fc4c2}
+.figs dd{margin:0;font-size:clamp(26px,3vw,36px);font-weight:900;color:#fff;line-height:1.1}
+.figs dd small{font-size:14px;font-weight:500;color:#cfe3e1;margin-left:4px}
+#map{width:100%;display:block}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--sun);color:#1d2a14;font-weight:700;text-decoration:none}
+.links a.ghost{background:transparent;color:#eef6f5;box-shadow:inset 0 0 0 2px #3c7a82}
+.links a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:15px;color:var(--soft)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel);color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.scroll{overflow-x:auto}
+.todo{background:var(--sun);color:#1d2a14}
+.todo h2{color:#1d2a14}
+.todo .lead{color:#4a3d12!important}
+.acts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.acts li{background:#fff8e6;border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.acts .n{grid-row:span 2;width:38px;height:38px;border-radius:50%;background:#1d2a14;color:var(--sun);display:grid;place-items:center;font-weight:900}
+.acts b{font-size:17px}
+.acts span{font-size:15px;color:#4a3d12}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.feat h3{font-size:20px;font-weight:900;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.feat h3 i{width:14px;height:14px;border-radius:3px;background:var(--sun);transform:rotate(45deg)}
+.feat.t h3 i{background:var(--pink)}
+.feat ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.feat li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px}
+.feat li b{font-weight:700}
+.feat li span{color:var(--soft);font-size:15px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:0 0 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:4.55em;top:10px;bottom:-4px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl time{font-weight:900;font-size:18px;color:var(--teal2);position:relative}
+:root[data-theme=dark] .tl time{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl time{color:var(--sun)}}
+.tl time::after{content:"";position:absolute;right:-12px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px var(--bg)}
+.tl li.now time::after{background:var(--pink)}
+.tl p{margin:0}
+.tl p b{display:block}
+.tl p span{color:var(--soft);font-size:15px}
+.pend{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
+.cols h3{font-size:19px;font-weight:900;margin:0 0 10px;padding-bottom:8px;border-bottom:3px solid var(--sun)}
+.cols section:nth-child(2) h3{border-color:var(--pink)}
+.cols section:nth-child(3) h3{border-color:var(--teal2)}
+.cols ul{margin:0;padding-left:1.2em}
+.cols li{margin-bottom:10px}
+.cols li span{display:block;color:var(--soft);font-size:15px}
+.sugg{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sugg div{background:var(--bg);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.sugg b{display:block;font-size:17px;margin-bottom:4px}
+.sugg span{color:var(--soft);font-size:15px}
+.sugg em{font-style:normal;font-weight:700;color:var(--ink)}
+footer{background:var(--teal);color:#cfe3e1;font-size:15px}
+footer p{margin:0 0 6px}
+@media(max-width:860px){.hero .wrap,.two,.cols,.sugg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.feat li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>二水英語領地爭奪戰<br>進度總覽</h1>
+      <p class="date">2026 年 12 月 20 日下午更新　｜　正式站 12/12 上線，之後幾乎每天都有新功能</p>
+      <p class="verdict">網站主體<b>已經完成並上線</b>，學生可以佔地答題、闖關、考小考；小遊戲新玩法與高低差修正<b>12/20 已上正式站</b>；接下來是<b>課堂驗收</b>。</p>
+      <dl class="figs">
+        <div><dt>翰林題庫（正式站）</dt><dd>1,445<small>題</small></dd></div>
+        <div><dt>線上小考</dt><dd>4<small>份（五、六年級各 2）</small></dd></div>
+        <div><dt>小遊戲</dt><dd>13<small>隻怪獸　6 種玩法　魔王 45 秒</small></dd></div>
+        <div><dt>闖關《Zibo 的太空船》</dt><dd>10<small>條分支　四班都開</small></dd></div>
+      </dl>
+      <div class="links">
+        <a href="https://ershuienglishland.web.app">正式站</a>
+      </div>
+    </div>
+    <svg id="map" role="img" aria-label="功能土地圖：每一格是一個功能，格子裡寫著它的狀態"></svg>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="段落">
+  <a href="#todo">老師要做的事</a><a href="#student">學生端</a><a href="#teacher">老師端</a><a href="#timeline">上線時間線</a><a href="#pending">待辦</a>
+</nav>
+
+<section class="band todo" id="todo">
+  <div class="wrap">
+    <h2>老師要做的事</h2>
+    <p class="lead">這幾件只有老師能做，做完才能往下走。</p>
+    <ol class="acts">
+      <li><span class="n">1</span><b>課堂驗收強制小考與二水節慶</b><span>可以先用「暫停強制小考」控制時機；節慶在「設定 → 二水節慶」逐班開始。</span></li>
+      <li><span class="n">2</span><b>課堂上看小遊戲新玩法</b><span>已上正式站，看學生玩連打、閃躲、打地鼠和魔王四段順不順；有高低差的地，周圍會暫時壓平、帶泥土色，打完恢復。</span></li>
+      <li><span class="n">3</span><b>審 Zibo 節慶 4 句台詞</b><span>文字和試聽檔已經給老師；審過才和故事配音一起放進遊戲。</span></li>
+      <li><span class="n">4</span><b>學校 iPad、教室電腦、全班同時玩</b><span>闖關、小遊戲在真的 iPad 上的發熱和記憶體，還有 28 人同時搶地，都還沒測過。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="student">
+  <div class="wrap two">
+    <div class="feat">
+      <h3><i></i>學生遊戲端</h3>
+      <ul>
+        <li><b>登入與地圖</b><span>學號登入、第一次改密碼；3D 二水地圖（八堡圳、鐵道、地標建築），六角形土地。</span></li>
+        <li><b>佔地答題</b><span>答對扣對方土地血量、佔領；訓練自己的地升級到 5 級；能量每天回復。</span></li>
+        <li><b>題型</b><span>選擇、O／X、聽力、聽音排序、拖放、圖上標籤、填充（一格一字母）、拼字、口說（AI 評分）。</span></li>
+        <li><b>詳解與錯題本</b><span>答完看詳細解答和小訣竅；錯題本複習；「這題怪怪的」回報給老師。</span></li>
+        <li><b>道具與獎勵</b><span>15 種道具、星星抽獎（水車抽獎機）、佔領寶箱、紅包柚子幣、道具包、圖鑑換帽子。</span></li>
+        <li><b>怪獸小遊戲</b><span>佔領或升級後出現，13 隻怪獸（含 6 隻魔王）、6 種玩法每場隨機（按鈕、擋回去、瞄準、連打、閃躲、打地鼠），魔王四段 45 秒；周圍較高的地自動壓平，身體不會被擋住；每天 3 場有獎勵，時間到也算贏。</span></li>
+        <li><b>闖關《Zibo 的太空船》</b><span>答題就是動作，18 種動作、10 條景點分支、魔王戰、搶地對決小故事。</span></li>
+        <li><b>校史區</b><span>點二水國小進校史區，答題翻開 11 頁校史卡片（不佔地、不掉道具）。</span></li>
+        <li><b>二水節慶</b><span>花旗木季、跑水節：全班答對一起累積，收滿地圖變成花海或水流變亮。</span></li>
+        <li><b>線上小考</b><span>強制小考：先答 3 題暖身再考；沒過關看錯題、最多重考 2 次、斷線可以接著考。</span></li>
+        <li><b>公平規則</b><span>新同學 30 天、15 塊以下受保護；太快答錯冷卻 10 秒；答錯要先訂正；連對 3 題星星加倍。</span></li>
+      </ul>
+    </div>
+    <div class="feat t" id="teacher">
+      <h3><i></i>老師後台</h3>
+      <ul>
+        <li><b>班級</b><span>線上小考放第一個，點了直接看成績與開放狀態；學生進度、節慶進度。</span></li>
+        <li><b>指派任務</b><span>選冊別單元、勾好幾班（全五、全六年級快速鍵）；關掉不想出的題型。</span></li>
+        <li><b>指派小考</b><span>派考第 4 步每個座號設過關分數 60–90；可暫停強制。</span></li>
+        <li><b>小考成績</b><span>成績、過關、第幾次；口說題可以補分數。</span></li>
+        <li><b>題庫與出新題目</b><span>出題編輯器（選擇 2–4 個選項、標籤題拖框）、上傳圖片音檔、自動產生語音、自動寫解說、AI 出題、從題庫組小考。</span></li>
+        <li><b>審題、已刪除</b><span>審題頁；刪除的題目 30 天內可以救回。</span></li>
+        <li><b>這題怪怪的</b><span>學生回報的題目清單，看完按處理好了。</span></li>
+        <li><b>練習報表</b><span>今天／這週／全部，可下載 CSV，只有座號；標出「可能在猜」。</span></li>
+        <li><b>設定</b><span>玩法（原本模式／闖關）、公平與防亂猜數字、二水節慶、背景音樂音量、道具與小遊戲開關。</span></li>
+        <li><b>節慶預覽</b><span>在老師電腦開空地圖，切換花旗木季、跑水節看效果。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="timeline" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>上線時間線</h2>
+    <p class="lead">每一天上了什麼（都是老師同意後才部署）。</p>
+    <ol class="tl">
+      <li><time>12/12</time><p><b>階段 0 上線、道具系統</b><span>登入、地圖、佔地答題；15 種道具、抽獎、紅包、圖鑑。</span></p></li>
+      <li><time>12/13</time><p><b>題庫後台與線上小考</b><span>出題編輯器、6 種題型、指派；HWG5 U04、HWG7 U03 小考 A。</span></p></li>
+      <li><time>12/14</time><p><b>再上兩份小考</b><span>HWG7 U04、HWG5 U03 小考 A。</span></p></li>
+      <li><time>12/15</time><p><b>練習題與 AI 口說</b><span>HWG5 U4 練習題 35 題、口說 AI 評分打開。</span></p></li>
+      <li><time>12/16</time><p><b>翰林題庫 799 題與老師後台改版</b><span>側欄改版、上傳圖音檔、自動語音、自動寫解說、刪除題目、練習報表、審題頁、這題怪怪的。</span></p></li>
+      <li><time>12/17</time><p><b>AI 出題、組小考、闖關第一批</b><span>標籤題、搗蛋獼猴魔王、204 題新聽力題、《Zibo 的太空船》。</span></p></li>
+      <li><time>12/18</time><p><b>闖關第二批、校史區、公平規則</b><span>10 條分支、4 隻新魔王、搶地對決；704 題新解說；四班都開闖關。</span></p></li>
+      <li><time>12/19</time><p><b>強制小考、二水節慶、音檔雜音修正</b><span>過關分數、暖身題；花旗木季、跑水節；577 支音檔換成乾淨版本。</span></p></li>
+      <li class="now"><time>12/20</time><p><b>題庫 1,445 題、360 題新解說；小遊戲新玩法與高低差修正</b><span>360 題翰林題重寫解說和小訣竅；2 張圖重畫；3 組圖字配對版面修好；小遊戲三種新玩法、魔王四段 45 秒、周圍高地壓平，老師試玩通過、完整測試全過，下午 2 點上正式站。</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band pend" id="pending">
+  <div class="wrap">
+    <h2>待辦</h2>
+    <p class="lead">分成我接著做的、等老師決定的、還沒驗證的。</p>
+    <div class="cols">
+      <section>
+        <h3>我接著做</h3>
+        <ul>
+          <li>故事配音 158 句<span>正在用 Gemini 語音錄（含 Zibo 節慶 4 句），目前 7／158；Gemini 每天只能錄 100 次，背景每 30 分鐘自動再試；每句約 US$0.001。錄完先給老師試聽。</span></li>
+                    <li>程式存進 Git<span>平台程式還在本機分支，課堂驗收後才 commit。</span></li>
+        </ul>
+      </section>
+      <section>
+        <h3>等老師決定</h3>
+        <ul>
+                    <li>Zibo 節慶 4 句台詞<span>審過才錄。</span></li>
+          <li>節慶台詞與故事配音<span>錄完一起試聽。</span></li>
+        </ul>
+      </section>
+      <section>
+        <h3>還沒驗證</h3>
+        <ul>
+          <li>學校 iPad 實機<span>只在電腦上模擬過觸控。</span></li>
+          <li>全班 28 人同時搶地<span>只有測試機器人跑過。</span></li>
+          <li>教室電腦（check.html）、App Check<span>App Check 還沒開。</span></li>
+          <li>老師頁的部分按鈕<span>公平規則數字設定、送道具、練習報表「可能在猜」還沒在正式站按過。</span></li>
+        </ul>
+      </section>
+    </div>
+    <div class="sugg">
+      <div><b>360 題解說重寫 ✓</b><span>原本估 156 題，實際是 360 題翰林新進題目；照 704 題的作法重寫解說與小訣竅，約 <em>US$3.85</em>，12/20 已寫進正式站。</span></div>
+      <div><b>2 張圖換好 ✓</b><span><em>05070550</em>：Fay 改成綁馬尾的女生。<em>05070701</em>：女孩躺在床上打哈欠、窗外月亮、時鐘 11:30。</span></div>
+      <div><b>3 組圖字配對版面 ✓</b><span>3 組字卡排成一排、圖縮小一點，1366 寬不再擠出畫面；4 組不變。</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>正式站網站 index-DmhOR5A2.js、老師頁 teacher-dCkS_Co-.js、後端 64 個函式（12/20 下午 2 點版，讀回 1,187／1,187 相符）。翰林題庫 1,445 題（版本 4225f3a6e30f）。</p>
+    <p>學生資料只用班級代號與座號。</p>
+  </div>
+</footer>
+
+<script>
+{
+  const T = [
+    ["佔地答題", "上線"], ["道具獎勵", "上線"], ["題庫後台", "上線"], ["AI 出題", "上線"],
+    ["線上小考", "上線"], ["口說 AI", "上線"], ["翰林題庫", "上線"], ["解說審題", "上線"],
+    ["Zibo 闖關", "上線"], ["魔王戰", "上線"], ["校史區", "上線"], ["公平規則", "上線"],
+    ["強制小考", "等驗收"], ["二水節慶", "等驗收"], ["怪獸小遊戲", "上線"], ["三種新玩法", "上線"],
+    ["1,445 題", "上線"], ["故事配音", "錄音中"], ["iPad 實機", "還沒測"], ["高低差修正", "上線"]
+  ];
+  const look = (s) => s === "上線" ? ["#f6b52e", "#f6b52e", "#1d2a14", "#5a4510"]
+    : s === "預覽中" ? ["#f2789f", "#f2789f", "#2a0f19", "#5c1f33"]
+    : s.startsWith("等") ? ["#1c5058", "#f6b52e", "#ffffff", "#f6d58a"]
+    : ["transparent", "#5c9098", "#e6f1f0", "#9fc4c2"];
+  const svg = document.getElementById("map"), NS = "http://www.w3.org/2000/svg";
+  const draw = () => {
+    const w = svg.clientWidth || 600, cols = w < 440 ? 3 : w < 560 ? 4 : 5;
+    const r = w / (cols * Math.sqrt(3) + Math.sqrt(3) / 2) , hw = r * Math.sqrt(3), rows = Math.ceil(T.length / cols);
+    const h = rows * r * 1.5 + r * 0.5 + 4;
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.setAttribute("height", h);
+    svg.replaceChildren();
+    const fs = Math.max(13, Math.min(17, r * 0.34)), fs2 = Math.max(13, fs - 2);
+    T.forEach(([name, st], i) => {
+      const row = Math.floor(i / cols), col = i % cols;
+      const cx = hw / 2 + col * hw + (row % 2 ? hw / 2 : 0), cy = r + 2 + row * r * 1.5;
+      const pts = Array.from({ length: 6 }, (_, k) => { const a = Math.PI / 180 * (60 * k - 90); return `${cx + (r - 3) * Math.cos(a)},${cy + (r - 3) * Math.sin(a)}`; }).join(" ");
+      const [fill, stroke, ink, ink2] = look(st), g = document.createElementNS(NS, "g");
+      const p = document.createElementNS(NS, "polygon");
+      p.setAttribute("points", pts); p.setAttribute("fill", fill); p.setAttribute("stroke", stroke); p.setAttribute("stroke-width", "2");
+      if (fill === "transparent") p.setAttribute("stroke-dasharray", "5 4");
+      g.append(p);
+      [[name, cy - fs * 0.15, fs, 700, ink], [st, cy + fs2 * 1.1, fs2, 500, ink2]].forEach(([txt, y, size, wt, c]) => {
+        const t = document.createElementNS(NS, "text");
+        t.setAttribute("x", cx); t.setAttribute("y", y); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", size); t.setAttribute("font-weight", wt); t.setAttribute("fill", c);
+        t.textContent = txt; g.append(t);
+      });
+      svg.append(g);
+    });
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg); draw();
+}
+</script>
+</body>
+</html>
