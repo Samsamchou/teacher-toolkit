@@ -1,5 +1,11 @@
 # English Lesson Hub V03 — Results 通行碼部署交接
 
+<!-- fill-keyboard-20261223 -->
+> **2026-12-23 21:02｜HWG5 U04 STORY 第 9 頁實機版面驗收通過，測試課堂已結束。** 教師確認 iPad Safari 橫向、直向彈出螢幕鍵盤後，完整題圖、題幹、6 個作答格與「提交答案」都在同一畫面，不用捲動。結束前第 9 / 26 頁顯示 0 筆提交，已確認「課堂已結束」並回到備課。[實拍紀錄與驗收範圍](../qa/keyboard-20261223/README.md#實機驗收)。全課 26 頁維持 Chrome 模擬紀錄。
+>
+> **2026-12-23 20:28:29 第 9 頁鍵盤版面已部署**　Hosting lesson-hub-v03，18da56c17aad785b → 3d9409b2fa5d7154。舊版 iPad 實拍橫向看不到題圖，兩方向均看不到完整提交鍵。新版學生填空題依鍵盤上方可見範圍排列，暫時收合工具列。435 項測試、Chromium 及 WebKit 各 42 組鍵盤模擬與 244 組全課回歸、正式站 338 檔回讀通過。[部署與驗收紀錄](../qa/keyboard-20261223/README.md)。正式站第 9 頁 Chrome 觸控及鍵盤尺寸模擬 24/24 通過，已核對正式圖、6 格和提交鈕，0 筆提交。橫直向模擬截圖與量測保留於本機，檔名見驗收紀錄。
+<!-- /fill-keyboard-20261223 -->
+
 <!-- lesson-hub-label-fill-choice-20261220:handoff -->
 > **2026-12-20 14:47 已正式部署**（老師「部署」）：liveV2 `livev2-00033-qay` → `livev2-00034-yif`（LIVE_* 與 Secret 不變）、Hosting `d13dd010a9470a81` → `18f45ef6bffbaa07`，讀回 338／338；見 `../rdq/DEPLOYMENT-label-fill-choice-20261220.md`、證據 `../qa/label-fill-choice-production-20261220/`。未 commit；等老師正式站＋iPad 驗收。
 > **2026-12-20 下午 標籤題、填充題出題方式改成和領地爭奪戰一樣＋選擇題選項可放圖片**：規格 `../rdq/RDQ-spec-label-fill-choice-image-20261220.md`（confirmed，結果在卡片最後）。
